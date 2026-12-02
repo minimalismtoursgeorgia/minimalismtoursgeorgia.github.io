@@ -116,9 +116,49 @@ const defaultOrgSchema = {
   priceRange: '€€',
 };
 
+const langPrefix = lang === 'en' ? '' : `/${lang}`;
+
+const defaultWebSiteSchema = {
+  '@type': 'WebSite',
+  '@id': `${absoluteUrl('/', Astro.site)}#website`,
+  name: SITE.brandName,
+  alternateName: ['Minimalism Tours', 'Minimalism Tours Batumi'],
+  url: absoluteUrl('/', Astro.site),
+  inLanguage: ['en', 'ka', 'pl', 'uk', 'he'],
+  publisher: {
+    '@id': `${absoluteUrl('/', Astro.site)}#organization`,
+  },
+  potentialAction: {
+    '@type': 'SearchAction',
+    target: `${absoluteUrl('/tours/', Astro.site)}?q={search_term_string}`,
+    'query-input': 'required name=search_term_string',
+  },
+};
+
+const sitelinkItems = [
+  { name: lang === 'pl' ? 'Wycieczki' : lang === 'uk' ? 'Екскурсії' : lang === 'he' ? 'סיורים' : lang === 'ka' ? 'ტურები' : 'Tours', path: `${langPrefix}/tours/` },
+  { name: lang === 'pl' ? 'Kierunki' : lang === 'uk' ? 'Напрямки' : lang === 'he' ? 'יעדים' : lang === 'ka' ? 'მიმართულებები' : 'Destinations', path: `${langPrefix}/destinations/` },
+  { name: lang === 'pl' ? 'Batumi News' : lang === 'uk' ? 'Новини Батумі' : lang === 'he' ? 'חדשות בטומי' : lang === 'ka' ? 'ბათუმის სიახლეები' : 'Batumi News', path: `${langPrefix}/batumi-news/` },
+  { name: lang === 'pl' ? 'B2B i Partnerzy' : lang === 'uk' ? 'B2B та Партнери' : lang === 'he' ? 'B2B ושותפים' : lang === 'ka' ? 'პარტნიორები' : 'B2B & Partners', path: `${langPrefix}/partners/` },
+  { name: lang === 'pl' ? 'O nas' : lang === 'uk' ? 'Про нас' : lang === 'he' ? 'אודות' : lang === 'ka' ? 'ჩვენ შესახებ' : 'About', path: `${langPrefix}/about/` },
+  { name: lang === 'pl' ? 'Kontakt' : lang === 'uk' ? 'Контакти' : lang === 'he' ? 'צור קשר' : lang === 'ka' ? 'კონტაქტი' : 'Contact', path: `${langPrefix}/contact/` },
+];
+
+const defaultNavSchema = {
+  '@type': 'ItemList',
+  '@id': `${canonicalUrl}#sitenav`,
+  name: `${SITE.brandName} Navigation`,
+  itemListElement: sitelinkItems.map((item, idx) => ({
+    '@type': 'SiteNavigationElement',
+    position: idx + 1,
+    name: item.name,
+    url: absoluteUrl(item.path, Astro.site),
+  })),
+};
+
 const schemaGraph = {
   '@context': 'https://schema.org',
-  '@graph': [defaultOrgSchema, ...jsonLd],
+  '@graph': [defaultOrgSchema, defaultWebSiteSchema, defaultNavSchema, ...jsonLd],
 };
 ---
 
