@@ -648,9 +648,9 @@ a:hover {
   height: 2.55rem;
   padding: 0 0.85rem;
   border-radius: var(--radius-pill);
-  border: 1px solid var(--border-strong);
-  background: var(--bg-surface);
-  color: var(--ink-900);
+  border: 1px solid var(--forest-700);
+  background: var(--forest-100);
+  color: var(--forest-900);
   font-size: 0.84rem;
   font-weight: 700;
   white-space: nowrap;
