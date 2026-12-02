@@ -7,10 +7,14 @@ import { TOURS } from '../data/tours';
 import { withBase } from '../lib/urls';
 import { localizePath } from '../lib/i18n';
 
-export interface Props extends SeoProps {}
+export interface Props extends SeoProps {
+  seasonTheme?: 'summer' | 'autumn' | 'winter' | 'all-season';
+}
 
 const props = Astro.props;
 const lang = props.lang || 'en';
+const seasonAttr =
+  props.seasonTheme && props.seasonTheme !== 'all-season' ? props.seasonTheme : undefined;
 const currentPath = Astro.url.pathname;
 const isPl = lang === 'pl';
 const isKa = lang === 'ka';
@@ -51,7 +55,7 @@ const navLinks = [
     </script>
     <SeoHead {...props} />
   </head>
-  <body>
+  <body data-season={seasonAttr}>
     <a class="skip-link" href="#main-content">
       {isKa ? 'გადასვლა მთავარ შინაარსზე' : isPl ? 'Przejdź do treści głównej' : isUk ? 'Перейти до основного вмісту' : isHe ? 'דלג לתוכן הראשי' : 'Skip to main content'}
     </a>

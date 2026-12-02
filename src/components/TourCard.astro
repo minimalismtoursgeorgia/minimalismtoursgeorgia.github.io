@@ -13,32 +13,54 @@ const { tour, priority = false, lang = 'en' } = Astro.props;
 const isPl = lang === 'pl';
 const isUk = lang === 'uk';
 const isHe = lang === 'he';
+
+const seasonTextMap: Record<string, string> = {
+  winter: '❄️ Winter',
+  summer: '☀️ Summer',
+  autumn: '🍂 Autumn',
+  'all-season': '🌿 Year-Round',
+};
+const seasonBadgeText = seasonTextMap[tour.seasonTheme] || '🌿 Year-Round';
 ---
 
 <article
   class="tour-card reveal-on-scroll"
+  data-season={tour.seasonTheme}
   data-category={tour.category}
   data-region={tour.regionSlug}
   data-duration={tour.durationBucket}
   data-difficulty={tour.difficulty}
   data-price={tour.startingPriceEur ?? 9999}
   data-hours={tour.durationHours}
-  data-search={`${tour.title} ${tour.region} ${tour.category} ${tour.summary}`.toLowerCase()}
+  data-search={`${tour.title} ${tour.region} ${tour.category} ${tour.seasonTheme} ${tour.summary}`.toLowerCase()}
 >
-  <img
-    src={withBase(tour.heroImage)}
-    alt={tour.heroAlt}
-    width="1200"
-    height="750"
-    loading={priority ? undefined : 'lazy'}
-    decoding="async"
-  />
+  {
+    tour.heroImage ? (
+      <img
+        src={withBase(tour.heroImage)}
+        alt={tour.heroAlt}
+        width="1200"
+        height="750"
+        loading={priority ? undefined : 'lazy'}
+        decoding="async"
+      />
+    ) : (
+      <div class="tour-card-placeholder" aria-label={tour.heroAlt}>
+        <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m8 3 4 8 5-5 5 15H2L8 3z" />
+        </svg>
+        <span>{tour.region}</span>
+        <small>Photos coming soon</small>
+      </div>
+    )
+  }
   <header>
     <div class="tour-card-meta">
+      <span class="badge badge-coral">{seasonBadgeText}</span>
       {
         tour.cardTags && tour.cardTags.length > 0 ? (
           tour.cardTags.map((tag, idx) => (
-            <span class={`badge ${idx === 0 ? 'badge-forest' : idx === 1 ? 'badge-sea' : 'badge-coral'}`}>
+            <span class={`badge ${idx === 0 ? 'badge-forest' : 'badge-sea'}`}>
               {tag}
             </span>
           ))

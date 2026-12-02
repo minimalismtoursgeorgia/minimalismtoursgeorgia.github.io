@@ -51,6 +51,7 @@ export interface Tour {
   minAge: string;
   meals?: string;
   season?: string;
+  seasonTheme: 'summer' | 'autumn' | 'winter' | 'all-season';
   cardTags?: string[];
   quoteLabel?: string;
   isGroupProgram?: boolean;
@@ -116,6 +117,7 @@ export const TOURS: Tour[] = [
     slug: 'mtirala-lake-waterfall-hike',
     title: 'From Batumi: Mtirala National Park Lake & Waterfall Hike',
     shortTitle: 'Mtirala Lake & Waterfall Hike',
+    seasonTheme: 'summer',
     status: 'bookable',
     statusLabel: 'Bookable Live · Day Hike',
     pricingNote: 'Direct group tiers below or book instantly on GetYourGuide',
@@ -270,6 +272,7 @@ export const TOURS: Tour[] = [
     slug: 'mtirala-botanical-garden-tour',
     title: 'From Batumi: Mtirala National Park & Botanical Garden Tour',
     shortTitle: 'Mtirala & Botanical Garden',
+    seasonTheme: 'summer',
     status: 'bookable',
     statusLabel: 'Full-Day Duo · Ticket Included',
     pricingNote: 'Verified 5-tier pricing · Botanical Garden entry included',
@@ -392,6 +395,7 @@ export const TOURS: Tour[] = [
     slug: 'mtirala-hike-homemade-food',
     title: 'From Batumi: Mtirala National Park Hike & Homemade Georgian Food',
     shortTitle: 'Mtirala Hike & Homemade Food',
+    seasonTheme: 'autumn',
     status: 'bookable',
     statusLabel: 'Trail + Village Table · Day Tour',
     pricingNote: 'Direct group estimate — confirm dietary needs on WhatsApp',
@@ -497,6 +501,7 @@ export const TOURS: Tour[] = [
     slug: 'machakhela-guided-hiking',
     title: 'From Batumi: Machakhela National Park Guided Hiking Adventure',
     shortTitle: 'Machakhela Guided Hiking',
+    seasonTheme: 'autumn',
     status: 'bookable',
     statusLabel: 'Active Trail Hike · Gorge & History',
     pricingNote: 'Direct group estimate · Shared & Private available',
@@ -595,6 +600,7 @@ export const TOURS: Tour[] = [
     slug: 'batumi-architecture-walking-tour',
     title: 'Batumi Old Town, Architecture & Coastal Heritage Walk',
     shortTitle: 'Batumi Architecture Walk',
+    seasonTheme: 'all-season',
     status: 'bookable',
     statusLabel: 'Urban Heritage · 3h Walk',
     pricingNote: 'Direct small-group walking rate · Great for any season',
@@ -680,6 +686,7 @@ export const TOURS: Tour[] = [
     slug: 'mtirala-2-day-shelter-hike',
     title: 'Mtirala National Park: 2-Day Hike With Shelter Stay',
     shortTitle: 'Mtirala 2-Day Shelter Trek',
+    seasonTheme: 'summer',
     status: 'seasonal',
     statusLabel: '2 Days / 1 Night · Multi-Day',
     pricingNote: 'Direct group estimate · Advance booking (48h+)',
@@ -778,6 +785,7 @@ export const TOURS: Tour[] = [
     slug: 'kazbegi-mount-kazbek-expedition',
     title: 'Kazbegi: 5-Day Mount Kazbek Summit Expedition',
     shortTitle: '5-Day Mount Kazbek Expedition',
+    seasonTheme: 'summer',
     status: 'inquiry',
     statusLabel: 'Summer Seasonal · Custom Quote',
     pricingNote: 'June–September alpine season · Custom expedition quote',
@@ -880,6 +888,7 @@ export const TOURS: Tour[] = [
     slug: 'student-beginner-ski-bakuriani',
     title: 'Student Beginner Ski Course & Easy Snow Hike',
     shortTitle: 'Student Beginner Ski Course & Snow Hike',
+    seasonTheme: 'winter',
     status: 'inquiry',
     statusLabel: 'Winter Group Tour · Jan–Feb',
     pricingNote: 'January or February · 20–25 students · Full Board',
@@ -1014,6 +1023,7 @@ export const TOURS: Tour[] = [
     slug: 'jorunners-mountain-lodge-program',
     title: 'Jorunners — Scenic ~50 km Mountain Lodge Program',
     shortTitle: 'Jorunners: ~50 km Mountain Lodge Program',
+    seasonTheme: 'summer',
     status: 'inquiry',
     statusLabel: 'Group Program · Mountain Lodges',
     pricingNote: '8 Days / 7 Nights · Full Board · ~50 km Scenic Trails',
@@ -1141,6 +1151,141 @@ export const TOURS: Tour[] = [
       'Stepantsminda Truso Juta trail running',
       'Mestia to Ushguli 50km lodge trek',
       'Georgia group trail running tour',
+    ],
+  },
+  {
+    slug: 'svaneti-ski-touring-expedition',
+    title: 'Svaneti Backcountry Ski Touring Week (Mestia, Tetnuldi & Ushguli)',
+    shortTitle: 'Svaneti Ski Touring Week',
+    seasonTheme: 'winter',
+    status: 'inquiry',
+    statusLabel: 'Winter Ski Touring · Dec–Apr',
+    pricingNote: 'December – Mid-April · Guided Backcountry · Custom Group Quote',
+    region: 'Svaneti (Mestia · Tetnuldi · Ushguli)',
+    regionSlug: 'kazbegi-svaneti',
+    category: 'Alpine Expedition',
+    duration: '7 Days / 6 Nights',
+    durationHours: 168,
+    durationBucket: 'multi-day',
+    difficulty: 'Moderate–Challenging',
+    groupSize: '4–8 skiers (certified mountain guide ratio)',
+    minAge: 'Ages 18+',
+    meals: 'Half Board / Full Board Guesthouse Dining',
+    season: 'December – Mid-April',
+    cardTags: ['7 Days / 6 Nights', 'Ski Touring', 'Winter'],
+    quoteLabel: 'Winter Ski Touring Quote',
+    isGroupProgram: true,
+    defaultGroupSize: '4–8 skiers',
+    startingPriceEur: null,
+    pricingTiers: [],
+    heroImage: '',
+    heroAlt: 'Svaneti backcountry ski touring across Mestia, Tetnuldi, and Ushguli in the Greater Caucasus',
+    gallery: [],
+    summary:
+      'Explore Georgia’s premier winter backcountry region on a 7-day / 6-night guided ski touring week across Upper Svaneti (December–mid-April). Combine lift-assisted freeride access at Hatsvali and Tetnuldi with deep powder touring in the Etseri and Becho valleys, Ushguli’s Lamaria Ridge, and the panoramic Gorvashi Pass beneath 5,000m Caucasus giants.',
+    highlights: [
+      'Guided backcountry ski touring across Svaneti’s finest powder zones (December through mid-April)',
+      'Hatsvali & Tetnuldi resort gateways for lift-assisted alpine bowls and warm-up descents',
+      'Touring days in quiet forested Etseri & Becho valleys beneath iconic Mt. Ushba',
+      'Deep Upper Svaneti excursion to UNESCO-listed Ushguli & Lamaria Ridge near Mt. Shkhara',
+      'Panoramic ridge touring on Gorvashi Pass / Mt. Laila slopes with certified avalanche-safety leadership',
+      'Warm Svanetian family-run guesthouse hospitality with hearty mountain dining',
+    ],
+    itinerary: [
+      {
+        timeOrDuration: 'Day 1',
+        title: 'Arrival & Transfer to Mestia (1,500m) · Avalanche Safety Briefing',
+        detail:
+          'Transfer from Tbilisi or Kutaisi to Mestia in Upper Svaneti. Check into your cozy mountain guesthouse, run an avalanche transceiver/probe/shovel check, and review week-long snow conditions.',
+        ticketNote: 'Guesthouse & briefing',
+      },
+      {
+        timeOrDuration: 'Day 2',
+        title: 'Hatsvali Cable Car & Zuruldi Ridge Warm-Up',
+        detail:
+          'Use the Hatsvali lift right above Mestia for warm-up runs and tree-line skinning along the Zuruldi Ridge, dialing in gear and pacing with views of Mt. Ushba.',
+        ticketNote: 'Hatsvali gateway',
+      },
+      {
+        timeOrDuration: 'Day 3',
+        title: 'Tetnuldi Resort & High Alpine Backcountry Bowls',
+        detail:
+          'Access Tetnuldi’s upper mountain infrastructure (~3,160m) to reach wide, untracked alpine bowls and long powder descents tailored to current snow stability.',
+        ticketNote: 'Tetnuldi backcountry',
+      },
+      {
+        timeOrDuration: 'Day 4',
+        title: 'Etseri & Becho Valley Forested Ski Tour',
+        detail:
+          'Venture into the quieter Etseri or Becho valleys for sheltered sub-alpine forest touring and deep powder lines framed by dramatic Caucasus faces.',
+        ticketNote: 'Sheltered valley tour',
+      },
+      {
+        timeOrDuration: 'Day 5',
+        title: 'Ushguli & Lamaria Ridge Backcountry Day',
+        detail:
+          'Travel by 4x4 to remote Ushguli (2,100m), tour up Lamaria Ridge beneath Georgia’s highest peak Mt. Shkhara (5,193m), and ski past medieval stone defensive towers.',
+        ticketNote: 'UNESCO Ushguli',
+      },
+      {
+        timeOrDuration: 'Day 6',
+        title: 'Gorvashi Pass / Mt. Laila Slopes Panorama Tour',
+        detail:
+          'Final big mountain day on the outlying Svaneti ranges around Gorvashi Pass or Mt. Laila slopes for sweeping panoramic views of the Greater Caucasus main ridge.',
+        ticketNote: 'Main ridge panorama',
+      },
+      {
+        timeOrDuration: 'Day 7',
+        title: 'Return Transfer to Tbilisi or Kutaisi & Departure',
+        detail:
+          'Morning breakfast in Mestia followed by private transfer back to Kutaisi or Tbilisi for onward travel.',
+        ticketNote: 'Transfer included',
+      },
+    ],
+    included: [
+      '6 nights in traditional Mestia / Svaneti mountain guesthouses',
+      'Certified GMGA/FMGA mountain & ski touring guide leadership',
+      'Private 4x4 winter ground transfers (Tbilisi/Kutaisi–Mestia & daily valley shuttles including Ushguli)',
+      'Daily avalanche safety briefings and route selection based on live snowpack conditions',
+      'Hearty Svanetian breakfasts and dinners (lunches/packed snacks coordinated daily)',
+    ],
+    excluded: [
+      'International flights & mandatory backcountry ski/rescue travel insurance',
+      'Hatsvali / Tetnuldi lift passes (approx. day-pass rates paid as used)',
+      'Personal ski touring / splitboard setup and mandatory avalanche kit (transceiver, probe, shovel — rental advice provided)',
+    ],
+    weatherPlan:
+      'Svaneti’s winter snowpack and weather shift rapidly between December and April. Guides select daily objectives between high alpine Tetnuldi/Ushguli bowls and sheltered Hatsvali/Etseri/Becho forest lines based on live avalanche and visibility assessments.',
+    packingList: [
+      'Ski touring skis (or splitboard) with climbing skins and ski crampons',
+      'Mandatory avalanche safety kit: 3-antenna transceiver, probe, and metal shovel',
+      'Helmet, ski goggles (clear/low-light + sunny lens), waterproof hardshell jacket & pants',
+      '30–35L touring backpack, insulated layering, warm gloves, and hydration flask',
+    ],
+    faqs: [
+      {
+        question: 'When is the best season for Svaneti ski touring?',
+        answer:
+          'The main ski touring season in Svaneti runs from December through mid-April. January–February offers deep cold powder in the valleys, while March–April brings longer daylight and stable spring alpine touring.',
+      },
+      {
+        question: 'What ski level is required for this trip?',
+        answer:
+          'Participants should be confident parallel skiers (or splitboarders) comfortable in variable off-piste snow and capable of skinning 800–1,200 vertical meters per day.',
+      },
+      {
+        question: 'Can we customize the trip length or add heli/cat-skiing days?',
+        answer:
+          'Yes. Use the Group Inquiry Form below to specify your preferred dates, group size, and whether you want a pure skin-up touring week or lift-assisted Hatsvali/Tetnuldi days.',
+      },
+    ],
+    seoDescription:
+      '7-day guided Svaneti backcountry ski touring week in Georgia (Dec–Apr): Mestia, Hatsvali, Tetnuldi, Etseri, Becho, Ushguli & Gorvashi Pass with certified mountain guides.',
+    keywords: [
+      'Svaneti ski touring Georgia',
+      'Mestia backcountry skiing',
+      'Tetnuldi freeride ski tour',
+      'Ushguli winter ski touring',
     ],
   },
 ];

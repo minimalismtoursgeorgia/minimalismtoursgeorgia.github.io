@@ -45,6 +45,78 @@
   --container-max: 76rem;
 }
 
+/* Seasonal Color Themes (Winter, Summer, Autumn) */
+[data-season='winter'] {
+  --forest-900: #142b47;
+  --forest-800: #1b3b63;
+  --forest-700: #29568f;
+  --forest-100: #e3edf8;
+  --sea-800: #1e5f74;
+  --sea-600: #2d7d96;
+  --sea-100: #e2f2f7;
+  --coral-700: #9f3320;
+  --coral-600: #b8422b;
+  --coral-500: #cf553d;
+  --coral-100: #fbeee9;
+  --bg-page: #f4f7fb;
+  --bg-surface: #ffffff;
+  --bg-subtle: #e7eef6;
+  --border-subtle: #d5e0ec;
+  --border-strong: #b4c6da;
+}
+
+[data-season='autumn'] {
+  --forest-900: #4a2113;
+  --forest-800: #632d19;
+  --forest-700: #874124;
+  --forest-100: #f6e7dc;
+  --sea-800: #8a4b0f;
+  --sea-600: #ad6117;
+  --sea-100: #faeedd;
+  --coral-700: #9e2f16;
+  --coral-600: #bd3c1e;
+  --coral-500: #d64e2e;
+  --coral-100: #fdebe6;
+  --bg-page: #fbf6f1;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f4e9de;
+  --border-subtle: #e7d8cb;
+  --border-strong: #d4bcab;
+}
+
+.tour-card[data-season='winter'],
+.tour-card[data-season='summer'],
+.tour-card[data-season='autumn'] {
+  border-top: 4px solid var(--forest-700);
+}
+
+.tour-card-placeholder {
+  aspect-ratio: 16 / 10;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 1.25rem;
+  text-align: center;
+  background: linear-gradient(135deg, var(--forest-900) 0%, var(--sea-800) 100%);
+  color: #ffffff;
+}
+
+.tour-card-placeholder span {
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: -0.01em;
+}
+
+.tour-card-placeholder small {
+  font-size: 0.8rem;
+  opacity: 0.85;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
 *,
 *::before,
 *::after {

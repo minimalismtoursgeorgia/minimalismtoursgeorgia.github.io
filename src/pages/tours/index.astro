@@ -73,6 +73,17 @@ const categories = Array.from(new Set(TOURS.map((t) => t.category)));
         </div>
 
         <div class="field">
+          <label for="f-season">Season &amp; Palette</label>
+          <select id="f-season">
+            <option value="">All Seasons</option>
+            <option value="summer">☀️ Summer</option>
+            <option value="autumn">🍂 Autumn</option>
+            <option value="winter">❄️ Winter</option>
+            <option value="all-season">🌿 Year-Round</option>
+          </select>
+        </div>
+
+        <div class="field">
           <label for="f-duration">Duration</label>
           <select id="f-duration">
             <option value="">Any Length</option>
@@ -139,6 +150,7 @@ const categories = Array.from(new Set(TOURS.map((t) => t.category)));
   const searchEl = document.getElementById('f-search') as HTMLInputElement | null;
   const regionEl = document.getElementById('f-region') as HTMLSelectElement | null;
   const categoryEl = document.getElementById('f-category') as HTMLSelectElement | null;
+  const seasonEl = document.getElementById('f-season') as HTMLSelectElement | null;
   const durationEl = document.getElementById('f-duration') as HTMLSelectElement | null;
   const difficultyEl = document.getElementById('f-difficulty') as HTMLSelectElement | null;
   const sortEl = document.getElementById('f-sort') as HTMLSelectElement | null;
@@ -156,15 +168,23 @@ const categories = Array.from(new Set(TOURS.map((t) => t.category)));
   if (durationEl && params.get('duration')) durationEl.value = params.get('duration') || '';
   if (difficultyEl && params.get('difficulty')) difficultyEl.value = params.get('difficulty') || '';
   if (categoryEl && params.get('category')) categoryEl.value = params.get('category') || '';
+  if (seasonEl && params.get('season')) seasonEl.value = params.get('season') || '';
   if (searchEl && params.get('q')) searchEl.value = params.get('q') || '';
 
   const applyFilters = () => {
     const q = (searchEl?.value || '').trim().toLowerCase();
     const region = regionEl?.value || '';
     const category = categoryEl?.value || '';
+    const season = seasonEl?.value || '';
     const duration = durationEl?.value || '';
     const difficulty = difficultyEl?.value || '';
     const sortBy = sortEl?.value || 'featured';
+
+    if (season === 'summer' || season === 'autumn' || season === 'winter') {
+      document.body.dataset.season = season;
+    } else {
+      delete document.body.dataset.season;
+    }
 
     let visibleCount = 0;
 
@@ -172,9 +192,10 @@ const categories = Array.from(new Set(TOURS.map((t) => t.category)));
       const matchQ = !q || (card.dataset.search || '').includes(q);
       const matchRegion = !region || card.dataset.region === region;
       const matchCat = !category || card.dataset.category === category;
+      const matchSeason = !season || card.dataset.season === season;
       const matchDur = !duration || card.dataset.duration === duration;
       const matchDiff = !difficulty || card.dataset.difficulty === difficulty;
-      const show = matchQ && matchRegion && matchCat && matchDur && matchDiff;
+      const show = matchQ && matchRegion && matchCat && matchSeason && matchDur && matchDiff;
       card.hidden = !show;
       if (show) visibleCount += 1;
     });
@@ -197,7 +218,7 @@ const categories = Array.from(new Set(TOURS.map((t) => t.category)));
       }
     }
 
-    const hasActiveFilter = Boolean(q || region || category || duration || difficulty);
+    const hasActiveFilter = Boolean(q || region || category || season || duration || difficulty);
     if (resetBtn) resetBtn.hidden = !hasActiveFilter;
     if (emptyState) emptyState.hidden = visibleCount > 0;
     if (countEl) {
@@ -209,6 +230,7 @@ const categories = Array.from(new Set(TOURS.map((t) => t.category)));
     if (searchEl) searchEl.value = '';
     if (regionEl) regionEl.value = '';
     if (categoryEl) categoryEl.value = '';
+    if (seasonEl) seasonEl.value = '';
     if (durationEl) durationEl.value = '';
     if (difficultyEl) difficultyEl.value = '';
     if (sortEl) sortEl.value = 'featured';
@@ -216,7 +238,7 @@ const categories = Array.from(new Set(TOURS.map((t) => t.category)));
     applyFilters();
   };
 
-  [searchEl, regionEl, categoryEl, durationEl, difficultyEl, sortEl].forEach((el) => {
+  [searchEl, regionEl, categoryEl, seasonEl, durationEl, difficultyEl, sortEl].forEach((el) => {
     el?.addEventListener('input', applyFilters);
     el?.addEventListener('change', applyFilters);
   });
