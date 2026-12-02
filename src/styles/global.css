@@ -657,9 +657,100 @@ a:hover {
   cursor: pointer;
 }
 
+.mobile-lang-menu {
+  position: relative;
+}
+
+.mobile-lang-trigger {
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  height: 2.55rem;
+  padding: 0 0.6rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--ink-900);
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.mobile-lang-trigger::-webkit-details-marker {
+  display: none;
+}
+
+.mobile-lang-caret {
+  font-size: 0.7rem;
+  color: var(--ink-600);
+}
+
+.mobile-lang-dropdown {
+  position: absolute;
+  top: calc(100% + 0.4rem);
+  inset-inline-end: 0;
+  min-width: 10.5rem;
+  z-index: 70;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: 0.35rem;
+  display: grid;
+  gap: 0.2rem;
+}
+
+.mobile-lang-dropdown a {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.48rem 0.65rem;
+  border-radius: var(--radius-md);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink-800);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.mobile-lang-dropdown a:hover {
+  background: var(--forest-100);
+  color: var(--forest-800);
+}
+
+.mobile-lang-dropdown a[aria-current='true'] {
+  background: var(--forest-800);
+  color: #ffffff;
+}
+
 @media (max-width: 47.99rem) {
   .header-actions .lang-switcher {
     display: none;
+  }
+}
+
+@media (min-width: 48rem) {
+  .mobile-lang-menu {
+    display: none;
+  }
+}
+
+@media (max-width: 30rem) {
+  .header-inner {
+    width: min(var(--container-max), calc(100% - 1.25rem));
+    gap: 0.5rem;
+  }
+  .brand-logo-wrap {
+    width: 36px;
+    height: 36px;
+  }
+  .header-actions {
+    gap: 0.35rem;
+  }
+  .mobile-menu-btn {
+    padding: 0 0.7rem;
   }
 }
 
@@ -1336,8 +1427,8 @@ dialog.lightbox-dialog img {
 
 .floating-whatsapp {
   position: fixed;
-  right: 1.25rem;
-  bottom: 1.25rem;
+  inset-inline-end: 1.25rem;
+  bottom: calc(1.1rem + env(safe-area-inset-bottom, 0px));
   z-index: 45;
   display: inline-flex;
   align-items: center;

@@ -5,7 +5,6 @@ import TourCard from '../../components/TourCard.astro';
 import ReviewsSection from '../../components/ReviewsSection.astro';
 import { SITE, PICKUP_POINTS } from '../../data/site';
 import {
-  HE_SITE,
   HE_CONTENT_PILLARS,
   HE_SEASONS,
   HE_GENERAL_FAQS,
@@ -87,8 +86,8 @@ const destinationsClientData = heDestinations.map((d) => ({
 ---
 
 <BaseLayout
-  title={`${SITE.brandName} | סיורים מבטומי ואג׳רה, טיולי הרים ומשלחות בקווקז`}
-  description={HE_SITE.description}
+  title={`${SITE.brandName} | סיורים מבטומי והקווקז`}
+  description="מפעילי סיורים מורשים בבטומי: טיולים פרטיים ובקבוצות קטנות לפארק מטירלה UNESCO, בטומי העתיקה, מצ׳אחלה ומשלחות לקזבק."
   canonicalPath="/he/"
   alternateEnPath="/"
   alternateKaPath="/ka/"

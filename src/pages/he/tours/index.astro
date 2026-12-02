@@ -2,7 +2,6 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import TourCard from '../../../components/TourCard.astro';
 import GroupInquiryForm from '../../../components/GroupInquiryForm.astro';
-import { SITE } from '../../../data/site';
 import {
   HE_CATEGORY_LABELS,
   HE_DIFFICULTY_LABELS,
@@ -25,11 +24,10 @@ const categories = Array.from(new Set(heTours.map((t) => t.category)));
 ---
 
 <BaseLayout
-  title={`כל הסיורים והטיולים בגאורגיה מבטומי | ${SITE.brandName}`}
-  description="עיינו בכל הסיורים המודרכים: הפארק הלאומי מטירלה, הגן הבוטני, עמק מצ׳אחלה, בטומי העתיקה ומשלחת הר קזבק."
+  title="סיורים מבטומי וברחבי גאורגיה | Minimalism Tours"
+  description="כל הסיורים המודרכים מבטומי: הפארק הלאומי מטירלה UNESCO, הגן הבוטני, מצ׳אחלה, בטומי העתיקה ומשלחות לקזבק וסוואנתי."
   canonicalPath="/he/tours/"
   alternateEnPath="/tours/"
-  alternateKaPath="/ka/"
   alternatePlPath="/pl/tours/"
   alternateUkPath="/uk/tours/"
   alternateHePath="/he/tours/"

@@ -2,7 +2,6 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import TourCard from '../../../components/TourCard.astro';
 import GroupInquiryForm from '../../../components/GroupInquiryForm.astro';
-import { SITE } from '../../../data/site';
 import {
   PL_CATEGORY_LABELS,
   PL_DIFFICULTY_LABELS,
@@ -25,11 +24,10 @@ const categories = Array.from(new Set(plTours.map((t) => t.category)));
 ---
 
 <BaseLayout
-  title={`Wszystkie wycieczki po Gruzji z Batumi | ${SITE.brandName}`}
-  description="Przeglądaj wszystkie wycieczki z przewodnikiem: Park Narodowy Mtirala, Ogród Botaniczny, Wąwóz Machakhela, Stare Batumi oraz wyprawy na Kazbek."
+  title="Wycieczki z Batumi i po Gruzji | Minimalism Tours"
+  description="Odkryj wycieczki z przewodnikiem z Batumi: Park Mtirala UNESCO, Ogród Botaniczny, Wąwóz Machakhela, Stare Batumi oraz wyprawy w Kaukaz."
   canonicalPath="/pl/tours/"
   alternateEnPath="/tours/"
-  alternateKaPath="/ka/"
   alternatePlPath="/pl/tours/"
   alternateUkPath="/uk/tours/"
   alternateHePath="/he/tours/"

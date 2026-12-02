@@ -134,6 +134,27 @@ const navLinks = [
             </a>
           </div>
 
+          <details class="mobile-lang-menu">
+            <summary
+              class="mobile-lang-trigger"
+              aria-label={isPl ? 'Zmień język' : isUk ? 'Змінити мову' : isHe ? 'שנה שפה' : isKa ? 'ენის შეცვლა' : 'Change language'}
+            >
+              <span>{isPl ? '🇵🇱 PL' : isUk ? '🇺🇦 UA' : isHe ? '🇮🇱 HE' : isKa ? '🇬🇪 ქარ' : '🇬🇧 EN'}</span>
+              <span class="mobile-lang-caret" aria-hidden="true">▾</span>
+            </summary>
+            <div
+              class="mobile-lang-dropdown"
+              role="navigation"
+              aria-label={isPl ? 'Wybierz język' : isUk ? 'Оберіть мову' : isHe ? 'בחירת שפה' : 'Language selector'}
+            >
+              <a href={enSwitchHref} hreflang="en" aria-current={lang === 'en' ? 'true' : undefined}>🇬🇧 English</a>
+              <a href={plSwitchHref} hreflang="pl" aria-current={lang === 'pl' ? 'true' : undefined}>🇵🇱 Polski</a>
+              <a href={ukSwitchHref} hreflang="uk" aria-current={lang === 'uk' ? 'true' : undefined}>🇺🇦 Українська</a>
+              <a href={heSwitchHref} hreflang="he" aria-current={lang === 'he' ? 'true' : undefined}>🇮🇱 עברית</a>
+              <a href={kaSwitchHref} hreflang="ka" aria-current={lang === 'ka' ? 'true' : undefined}>🇬🇪 ქართული</a>
+            </div>
+          </details>
+
           <button
             type="button"
             class="btn btn-coral btn-sm header-cta"
@@ -250,7 +271,7 @@ const navLinks = [
                 </a>
               </li>
               <li><a href={lp('/contact/')}>{isPl ? 'Zapytaj o wycieczkę' : isUk ? 'Замовити тур' : isHe ? 'הזמנת סיור' : 'Request a Tour'}</a></li>
-              <li><a href={lp('/tours/')}>{isPl ? 'Zobacz wszystkie wycieczki' : isUk ? 'Переглянути всі тури' : isHe ? 'כל 7 הסיורים' : 'View All 7 Tours'}</a></li>
+              <li><a href={lp('/tours/')}>{isPl ? 'Zobacz wszystkie wycieczki' : isUk ? 'Переглянути всі тури' : isHe ? `כל ${TOURS.length} הסיורים` : `View All ${TOURS.length} Tours`}</a></li>
               <li><a href={lp('/#price-estimator')}>{isPl ? 'Kalkulator ceny grupowej' : isUk ? 'Калькулятор вартості групи' : isHe ? 'מחשבון מחיר לקבוצה' : 'Group Price Estimator'}</a></li>
               <li><a href={lp('/#seasons')}>{isPl ? 'Kalendarz sezonowy (Sty–Gru)' : isUk ? 'Сезонний календар (Січ–Гру)' : isHe ? 'לוח עונות (ינואר–דצמבר)' : 'Seasonal Calendar (Jan–Dec)'}</a></li>
               <li><a href={lp('/#pickups')}>{isPl ? 'Miejsca zbiórki w Batumi' : isUk ? 'Точки збору в Батумі' : isHe ? 'נקודות איסוף בבטומי' : 'Batumi Pickup Points'}</a></li>
@@ -393,19 +414,19 @@ const navLinks = [
             ))
           }
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(4.6rem, 1fr)); gap: 0.45rem;">
-            <a href={enSwitchHref} hreflang="en" class="btn btn-outline btn-sm" style="border-radius: var(--radius-md); white-space: nowrap;">
+            <a href={enSwitchHref} hreflang="en" class={`btn btn-sm ${lang === 'en' ? 'btn-forest' : 'btn-outline'}`} aria-current={lang === 'en' ? 'true' : undefined} style="border-radius: var(--radius-md); white-space: nowrap;">
               🇬🇧 EN
             </a>
-            <a href={plSwitchHref} hreflang="pl" class="btn btn-outline btn-sm" style="border-radius: var(--radius-md); white-space: nowrap;">
+            <a href={plSwitchHref} hreflang="pl" class={`btn btn-sm ${lang === 'pl' ? 'btn-forest' : 'btn-outline'}`} aria-current={lang === 'pl' ? 'true' : undefined} style="border-radius: var(--radius-md); white-space: nowrap;">
               🇵🇱 PL
             </a>
-            <a href={ukSwitchHref} hreflang="uk" class="btn btn-outline btn-sm" style="border-radius: var(--radius-md); white-space: nowrap;">
+            <a href={ukSwitchHref} hreflang="uk" class={`btn btn-sm ${lang === 'uk' ? 'btn-forest' : 'btn-outline'}`} aria-current={lang === 'uk' ? 'true' : undefined} style="border-radius: var(--radius-md); white-space: nowrap;">
               🇺🇦 UA
             </a>
-            <a href={heSwitchHref} hreflang="he" class="btn btn-outline btn-sm" style="border-radius: var(--radius-md); white-space: nowrap;">
+            <a href={heSwitchHref} hreflang="he" class={`btn btn-sm ${lang === 'he' ? 'btn-forest' : 'btn-outline'}`} aria-current={lang === 'he' ? 'true' : undefined} style="border-radius: var(--radius-md); white-space: nowrap;">
               🇮🇱 HE
             </a>
-            <a href={kaSwitchHref} hreflang="ka" class="btn btn-outline btn-sm" style="border-radius: var(--radius-md); white-space: nowrap;">
+            <a href={kaSwitchHref} hreflang="ka" class={`btn btn-sm ${lang === 'ka' ? 'btn-forest' : 'btn-outline'}`} aria-current={lang === 'ka' ? 'true' : undefined} style="border-radius: var(--radius-md); white-space: nowrap;">
               🇬🇪 ქარ
             </a>
           </div>

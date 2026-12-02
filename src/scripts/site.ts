@@ -328,7 +328,29 @@ function initQuickInquiryModal() {
   syncLinks();
 }
 
+function initMobileLangMenu() {
+  const menus = document.querySelectorAll<HTMLDetailsElement>('details.mobile-lang-menu');
+  if (!menus.length) return;
+
+  document.addEventListener('click', (e) => {
+    const target = e.target as Element | null;
+    menus.forEach((menu) => {
+      if (menu.open && (!target || !menu.contains(target))) {
+        menu.open = false;
+      }
+    });
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    menus.forEach((menu) => {
+      if (menu.open) menu.open = false;
+    });
+  });
+}
+
 initHeaderShrinkFallback();
 initDialogFallbacks();
 initAccessibleFormValidation();
 initQuickInquiryModal();
+initMobileLangMenu();

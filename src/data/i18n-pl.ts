@@ -1040,6 +1040,112 @@ const PL_TOURS_MAP: Record<string, TourOverride> = {
       '8-dniowy górski obóz biegowo-trekkingowy w Gruzji (Kazbegi lub Swanetia) z pełnym wyżywieniem i obsługą logistyczną.',
     keywords: ['obóz biegowy Gruzja', 'Jorunners Kaukaz'],
   },
+  'svaneti-ski-touring-expedition': {
+    title: 'Swanetia Skitouring i Backcountry (Mestia, Tetnuldi i Uszguli)',
+    shortTitle: 'Swanetia Skitouring (7 dni)',
+    statusLabel: 'Skitouring zimowy · Gru–Kwi',
+    pricingNote: 'Grudzień – Połowa kwietnia · Przewodnik górski · Wycena grupowa',
+    region: 'Swanetia (Mestia · Tetnuldi · Uszguli)',
+    duration: '7 dni / 6 nocy',
+    groupSize: '4–8 narciarzy (optymalny stosunek przewodnik–gość)',
+    minAge: '18+',
+    meals: 'Pensjonaty z wyżywieniem (śniadania i obiadokolacje)',
+    season: 'Grudzień – Połowa kwietnia',
+    cardTags: ['7 dni / 6 nocy', 'Skitouring', 'Zima'],
+    quoteLabel: 'Wycena skitouring',
+    heroAlt: 'Zimowy skitouring backcountry w Swanetii: Mestia, Tetnuldi i Uszguli w Wysokim Kaukazie',
+    summary:
+      'Odkryj najlepszy zimowy region backcountry w Gruzji podczas 7-dniowego tygodnia skitourowego w Górnej Swanetii (grudzień–połowa kwietnia): freeride z wyciągów Hatsvali i Tetnuldi, leśne doliny Etseri i Becho, grzbiet Lamaria w Uszguli oraz panoramiczna przełęcz Gorvashi pod pięciotysięcznikami Kaukazu.',
+    highlights: [
+      'Prowadzony skitouring backcountry po najlepszych strefach puchu w Swanetii (grudzień–kwiecień)',
+      'Dostęp wyciągami Hatsvali i Tetnuldi do alpejskich kotłów i zjazdów rozgrzewkowych',
+      'Leśne tury w spokojnych dolinach Etseri i Becho pod szczytem Uszba',
+      'Wyjazd 4x4 do wpisanego na listę UNESCO Uszguli i grzbietu Lamaria pod Szcharą',
+      'Panoramiczne granie na przełęczy Gorvashi / zboczach Laila z certyfikowaną kadrą lawinową',
+      'Rodzinne pensjonaty w Swanetii z domową kuchnią górską',
+    ],
+    itinerary: [
+      {
+        timeOrDuration: 'Dzień 1',
+        title: 'Przylot i transfer do Mestii (1 500 m) · Odprawa lawinowa',
+        detail: 'Transfer z Tbilisi lub Kutaisi do Mestii, zakwaterowanie i test ABC (detektor, sonda, łopata) oraz omówienie warunków śniegowych.',
+        ticketNote: 'Pensjonat i odprawa',
+      },
+      {
+        timeOrDuration: 'Dzień 2',
+        title: 'Kolejka Hatsvali i rozgrzewka na grzbiecie Zuruldi',
+        detail: 'Rozgrzewkowe zjazdy przy stacji Hatsvali oraz podejścia skitourowe grzbietem Zuruldi z widokiem na Uszbę.',
+        ticketNote: 'Strefa Hatsvali',
+      },
+      {
+        timeOrDuration: 'Dzień 3',
+        title: 'Tetnuldi i wysokogórskie kotły backcountry',
+        detail: 'Wykorzystanie górnej infrastruktury Tetnuldi (~3 160 m) jako bramy do rozległych pól świeżego puchu.',
+        ticketNote: 'Backcountry Tetnuldi',
+      },
+      {
+        timeOrDuration: 'Dzień 4',
+        title: 'Skitour w zalesionych dolinach Etseri i Becho',
+        detail: 'Spokojne podejścia w osłoniętych lasach subalpejskich i długie linie w miękkim śniegu.',
+        ticketNote: 'Osłonięte doliny',
+      },
+      {
+        timeOrDuration: 'Dzień 5',
+        title: 'Uszguli i grzbiet Lamaria',
+        detail: 'Przejazd 4x4 do Uszguli (2 100 m), tura grzbietem Lamaria pod najwyższy szczyt Gruzji — Szcharę (5 193 m) — i zjazd obok wież UNESCO.',
+        ticketNote: 'UNESCO Uszguli',
+      },
+      {
+        timeOrDuration: 'Dzień 6',
+        title: 'Panoramiczna tura na przełęczy Gorvashi / zboczach Laila',
+        detail: 'Finałowy dzień górski z rozległą panoramą na główną grań Wielkiego Kaukazu.',
+        ticketNote: 'Panorama Kaukazu',
+      },
+      {
+        timeOrDuration: 'Dzień 7',
+        title: 'Powrót do Tbilisi lub Kutaisi i wylot',
+        detail: 'Śniadanie w Mestii i prywatny transfer powrotny na lotnisko lub do hotelu.',
+        ticketNote: 'Transfer w cenie',
+      },
+    ],
+    included: [
+      '6 nocy w tradycyjnych górskich pensjonatach w Mestii / Swanetii',
+      'Opieka certyfikowanego przewodnika wysokogórskiego i skitourowego GMGA/FMGA',
+      'Prywatne zimowe transfery 4x4 (Tbilisi/Kutaisi–Mestia oraz lokalne dojazdy wraz z Uszguli)',
+      'Codzienne odprawy lawinowe i dobór trasy do aktualnych warunków pokrywy śnieżnej',
+      'Pożywne śniadania i obiadokolacje kuchni swańskiej (lunche ustalane na bieżąco)',
+    ],
+    excluded: [
+      'Bilety lotnicze i obowiązkowe ubezpieczenie backcountry / ratownictwa górskiego',
+      'Karnety na wyciągi Hatsvali / Tetnuldi (płatne lokalnie według wykorzystania)',
+      'Własny sprzęt skitourowy / splitboard oraz obowiązkowy zestaw lawinowy ABC',
+    ],
+    weatherPlan:
+      'Pokrywa śnieżna w Swanetii zmienia się dynamicznie — przewodnicy codziennie dobierają cel między wysokimi kotłami Tetnuldi/Uszguli a osłoniętymi lasami Hatsvali, Etseri i Becho.',
+    packingList: [
+      'Narty skitourowe lub splitboard z fokami i harszlami',
+      'Zestaw lawinowy ABC: detektor 3-antenowy, sonda i metalowa łopata',
+      'Kask, gogle narciarskie oraz odzież membranowa (kurtka i spodnie hardshell)',
+      'Plecak skitourowy 30–35 L, warstwa ocieplająca, ciepłe rękawice i termos/bukłak',
+    ],
+    faqs: [
+      {
+        question: 'Kiedy jest najlepszy sezon na skitouring w Swanetii?',
+        answer: 'Główny sezon trwa od grudnia do połowy kwietnia: styczeń–luty to głęboki, zimny puch, a marzec–kwiecień oferują dłuższy dzień i stabilne wiosenne tury.',
+      },
+      {
+        question: 'Jaki poziom jazdy jest wymagany?',
+        answer: 'Uczestnicy powinni pewnie zjeżdżać poza trasą w zmiennym śniegu oraz być gotowi na dzienne podejścia 800–1 200 m przewyższenia.',
+      },
+      {
+        question: 'Czy można dostosować długość wyjazdu lub dodać heli/cat-skiing?',
+        answer: 'Tak — w formularzu poniżej podaj preferowane daty, wielkość grupy oraz oczekiwany styl wyjazdu.',
+      },
+    ],
+    seoDescription:
+      '7-dniowy skitouring w Swanetii (gru–kwi): Mestia, Hatsvali, Tetnuldi, Etseri, Becho, Uszguli i przełęcz Gorvashi z certyfikowanym przewodnikiem.',
+    keywords: ['skitouring Swanetia Gruzja', 'Mestia backcountry narty', 'Tetnuldi freeride', 'Uszguli narty zima'],
+  },
 };
 
 export function getToursForLang(lang: Lang): Tour[] {

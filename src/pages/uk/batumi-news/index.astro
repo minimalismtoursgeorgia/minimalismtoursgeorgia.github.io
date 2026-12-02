@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import BatumiNewsHub from '../../../components/BatumiNewsHub.astro';
-import { SITE } from '../../../data/site';
 import { BATUMI_NEWS_FAQS, BATUMI_NEWS_ITEMS } from '../../../data/batumi-news';
 import { UK_BATUMI_FAQS, UK_BATUMI_NEWS_ITEMS } from '../../../data/batumi-news-uk';
 import { absoluteUrl } from '../../../lib/urls';
@@ -45,8 +44,8 @@ const faqJsonLd = {
 ---
 
 <BaseLayout
-  title={`Новини Батумі, події та календар 2026–2027 | ${SITE.brandName}`}
-  description="Повний гід по Батумі та Аджарії: Новорічне містечко на Площі Європи, зимовий сезон Годердзі, обов’язкове туристичне страхування 2026, фестивалі та ціни на квитки."
+  title="Новини Батумі, Події та Гід 2026–2027 | Minimalism Tours"
+  description="Актуальний гід по Батумі 2026–2027: Новорічне містечко, зимовий сезон Годердзі, обов’язкове страхування 30 000 GEL, фестивалі та квитки."
   canonicalPath="/uk/batumi-news/"
   alternateEnPath="/batumi-news/"
   alternateKaPath="/ka/batumi-news/"

@@ -2,7 +2,6 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import TourCard from '../../components/TourCard.astro';
 import GroupInquiryForm from '../../components/GroupInquiryForm.astro';
-import { SITE } from '../../data/site';
 import { TOURS } from '../../data/tours';
 import { absoluteUrl, withBase } from '../../lib/urls';
 
@@ -19,8 +18,8 @@ const categories = Array.from(new Set(TOURS.map((t) => t.category)));
 ---
 
 <BaseLayout
-  title={`All Tours in Georgia from Batumi | ${SITE.brandName}`}
-  description="Browse all guided rainforest hikes, Mtirala & Botanical Garden combos, Machakhela valley treks, Batumi Old Town walking tours, and Mount Kazbek expeditions."
+  title="Guided Tours from Batumi & Across Georgia | Minimalism Tours"
+  description="Explore guided Batumi day hikes, UNESCO Mtirala waterfall treks, Botanical Garden combos, Old Batumi walks, and Kazbek & Svaneti expeditions."
   canonicalPath="/tours/"
   alternateEnPath="/tours/"
   alternatePlPath="/pl/tours/"

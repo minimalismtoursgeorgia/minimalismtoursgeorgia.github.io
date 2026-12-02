@@ -14,13 +14,34 @@ const isPl = lang === 'pl';
 const isUk = lang === 'uk';
 const isHe = lang === 'he';
 
-const seasonTextMap: Record<string, string> = {
-  winter: '❄️ Winter',
-  summer: '☀️ Summer',
-  autumn: '🍂 Autumn',
-  'all-season': '🌿 Year-Round',
-};
-const seasonBadgeText = seasonTextMap[tour.seasonTheme] || '🌿 Year-Round';
+const seasonTextMap: Record<string, string> = isPl
+  ? {
+      winter: '❄️ Zima',
+      summer: '☀️ Lato',
+      autumn: '🍂 Jesień',
+      'all-season': '🌿 Cały rok',
+    }
+  : isUk
+  ? {
+      winter: '❄️ Зима',
+      summer: '☀️ Літо',
+      autumn: '🍂 Осінь',
+      'all-season': '🌿 Цілий рік',
+    }
+  : isHe
+  ? {
+      winter: '❄️ חורף',
+      summer: '☀️ קיץ',
+      autumn: '🍂 סתיו',
+      'all-season': '🌿 כל השנה',
+    }
+  : {
+      winter: '❄️ Winter',
+      summer: '☀️ Summer',
+      autumn: '🍂 Autumn',
+      'all-season': '🌿 Year-Round',
+    };
+const seasonBadgeText = seasonTextMap[tour.seasonTheme] || (isPl ? '🌿 Cały rok' : isUk ? '🌿 Цілий рік' : isHe ? '🌿 כל השנה' : '🌿 Year-Round');
 ---
 
 <article

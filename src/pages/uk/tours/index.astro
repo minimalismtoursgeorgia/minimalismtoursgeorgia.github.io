@@ -2,7 +2,6 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import TourCard from '../../../components/TourCard.astro';
 import GroupInquiryForm from '../../../components/GroupInquiryForm.astro';
-import { SITE } from '../../../data/site';
 import {
   UK_CATEGORY_LABELS,
   UK_DIFFICULTY_LABELS,
@@ -25,11 +24,10 @@ const categories = Array.from(new Set(ukTours.map((t) => t.category)));
 ---
 
 <BaseLayout
-  title={`Усі тури та екскурсії Грузією з Батумі | ${SITE.brandName}`}
-  description="Переглядайте всі тури з гідом: Національний парк Мтірала, Ботанічний сад, Ущелина Мачахела, Старий Батумі та сходження на Казбек."
+  title="Екскурсії з Батумі та Грузією | Minimalism Tours"
+  description="Усі тури з гідом із Батумі: Національний парк Мтірала UNESCO, Ботанічний сад, Мачахела, Старий Батумі та експедиції в Казбегі і Сванетію."
   canonicalPath="/uk/tours/"
   alternateEnPath="/tours/"
-  alternateKaPath="/ka/"
   alternatePlPath="/pl/tours/"
   alternateUkPath="/uk/tours/"
   alternateHePath="/he/tours/"

@@ -5,7 +5,6 @@ import TourCard from '../../components/TourCard.astro';
 import ReviewsSection from '../../components/ReviewsSection.astro';
 import { SITE, PICKUP_POINTS } from '../../data/site';
 import {
-  PL_SITE,
   PL_CONTENT_PILLARS,
   PL_SEASONS,
   PL_GENERAL_FAQS,
@@ -87,8 +86,8 @@ const destinationsClientData = plDestinations.map((d) => ({
 ---
 
 <BaseLayout
-  title={`${SITE.brandName} | Wycieczki z Batumi i Adżarii, Trekking i Wyprawy Kaukaskie`}
-  description={PL_SITE.description}
+  title={`${SITE.brandName} | Wycieczki z Batumi i Kaukazu`}
+  description="Licencjonowane biuro z Batumi: kameralne i prywatne wycieczki do Parku Mtirala UNESCO, Starego Batumi, Wąwozu Machakhela i wyprawy na Kazbek."
   canonicalPath="/pl/"
   alternateEnPath="/"
   alternateKaPath="/ka/"

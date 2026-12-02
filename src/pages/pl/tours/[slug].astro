@@ -38,7 +38,7 @@ const tourJsonLd = {
   name: tour.title,
   description: tour.seoDescription,
   touristType: ['Miłośnicy natury', 'Piechurzy', 'Podróżni kulturowi', 'Małe grupy'],
-  image: absoluteUrl(tour.heroImage, Astro.site),
+  image: absoluteUrl(tour.heroImage || SITE.ogImagePath, Astro.site),
   url: absoluteUrl(`/pl/tours/${tour.slug}/`, Astro.site),
   provider: {
     '@type': 'TravelAgency',
@@ -101,13 +101,13 @@ const videoJsonLd = (tour.videos || []).map((v) => ({
   description={tour.seoDescription}
   canonicalPath={`/pl/tours/${tour.slug}/`}
   alternateEnPath={`/tours/${tour.slug}/`}
-  alternateKaPath="/ka/"
   alternatePlPath={`/pl/tours/${tour.slug}/`}
   alternateUkPath={`/uk/tours/${tour.slug}/`}
   alternateHePath={`/he/tours/${tour.slug}/`}
   lang="pl"
-  ogImage={tour.heroImage}
+  ogImage={tour.heroImage || SITE.ogImagePath}
   keywords={tour.keywords}
+  seasonTheme={tour.seasonTheme}
   jsonLd={[tourJsonLd, breadcrumbJsonLd, ...faqJsonLd, ...videoJsonLd]}
 >
   <!-- Hero Media Header -->
@@ -133,16 +133,28 @@ const videoJsonLd = (tour.videos || []).map((v) => ({
       <h1>{tour.title}</h1>
       <p class="tour-hero-lead">{tour.summary}</p>
 
-      <div class="tour-hero-media">
-        <img
-          src={withBase(tour.heroImage)}
-          alt={tour.heroAlt}
-          fetchpriority="high"
-          width="1400"
-          height="900"
-          decoding="async"
-        />
-      </div>
+      {
+        tour.heroImage ? (
+          <div class="tour-hero-media">
+            <img
+              src={withBase(tour.heroImage)}
+              alt={tour.heroAlt}
+              fetchpriority="high"
+              width="1400"
+              height="900"
+              decoding="async"
+            />
+          </div>
+        ) : (
+          <div class="tour-hero-media tour-hero-placeholder" aria-label={tour.heroAlt}>
+            <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m8 3 4 8 5-5 5 15H2L8 3z" />
+            </svg>
+            <strong>{tour.region}</strong>
+            <span>Zdjęcia z trasy wkrótce · Sezon zimowy</span>
+          </div>
+        )
+      }
 
       {
         tour.gallery.length > 1 && (
@@ -671,7 +683,7 @@ const videoJsonLd = (tour.videos || []).map((v) => ({
     <div class="dialog-body">
       <img
         id="lightbox-img"
-        src={withBase(tour.heroImage)}
+        src={withBase(tour.heroImage || SITE.ogImagePath)}
         alt={tour.heroAlt}
         fetchpriority="low"
       />
@@ -851,6 +863,29 @@ const videoJsonLd = (tour.videos || []).map((v) => ({
     flex-wrap: wrap;
     gap: 0.5rem;
     margin-bottom: 0.85rem;
+  }
+
+  .tour-hero-placeholder {
+    aspect-ratio: 16 / 7;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 2rem;
+    text-align: center;
+    background: linear-gradient(135deg, var(--forest-900) 0%, var(--sea-800) 100%);
+    color: #ffffff;
+    border-radius: var(--radius-lg);
+  }
+
+  .tour-hero-placeholder strong {
+    font-size: 1.25rem;
+  }
+
+  .tour-hero-placeholder span {
+    font-size: 0.9rem;
+    opacity: 0.88;
   }
 
   .tour-hero-lead {

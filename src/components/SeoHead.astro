@@ -1,5 +1,6 @@
 ---
 import { SITE, SOCIAL_LINKS } from '../data/site';
+import { GUEST_REVIEWS } from '../data/reviews';
 import { withBase, absoluteUrl } from '../lib/urls';
 
 export interface Props {
@@ -72,9 +73,20 @@ const canonicalUrl = canonicalPath.startsWith('http')
   ? canonicalPath
   : absoluteUrl(canonicalPath, Astro.site);
 
-const ogImageUrl = ogImage.startsWith('http')
-  ? ogImage
-  : absoluteUrl(ogImage, Astro.site);
+const effectiveOgImage = ogImage && ogImage.trim() ? ogImage : SITE.ogImagePath;
+const ogImageUrl = effectiveOgImage.startsWith('http')
+  ? effectiveOgImage
+  : absoluteUrl(effectiveOgImage, Astro.site);
+
+const verifiedTourReviewsSchema = GUEST_REVIEWS.filter((r) => r.category === 'tour').map((r) => ({
+  '@type': 'Review',
+  author: {
+    '@type': 'Person',
+    name: r.authorLabel,
+  },
+  datePublished: r.datePublished,
+  reviewBody: r.quote,
+}));
 
 const defaultOrgSchema = {
   '@type': 'TravelAgency',
@@ -114,9 +126,11 @@ const defaultOrgSchema = {
     SITE.trustpilotUrl,
   ],
   priceRange: '€€',
+  review: verifiedTourReviewsSchema,
 };
 
 const langPrefix = lang === 'en' ? '' : `/${lang}`;
+const commercialLangPrefix = lang === 'ka' ? '' : langPrefix;
 
 const defaultWebSiteSchema = {
   '@type': 'WebSite',
@@ -136,12 +150,76 @@ const defaultWebSiteSchema = {
 };
 
 const sitelinkItems = [
-  { name: lang === 'pl' ? 'Wycieczki' : lang === 'uk' ? 'Екскурсії' : lang === 'he' ? 'סיורים' : lang === 'ka' ? 'ტურები' : 'Tours', path: `${langPrefix}/tours/` },
-  { name: lang === 'pl' ? 'Kierunki' : lang === 'uk' ? 'Напрямки' : lang === 'he' ? 'יעדים' : lang === 'ka' ? 'მიმართულებები' : 'Destinations', path: `${langPrefix}/destinations/` },
-  { name: lang === 'pl' ? 'Batumi News' : lang === 'uk' ? 'Новини Батумі' : lang === 'he' ? 'חדשות בטומי' : lang === 'ka' ? 'ბათუმის სიახლეები' : 'Batumi News', path: `${langPrefix}/batumi-news/` },
-  { name: lang === 'pl' ? 'B2B i Partnerzy' : lang === 'uk' ? 'B2B та Партнери' : lang === 'he' ? 'B2B ושותפים' : lang === 'ka' ? 'პარტნიორები' : 'B2B & Partners', path: `${langPrefix}/partners/` },
-  { name: lang === 'pl' ? 'O nas' : lang === 'uk' ? 'Про нас' : lang === 'he' ? 'אודות' : lang === 'ka' ? 'ჩვენ შესახებ' : 'About', path: `${langPrefix}/about/` },
-  { name: lang === 'pl' ? 'Kontakt' : lang === 'uk' ? 'Контакти' : lang === 'he' ? 'צור קשר' : lang === 'ka' ? 'კონტაქტი' : 'Contact', path: `${langPrefix}/contact/` },
+  {
+    name: lang === 'pl' ? 'Wycieczki' : lang === 'uk' ? 'Екскурсії' : lang === 'he' ? 'סיורים' : lang === 'ka' ? 'ტურები' : 'Tours',
+    description:
+      lang === 'pl'
+        ? 'Kameralne i prywatne wycieczki z Batumi: Park Mtirala, Machakhela, Stary Batumi i Kaukaz.'
+        : lang === 'uk'
+        ? 'Камерні та приватні тури з Батумі: Мтірала, Мачахела, Старий Батумі та Кавказ.'
+        : lang === 'he'
+        ? 'סיורים פרטיים ובקבוצות קטנות מבטומי: פארק מטירלה, מצ׳אחלה, בטומי העתיקה והקווקז.'
+        : lang === 'ka'
+        ? 'ბათუმიდან მცირე ჯგუფისა და კერძო ტურები მტირალაში, მაჭახელასა და კავკასიონზე.'
+        : 'Browse small-group and private guided tours from Batumi across Mtirala, Machakhela, and the Caucasus.',
+    path: `${commercialLangPrefix}/tours/`,
+  },
+  {
+    name: lang === 'pl' ? 'Kierunki' : lang === 'uk' ? 'Напрямки' : lang === 'he' ? 'יעדים' : lang === 'ka' ? 'მიმართულებები' : 'Destinations',
+    description:
+      lang === 'pl'
+        ? 'Park Narodowy Mtirala UNESCO, Batumi, Machakhela, Zielone Jezioro, Kolchida i Kazbegi.'
+        : lang === 'uk'
+        ? 'Парк Мтірала UNESCO, Батумі, Мачахела, Зелене озеро, Колхіда та Казбегі.'
+        : lang === 'he'
+        ? 'הפארק הלאומי מטירלה, בטומי, מצ׳אחלה, האגם הירוק, ביצות קולחתי וקזבגי.'
+        : lang === 'ka'
+        ? 'მტირალას ეროვნული პარკი, ბათუმი, მაჭახელა, მწვანე ტბა, კოლხეთი და ყაზბეგი.'
+        : 'Explore Mtirala National Park, Old Batumi, Machakhela, Green Lake, Kolkheti, and Kazbegi.',
+    path: `${commercialLangPrefix}/destinations/`,
+  },
+  {
+    name: lang === 'pl' ? 'Batumi News' : lang === 'uk' ? 'Новини Батумі' : lang === 'he' ? 'חדשות בטומי' : lang === 'ka' ? 'ბათუმის სიახლეები' : 'Batumi News',
+    description:
+      lang === 'pl'
+        ? 'Kalendarz wydarzeń w Batumi 2026–2027, zasady wjazdu, ubezpieczenie i ceny biletów.'
+        : lang === 'uk'
+        ? 'Календар подій Батумі 2026–2027, правила в’їзду, страхування та ціни квитків.'
+        : lang === 'he'
+        ? 'חדשות בטומי 2026–2027, לוח פסטיבלים, נהלי ביטוח חובה ומחירי אטרקציות.'
+        : lang === 'ka'
+        ? 'ბათუმის სიახლეები 2026–2027, ფესტივალები, სავალდებულო დაზღვევა და ბილეთების ფასები.'
+        : 'Batumi festivals, seasonal calendar, mandatory 2026 travel insurance rules, and attraction prices.',
+    path: `${langPrefix}/batumi-news/`,
+  },
+  {
+    name: lang === 'pl' ? 'B2B i Partnerzy' : lang === 'uk' ? 'B2B та Партнери' : lang === 'he' ? 'B2B ושותפים' : lang === 'ka' ? 'პარტნიორები' : 'B2B & Partners',
+    description:
+      lang === 'pl'
+        ? 'Obsługa DMC w Batumi i Adżarii dla biur podróży, hoteli oraz grup firmowych.'
+        : lang === 'uk'
+        ? 'Наземне DMC-обслуговування в Батумі та Аджарії для турагентств, готелів і компаній.'
+        : lang === 'he'
+        ? 'שירותי קרקע B2B ו-DMC בבטומי ובאג׳רה לסוכנויות נסיעות, מלונות וחברות.'
+        : lang === 'ka'
+        ? 'B2B და DMC მომსახურება ბათუმსა და აჭარაში ტურისტული სააგენტოებისა და სასტუმროებისთვის.'
+        : 'Local DMC ground handling in Batumi and Adjara for travel agencies, hotels, and corporate groups.',
+    path: `${commercialLangPrefix}/partners/`,
+  },
+  {
+    name: lang === 'pl' ? 'Kontakt' : lang === 'uk' ? 'Контакти' : lang === 'he' ? 'צור קשר' : lang === 'ka' ? 'კონტაქტი' : 'Contact',
+    description:
+      lang === 'pl'
+        ? 'Rezerwuj bezpośrednio bez prowizji przez WhatsApp, Telegram lub formularz kontaktowy.'
+        : lang === 'uk'
+        ? 'Бронюйте напряму без комісій через WhatsApp, Telegram або форму зв’язку.'
+        : lang === 'he'
+        ? 'הזמינו סיור ישירות ללא עמלות תיווך דרך WhatsApp, Telegram או טופס הפנייה.'
+        : lang === 'ka'
+        ? 'დაჯავშნეთ ტურები პირდაპირ საკომისიოს გარეშე WhatsApp-ით, Telegram-ით ან კონტაქტის ფორმით.'
+        : 'Book tours directly with zero middleman fees via WhatsApp, Telegram, or our booking form.',
+    path: `${commercialLangPrefix}/contact/`,
+  },
 ];
 
 const defaultNavSchema = {
@@ -152,6 +230,7 @@ const defaultNavSchema = {
     '@type': 'SiteNavigationElement',
     position: idx + 1,
     name: item.name,
+    description: item.description,
     url: absoluteUrl(item.path, Astro.site),
   })),
 };
@@ -225,6 +304,7 @@ const schemaGraph = {
 <meta name="twitter:image" content={ogImageUrl} />
 
 <link rel="icon" type="image/png" href={withBase('/favicon.png')} />
+<link rel="icon" type="image/png" sizes="512x512" href={withBase('/images/brand-logo.png')} />
 <link rel="apple-touch-icon" href={withBase('/apple-touch-icon.png')} />
 <link rel="manifest" href={withBase('/site.webmanifest')} />
 
