@@ -1,0 +1,1063 @@
+---
+import 'leaflet/dist/leaflet.css';
+import { WINTER_MAP_ROUTES, getWinterMapRoute } from '../data/winter-routes';
+import { withBase } from '../lib/urls';
+import { localizePath, type Lang } from '../lib/i18n';
+
+export interface Props {
+  lang?: Lang;
+  tourSlug?: string;
+  sectionId?: string;
+  inlineBlock?: boolean;
+}
+
+const { lang = 'en', tourSlug, sectionId = 'winter-map', inlineBlock = false } = Astro.props;
+const isLockedToTour = Boolean(tourSlug);
+const initialRoute = getWinterMapRoute(tourSlug) || WINTER_MAP_ROUTES[0];
+const routesToUse = isLockedToTour ? [initialRoute] : WINTER_MAP_ROUTES;
+const uid = `wmap-${tourSlug || 'hub'}-${lang}`;
+
+const ui =
+  lang === 'ka'
+    ? {
+        eyebrow: 'ინტერაქციული მარშრუტი · რუკა',
+        heading: isLockedToTour ? 'ტურის მარშრუტი და რუკა' : 'ზამთრის მარშრუტების რუკა',
+        lead: isLockedToTour
+          ? 'გადაადგილების სქემა და ძირითადი წერტილები — დააჭირეთ „რუკის სრულად ნახვას“ დეტალური დათვალიერებისთვის.'
+          : 'აირჩიეთ ზამთრის მარშრუტი კომპაქტურ რუკაზე სანახავად ან გახსენით სრული ინტერაქციული რუკა.',
+        switcherLabel: 'ზამთრის მარშრუტის არჩევა რუკაზე',
+        viewFullMap: 'რუკის სრულად ნახვა',
+        modalClose: 'დახურვა',
+        openGmaps: 'გახსნა Google Maps-ში ↗',
+        openTour: 'ტურის დეტალები →',
+        stopsHint: 'დააჭირეთ ლოკაციას რუკაზე მიახლოებისთვის:',
+      }
+    : lang === 'pl'
+    ? {
+        eyebrow: 'Interaktywna trasa · Mapa',
+        heading: isLockedToTour ? 'Przebieg trasy i mapa' : 'Mapa tras zimowych',
+        lead: isLockedToTour
+          ? 'Podgląd odcinków przejazdu i głównych punktów — kliknij „Zobacz pełną mapę”, aby przybliżyć szczegóły.'
+          : 'Przełączaj zimowe trasy na kompaktowej mapie lub otwórz pełny widok interaktywny.',
+        switcherLabel: 'Wybierz zimową trasę na mapie',
+        viewFullMap: 'Zobacz pełną mapę',
+        modalClose: 'Zamknij',
+        openGmaps: 'Otwórz w Google Maps ↗',
+        openTour: 'Szczegóły wycieczki →',
+        stopsHint: 'Kliknij przystanek, aby przybliżyć na mapie:',
+      }
+    : lang === 'uk'
+    ? {
+        eyebrow: 'Інтерактивний маршрут · Карта',
+        heading: isLockedToTour ? 'Схема маршруту та карта' : 'Карта зимових маршрутів',
+        lead: isLockedToTour
+          ? 'Огляд переїздів і ключових локацій — натисніть «Відкрити повну карту» для масштабування.'
+          : 'Перемикайте зимові програми на компактній карті або відкрийте повноекранну карту.',
+        switcherLabel: 'Оберіть зимовий маршрут на карті',
+        viewFullMap: 'Відкрити повну карту',
+        modalClose: 'Закрити',
+        openGmaps: 'Відкрити в Google Maps ↗',
+        openTour: 'Сторінка туру →',
+        stopsHint: 'Натисніть локацію для наближення на карті:',
+      }
+    : lang === 'he'
+    ? {
+        eyebrow: 'מסלול אינטראקטיבי · מפה',
+        heading: isLockedToTour ? 'תרשים מסלול ומפה' : 'מפת מסלולי החורף',
+        lead: isLockedToTour
+          ? 'סקירת מקטעי הנסיעה והתחנות המרכזיות — לחצו על ״הצג מפה מלאה״ להגדלה.'
+          : 'בחרו מסלול חורף לצפייה במפה הקומפקטית או פתחו את המפה המלאה.',
+        switcherLabel: 'בחירת מסלול חורף במפה',
+        viewFullMap: 'הצג מפה מלאה',
+        modalClose: 'סגירה',
+        openGmaps: 'פתיחה ב-Google Maps ↗',
+        openTour: 'לעמוד הסיור ←',
+        stopsHint: 'לחצו על תחנה כדי להתמקד בה במפה:',
+      }
+    : {
+        eyebrow: 'Interactive Route · Map Preview',
+        heading: isLockedToTour ? 'Route Flow & Compact Map' : 'Winter Route Map Preview',
+        lead: isLockedToTour
+          ? 'Preview ground transfer legs and mountain stops below — tap “View full map” to zoom into every valley and ski resort.'
+          : 'Switch between winter itineraries on the compact map or open the full interactive map.',
+        switcherLabel: 'Select winter route on map',
+        viewFullMap: 'View full map',
+        modalClose: 'Close',
+        openGmaps: 'Open in Google Maps ↗',
+        openTour: 'Open Tour Page →',
+        stopsHint: 'Tap a stop to zoom on the map:',
+      };
+
+const serializedRoutes = routesToUse.map((r) => ({
+  slug: r.slug,
+  tabLabel: r.tabLabel[lang],
+  stats: r.stats.map((s) => s[lang]),
+  legs: r.legs.map((l) => ({ city: l.city[lang], sub: l.sub[lang] })),
+  driveBadge: r.driveBadge[lang],
+  driveMidpoint: r.driveMidpoint,
+  polyline: r.polyline,
+  googleMapsUrl: r.googleMapsUrl,
+  tourHref: withBase(localizePath(r.tourHref, lang)),
+  stops: r.stops.map((st) => ({
+    id: st.id,
+    order: st.order,
+    lat: st.lat,
+    lng: st.lng,
+    showOnMiniMap: Boolean(st.showOnMiniMap),
+    thumb: st.thumb ? withBase(st.thumb) : '',
+    name: st.name[lang],
+    dayBadge: st.dayBadge[lang],
+    detail: st.detail[lang],
+  })),
+}));
+
+const activeData = serializedRoutes[0];
+---
+
+<section
+  id={sectionId}
+  class={`wmap-root ${inlineBlock ? 'detail-block wmap-inline' : 'section wmap-standalone'}`}
+  data-wmap-uid={uid}
+>
+  <div class={inlineBlock ? 'wmap-inner' : 'container wmap-inner'}>
+    <div class="wmap-header">
+      <div>
+        <span class="eyebrow">{ui.eyebrow}</span>
+        <h2>{ui.heading}</h2>
+        <p>{ui.lead}</p>
+      </div>
+
+      {
+        serializedRoutes.length > 1 && (
+          <div class="wmap-route-tabs" role="group" aria-label={ui.switcherLabel}>
+            {serializedRoutes.map((r, idx) => (
+              <button
+                type="button"
+                class={`wmap-tab-btn ${idx === 0 ? 'active' : ''}`}
+                data-wmap-route-btn={idx}
+                aria-pressed={idx === 0 ? 'true' : 'false'}
+              >
+                {r.tabLabel}
+              </button>
+            ))}
+          </div>
+        )
+      }
+    </div>
+
+    <div class="wmap-card">
+      <!-- Top Stats Strip -->
+      <ul class="wmap-stats-strip" data-wmap-stats role="list">
+        {
+          activeData.stats.map((statText, sIdx) => (
+            <li>
+              <span class="wmap-stat-dot" aria-hidden="true">
+                {sIdx === 0 ? '🗓️' : sIdx === 1 ? '📍' : sIdx === 2 ? '⛷️' : '🚙'}
+              </span>
+              <span>{statText}</span>
+            </li>
+          ))
+        }
+      </ul>
+
+      <!-- Connected Route Flow Pills (Layla-inspired clean route bar) -->
+      <div class="wmap-legs-flow" data-wmap-legs aria-label="Route transfer sequence">
+        {
+          activeData.legs.map((leg, idx) => (
+            <>
+              <div class="wmap-leg-pill">
+                <strong>{leg.city}</strong>
+                <span>{leg.sub}</span>
+              </div>
+              {idx < activeData.legs.length - 1 && (
+                <div class="wmap-leg-connector" aria-hidden="true">
+                  <span class="wmap-connector-line" />
+                  <span class="wmap-car-circle" title="Winter ground transfer">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2" />
+                      <circle cx="7" cy="17" r="2" />
+                      <path d="M9 17h6" />
+                      <circle cx="17" cy="17" r="2" />
+                    </svg>
+                  </span>
+                  <span class="wmap-connector-line" />
+                </div>
+              )}
+            </>
+          ))
+        }
+      </div>
+
+      <!-- Compact Small Version of the Map -->
+      <div class="wmap-mini-shell">
+        <div
+          id={`${uid}-mini`}
+          class="wmap-mini-canvas"
+          role="region"
+          aria-label={`${activeData.tabLabel} compact route map`}
+        >
+        </div>
+
+        <button
+          type="button"
+          class="wmap-open-modal-btn"
+          data-wmap-open-modal
+        >
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 3 21 3 21 9" />
+            <polyline points="9 21 3 21 3 15" />
+            <line x1="21" y1="3" x2="14" y2="10" />
+            <line x1="3" y1="21" x2="10" y2="14" />
+          </svg>
+          <span>{ui.viewFullMap}</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full Interactive Map Modal (<dialog closedby="any"> per Modern Web Guidance) -->
+  <dialog
+    id={`${uid}-dialog`}
+    class="wmap-dialog"
+    closedby="any"
+    aria-labelledby={`${uid}-dialog-title`}
+  >
+    <div class="wmap-dialog-inner">
+      <header class="wmap-dialog-head">
+        <div>
+          <span class="eyebrow" style="margin-bottom: 0.15rem;">{ui.eyebrow}</span>
+          <h1 id={`${uid}-dialog-title`} data-wmap-modal-title>{activeData.tabLabel}</h1>
+        </div>
+        <form method="dialog">
+          <button type="submit" class="btn btn-outline btn-sm" autofocus>
+            ✕ {ui.modalClose}
+          </button>
+        </form>
+      </header>
+
+      <div id={`${uid}-full`} class="wmap-full-canvas"></div>
+
+      <div class="wmap-stops-bar">
+        <span class="wmap-stops-label">{ui.stopsHint}</span>
+        <div class="wmap-stops-chips" data-wmap-stop-chips>
+          {
+            activeData.stops.map((st, sIdx) => (
+              <button type="button" class="wmap-stop-chip" data-wmap-stop-idx={sIdx}>
+                <span class="wmap-chip-num">{sIdx + 1}</span>
+                <span>{st.name}</span>
+              </button>
+            ))
+          }
+        </div>
+      </div>
+
+      <footer class="wmap-dialog-foot">
+        <a
+          class="btn btn-outline btn-sm"
+          href={activeData.googleMapsUrl}
+          data-wmap-gmaps-link
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {ui.openGmaps}
+        </a>
+        {
+          !isLockedToTour && (
+            <a class="btn btn-forest btn-sm" href={activeData.tourHref} data-wmap-tour-link>
+              {ui.openTour}
+            </a>
+          )
+        }
+      </footer>
+    </div>
+  </dialog>
+
+  <script type="application/json" data-wmap-payload set:html={JSON.stringify(serializedRoutes)} />
+</section>
+
+<script>
+  import L from 'leaflet';
+
+  interface ClientStop {
+    id: string;
+    order: number;
+    lat: number;
+    lng: number;
+    showOnMiniMap: boolean;
+    thumb: string;
+    name: string;
+    dayBadge: string;
+    detail: string;
+  }
+
+  interface ClientRoute {
+    slug: string;
+    tabLabel: string;
+    stats: string[];
+    legs: { city: string; sub: string }[];
+    driveBadge: string;
+    driveMidpoint: [number, number];
+    polyline: [number, number][];
+    googleMapsUrl: string;
+    tourHref: string;
+    stops: ClientStop[];
+  }
+
+  function escapeHtml(str: string): string {
+    return str
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  // Fallback for browsers without <dialog closedby="any"> support (e.g. Safari)
+  if (typeof HTMLDialogElement !== 'undefined' && !('closedBy' in HTMLDialogElement.prototype)) {
+    const outside = (e: PointerEvent, dialog: HTMLDialogElement) => {
+      const r = dialog.getBoundingClientRect();
+      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    };
+    document.querySelectorAll<HTMLDialogElement>('dialog.wmap-dialog[closedby="any"]').forEach((dialog) => {
+      let pressedOutside = false;
+      dialog.addEventListener('pointerdown', (e) => {
+        pressedOutside = outside(e, dialog);
+      });
+      dialog.addEventListener('pointerup', (e) => {
+        if (pressedOutside && outside(e, dialog)) dialog.close();
+      });
+    });
+  }
+
+  document.querySelectorAll<HTMLElement>('.wmap-root').forEach((root) => {
+    const uid = root.dataset.wmapUid;
+    const payloadEl = root.querySelector<HTMLScriptElement>('script[data-wmap-payload]');
+    if (!uid || !payloadEl?.textContent) return;
+
+    let routes: ClientRoute[] = [];
+    try {
+      routes = JSON.parse(payloadEl.textContent);
+    } catch {
+      return;
+    }
+    if (!routes.length) return;
+
+    const miniEl = document.getElementById(`${uid}-mini`);
+    const fullEl = document.getElementById(`${uid}-full`);
+    const dialog = document.getElementById(`${uid}-dialog`) as HTMLDialogElement | null;
+    const openModalBtn = root.querySelector<HTMLButtonElement>('[data-wmap-open-modal]');
+    const routeBtns = root.querySelectorAll<HTMLButtonElement>('[data-wmap-route-btn]');
+    const statsEl = root.querySelector<HTMLElement>('[data-wmap-stats]');
+    const legsEl = root.querySelector<HTMLElement>('[data-wmap-legs]');
+    const modalTitleEl = root.querySelector<HTMLElement>('[data-wmap-modal-title]');
+    const stopChipsEl = root.querySelector<HTMLElement>('[data-wmap-stop-chips]');
+    const gmapsLinkEl = root.querySelector<HTMLAnchorElement>('[data-wmap-gmaps-link]');
+    const tourLinkEl = root.querySelector<HTMLAnchorElement>('[data-wmap-tour-link]');
+
+    if (!miniEl || !fullEl) return;
+
+    let currentIdx = 0;
+    let miniMap: L.Map | null = null;
+    let miniLayerGroup: L.LayerGroup | null = null;
+    let fullMap: L.Map | null = null;
+    let fullLayerGroup: L.LayerGroup | null = null;
+    let fullStopMarkers: L.Marker[] = [];
+
+    const TILE_URL =
+      'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}';
+    const TILE_ATTR = 'Tiles &copy; Esri &mdash; Esri, USGS, NOAA, OSM contributors';
+
+    function buildMiniPinIcon(stop: ClientStop, displayIndex: number) {
+      const avatarHtml = stop.thumb
+        ? `<span class="wmap-pin-photo"><img src="${escapeHtml(stop.thumb)}" alt="" /></span>`
+        : '';
+      return L.divIcon({
+        className: 'wmap-div-icon',
+        html: `
+          <div class="wmap-pin-wrap">
+            <span class="wmap-pin-label">${escapeHtml(stop.name)}</span>
+            <div class="wmap-pin-badge-row">
+              ${avatarHtml}
+              <span class="wmap-pin-num">${displayIndex}</span>
+            </div>
+          </div>
+        `,
+        iconSize: [0, 0],
+        iconAnchor: [0, 0],
+      });
+    }
+
+    function buildDrivePillIcon(label: string) {
+      return L.divIcon({
+        className: 'wmap-div-icon',
+        html: `
+          <div class="wmap-drive-pill">
+            <span class="wmap-drive-car" aria-hidden="true">🚗</span>
+            <span>${escapeHtml(label)}</span>
+          </div>
+        `,
+        iconSize: [0, 0],
+        iconAnchor: [0, 0],
+      });
+    }
+
+    function buildFullPinIcon(stop: ClientStop, idx: number) {
+      return L.divIcon({
+        className: 'wmap-div-icon',
+        html: `
+          <div class="wmap-pin-wrap wmap-pin-full">
+            <span class="wmap-pin-label">${escapeHtml(stop.name)}</span>
+            <span class="wmap-pin-num">${idx + 1}</span>
+          </div>
+        `,
+        iconSize: [0, 0],
+        iconAnchor: [0, 0],
+      });
+    }
+
+    function renderMiniRoute(route: ClientRoute) {
+      if (!miniMap) {
+        miniMap = L.map(miniEl!, {
+          zoomControl: false,
+          scrollWheelZoom: false,
+          dragging: false,
+          doubleClickZoom: false,
+          boxZoom: false,
+          keyboard: false,
+          tapHold: false,
+          attributionControl: true,
+        });
+        L.tileLayer(TILE_URL, {
+          attribution: TILE_ATTR,
+          maxZoom: 18,
+        }).addTo(miniMap);
+
+        miniEl!.addEventListener('click', () => {
+          openFullDialog();
+        });
+      }
+
+      if (miniLayerGroup) {
+        miniLayerGroup.clearLayers();
+      } else {
+        miniLayerGroup = L.layerGroup().addTo(miniMap);
+      }
+
+      // White halo + dark route line matching travel-card aesthetic
+      L.polyline(route.polyline, {
+        color: '#ffffff',
+        weight: 7,
+        opacity: 0.92,
+        lineCap: 'round',
+        lineJoin: 'round',
+      }).addTo(miniLayerGroup);
+
+      const routeLine = L.polyline(route.polyline, {
+        color: '#1a3422',
+        weight: 3.8,
+        opacity: 0.95,
+        lineCap: 'round',
+        lineJoin: 'round',
+      }).addTo(miniLayerGroup);
+
+      // Drive duration badge along corridor
+      L.marker(route.driveMidpoint, {
+        icon: buildDrivePillIcon(route.driveBadge),
+        interactive: false,
+      }).addTo(miniLayerGroup);
+
+      const miniStops = route.stops.filter((s) => s.showOnMiniMap);
+      miniStops.forEach((st, i) => {
+        L.marker([st.lat, st.lng], {
+          icon: buildMiniPinIcon(st, i + 1),
+          interactive: false,
+        }).addTo(miniLayerGroup!);
+      });
+
+      miniMap.fitBounds(routeLine.getBounds(), {
+        paddingTopLeft: [52, 68],
+        paddingBottomRight: [56, 38],
+        maxZoom: 8,
+      });
+    }
+
+    function renderFullRoute(route: ClientRoute) {
+      if (!fullMap) {
+        fullMap = L.map(fullEl!, {
+          zoomControl: true,
+          scrollWheelZoom: true,
+        });
+        L.tileLayer(TILE_URL, {
+          attribution: TILE_ATTR,
+          maxZoom: 18,
+        }).addTo(fullMap);
+      }
+
+      if (fullLayerGroup) {
+        fullLayerGroup.clearLayers();
+      } else {
+        fullLayerGroup = L.layerGroup().addTo(fullMap);
+      }
+      fullStopMarkers = [];
+
+      L.polyline(route.polyline, {
+        color: '#ffffff',
+        weight: 8,
+        opacity: 0.92,
+        lineCap: 'round',
+        lineJoin: 'round',
+      }).addTo(fullLayerGroup);
+
+      const fullLine = L.polyline(route.polyline, {
+        color: '#1a3422',
+        weight: 4.2,
+        opacity: 0.96,
+        lineCap: 'round',
+        lineJoin: 'round',
+      }).addTo(fullLayerGroup);
+
+      route.stops.forEach((st, idx) => {
+        const marker = L.marker([st.lat, st.lng], {
+          icon: buildFullPinIcon(st, idx),
+        })
+          .bindPopup(
+            `<div style="font-family: system-ui, sans-serif; max-width: 230px;">
+              <div style="font-size: 11px; font-weight: 700; color: #4a7c3f; text-transform: uppercase; margin-bottom: 2px;">${escapeHtml(st.dayBadge)}</div>
+              <strong style="font-size: 14px; color: #1a3422; display: block; margin-bottom: 4px;">${escapeHtml(st.name)}</strong>
+              <p style="margin: 0; font-size: 12.5px; line-height: 1.45; color: #334155;">${escapeHtml(st.detail)}</p>
+            </div>`
+          )
+          .addTo(fullLayerGroup!);
+        fullStopMarkers.push(marker);
+      });
+
+      fullMap.invalidateSize();
+      fullMap.fitBounds(fullLine.getBounds(), { padding: [46, 46], maxZoom: 11 });
+    }
+
+    function updateRouteDom(route: ClientRoute) {
+      const icons = ['🗓️', '📍', '⛷️', '🚙'];
+      if (statsEl) {
+        statsEl.innerHTML = route.stats
+          .map(
+            (s, i) =>
+              `<li><span class="wmap-stat-dot" aria-hidden="true">${icons[i] || '•'}</span><span>${escapeHtml(s)}</span></li>`
+          )
+          .join('');
+      }
+
+      if (legsEl) {
+        legsEl.innerHTML = route.legs
+          .map((leg, i) => {
+            const connector =
+              i < route.legs.length - 1
+                ? `<div class="wmap-leg-connector" aria-hidden="true">
+                    <span class="wmap-connector-line"></span>
+                    <span class="wmap-car-circle">🚗</span>
+                    <span class="wmap-connector-line"></span>
+                  </div>`
+                : '';
+            return `<div class="wmap-leg-pill"><strong>${escapeHtml(leg.city)}</strong><span>${escapeHtml(leg.sub)}</span></div>${connector}`;
+          })
+          .join('');
+      }
+
+      if (modalTitleEl) modalTitleEl.textContent = route.tabLabel;
+      if (gmapsLinkEl) gmapsLinkEl.href = route.googleMapsUrl;
+      if (tourLinkEl) tourLinkEl.href = route.tourHref;
+
+      if (stopChipsEl) {
+        stopChipsEl.innerHTML = route.stops
+          .map(
+            (st, i) =>
+              `<button type="button" class="wmap-stop-chip" data-wmap-stop-idx="${i}">
+                <span class="wmap-chip-num">${i + 1}</span>
+                <span>${escapeHtml(st.name)}</span>
+              </button>`
+          )
+          .join('');
+        bindStopChipClicks();
+      }
+    }
+
+    function bindStopChipClicks() {
+      if (!stopChipsEl) return;
+      stopChipsEl.querySelectorAll<HTMLButtonElement>('[data-wmap-stop-idx]').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const sIdx = Number(chip.dataset.wmapStopIdx);
+          const route = routes[currentIdx];
+          const stop = route?.stops[sIdx];
+          const marker = fullStopMarkers[sIdx];
+          if (fullMap && stop && marker) {
+            fullMap.flyTo([stop.lat, stop.lng], 11, { duration: 0.65 });
+            marker.openPopup();
+          }
+        });
+      });
+    }
+
+    function openFullDialog() {
+      if (!dialog) return;
+      dialog.showModal();
+      requestAnimationFrame(() => {
+        renderFullRoute(routes[currentIdx]);
+      });
+    }
+
+    openModalBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openFullDialog();
+    });
+
+    routeBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const nextIdx = Number(btn.dataset.wmapRouteBtn);
+        if (!routes[nextIdx] || nextIdx === currentIdx) return;
+        currentIdx = nextIdx;
+        routeBtns.forEach((b, bIdx) => {
+          const active = bIdx === currentIdx;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
+        updateRouteDom(routes[currentIdx]);
+        renderMiniRoute(routes[currentIdx]);
+        if (dialog?.open) {
+          renderFullRoute(routes[currentIdx]);
+        }
+      });
+    });
+
+    bindStopChipClicks();
+
+    // Initialize compact map immediately or when scrolled near viewport
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((en) => en.isIntersecting)) {
+            io.disconnect();
+            renderMiniRoute(routes[currentIdx]);
+          }
+        },
+        { rootMargin: '280px' }
+      );
+      io.observe(miniEl);
+    } else {
+      renderMiniRoute(routes[currentIdx]);
+    }
+  });
+</script>
+
+<style>
+  .wmap-standalone {
+    background: linear-gradient(180deg, #f6f9fc 0%, #ffffff 100%);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .wmap-inner {
+    display: grid;
+    gap: 1.15rem;
+  }
+
+  .wmap-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .wmap-header h2 {
+    margin: 0.2rem 0 0.35rem;
+    font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  }
+
+  .wmap-header p {
+    margin: 0;
+    color: var(--ink-600);
+    font-size: 0.94rem;
+    max-width: 44rem;
+  }
+
+  .wmap-route-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .wmap-tab-btn {
+    min-height: 2.25rem;
+    padding: 0.38rem 0.85rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-strong);
+    background: #ffffff;
+    color: var(--ink-700);
+    font-family: var(--font-sans);
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .wmap-tab-btn:hover {
+    border-color: var(--forest-700);
+    color: var(--ink-900);
+  }
+
+  .wmap-tab-btn.active {
+    background: var(--forest-800, #1a3422);
+    border-color: var(--forest-800, #1a3422);
+    color: #ffffff;
+  }
+
+  .wmap-card {
+    background: #ffffff;
+    border: 1px solid var(--border-subtle);
+    border-radius: 1.35rem;
+    padding: clamp(1rem, 2.2vw, 1.35rem);
+    box-shadow: 0 14px 36px rgba(15, 28, 38, 0.06);
+    display: grid;
+    gap: 1rem;
+  }
+
+  :global(.wmap-stats-strip) {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem 1.35rem;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--ink-700);
+  }
+
+  :global(.wmap-stats-strip li) {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  :global(.wmap-legs-flow) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+  }
+
+  :global(.wmap-leg-pill) {
+    display: grid;
+    gap: 0.1rem;
+    min-width: 8.75rem;
+    padding: 0.6rem 1rem;
+    border-radius: 0.95rem;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    text-align: start;
+  }
+
+  :global(.wmap-leg-pill strong) {
+    font-size: 0.92rem;
+    color: var(--ink-900);
+    line-height: 1.2;
+  }
+
+  :global(.wmap-leg-pill span) {
+    font-size: 0.76rem;
+    color: var(--ink-600);
+  }
+
+  :global(.wmap-leg-connector) {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    color: var(--ink-500, #64748b);
+  }
+
+  :global(.wmap-connector-line) {
+    width: 1.35rem;
+    height: 1.5px;
+    background: #cbd5e1;
+  }
+
+  :global(.wmap-car-circle) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 50%;
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    font-size: 0.78rem;
+  }
+
+  @media (max-width: 40rem) {
+    :global(.wmap-connector-line) {
+      width: 0.55rem;
+    }
+
+    :global(.wmap-leg-pill) {
+      min-width: 0;
+      padding: 0.48rem 0.75rem;
+    }
+  }
+
+  /* Compact Small Map Container */
+  .wmap-mini-shell {
+    position: relative;
+    border-radius: 1.15rem;
+    overflow: hidden;
+    border: 1px solid #dbe4ee;
+    background: #dbeafe;
+  }
+
+  .wmap-mini-canvas {
+    width: 100%;
+    height: 242px;
+    cursor: pointer;
+    z-index: 1;
+  }
+
+  @media (max-width: 38rem) {
+    .wmap-mini-canvas {
+      height: 214px;
+    }
+  }
+
+  .wmap-open-modal-btn {
+    position: absolute;
+    inset-inline-end: 0.85rem;
+    bottom: 0.85rem;
+    z-index: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
+    min-height: 2.3rem;
+    padding: 0.45rem 0.95rem;
+    border-radius: 999px;
+    border: 1px solid rgba(15, 23, 42, 0.14);
+    background: #ffffff;
+    color: #0f172a;
+    font-family: var(--font-sans);
+    font-size: 0.82rem;
+    font-weight: 700;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.18);
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .wmap-open-modal-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.24);
+  }
+
+  /* Custom Leaflet DivIcon Markers */
+  :global(.wmap-div-icon) {
+    background: transparent;
+    border: none;
+  }
+
+  :global(.wmap-pin-wrap) {
+    transform: translate(-50%, -88%);
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2rem;
+    pointer-events: none;
+  }
+
+  :global(.wmap-pin-full) {
+    pointer-events: auto;
+    cursor: pointer;
+  }
+
+  :global(.wmap-pin-label) {
+    padding: 0.18rem 0.55rem;
+    border-radius: 0.45rem;
+    background: #ffffff;
+    color: #0f172a;
+    font-family: var(--font-sans);
+    font-size: 0.74rem;
+    font-weight: 700;
+    white-space: nowrap;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.2);
+    border: 1px solid rgba(15, 23, 42, 0.1);
+  }
+
+  :global(.wmap-pin-badge-row) {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  :global(.wmap-pin-photo) {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2.5px solid #ffffff;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.26);
+    margin-inline-end: -0.35rem;
+    background: #1a3422;
+  }
+
+  :global(.wmap-pin-photo img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  :global(.wmap-pin-num) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    background: #1a3422;
+    color: #ffffff;
+    border: 2px solid #ffffff;
+    font-family: var(--font-sans);
+    font-size: 0.74rem;
+    font-weight: 800;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.28);
+  }
+
+  :global(.wmap-drive-pill) {
+    transform: translate(-50%, -50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.22rem 0.58rem;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #1e293b;
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    font-weight: 700;
+    white-space: nowrap;
+    border: 1px solid rgba(15, 23, 42, 0.14);
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+  }
+
+  /* Native Modal Dialog + Scroll Containment (Modern Web Guidance) */
+  .wmap-dialog {
+    width: min(94vw, 64rem);
+    max-height: 92dvh;
+    margin: auto;
+    padding: 0;
+    border: 1px solid var(--border-strong);
+    border-radius: 1.25rem;
+    background: #ffffff;
+    color: var(--ink-900);
+    box-shadow: 0 28px 70px rgba(15, 23, 42, 0.36);
+  }
+
+  .wmap-dialog:modal {
+    overscroll-behavior: contain;
+  }
+
+  .wmap-dialog::backdrop {
+    background-color: rgba(11, 24, 38, 0.58);
+    backdrop-filter: blur(3px);
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
+
+  .wmap-dialog-inner {
+    display: grid;
+    gap: 0.85rem;
+    padding: 1.15rem 1.25rem;
+  }
+
+  .wmap-dialog-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .wmap-dialog-head h1 {
+    margin: 0;
+    font-size: clamp(1.15rem, 2vw, 1.45rem);
+  }
+
+  .wmap-full-canvas {
+    width: 100%;
+    height: min(58dvh, 480px);
+    min-height: 300px;
+    border-radius: 0.9rem;
+    border: 1px solid var(--border-subtle);
+    overflow: hidden;
+  }
+
+  .wmap-stops-bar {
+    display: grid;
+    gap: 0.45rem;
+  }
+
+  .wmap-stops-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--ink-600);
+  }
+
+  :global(.wmap-stops-chips) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  :global(.wmap-stop-chip) {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.38rem;
+    min-height: 2rem;
+    padding: 0.28rem 0.68rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: #f8fafc;
+    color: var(--ink-800);
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  :global(.wmap-stop-chip:hover) {
+    background: #eef6ec;
+    border-color: #4a7c3f;
+  }
+
+  :global(.wmap-chip-num) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.25rem;
+    height: 1.25rem;
+    border-radius: 50%;
+    background: #1a3422;
+    color: #ffffff;
+    font-size: 0.7rem;
+    font-weight: 800;
+  }
+
+  .wmap-dialog-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    padding-top: 0.25rem;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  :global(.wmap-mini-canvas .leaflet-control-attribution) {
+    font-size: 9px;
+    background: rgba(255, 255, 255, 0.72);
+    border-radius: 4px 0 0 0;
+  }
+</style>

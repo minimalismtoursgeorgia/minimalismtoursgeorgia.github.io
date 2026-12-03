@@ -6,6 +6,7 @@ import JorunnersRouteTabs from '../../../components/JorunnersRouteTabs.astro';
 import GroupInquiryForm from '../../../components/GroupInquiryForm.astro';
 import TravelDatesTable from '../../../components/TravelDatesTable.astro';
 import TourDocumentsBox from '../../../components/TourDocumentsBox.astro';
+import WinterRouteMap from '../../../components/WinterRouteMap.astro';
 import { SITE, PICKUP_POINTS } from '../../../data/site';
 import { type Tour } from '../../../data/tours';
 import {
@@ -325,6 +326,16 @@ const videoJsonLd = (tour.videos || []).map((v) => ({
         </section>
 
         <!-- Step-by-step Itinerary -->
+        {
+          tour.seasonTheme === 'winter' && (
+            <WinterRouteMap
+              tourSlug={tour.slug}
+              lang="pl"
+              inlineBlock={true}
+              sectionId="tour-route-map"
+            />
+          )
+        }
         <section class="detail-block">
           <h2>Program krok po kroku</h2>
           <ol class="itinerary-steps">

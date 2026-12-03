@@ -46,7 +46,9 @@ const kaSwitchHref = withBase(props.alternateKaPath || '/ka/');
 
 const navLinks = isWinterPage
   ? [
+      { label: isKa ? 'რუკა' : isPl ? 'Mapa trasy' : isUk ? 'Карта маршруту' : isHe ? 'מפת מסלול' : 'Route Map', href: '#winter-map' },
       { label: isKa ? 'ზამთრის ტურები' : isPl ? 'Zimowe wycieczki' : isUk ? 'Зимові тури' : isHe ? 'סיורי חורף' : 'Tours', href: '#winter-tours' },
+      { label: isKa ? 'PDF პროგრამები' : isPl ? 'Programy PDF' : isUk ? 'Програми PDF' : isHe ? 'מסמכי PDF' : 'Documents', href: '#winter-documents' },
       { label: isKa ? 'ზამთრის ტრანსფერები' : isPl ? 'Zimowe transfery' : isUk ? 'Зимові трансфери' : isHe ? 'הסעות חורף' : 'Transfers', href: '#winter-transfers' },
     ]
   : [

@@ -24,6 +24,8 @@ export interface Props {
   trustLinkLabel: string;
   trustLinkHref: string;
   switcherLabel?: string;
+  variant?: 'summer' | 'winter';
+  avatarImages?: string[];
 }
 
 const {
@@ -40,17 +42,21 @@ const {
   trustLinkLabel,
   trustLinkHref,
   switcherLabel = 'Preview featured journeys',
+  variant = 'summer',
+  avatarImages,
 } = Astro.props;
 
 const activeTour = featuredTours[0];
-const trustAvatars = [
-  withBase('/images/mtirala-hero.webp'),
-  withBase('/images/machakhela-tour.webp'),
-  withBase('/images/mtirala-river.webp'),
-];
+const trustAvatars = avatarImages?.length
+  ? avatarImages
+  : [
+      withBase('/images/mtirala-hero.webp'),
+      withBase('/images/machakhela-tour.webp'),
+      withBase('/images/mtirala-river.webp'),
+    ];
 ---
 
-<section class="hero-showcase">
+<section class={`hero-showcase ${variant === 'winter' ? 'hero-showcase-winter' : ''}`}>
   <img
     class="hero-bg-img"
     src={bgImage}
@@ -268,6 +274,39 @@ const trustAvatars = [
     background:
       linear-gradient(180deg, rgba(14, 30, 22, 0.24) 0%, rgba(14, 30, 22, 0.14) 45%, rgba(11, 22, 16, 0.56) 100%),
       linear-gradient(95deg, rgba(12, 26, 19, 0.62) 0%, rgba(12, 26, 19, 0.24) 44%, rgba(12, 26, 19, 0.2) 100%);
+  }
+
+  .hero-showcase-winter {
+    background-color: #0b1e36;
+  }
+
+  .hero-showcase-winter .hero-scrim {
+    background:
+      linear-gradient(180deg, rgba(11, 28, 48, 0.34) 0%, rgba(15, 36, 60, 0.18) 46%, rgba(9, 22, 38, 0.68) 100%),
+      linear-gradient(95deg, rgba(10, 25, 44, 0.72) 0%, rgba(14, 35, 60, 0.28) 46%, rgba(12, 30, 52, 0.24) 100%);
+  }
+
+  .hero-showcase-winter .hero-trust-card {
+    background-color: rgba(12, 28, 46, 0.54);
+  }
+
+  .hero-showcase-winter .hero-trust-card:hover {
+    background-color: rgba(12, 28, 46, 0.68);
+  }
+
+  .hero-showcase-winter .hero-switch-pill {
+    background-color: rgba(11, 27, 46, 0.48);
+  }
+
+  .hero-showcase-winter .hero-switch-pill:hover {
+    background-color: rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+  }
+
+  .hero-showcase-winter .hero-switch-pill.active {
+    background-color: #ffffff;
+    border-color: #ffffff;
+    color: #111c16;
   }
 
   .hero-watermark {

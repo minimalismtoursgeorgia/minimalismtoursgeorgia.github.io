@@ -2,6 +2,8 @@
 import { SITE } from '../data/site';
 import { withBase } from '../lib/urls';
 import { localizePath, type Lang } from '../lib/i18n';
+import HeroShowcase, { type FeaturedTourSlide } from './HeroShowcase.astro';
+import WinterRouteMap from './WinterRouteMap.astro';
 import TravelDatesTable from './TravelDatesTable.astro';
 
 export interface Props {
@@ -363,21 +365,236 @@ const copy = isKa
       transferSlotPending: 'Ready for winter transfer routes, snow vehicles & tariffs',
       askWaTransfers: 'Ask about winter transfers via WhatsApp',
     };
+
+const heroConfig = isKa
+  ? {
+      headlineLines: ['ზამთრის', 'საქართველო,', 'ხელუხლებელი.'],
+      ctaLabel: 'ზამთრის ტურები',
+      subcopy:
+        'აღმოაჩინე დათოვლილი სვანეთი, ჰაწვალისა და თეთნულდის ტრასები, უშგულის 4x4 გასვლები და მშვიდი ბილიკები თოვლის ფეხსაცმელებით.',
+      trustStat: `${SITE.experienceYears}+ წ.`,
+      trustCopy: 'GMGA/FMGA სერტიფიცირებული გიდები, ზამთრის 4x4 ტრანსპორტი და რედაქტირებადი PDF პროგრამები.',
+      trustLinkLabel: 'ნახე მარშრუტის რუკა ↓',
+      switcherLabel: 'ზამთრის რჩეული მარშრუტების გადართვა',
+      mapQuickBtn: '🗺️ მარშრუტის რუკა',
+      slides: [
+        {
+          titleLines: ['მესტია 8 დღე', 'თხილამური და სვანეთი'] as [string, string],
+          location: 'მესტია და უშგული',
+          badgeText: '8 დღე',
+          image: withBase('/images/mestia-svaneti.webp'),
+          imageAlt: copy.mestiaAlt,
+          href: mestiaWinterHref,
+        },
+        {
+          titleLines: ['თოვლის ფეხსაცმელი', 'ზამთრის ტური'] as [string, string],
+          location: 'კავკასიონი და აჭარა',
+          badgeText: 'დეკ–მარ',
+          image: withBase('/images/kazbegi-peak.webp'),
+          imageAlt: copy.snowshoeAlt,
+          href: snowshoeTourHref,
+        },
+        {
+          titleLines: ['სვანეთი 7 დღე', 'სკი-ტურინგი'] as [string, string],
+          location: 'თეთნულდი და უშგული',
+          badgeText: 'ფრირაიდი',
+          image: withBase('/images/kazbegi-glacier.webp'),
+          imageAlt: 'სვანეთის მაღალმთიანი ფერდობები და მყინვარები ზამთარში',
+          href: skiTouringHref,
+        },
+      ],
+    }
+  : isPl
+  ? {
+      headlineLines: ['Zimowa', 'Gruzja,', 'Poza Szlakiem.'],
+      ctaLabel: 'Zimowe Wycieczki',
+      subcopy:
+        'Ośnieżone wieże Swanetii, stoki Hatsvali i Tetnuldi, wyprawy 4x4 do Uszguli oraz spokojne szlaki w rakietach śnieżnych.',
+      trustStat: `${SITE.experienceYears}+ lat`,
+      trustCopy: 'Certyfikowani przewodnicy GMGA/FMGA, zimowy transport 4x4 oraz gotowe programy PDF.',
+      trustLinkLabel: 'Zobacz mapę tras ↓',
+      switcherLabel: 'Podgląd zimowych wypraw',
+      mapQuickBtn: '🗺️ Mapa tras',
+      slides: [
+        {
+          titleLines: ['Mestia 8 Dni', 'Narty i Swanetia'] as [string, string],
+          location: 'Mestia i Uszguli',
+          badgeText: '8 Dni',
+          image: withBase('/images/mestia-svaneti.webp'),
+          imageAlt: copy.mestiaAlt,
+          href: mestiaWinterHref,
+        },
+        {
+          titleLines: ['Rakiety Śnieżne', 'Zima w Gruzji'] as [string, string],
+          location: 'Kaukaz i Adżaria',
+          badgeText: 'Gru–Mar',
+          image: withBase('/images/kazbegi-peak.webp'),
+          imageAlt: copy.snowshoeAlt,
+          href: snowshoeTourHref,
+        },
+        {
+          titleLines: ['Swanetia 7 Dni', 'Ski-Touring'] as [string, string],
+          location: 'Tetnuldi i Uszguli',
+          badgeText: 'Backcountry',
+          image: withBase('/images/kazbegi-glacier.webp'),
+          imageAlt: 'Ośnieżone granie i lodowce Górnej Swanetii zimą',
+          href: skiTouringHref,
+        },
+      ],
+    }
+  : isUk
+  ? {
+      headlineLines: ['Зимова', 'Грузія,', 'Справжня.'],
+      ctaLabel: 'Зимові Тури',
+      subcopy:
+        'Засніжені вежі Сванетії, схили Хацвалі й Тетнулді, 4x4-поїздки в Ушгулі та тихі маршрути на снігоступах.',
+      trustStat: `${SITE.experienceYears}+ р.`,
+      trustCopy: 'Сертифіковані гіди GMGA/FMGA, зимовий 4x4 транспорт і відкриті програми PDF.',
+      trustLinkLabel: 'Переглянути карту ↓',
+      switcherLabel: 'Перегляд зимових маршрутів',
+      mapQuickBtn: '🗺️ Карта маршруту',
+      slides: [
+        {
+          titleLines: ['Местія 8 Днів', 'Лижі та Сванетія'] as [string, string],
+          location: 'Местія й Ушгулі',
+          badgeText: '8 Днів',
+          image: withBase('/images/mestia-svaneti.webp'),
+          imageAlt: copy.mestiaAlt,
+          href: mestiaWinterHref,
+        },
+        {
+          titleLines: ['Снігоступи', 'Зимова Грузія'] as [string, string],
+          location: 'Кавказ і Аджарія',
+          badgeText: 'Гру–Бер',
+          image: withBase('/images/kazbegi-peak.webp'),
+          imageAlt: copy.snowshoeAlt,
+          href: snowshoeTourHref,
+        },
+        {
+          titleLines: ['Сванетія 7 Днів', 'Скі-туринг'] as [string, string],
+          location: 'Тетнулді й Ушгулі',
+          badgeText: 'Паудер',
+          image: withBase('/images/kazbegi-glacier.webp'),
+          imageAlt: 'Засніжені вершини та льодовики Верхньої Сванетії',
+          href: skiTouringHref,
+        },
+      ],
+    }
+  : isHe
+  ? {
+      headlineLines: ['חורף', 'בגאורגיה,', 'מעבר לגלויה.'],
+      ctaLabel: 'לסיורי החורף',
+      subcopy:
+        'מגדלי סוואנתי המושלגים, מדרונות הצוואלי ותתנולדי, סיורי 4x4 לאושגולי ומסלולי סנדלי שלג שקטים.',
+      trustStat: `${SITE.experienceYears}+ שנה`,
+      trustCopy: 'מדריכי הרים מוסמכים GMGA/FMGA, רכבי 4x4 מותאמי חורף ותוכניות PDF להורדה.',
+      trustLinkLabel: 'לצפייה במפת המסלול ↓',
+      switcherLabel: 'הצצה למסלולי החורף המובילים',
+      mapQuickBtn: '🗺️ מפת המסלולים',
+      slides: [
+        {
+          titleLines: ['מסטיה 8 ימים', 'סקי וסוואנתי'] as [string, string],
+          location: 'מסטיה ואושגולי',
+          badgeText: '8 ימים',
+          image: withBase('/images/mestia-svaneti.webp'),
+          imageAlt: copy.mestiaAlt,
+          href: mestiaWinterHref,
+        },
+        {
+          titleLines: ['סנדלי שלג', 'חורף בגאורגיה'] as [string, string],
+          location: 'הקווקז ואג׳רה',
+          badgeText: 'דצמ–מרץ',
+          image: withBase('/images/kazbegi-peak.webp'),
+          imageAlt: copy.snowshoeAlt,
+          href: snowshoeTourHref,
+        },
+        {
+          titleLines: ['סוואנתי 7 ימים', 'סקי-טורינג'] as [string, string],
+          location: 'תתנולדי ואושגולי',
+          badgeText: 'פאודר',
+          image: withBase('/images/kazbegi-glacier.webp'),
+          imageAlt: 'פסגות מושלגות וקרחונים בסוואנתי העליונה',
+          href: skiTouringHref,
+        },
+      ],
+    }
+  : {
+      headlineLines: ['Winter in', 'Georgia,', 'Untouched.'],
+      ctaLabel: 'Explore Winter Tours',
+      subcopy:
+        'Snow-covered Svaneti towers, Hatsvali & Tetnuldi powder runs, 4x4 Ushguli excursions, and tranquil Caucasus snowshoe trails.',
+      trustStat: `${SITE.experienceYears}+ yrs`,
+      trustCopy: 'GMGA/FMGA certified winter mountain team, 4x4 snow logistics, and customizable PDF itineraries.',
+      trustLinkLabel: 'Preview route map ↓',
+      switcherLabel: 'Preview featured winter journeys',
+      mapQuickBtn: '🗺️ Route Map',
+      slides: [
+        {
+          titleLines: ['Mestia 8-Day', 'Winter & Ski'] as [string, string],
+          location: 'Mestia & Ushguli',
+          badgeText: '8 Days',
+          image: withBase('/images/mestia-svaneti.webp'),
+          imageAlt: copy.mestiaAlt,
+          href: mestiaWinterHref,
+        },
+        {
+          titleLines: ['Snowshoe Tour', 'in Georgia'] as [string, string],
+          location: 'Caucasus & Adjara',
+          badgeText: 'Dec–Mar',
+          image: withBase('/images/kazbegi-peak.webp'),
+          imageAlt: copy.snowshoeAlt,
+          href: snowshoeTourHref,
+        },
+        {
+          titleLines: ['Svaneti 7-Day', 'Ski Touring'] as [string, string],
+          location: 'Tetnuldi & Ushguli',
+          badgeText: 'Powder',
+          image: withBase('/images/kazbegi-glacier.webp'),
+          imageAlt: 'High alpine snowfields and glaciers in Upper Svaneti, Georgia',
+          href: skiTouringHref,
+        },
+      ],
+    };
+
+const winterFeaturedSlides: FeaturedTourSlide[] = heroConfig.slides;
+const winterAvatars = [
+  withBase('/images/mestia-svaneti.webp'),
+  withBase('/images/kazbegi-peak.webp'),
+  withBase('/images/kazbegi-glacier.webp'),
+];
 ---
 
-<section class="winter-hero">
-  <div class="container">
-    <span class="winter-eyebrow">{copy.eyebrow}</span>
-    <h1>{copy.h1}</h1>
-    <p class="winter-intro">{copy.intro}</p>
-    <div class="winter-hero-actions">
-      <a class="btn btn-coral" href="#winter-tours">{copy.toursBtn}</a>
-      <a class="btn btn-outline-light" href="#winter-documents">{copy.docsBtn}</a>
-      <a class="btn btn-outline-light" href="#winter-transfers">{copy.transfersBtn}</a>
-      <a class="btn btn-outline-light" href={summerHomeHref}>{copy.backSummer}</a>
+<HeroShowcase
+  variant="winter"
+  watermarkText="MINIMALISM"
+  headlineLines={heroConfig.headlineLines}
+  ctaLabel={heroConfig.ctaLabel}
+  ctaHref="#winter-tours"
+  subcopy={heroConfig.subcopy}
+  bgImage={withBase('/images/kazbegi-peak.webp')}
+  bgAlt={copy.snowshoeAlt}
+  featuredTours={winterFeaturedSlides}
+  trustStat={heroConfig.trustStat}
+  trustCopy={heroConfig.trustCopy}
+  trustLinkLabel={heroConfig.trustLinkLabel}
+  trustLinkHref="#winter-map"
+  switcherLabel={heroConfig.switcherLabel}
+  avatarImages={winterAvatars}
+/>
+
+<section class="winter-quick-bar" aria-label="Winter section shortcuts">
+  <div class="container winter-quick-inner">
+    <div class="winter-quick-links">
+      <a class="btn btn-forest btn-sm" href="#winter-map">{heroConfig.mapQuickBtn}</a>
+      <a class="btn btn-outline btn-sm" href="#winter-tours">{copy.toursBtn}</a>
+      <a class="btn btn-outline btn-sm" href="#winter-documents">{copy.docsBtn}</a>
+      <a class="btn btn-outline btn-sm" href="#winter-transfers">{copy.transfersBtn}</a>
     </div>
+    <a class="btn btn-outline btn-sm" href={summerHomeHref}>{copy.backSummer}</a>
   </div>
 </section>
+
+<WinterRouteMap lang={lang} sectionId="winter-map" />
 
 <section id="winter-tours" class="section">
   <div class="container">
@@ -602,46 +819,24 @@ const copy = isKa
 </section>
 
 <style>
-  .winter-hero {
-    padding-block: clamp(3rem, 6vw, 4.75rem);
-    background: radial-gradient(circle at top right, rgba(96, 165, 250, 0.28), transparent 46%),
-      linear-gradient(145deg, #0b1e36 0%, #16375e 52%, #155570 100%);
-    color: #ffffff;
-    border-bottom: 1px solid rgba(191, 219, 254, 0.25);
+  .winter-quick-bar {
+    background: #ffffff;
+    border-bottom: 1px solid var(--border-subtle);
+    padding-block: 0.9rem;
   }
 
-  .winter-eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    padding: 0.28rem 0.8rem;
-    border-radius: var(--radius-pill);
-    background-color: rgba(255, 255, 255, 0.14);
-    border: 1px solid rgba(191, 219, 254, 0.42);
-    color: #e0f2fe;
-    font-size: 0.8rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    margin-bottom: 1rem;
-  }
-
-  .winter-hero h1 {
-    color: #ffffff;
-    margin-bottom: 0.75rem;
-  }
-
-  .winter-intro {
-    max-width: 46rem;
-    font-size: 1.05rem;
-    color: rgba(239, 246, 255, 0.88);
-    margin-bottom: 1.5rem;
-  }
-
-  .winter-hero-actions {
+  .winter-quick-inner {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.75rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+  }
+
+  .winter-quick-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
   }
 
   .winter-canvas-grid {
