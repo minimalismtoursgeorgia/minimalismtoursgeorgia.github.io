@@ -2,7 +2,12 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import TransfersHub from '../../../components/TransfersHub.astro';
 import { SITE } from '../../../data/site';
-import { SVANETI_TRANSFERS, TRANSFERS_FAQS } from '../../../data/transfers';
+import {
+  MESTIA_PDF_GUIDE,
+  SVANETI_HORSE_RIDING,
+  SVANETI_TRANSFERS,
+  TRANSFERS_FAQS,
+} from '../../../data/transfers';
 import { absoluteUrl } from '../../../lib/urls';
 
 const canonicalPath = '/uk/transfers/';
@@ -17,8 +22,8 @@ const breadcrumbJsonLd = {
 
 const serviceJsonLd = {
   '@type': 'Service',
-  name: 'Приватні 4x4 трансфери у Сванетії з Местії (до 5 осіб)',
-  serviceType: '4x4 Mountain Transfer',
+  name: '4x4 Трансфери та кінні прогулянки з Местії у Сванетії',
+  serviceType: '4x4 Mountain Transfer & Horseback Trail Riding',
   provider: { '@id': `${absoluteUrl('/', Astro.site)}#organization` },
   areaServed: [
     { '@type': 'Place', name: 'Местія, Верхня Сванетія, Грузія' },
@@ -29,16 +34,43 @@ const serviceJsonLd = {
   ],
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
-    name: 'Тарифи 4x4 трансферів з Местії (GEL)',
-    itemListElement: SVANETI_TRANSFERS.map((route) => ({
-      '@type': 'Offer',
-      name: route.routeTitle.uk,
-      description: `${route.vehicleLabel.uk} — ${route.tripTypeLabel.uk}. ${route.summary.uk}`,
-      price: String(route.priceGel),
-      priceCurrency: 'GEL',
-      url: `${absoluteUrl(canonicalPath, Astro.site)}#${route.slug}`,
-      availability: 'https://schema.org/InStock',
-    })),
+    name: 'Тарифи 4x4 трансферів і кінних прогулянок з Местії (GEL)',
+    itemListElement: [
+      ...SVANETI_TRANSFERS.map((route) => ({
+        '@type': 'Offer',
+        name: route.routeTitle.uk,
+        description: `${route.vehicleLabel.uk} — ${route.tripTypeLabel.uk}. ${route.summary.uk}`,
+        price: String(route.priceGel),
+        priceCurrency: 'GEL',
+        url: `${absoluteUrl(canonicalPath, Astro.site)}#${route.slug}`,
+        availability: 'https://schema.org/InStock',
+      })),
+      {
+        '@type': 'Offer',
+        name: `${SVANETI_HORSE_RIDING.title.uk} (${SVANETI_HORSE_RIDING.badgePrice.uk})`,
+        description: `${SVANETI_HORSE_RIDING.unitLabel.uk} — ${SVANETI_HORSE_RIDING.serviceLabel.uk}. Ціна за коня, до ${SVANETI_HORSE_RIDING.maxHorses} коней.`,
+        price: String(SVANETI_HORSE_RIDING.pricePerHorseGel),
+        priceCurrency: 'GEL',
+        url: `${absoluteUrl(canonicalPath, Astro.site)}#${SVANETI_HORSE_RIDING.slug}`,
+        availability: 'https://schema.org/InStock',
+      },
+    ],
+  },
+};
+
+const bookJsonLd = {
+  '@type': 'Book',
+  name: MESTIA_PDF_GUIDE.title.uk,
+  description: MESTIA_PDF_GUIDE.summary.uk,
+  bookFormat: 'https://schema.org/EBook',
+  inLanguage: 'uk',
+  author: { '@id': `${absoluteUrl('/', Astro.site)}#organization` },
+  offers: {
+    '@type': 'Offer',
+    price: String(MESTIA_PDF_GUIDE.priceGel),
+    priceCurrency: 'GEL',
+    url: `${absoluteUrl(canonicalPath, Astro.site)}#${MESTIA_PDF_GUIDE.slug}`,
+    availability: 'https://schema.org/InStock',
   },
 };
 
@@ -56,8 +88,8 @@ const faqJsonLd = {
 ---
 
 <BaseLayout
-  title={`4x4 Трансфери у Сванетії з Местії | ${SITE.shortBrand}`}
-  description="Приватні 4x4 трансфери з Местії (до 5 осіб, туди й назад + очікування): Озера Корулді 150 GEL, Льодовик Чалааді 320 GEL, Ушгулі 350 GEL, Бечо та Водоспад Ушби 450 GEL."
+  title={`4x4 Трансфери, Коні та PDF-Книга Местія | ${SITE.shortBrand}`}
+  description="4x4 трансфери з Местії (до 5 осіб: Корулді 150, Чалааді 320, Ушгулі 350, Бечо 450 GEL), кінні прогулянки (200 GEL/кінь, до 10 коней) та PDF-путівник по Местії (25 GEL)."
   canonicalPath="/uk/transfers/"
   alternateEnPath="/transfers/"
   alternateKaPath="/ka/transfers/"
@@ -68,13 +100,12 @@ const faqJsonLd = {
   ogImage="/images/mestia-svaneti.webp"
   keywords={[
     'трансфери 4x4 Местія Сванетія',
-    'Местія Озера Корулді ціна',
-    'Местія Льодовик Чалааді трансфер',
-    'Местія Ушгулі 4x4 вартість',
-    'Местія Бечо Водоспад Ушби',
+    'кінні прогулянки Сванетія Местія ціна',
+    'PDF путівник Местія Сванетія',
+    'Местія Корулді Ушгулі Бечо Чалааді',
     SITE.brandName,
   ]}
-  jsonLd={[breadcrumbJsonLd, serviceJsonLd, faqJsonLd]}
+  jsonLd={[breadcrumbJsonLd, serviceJsonLd, bookJsonLd, faqJsonLd]}
 >
   <TransfersHub lang="uk" />
 </BaseLayout>

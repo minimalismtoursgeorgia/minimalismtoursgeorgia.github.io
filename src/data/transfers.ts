@@ -24,6 +24,39 @@ export interface TransferFaq {
   answer: LocalizedString;
 }
 
+export interface HorseRidingService {
+  slug: string;
+  pricePerHorseGel: number;
+  maxHorses: number;
+  title: LocalizedString;
+  badgePrice: LocalizedString;
+  badgeMax: LocalizedString;
+  badgeGuide: LocalizedString;
+  routeAreas: LocalizedString;
+  unitLabel: LocalizedString;
+  serviceLabel: LocalizedString;
+  summary: LocalizedString;
+  highlights: LocalizedStringList;
+  whatsappPrefix: LocalizedString;
+}
+
+export interface DigitalGuidebook {
+  slug: string;
+  priceGel: number;
+  checkoutUrl: string;
+  coverImage: string;
+  title: LocalizedString;
+  subtitle: LocalizedString;
+  badgeFormat: LocalizedString;
+  badgeDelivery: LocalizedString;
+  badgeOffline: LocalizedString;
+  unitLabel: LocalizedString;
+  serviceLabel: LocalizedString;
+  summary: LocalizedString;
+  chapters: LocalizedStringList;
+  whatsappMessage: LocalizedString;
+}
+
 /**
  * Fixed per-vehicle 4x4 Svaneti transfer tariffs from Mestia (up to 5 passengers,
  * round-trip with driver waiting included).
@@ -424,7 +457,237 @@ export const TRANSFERS_FAQS: TransferFaq[] = [
       he: 'כן. לקבוצות של 6 נוסעים ומעלה אנו מתאמים שני רכבי 4x4 או מיניבוס הרים, וכן הסעות פרטיות מבטומי, מנמל התעופה כותאיסי ומטביליסי למסטיה.',
     },
   },
+  {
+    question: {
+      en: 'How does Svaneti Horse Riding work and what does 200 GEL include?',
+      ka: 'როგორ მუშაობს სვანეთში საცხენოსნო ტური და რა შედის 200 ლარში?',
+      pl: 'Jak wygląda jazda konna w Swanetii i co zawiera cena 200 GEL za konia?',
+      uk: 'Як проходить кінна прогулянка у Сванетії та що входить у 200 GEL за коня?',
+      he: 'איך מתבצע טיול הסוסים בסוואנתי ומה כוללים 200 GEL לסוס?',
+    },
+    answer: {
+      en: 'Horse riding costs 200 GEL per horse for up to 10 horses. Each booking includes a local Svanetian mountain horse and an experienced local trail handler along scenic mountain trails near Mestia, Koruldi, Ushguli, or Becho. You can book it alone or pair it with any 4x4 transfer.',
+      ka: 'ცხენით გასეირნება ღირს 200 ლარი თითო ცხენზე (მაქსიმუმ 10 ცხენამდე). ფასში შედის ადგილობრივი მთის ცხენი და სვანი გამყოლი მესტიის, ქორულდის, უშგულის ან ბეჩოს საცხენოსნო ბილიკებზე. შეგიძლიათ შეუთავსოთ 4x4 ტრანსფერსაც.',
+      pl: 'Jazda konna kosztuje 200 GEL za konia (maksymalnie do 10 koni). W cenie jest lokalny koń górski oraz doświadczony swański przewodnik na trasach w rejonie Mestii, Koruldi, Uszguli lub Becho. Usługę można łączyć z transferem 4x4.',
+      uk: 'Кінна прогулянка коштує 200 GEL за одного коня (до 10 коней). У вартість входить місцевий гірський кінь і супровід сванського провідника маршрутами біля Местії, Корулді, Ушгулі або Бечо. Можна поєднати з 4x4 трансфером.',
+      he: 'רכיבה על סוסים עולה 200 GEL לכל סוס, לעד 10 סוסים. המחיר כולל סוס הרים מקומי ומלווה סוואני מנוסה בשבילי הנוף באזור מסטיה, קורולדי, אושגולי או בצ׳ו, וניתן לשלב אותו עם כל הסעת 4x4.',
+    },
+  },
+  {
+    question: {
+      en: 'How do I buy and receive the Mestia PDF Travel Guidebook?',
+      ka: 'როგორ ვიყიდო და მივიღო მესტიის PDF გზამკვლევი?',
+      pl: 'Jak kupić i otrzymać przewodnik PDF po Mestii i Swanetii?',
+      uk: 'Як придбати й отримати PDF-путівник по Местії?',
+      he: 'איך קונים ומקבלים את מדריך ה-PDF למסטיה?',
+    },
+    answer: {
+      en: 'The Mestia Digital PDF Guidebook is 25 GEL. Tap Order PDF via WhatsApp or Telegram with zero platform fee—once payment is confirmed, we send the downloadable, offline-ready PDF file directly to your chat.',
+      ka: 'მესტიის ციფრული PDF გზამკვლევი ღირს 25 ლარი. დააჭირეთ WhatsApp ან Telegram შეკვეთის ღილაკს საკომისიოს გარეშე — გადახდის დადასტურებისთანავე მიიღებთ ოფლაინ PDF წიგნს პირდაპირ ჩატში.',
+      pl: 'Cyfrowy przewodnik PDF o Mestii kosztuje 25 GEL. Kliknij zamówienie przez WhatsApp lub Telegram bez prowizji platformowych — po potwierdzeniu płatności od razu wysyłamy plik PDF gotowy do użycia offline.',
+      uk: 'Цифровий PDF-путівник по Местії коштує 25 GEL. Натисніть замовлення через WhatsApp або Telegram без комісій — одразу після оплати ми надішлемо вам готовий офлайн-файл PDF прямо в чат.',
+      he: 'מדריך ה-PDF הדיגיטלי למסטיה עולה 25 GEL. לחצו על הזמנה ב-WhatsApp או ב-Telegram ללא עמלות תיווך — מיד לאחר אישור התשלום נשלח אליכם ישירות לצ׳אט את קובץ ה-PDF המוכן לשימוש אופליין.',
+    },
+  },
 ];
+
+export const SVANETI_HORSE_RIDING: HorseRidingService = {
+  slug: 'svaneti-horse-riding',
+  pricePerHorseGel: 200,
+  maxHorses: 10,
+  title: {
+    en: 'Svaneti Guided Horse Riding',
+    ka: 'საცხენოსნო ტური სვანეთში',
+    pl: 'Jazda konna w Swanetii',
+    uk: 'Кінні прогулянки у Сванетії',
+    he: 'טיולי סוסים מודרכים בסוואנתי',
+  },
+  badgePrice: {
+    en: '200 GEL / horse',
+    ka: '200 ₾ / ცხენი',
+    pl: '200 GEL / koń',
+    uk: '200 GEL / кінь',
+    he: '200 GEL / סוס',
+  },
+  badgeMax: {
+    en: 'Up to 10 horses',
+    ka: 'მაქს. 10 ცხენი',
+    pl: 'Do 10 koni',
+    uk: 'До 10 коней',
+    he: 'עד 10 סוסים',
+  },
+  badgeGuide: {
+    en: 'Local trail handler included',
+    ka: 'ადგილობრივი გამყოლით',
+    pl: 'Z lokalnym opiekunem',
+    uk: 'Із місцевим провідником',
+    he: 'כולל מלווה מקומי',
+  },
+  routeAreas: {
+    en: 'Mestia · Koruldi · Ushguli · Becho',
+    ka: 'მესტია · ქორულდი · უშგული · ბეჩო',
+    pl: 'Mestia · Koruldi · Uszguli · Becho',
+    uk: 'Местія · Корулді · Ушгулі · Бечо',
+    he: 'מסטיה · קורולדי · אושגולי · בצ׳ו',
+  },
+  unitLabel: {
+    en: 'Up to 10 horses · 200 ₾ / horse',
+    ka: 'მაქს. 10 ცხენი · 200 ₾ / ცხენი',
+    pl: 'Do 10 koni · 200 ₾ / koń',
+    uk: 'До 10 коней · 200 ₾ / кінь',
+    he: 'עד 10 סוסים · 200 ₾ / סוס',
+  },
+  serviceLabel: {
+    en: 'Guided mountain trail ride + local handler',
+    ka: 'სამთო საცხენოსნო მარშრუტი + ადგილობრივი გამყოლი',
+    pl: 'Górska jazda konna szlakiem + opiekun',
+    uk: 'Гірська кінна прогулянка + провідник',
+    he: 'רכיבת שטח מודרכת בהרים + מלווה מקומי',
+  },
+  summary: {
+    en: 'Ride sure-footed Svanetian mountain horses across alpine meadows, pine forests, and glacial valleys with an experienced local trail handler.',
+    ka: 'გაიარეთ სვანეთის ალპური მდელოები, ფიჭვნარი ბილიკები და მყინვარის ხეობები სვანური მთის ცხენებითა და გამოცდილი ადგილობრივი გამყოლით.',
+    pl: 'Przejedź alpejskie łąki i doliny Górnej Swanetii na pewnych górskich koniach pod opieką doświadczonego swańskiego przewodnika.',
+    uk: 'Вирушайте верхи альпійськими луками й долинами Сванетії на витривалих гірських конях у супроводі досвідченого місцевого провідника.',
+    he: 'רכיבה על סוסי הרים סוואניים יציבים בין כרי דשא אלפיניים ועמקים קרחוניים בליווי מדריך רכיבה מקומי מנוסה.',
+  },
+  highlights: {
+    en: [
+      'Guided mountain trail rides arranged from Mestia, Koruldi ridges, Ushguli, or Becho valley',
+      'Includes local mountain horse and Svanetian trail handler suited for beginners and confident riders',
+      'Flexible group sizing from 1 up to 10 horses — ideal for solo guests, couples, families, and groups',
+    ],
+    ka: [
+      'საცხენოსნო მარშრუტები იგეგმება მესტიიდან, ქორულდის, უშგულის ან ბეჩოს ხეობიდან',
+      'შედის მთის ცხენი და სვანი გამყოლი — შესაფერისია როგორც დამწყებთათვის, ისე გამოცდილი მხედრებისთვის',
+      'მოქნილი ჯავშანი 1-დან მაქსიმუმ 10 ცხენამდე ინდივიდუალური სტუმრებისთვის, ოჯახებისა და ჯგუფებისთვის',
+    ],
+    pl: [
+      'Trasy dobierane w okolicach Mestii, grzbietu Koruldi, Uszguli lub doliny Becho',
+      'W cenie koń górski oraz lokalny opiekun — bezpiecznie także dla osób początkujących',
+      'Elastyczna liczba od 1 do 10 koni dla par, rodzin oraz grup przyjaciół',
+    ],
+    uk: [
+      'Маршрути організовуються в районах Местії, Корулді, Ушгулі або долини Бечо',
+      'У вартості гірський кінь та місцевий сванський провідник — підходить і для початківців',
+      'Можна забронювати від 1 до 10 коней для пар, сімей і компаній друзів',
+    ],
+    he: [
+      'מסלולי רכיבה מאורגנים מאזור מסטיה, רכס קורולדי, אושגולי או עמק בצ׳ו',
+      'כולל סוס הרים מקומי ומלווה סוואני מנוסה — מתאים גם לרוכבים מתחילים',
+      'גמישות מלאה להזמנת 1 עד 10 סוסים לזוגות, למשפחות ולקבוצות',
+    ],
+  },
+  whatsappPrefix: {
+    en: 'Svaneti Guided Horse Riding (200 GEL / horse)',
+    ka: 'სვანეთის საცხენოსნო ტური (200 ლარი / ცხენი)',
+    pl: 'Jazda konna w Swanetii (200 GEL / koń)',
+    uk: 'Кінна прогулянка у Сванетії (200 GEL / кінь)',
+    he: 'טיול סוסים בסוואנתי (200 לארי / סוס)',
+  },
+};
+
+export const MESTIA_PDF_GUIDE: DigitalGuidebook = {
+  slug: 'mestia-pdf-guide',
+  priceGel: 25,
+  checkoutUrl: '',
+  coverImage: '/images/mestia-svaneti.webp',
+  title: {
+    en: 'Mestia & Upper Svaneti Digital PDF Guidebook',
+    ka: 'მესტიის და ზემო სვანეთის PDF გზამკვლევი',
+    pl: 'Przewodnik PDF po Mestii i Górnej Swanetii',
+    uk: 'Цифровий PDF-путівник: Местія та Верхня Сванетія',
+    he: 'מדריך טיולים דיגיטלי ב-PDF למסטיה וסוואנתי העליונה',
+  },
+  subtitle: {
+    en: '2026–2027 Insider Mountain Handbook by Local Certified Guides',
+    ka: 'ადგილობრივი სერტიფიცირებული გიდების 2026–2027 პრაქტიკული წიგნი',
+    pl: 'Praktyczny e-book górski 2026–2027 od lokalnych przewodników',
+    uk: 'Практичний гірський довідник 2026–2027 від сертифікованих гідів',
+    he: 'ספר הדרכה מעשי 2026–2027 מאת מדריכים מקומיים מוסמכים',
+  },
+  badgeFormat: {
+    en: 'Digital PDF Book',
+    ka: 'PDF წიგნი',
+    pl: 'E-book PDF',
+    uk: 'PDF-книга',
+    he: 'ספר PDF דיגיטלי',
+  },
+  badgeDelivery: {
+    en: 'Instant chat delivery',
+    ka: 'მყისიერი მიწოდება',
+    pl: 'Natychmiastowa dostawa',
+    uk: 'Миттєва доставка в чат',
+    he: 'משלוח מיידי לצ׳אט',
+  },
+  badgeOffline: {
+    en: 'Offline-ready on trails',
+    ka: 'მუშაობს ინტერნეტის გარეშე',
+    pl: 'Działa offline w górach',
+    uk: 'Працює офлайн у горах',
+    he: 'זמין אופליין בשטח',
+  },
+  unitLabel: {
+    en: 'Digital PDF · Mobile & printable',
+    ka: 'ციფრული PDF · ტელეფონისა და ბეჭდვისთვის',
+    pl: 'Cyfrowy PDF · Telefon i druk',
+    uk: 'Цифровий PDF · Для смартфона й друку',
+    he: 'קובץ PDF דיגיטלי · לנייד ולהדפסה',
+  },
+  serviceLabel: {
+    en: 'Instant delivery via WhatsApp / Telegram',
+    ka: 'მყისიერი გაგზავნა WhatsApp / Telegram-ში',
+    pl: 'Natychmiastowa wysyłka WhatsApp / Telegram',
+    uk: 'Миттєве надсилання у WhatsApp / Telegram',
+    he: 'שליחה מיידית דרך WhatsApp / Telegram',
+  },
+  summary: {
+    en: 'Plan Mestia independently with verified trail notes, 4x4 road timing, honest pricing benchmarks, local Kubdari & guesthouse picks, and offline safety checklists compiled from 10+ years of Caucasus guiding.',
+    ka: 'დაგეგმეთ მესტიაში მოგზაურობა დამოუკიდებლად: ბილიკების ზუსტი აღწერა, 4x4 გზების გრაფიკი, რეალური ფასები, ადგილობრივი კუბდარისა და სასტუმროების რჩევები და უსაფრთხოების სია 10+ წლიანი გამოცდილებით.',
+    pl: 'Zaplanuj pobyt w Mestii bez zgadywania: sprawdzone opisy szlaków, logistyka dróg 4x4, realne ceny, rekomendacje noclegów i kubdari oraz checklista bezpieczeństwa w górach offline.',
+    uk: 'Плануйте Местію впевнено: перевірені описи стежок, розклад і поради щодо доріг 4x4, реальні ціни, перевірені гестхауси з кубдарі та офлайн-чекліст безпеки в горах.',
+    he: 'תכננו את השהות במסטיה בביטחון עם פירוט מסלולים מאומת, זמני נסיעה בדרכי 4x4, טווחי מחירים אמיתיים, המלצות לאירוח וקובדארי מקומי ורשימת ציוד ובטיחות אופליין.',
+  },
+  chapters: {
+    en: [
+      'Day hikes & viewpoints: Koruldi Lakes, Chalaadi Glacier, Ushguli & Shdugra (Becho) Waterfall',
+      'Svaneti transport playbook: marshrutkas, Kutaisi/Batumi connections, 4x4 rates & road seasons',
+      'Eat & stay local: trusted Mestia/Ushguli guesthouses, Kubdari spots & cash/ATM tips',
+      'Offline trail safety checklist: packing layers, weather shifts, altitude pacing & emergency numbers',
+    ],
+    ka: [
+      'დღის ლაშქრობები და ხედები: ქორულდის ტბები, ჭალაადი, უშგული და შდუგრას (ბეჩო) ჩანჩქერი',
+      'სვანეთის ტრანსპორტის გზამკვლევი: ბათუმი/ქუთაისი–მესტია, სეზონური გზები და 4x4 ტარიფები',
+      'ადგილობრივი რჩევები: სანდო საოჯახო სასტუმროები, ნამდვილი კუბდარი და ნაღდი ფულის/ბანკომატის წესები',
+      'ოფლაინ უსაფრთხოების სია: ეკიპირება, ამინდის ცვლილებები და გადაუდებელი კონტაქტები',
+    ],
+    pl: [
+      'Szlaki jednodniowe: Jeziora Koruldi, Lodowiec Chalaadi, Uszguli oraz Wodospad Szdugra (Becho)',
+      'Logistyka i dojazd: połączenia z Kutaisi/Batumi/Tbilisi, przejezdność dróg i cennik 4x4',
+      'Gdzie spać i zjeść: sprawdzone pensjonaty, autentyczne kubdari oraz porady o gotówce w górach',
+      'Checklista offline: pakowanie warstwowe, pogoda w Kaukazie i numery alarmowe',
+    ],
+    uk: [
+      'Одноденні маршрути: Озера Корулді, Льодовик Чалааді, Ушгулі та водоспад Шдугра (Бечо)',
+      'Логістика та транспорт: доїзд із Батумі/Кутаїсі/Тбілісі, стан доріг і тарифи 4x4',
+      'Де зупинитись і поїсти: перевірені гостьові будинки, справжній кубдарі та поради щодо готівки',
+      'Офлайн-безпека в горах: спорядження, погодні вікна та екстрені контакти',
+    ],
+    he: [
+      'מסלולי יום ותצפיות: אגמי קורולדי, קרחון צ׳לאדי, אושגולי ומפלי שדוגרה (בצ׳ו)',
+      'מדריך תחבורה לסוואנתי: הגעה מכותאיסי, בטומי וטביליסי, עונות פתיחת כבישים ותעריפי 4x4',
+      'אוכל ולינה מקומיים: בתי הארחה מומלצים, קובדארי אותנטי וטיפים לכספומטים ומזומן',
+      'רשימת בטיחות אופליין: ציוד מומלץ, שינויי מזג אוויר בגובה ומספרי חירום',
+    ],
+  },
+  whatsappMessage: {
+    en: 'Hello Minimalism Tours Georgia! I would like to buy the Mestia Digital PDF Guidebook (25 GEL). Please share payment details and send the PDF.',
+    ka: 'გამარჯობა Minimalism Tours Georgia! მსურს შევიძინო მესტიის ციფრული PDF გზამკვლევი (25 ლარი). გთხოვთ გამომიგზავნოთ გადახდის დეტალები და PDF წიგნი.',
+    pl: 'Dzień dobry Minimalism Tours Georgia! Chcę kupić przewodnik PDF po Mestii (25 GEL). Proszę o dane do płatności i wysyłkę pliku PDF.',
+    uk: 'Вітаю, Minimalism Tours Georgia! Хочу придбати цифровий PDF-путівник по Местії (25 GEL). Надішліть, будь ласка, реквізити для оплати та файл PDF.',
+    he: 'שלום Minimalism Tours Georgia! אשמח לרכוש את מדריך ה-PDF למסטיה (25 GEL). אנא שלחו לי פרטי תשלום ואת קובץ ה-PDF.',
+  },
+};
 
 export function formatApproxCurrency(priceGel: number) {
   const eur = Math.round(priceGel / SITE.currencyRates.GEL.rate);

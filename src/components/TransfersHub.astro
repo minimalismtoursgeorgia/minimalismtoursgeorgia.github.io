@@ -1,6 +1,8 @@
 ---
 import { SITE } from '../data/site';
 import {
+  MESTIA_PDF_GUIDE,
+  SVANETI_HORSE_RIDING,
   SVANETI_TRANSFERS,
   TRANSFERS_FAQS,
   formatApproxCurrency,
@@ -21,24 +23,31 @@ const homePath = withBase(localizePath('/', lang));
 const toursPath = withBase(localizePath('/tours/', lang));
 const svanetiTourPath = withBase(localizePath('/tours/svaneti-ski-touring-expedition/', lang));
 
+const horsePricing = formatApproxCurrency(SVANETI_HORSE_RIDING.pricePerHorseGel);
+const pdfPricing = formatApproxCurrency(MESTIA_PDF_GUIDE.priceGel);
+const defaultHorseCount = 2;
+const horseCounts = Array.from({ length: SVANETI_HORSE_RIDING.maxHorses }, (_, idx) => idx + 1);
+
 const copy = isKa
   ? {
       breadcrumbHome: 'მთავარი',
       breadcrumbCurrent: 'ტრანსფერები',
-      eyebrow: 'ზემო სვანეთი · 4x4 კერძო ტრანსფერები მესტიიდან',
-      h1: 'სვანეთის 4x4 ტრანსფერები და ფასები',
+      eyebrow: 'ზემო სვანეთი · 4x4 ტრანსფერები, ცხენები და PDF წიგნი',
+      h1: 'სვანეთის 4x4 ტრანსფერები, ცხენები და მესტიის გზამკვლევი',
       intro:
-        'სანდო კერძო 4x4 ტრანსფერები მესტიიდან სვანეთის მთავარ ლოკაციებზე. ყველა ტარიფი მოცემულია ლარში (GEL) მთლიან მანქანაზე მაქსიმუმ 5 მგზავრისთვის, ორივე გზისა და მძღოლის ადგილზე დალოდების ჩათვლით.',
-      jumpRates: 'ტარიფების ნახვა',
+        'კერძო 4x4 ტრანსფერები მესტიიდან (მაქს. 5 მგზავრი, ორივე გზა + მძღოლის დალოდება), სვანეთის საცხენოსნო ტურები (200 ₾ / ცხენი, მაქს. 10 ცხენი) და მესტიის ციფრული PDF გზამკვლევი (25 ₾).',
+      jumpRates: '4x4 ტრანსფერები',
+      jumpHorses: 'საცხენოსნო ტური · 200 ₾',
+      jumpPdf: 'მესტიის PDF წიგნი · 25 ₾',
       jumpCustom: '6+ მგზავრი და სხვა ქალაქები',
       pillMaxLabel: 'ტევადობა',
-      pillMaxValue: 'მაქს. 5 მგზავრი / 4x4 მანქანა',
+      pillMaxValue: '4x4 მაქს. 5 კაცი · ცხენები მაქს. 10',
       pillTripLabel: 'მომსახურება',
-      pillTripValue: 'ორივე გზა + მძღოლის დალოდება',
-      pillBookLabel: 'დაჯავშნა',
+      pillTripValue: 'ორივე გზა + დალოდება · ცხენი გამყოლით',
+      pillBookLabel: 'დაჯავშნა და PDF',
       pillBookValue: 'პირდაპირი შეკვეთა · 0% საკომისიო',
       ratesEyebrow: 'ფიქსირებული მარშრუტები',
-      ratesHeading: 'ტრანსფერები მესტიიდან (მაქს. 5 კაციანი)',
+      ratesHeading: '4x4 ტრანსფერები მესტიიდან (მაქს. 5 კაციანი)',
       ratesLead:
         'ფასი ეხება მთლიან 4x4 ჯიპს და მოიცავს სასტუმროდან წაყვანას, ადგილზე დალოდებას და მესტიაში დაბრუნებას.',
       currencyNote: 'ვალუტის ჩვენება (ოფიციალური ტარიფი GEL-შია):',
@@ -50,14 +59,32 @@ const copy = isKa
       officialGelWord: 'ოფიციალური ფასი:',
       bookWa: 'დაჯავშნა WhatsApp-ით',
       bookTg: 'Telegram',
+      horseEyebrow: 'საცხენოსნო მარშრუტები სვანეთში',
+      horseHeading: 'ცხენებით გასეირნება — 200 ₾ / ცხენი (მაქს. 10 ცხენი)',
+      horseLead:
+        'ადგილობრივი მთის ცხენები და სვანი გამყოლი მესტიის, ქორულდის, უშგულისა და ბეჩოს საცხენოსნო ბილიკებზე.',
+      horseCountLabel: 'აირჩიეთ ცხენების რაოდენობა (1–10)',
+      horseUnitWord: 'ცხენი',
+      horseUnitRateLabel: 'ფასი თითო ცხენზე',
+      perHorseSuffix: ' / ცხენი',
+      horseTotalLabel: 'ჯამური ფასი',
+      horseBookWa: 'ცხენების დაჯავშნა WhatsApp-ით',
+      pdfEyebrow: 'ციფრული სამოგზაურო წიგნი',
+      pdfHeading: 'მესტიის PDF წიგნი-გზამკვლევი (25 ₾)',
+      pdfCoverTag: 'PDF წიგნი · ზემო სვანეთი',
+      pdfInsideTitle: 'რა შედის გზამკვლევში:',
+      pdfPriceLabel: 'ერთჯერადი შეძენა · მყისიერი PDF',
+      pdfOrderWa: 'შეიძინე PDF WhatsApp-ით (25 ₾)',
+      pdfOrderTg: 'შეკვეთა Telegram-ით',
       tableEyebrow: 'სწრაფი შედარება',
-      tableHeading: 'მესტიის 4x4 ტრანსფერების ცხრილი',
-      tableCaption: 'მესტიიდან კერძო 4x4 ტრანსფერების ფასები (მაქსიმუმ 5 მგზავრი, ორივე გზა)',
-      colRoute: 'მარშრუტი',
-      colVehicle: 'მანქანა და ტევადობა',
+      tableHeading: 'მესტიის ტრანსფერების, ცხენების და PDF წიგნის ფასები',
+      tableCaption: 'მესტიის 4x4 ტრანსფერები (მაქს. 5 კაცი), საცხენოსნო ტური (200 ₾/ცხენი, მაქს. 10) და მესტიის PDF წიგნი (25 ₾)',
+      colRoute: 'მომსახურება / მარშრუტი',
+      colVehicle: 'ფორმატი და ტევადობა',
       colType: 'პირობა',
-      colPrice: 'ფასი (მთლიანი მანქანა)',
-      colAction: 'დაჯავშნა',
+      colPrice: 'ფასი (GEL)',
+      colAction: 'შეკვეთა',
+      orderShort: 'შეკვეთა WhatsApp-ით',
       customEyebrow: 'ინდივიდუალური ლოგისტიკა',
       customHeading: '6+ მგზავრი ან ტრანსფერი ბათუმი / ქუთაისი / თბილისიდან',
       customDesc:
@@ -67,7 +94,7 @@ const copy = isKa
       svanetiTourLink: 'იხილეთ სვანეთის ტური',
       allToursLink: 'ყველა ტური საქართველოში',
       faqEyebrow: 'ხშირი კითხვები',
-      faqHeading: 'ტრანსფერების პირობები და გადახდა',
+      faqHeading: 'ტრანსფერების, ცხენებისა და PDF წიგნის პირობები',
       customWaPrefill:
         'გამარჯობა Minimalism Tours Georgia! მაინტერესებს კერძო ტრანსფერი სვანეთში (მესტია / 6+ მგზავრი ან ქალაქშორისი მარშრუტი).',
     }
@@ -75,17 +102,19 @@ const copy = isKa
   ? {
       breadcrumbHome: 'Start',
       breadcrumbCurrent: 'Transfery',
-      eyebrow: 'Górna Swanetia · Prywatne transfery 4x4 z Mestii',
-      h1: 'Transfery 4x4 w Swanetii (z Mestii)',
+      eyebrow: 'Górna Swanetia · Transfery 4x4, Konie i Przewodnik PDF',
+      h1: 'Transfery 4x4 w Swanetii, Jazda Konna i Przewodnik po Mestii',
       intro:
-        'Sprawdzone prywatne transfery 4x4 z Mestii do najważniejszych atrakcji Swanetii. Stałe ceny w GEL za cały samochód dla maksymalnie 5 pasażerów, w obie strony wraz z oczekiwaniem kierowcy.',
-      jumpRates: 'Zobacz cennik tras',
+        'Prywatne transfery 4x4 z Mestii (maks. 5 osób, w obie strony + postój), jazda konna w górach (200 GEL / koń, do 10 koni) oraz praktyczny e-book PDF po Mestii (25 GEL).',
+      jumpRates: 'Transfery 4x4',
+      jumpHorses: 'Jazda konna · 200 ₾',
+      jumpPdf: 'E-book PDF Mestia · 25 ₾',
       jumpCustom: 'Grupy 6+ i inne miasta',
       pillMaxLabel: 'Pojemność',
-      pillMaxValue: 'Maks. 5 pasażerów / auto 4x4',
+      pillMaxValue: '4x4 maks. 5 os. · Konie maks. 10',
       pillTripLabel: 'Zakres',
-      pillTripValue: 'W obie strony + postój kierowcy',
-      pillBookLabel: 'Rezerwacja',
+      pillTripValue: 'W obie strony + postój · Opiekun szlaku',
+      pillBookLabel: 'Rezerwacja i PDF',
       pillBookValue: 'Bezpośrednio · 0% prowizji',
       ratesEyebrow: 'Stałe trasy z Mestii',
       ratesHeading: 'Cennik transferów 4x4 (maks. 5 osób)',
@@ -100,14 +129,32 @@ const copy = isKa
       officialGelWord: 'Oficjalna stawka:',
       bookWa: 'Rezerwuj przez WhatsApp',
       bookTg: 'Telegram',
+      horseEyebrow: 'Szlaki konne w Swanetii',
+      horseHeading: 'Jazda konna w górach — 200 GEL / koń (do 10 koni)',
+      horseLead:
+        'Lokalne konie górskie i doświadczony opiekun na widokowych trasach w okolicach Mestii, Koruldi, Uszguli oraz doliny Becho.',
+      horseCountLabel: 'Liczba koni (1–10)',
+      horseUnitWord: 'koni',
+      horseUnitRateLabel: 'Cena za jednego konia',
+      perHorseSuffix: ' / koń',
+      horseTotalLabel: 'Łączna cena',
+      horseBookWa: 'Zarezerwuj konie na WhatsApp',
+      pdfEyebrow: 'Cyfrowa książka podróżnicza',
+      pdfHeading: 'Przewodnik PDF po Mestii i Swanetii (25 GEL)',
+      pdfCoverTag: 'PRZEWODNIK PDF · GÓRNA SWANETIA',
+      pdfInsideTitle: 'Co znajdziesz w środku:',
+      pdfPriceLabel: 'Jednorazowy zakup · Natychmiastowy PDF',
+      pdfOrderWa: 'Kup PDF przez WhatsApp (25 ₾)',
+      pdfOrderTg: 'Zamów na Telegramie',
       tableEyebrow: 'Szybkie porównanie',
-      tableHeading: 'Tabela cen transferów z Mestii',
-      tableCaption: 'Prywatne transfery 4x4 z Mestii — maksymalnie 5 pasażerów, w obie strony z oczekiwaniem',
-      colRoute: 'Trasa',
-      colVehicle: 'Pojazd i limit miejsc',
-      colType: 'Warunki przejazdu',
-      colPrice: 'Cena za cały pojazd',
+      tableHeading: 'Cennik transferów, jazdy konnej i przewodnika PDF',
+      tableCaption: 'Transfery 4x4 z Mestii (maks. 5 os.), jazda konna (200 GEL/koń, do 10) i przewodnik PDF po Mestii (25 GEL)',
+      colRoute: 'Usługa / Trasa',
+      colVehicle: 'Pojazd / Format',
+      colType: 'Warunki',
+      colPrice: 'Cena (GEL)',
       colAction: 'Rezerwacja',
+      orderShort: 'Zamów przez WhatsApp',
       customEyebrow: 'Indywidualna logistyka',
       customHeading: '6+ osób lub transfer z Batumi, Kutaisi i Tbilisi do Mestii',
       customDesc:
@@ -117,7 +164,7 @@ const copy = isKa
       svanetiTourLink: 'Zobacz wyprawę w Swanetii',
       allToursLink: 'Wszystkie wycieczki',
       faqEyebrow: 'Pytania i odpowiedzi',
-      faqHeading: 'Szczegóły transferów i płatności',
+      faqHeading: 'Transfery, jazda konna i przewodnik PDF',
       customWaPrefill:
         'Dzień dobry Minimalism Tours Georgia! Chciałbym zapytać o indywidualny transfer do Swanetii / dla większej grupy.',
     }
@@ -125,17 +172,19 @@ const copy = isKa
   ? {
       breadcrumbHome: 'Головна',
       breadcrumbCurrent: 'Трансфери',
-      eyebrow: 'Верхня Сванетія · Приватні 4x4 трансфери з Местії',
-      h1: '4x4 Трансфери у Сванетії (з Местії)',
+      eyebrow: 'Верхня Сванетія · 4x4 Трансфери, Коні та PDF-Книга',
+      h1: '4x4 Трансфери у Сванетії, Кінні прогулянки та PDF-путівник по Местії',
       intro:
-        'Надійні приватні позашляхові трансфери 4x4 з Местії до головних локацій Сванетії. Фіксована ціна в GEL за весь автомобіль до 5 пасажирів, включно з дорогою туди й назад та очікуванням водія.',
-      jumpRates: 'Дивитись тарифи',
+        'Приватні позашляховики 4x4 з Местії (до 5 осіб, туди й назад + очікування), гірські кінні прогулянки (200 GEL / кінь, до 10 коней) та цифровий PDF-путівник по Местії (25 GEL).',
+      jumpRates: '4x4 Трансфери',
+      jumpHorses: 'Кінні прогулянки · 200 ₾',
+      jumpPdf: 'PDF-книга Местія · 25 ₾',
       jumpCustom: '6+ гостей і міжмісто',
       pillMaxLabel: 'Місткість',
-      pillMaxValue: 'До 5 пасажирів / авто 4x4',
+      pillMaxValue: '4x4 до 5 осіб · Коні до 10',
       pillTripLabel: 'Формат',
-      pillTripValue: 'В обидві сторони + очікування',
-      pillBookLabel: 'Бронювання',
+      pillTripValue: 'Туди й назад + очікування · Провідник',
+      pillBookLabel: 'Бронювання і PDF',
       pillBookValue: 'Напряму · 0% комісії',
       ratesEyebrow: 'Фіксовані маршрути',
       ratesHeading: 'Трансфери з Местії (макс. 5 осіб)',
@@ -150,14 +199,32 @@ const copy = isKa
       officialGelWord: 'Офіційний тариф:',
       bookWa: 'Замовити в WhatsApp',
       bookTg: 'Telegram',
+      horseEyebrow: 'Кінні маршрути у Сванетії',
+      horseHeading: 'Верхова їзда в горах — 200 GEL / кінь (до 10 коней)',
+      horseLead:
+        'Місцеві гірські коні та досвідчений сванський провідник на маршрутах біля Местії, Корулді, Ушгулі та в долині Бечо.',
+      horseCountLabel: 'Кількість коней (1–10)',
+      horseUnitWord: 'коней',
+      horseUnitRateLabel: 'Тариф за 1 коня',
+      perHorseSuffix: ' / кінь',
+      horseTotalLabel: 'Загальна сума',
+      horseBookWa: 'Замовити коней у WhatsApp',
+      pdfEyebrow: 'Цифровий довідник',
+      pdfHeading: 'PDF-книга: Путівник по Местії та Сванетії (25 GEL)',
+      pdfCoverTag: 'PDF-КНИГА · ВЕРХНЯ СВАНЕТІЯ',
+      pdfInsideTitle: 'Що всередині книги:',
+      pdfPriceLabel: 'Разова оплата · Миттєвий PDF',
+      pdfOrderWa: 'Купити PDF у WhatsApp (25 ₾)',
+      pdfOrderTg: 'Замовити в Telegram',
       tableEyebrow: 'Швидке порівняння',
-      tableHeading: 'Таблиця тарифів 4x4 з Местії',
-      tableCaption: 'Приватні 4x4 трансфери з Местії (до 5 пасажирів, туди й назад з очікуванням водія)',
-      colRoute: 'Маршрут',
-      colVehicle: 'Авто і місткість',
+      tableHeading: 'Тарифи: 4x4 трансфери, кінні прогулянки та PDF-книга',
+      tableCaption: '4x4 трансфери з Местії (до 5 осіб), кінні прогулянки (200 GEL/кінь, до 10) та PDF-путівник (25 GEL)',
+      colRoute: 'Послуга / Маршрут',
+      colVehicle: 'Формат і місткість',
       colType: 'Умови',
-      colPrice: 'Ціна за весь авто',
-      colAction: 'Бронювання',
+      colPrice: 'Ціна (GEL)',
+      colAction: 'Замовлення',
+      orderShort: 'Замовити в WhatsApp',
       customEyebrow: 'Індивідуальна логістика',
       customHeading: 'Групи 6+ або трансфер з Батумі, Кутаїсі й Тбілісі до Местії',
       customDesc:
@@ -167,26 +234,28 @@ const copy = isKa
       svanetiTourLink: 'Тур у Сванетії',
       allToursLink: 'Усі тури Грузією',
       faqEyebrow: 'Часті запитання',
-      faqHeading: 'Умови трансферів та оплата',
+      faqHeading: 'Умови трансферів, коней і PDF-путівника',
       customWaPrefill:
         'Вітаю, Minimalism Tours Georgia! Цікавить індивідуальний трансфер у Сванетію або авто для групи 6+ гостей.',
     }
   : isHe
   ? {
       breadcrumbHome: 'ראשי',
-      breadcrumbCurrent: 'הסעות וטרנספרים',
-      eyebrow: 'סוואנתי העליונה · הסעות 4x4 פרטיות ממסטיה',
-      h1: 'הסעות 4x4 בסוואנתי (ממסטיה)',
+      breadcrumbCurrent: 'הסעות, סוסים ומדריך PDF',
+      eyebrow: 'סוואנתי העליונה · הסעות 4x4, סוסים וספר PDF למסטיה',
+      h1: 'הסעות 4x4 בסוואנתי, רכיבה על סוסים ומדריך PDF למסטיה',
       intro:
-        'הסעות שטח 4x4 אמינות ממסטיה אל היעדים המרכזיים של סוואנתי. המחירים הם בלארי גאורגי (GEL) לכל הרכב עד 5 נוסעים, וכוללים נסיעה הלוך ושוב והמתנת נהג.',
-      jumpRates: 'למחירון המסלולים',
+        'הסעות שטח 4x4 פרטיות ממסטיה (עד 5 נוסעים, הלוך ושוב + המתנת נהג), רכיבה על סוסים בהרים (200 GEL לסוס, עד 10 סוסים) וספר הדרכה דיגיטלי ב-PDF על מסטיה (25 GEL).',
+      jumpRates: 'הסעות 4x4',
+      jumpHorses: 'טיולי סוסים · 200 ₾',
+      jumpPdf: 'ספר PDF על מסטיה · 25 ₾',
       jumpCustom: 'קבוצות 6+ וערים אחרות',
-      pillMaxLabel: 'קיבולת רכב',
-      pillMaxValue: 'עד 5 נוסעים לרכב 4x4',
+      pillMaxLabel: 'קיבולת',
+      pillMaxValue: '4x4 עד 5 נוסעים · סוסים עד 10',
       pillTripLabel: 'מה כלול',
-      pillTripValue: 'הלוך ושוב + המתנת נהג',
-      pillBookLabel: 'הזמנה',
-      pillBookValue: 'תיאום ישיר · ללא עמלת תיווך',
+      pillTripValue: 'הלוך ושוב + המתנה · מלווה רכיבה',
+      pillBookLabel: 'הזמנה וקבלת PDF',
+      pillBookValue: 'תיאום ישיר · 0% עמלת תיווך',
       ratesEyebrow: 'מסלולים קבועים ממסטיה',
       ratesHeading: 'מחירון הסעות 4x4 (עד 5 נוסעים)',
       ratesLead:
@@ -200,14 +269,32 @@ const copy = isKa
       officialGelWord: 'תעריף רשמי:',
       bookWa: 'הזמנה ב-WhatsApp',
       bookTg: 'Telegram',
+      horseEyebrow: 'רכיבת הרים בסוואנתי',
+      horseHeading: 'רכיבה על סוסים — 200 GEL לסוס (עד 10 סוסים)',
+      horseLead:
+        'סוסי הרים מקומיים ומלווה סוואני בשבילי הנוף של מסטיה, קורולדי, אושגולי ועמק בצ׳ו.',
+      horseCountLabel: 'בחרו מספר סוסים (1–10)',
+      horseUnitWord: 'סוסים',
+      horseUnitRateLabel: 'מחיר לסוס',
+      perHorseSuffix: ' / סוס',
+      horseTotalLabel: 'מחיר כולל',
+      horseBookWa: 'הזמנת סוסים ב-WhatsApp',
+      pdfEyebrow: 'ספר הדרכה דיגיטלי',
+      pdfHeading: 'מדריך PDF על מסטיה וסוואנתי (25 GEL)',
+      pdfCoverTag: 'מדריך PDF · סוואנתי העליונה',
+      pdfInsideTitle: 'מה כלול בספר:',
+      pdfPriceLabel: 'רכישה חד-פעמית · קובץ PDF מיידי',
+      pdfOrderWa: 'הזמנת ספר PDF ב-WhatsApp (25 ₾)',
+      pdfOrderTg: 'הזמנה ב-Telegram',
       tableEyebrow: 'השוואה מהירה',
-      tableHeading: 'טבלת תעריפי הסעות 4x4 ממסטיה',
-      tableCaption: 'הסעות 4x4 פרטיות ממסטיה — עד 5 נוסעים, הלוך ושוב כולל המתנת נהג',
-      colRoute: 'מסלול',
-      colVehicle: 'רכב וקיבולת',
-      colType: 'תנאי נסיעה',
-      colPrice: 'מחיר לרכב שלם',
+      tableHeading: 'טבלת מחירים: הסעות 4x4, סוסים ומדריך PDF',
+      tableCaption: 'הסעות 4x4 ממסטיה (עד 5 נוסעים), סוסים (200 GEL/סוס, עד 10) ומדריך PDF למסטיה (25 GEL)',
+      colRoute: 'שירות / מסלול',
+      colVehicle: 'פורמט וקיבולת',
+      colType: 'תנאים',
+      colPrice: 'מחיר (GEL)',
       colAction: 'הזמנה',
+      orderShort: 'הזמנה ב-WhatsApp',
       customEyebrow: 'לוגיסטיקה מותאמת אישית',
       customHeading: 'קבוצות של 6+ נוסעים או הסעה מבטומי, כותאיסי וטביליסי למסטיה',
       customDesc:
@@ -217,25 +304,27 @@ const copy = isKa
       svanetiTourLink: 'לסיור בסוואנתי',
       allToursLink: 'לכל הסיורים בגאורגיה',
       faqEyebrow: 'שאלות נפוצות',
-      faqHeading: 'פרטי הזמנה, המתנה ותשלום',
+      faqHeading: 'הסעות, רכיבה על סוסים ומדריך ה-PDF',
       customWaPrefill:
         'שלום Minimalism Tours Georgia! נשמח לפרטים על הסעה מותאמת בסוואנתי או ל-6+ נוסעים.',
     }
   : {
       breadcrumbHome: 'Home',
       breadcrumbCurrent: 'Transfers',
-      eyebrow: 'Upper Svaneti · Private 4x4 Transfers from Mestia',
-      h1: 'Svaneti 4x4 Transfers & Fixed Rates',
+      eyebrow: 'Upper Svaneti · 4x4 Transfers, Horse Riding & PDF Guidebook',
+      h1: 'Svaneti 4x4 Transfers, Horse Riding & Mestia PDF Guidebook',
       intro:
-        'Dependable private 4x4 mountain transfers departing from Mestia. Every fixed GEL rate covers the entire 4x4 vehicle for up to 5 passengers, including round-trip driving and driver waiting time.',
-      jumpRates: 'View Transfer Rates',
+        'Private 4x4 transfers from Mestia (max 5 passengers, round-trip + waiting), guided mountain horse riding (200 GEL / horse, up to 10 horses), and our offline Mestia PDF Travel Guidebook (25 GEL).',
+      jumpRates: '4x4 Transfer Rates',
+      jumpHorses: 'Horse Riding · 200 ₾',
+      jumpPdf: 'Mestia PDF Book · 25 ₾',
       jumpCustom: '6+ Guests & Intercity',
-      pillMaxLabel: 'Vehicle Capacity',
-      pillMaxValue: 'Max 5 passengers per 4x4',
-      pillTripLabel: 'Included Service',
-      pillTripValue: 'Round-trip + driver waiting',
-      pillBookLabel: 'Direct Booking',
-      pillBookValue: 'Zero platform middleman fees',
+      pillMaxLabel: 'Capacity',
+      pillMaxValue: '4x4 max 5 guests · Up to 10 horses',
+      pillTripLabel: 'Included',
+      pillTripValue: 'Round-trip + waiting · Trail handler',
+      pillBookLabel: 'Direct Order',
+      pillBookValue: 'Zero booking fees · Instant PDF',
       ratesEyebrow: 'Fixed Mestia Routes',
       ratesHeading: 'Private 4x4 Transfers (Max 5 Guests)',
       ratesLead:
@@ -249,14 +338,32 @@ const copy = isKa
       officialGelWord: 'Official tariff:',
       bookWa: 'Book via WhatsApp',
       bookTg: 'Telegram',
+      horseEyebrow: 'Mountain Trail Riding',
+      horseHeading: 'Svaneti Horse Riding — 200 GEL / Horse (Up to 10 Horses)',
+      horseLead:
+        'Sure-footed local mountain horses with an experienced Svanetian trail handler across scenic routes near Mestia, Koruldi, Ushguli, or Becho.',
+      horseCountLabel: 'Number of horses (1–10)',
+      horseUnitWord: 'horses',
+      horseUnitRateLabel: 'Rate per horse',
+      perHorseSuffix: ' / horse',
+      horseTotalLabel: 'Estimated total',
+      horseBookWa: 'Book Horses via WhatsApp',
+      pdfEyebrow: 'Digital Mountain Handbook',
+      pdfHeading: 'Mestia & Upper Svaneti PDF Book (25 GEL)',
+      pdfCoverTag: 'PDF GUIDE · UPPER SVANETI',
+      pdfInsideTitle: 'Inside the Guidebook:',
+      pdfPriceLabel: 'One-time purchase · Instant chat PDF',
+      pdfOrderWa: 'Buy PDF via WhatsApp (25 ₾)',
+      pdfOrderTg: 'Order via Telegram',
       tableEyebrow: 'Quick Comparison',
-      tableHeading: 'Mestia 4x4 Transfer Rates Table',
-      tableCaption: 'Private 4x4 mountain transfers from Mestia — max 5 passengers, round-trip with driver waiting',
-      colRoute: 'Route',
-      colVehicle: 'Vehicle & Capacity',
-      colType: 'Service Included',
-      colPrice: 'Total Vehicle Rate',
-      colAction: 'Book',
+      tableHeading: 'Mestia Transfers, Horse Riding & PDF Guidebook Rates',
+      tableCaption: 'Mestia 4x4 transfers (max 5 guests, round-trip), Horse Riding (200 GEL/horse, up to 10), and Mestia PDF Book (25 GEL)',
+      colRoute: 'Service / Route',
+      colVehicle: 'Format & Capacity',
+      colType: 'Included',
+      colPrice: 'Price (GEL)',
+      colAction: 'Book / Buy',
+      orderShort: 'Book via WhatsApp',
       customEyebrow: 'Custom Logistics',
       customHeading: '6+ Travelers or Airport / City Transfers to Mestia',
       customDesc:
@@ -265,11 +372,19 @@ const copy = isKa
       customWaBtn: 'Message on WhatsApp',
       svanetiTourLink: 'Explore Svaneti Expedition',
       allToursLink: 'Browse All Tours',
-      faqEyebrow: 'Transfer FAQs',
-      faqHeading: 'Vehicle Capacity, Waiting Time & Payment',
+      faqEyebrow: 'FAQs & Booking Terms',
+      faqHeading: 'Transfers, Horse Riding & Mestia PDF Guidebook',
       customWaPrefill:
         'Hello Minimalism Tours Georgia! I would like to ask about a custom transfer in Svaneti or an intercity pickup to/from Mestia.',
     };
+
+const initialHorseTotalGel = defaultHorseCount * SVANETI_HORSE_RIDING.pricePerHorseGel;
+const initialHorseWaHref = `${SITE.whatsappUrl}?text=${encodeURIComponent(
+  `${SVANETI_HORSE_RIDING.whatsappPrefix[lang]} — ${defaultHorseCount} ${copy.horseUnitWord} (${initialHorseTotalGel} GEL)`
+)}`;
+const pdfOrderHref =
+  MESTIA_PDF_GUIDE.checkoutUrl ||
+  `${SITE.whatsappUrl}?text=${encodeURIComponent(MESTIA_PDF_GUIDE.whatsappMessage[lang])}`;
 ---
 
 <section class="page-banner">
@@ -281,11 +396,13 @@ const copy = isKa
     </nav>
     <span class="eyebrow">{copy.eyebrow}</span>
     <h1>{copy.h1}</h1>
-    <p style="max-width: 46rem; font-size: 1.05rem;">
+    <p style="max-width: 48rem; font-size: 1.05rem;">
       {copy.intro}
     </p>
     <div class="transfers-hero-actions">
       <a class="btn btn-coral" href="#transfer-rates">{copy.jumpRates}</a>
+      <a class="btn btn-forest" href="#horse-riding">{copy.jumpHorses}</a>
+      <a class="btn btn-sea" href="#mestia-pdf-guide">{copy.jumpPdf}</a>
       <a class="btn btn-outline" href="#custom-transfer">{copy.jumpCustom}</a>
     </div>
   </div>
@@ -431,6 +548,198 @@ const copy = isKa
   </div>
 </section>
 
+<section id={SVANETI_HORSE_RIDING.slug} class="section section-surface">
+  <div class="container" id="horse-riding">
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">{copy.horseEyebrow}</span>
+        <h2>{copy.horseHeading}</h2>
+        <p>{copy.horseLead}</p>
+      </div>
+    </div>
+
+    <article class="addon-feature-card reveal-on-scroll">
+      <div class="addon-feature-main">
+        <div class="transfer-card-badges">
+          <span class="badge badge-coral">{SVANETI_HORSE_RIDING.badgePrice[lang]}</span>
+          <span class="badge badge-forest">{SVANETI_HORSE_RIDING.badgeMax[lang]}</span>
+          <span class="badge badge-sea">{SVANETI_HORSE_RIDING.badgeGuide[lang]}</span>
+        </div>
+
+        <h3>{SVANETI_HORSE_RIDING.title[lang]}</h3>
+        <p class="transfer-route-endpoints">{SVANETI_HORSE_RIDING.routeAreas[lang]}</p>
+        <p class="transfer-summary">{SVANETI_HORSE_RIDING.summary[lang]}</p>
+
+        <ul class="transfer-highlights">
+          {SVANETI_HORSE_RIDING.highlights[lang].map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="addon-booking-panel">
+        <div class="transfer-price-box">
+          <div>
+            <span class="transfer-price-caption">{copy.horseUnitRateLabel}</span>
+            <div
+              class="transfer-price-main"
+              data-price-gel={SVANETI_HORSE_RIDING.pricePerHorseGel}
+              data-price-eur={horsePricing.eur}
+              data-price-usd={horsePricing.usd}
+              data-price-suffix={copy.perHorseSuffix}
+            >
+              {SVANETI_HORSE_RIDING.pricePerHorseGel} ₾ GEL{copy.perHorseSuffix}
+            </div>
+          </div>
+          <div class="transfer-price-sub">
+            <span>
+              {copy.officialGelWord} <strong>{SVANETI_HORSE_RIDING.pricePerHorseGel} ₾ GEL</strong>
+            </span>
+            <span>{SVANETI_HORSE_RIDING.badgeMax[lang]}</span>
+          </div>
+        </div>
+
+        <div class="horse-calc-box">
+          <div class="field">
+            <label for="horse-count-select">{copy.horseCountLabel}</label>
+            <select
+              id="horse-count-select"
+              data-horse-rate={SVANETI_HORSE_RIDING.pricePerHorseGel}
+              data-eur-rate={SITE.currencyRates.GEL.rate}
+              data-usd-rate={SITE.currencyRates.USD.rate}
+            >
+              {
+                horseCounts.map((count) => (
+                  <option value={count} selected={count === defaultHorseCount}>
+                    {count} {copy.horseUnitWord} — {count * SVANETI_HORSE_RIDING.pricePerHorseGel} ₾ GEL
+                  </option>
+                ))
+              }
+            </select>
+          </div>
+
+          <div class="horse-total-row">
+            <span>{copy.horseTotalLabel}</span>
+            <strong id="horse-total-price">{initialHorseTotalGel} ₾ GEL</strong>
+          </div>
+        </div>
+
+        <div class="transfer-card-footer">
+          <a
+            id="horse-wa-btn"
+            class="btn btn-coral"
+            href={initialHorseWaHref}
+            data-wa-base={SITE.whatsappUrl}
+            data-wa-prefix={SVANETI_HORSE_RIDING.whatsappPrefix[lang]}
+            data-unit-word={copy.horseUnitWord}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {copy.horseBookWa}
+          </a>
+          <a
+            class="btn btn-outline"
+            href={SITE.telegramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {copy.bookTg}
+          </a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id={MESTIA_PDF_GUIDE.slug} class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">{copy.pdfEyebrow}</span>
+        <h2>{copy.pdfHeading}</h2>
+      </div>
+    </div>
+
+    <article class="pdf-showcase-card reveal-on-scroll">
+      <div class="pdf-cover-mock">
+        <img
+          src={withBase(MESTIA_PDF_GUIDE.coverImage)}
+          alt={MESTIA_PDF_GUIDE.title[lang]}
+          loading="lazy"
+          width="640"
+          height="820"
+        />
+        <div class="pdf-cover-overlay">
+          <span class="pdf-cover-tag">{copy.pdfCoverTag}</span>
+          <strong class="pdf-cover-title">{MESTIA_PDF_GUIDE.title[lang]}</strong>
+          <span class="pdf-cover-price">{MESTIA_PDF_GUIDE.priceGel} ₾ GEL</span>
+        </div>
+      </div>
+
+      <div class="pdf-details-col">
+        <div class="transfer-card-badges">
+          <span class="badge badge-sea">{MESTIA_PDF_GUIDE.badgeFormat[lang]}</span>
+          <span class="badge badge-forest">{MESTIA_PDF_GUIDE.badgeDelivery[lang]}</span>
+          <span class="badge badge-coral">{MESTIA_PDF_GUIDE.badgeOffline[lang]}</span>
+        </div>
+
+        <h3>{MESTIA_PDF_GUIDE.title[lang]}</h3>
+        <p class="transfer-route-endpoints">{MESTIA_PDF_GUIDE.subtitle[lang]}</p>
+
+        <div class="transfer-price-box">
+          <div>
+            <span class="transfer-price-caption">{copy.pdfPriceLabel}</span>
+            <div
+              class="transfer-price-main"
+              data-price-gel={MESTIA_PDF_GUIDE.priceGel}
+              data-price-eur={pdfPricing.eur}
+              data-price-usd={pdfPricing.usd}
+            >
+              {MESTIA_PDF_GUIDE.priceGel} ₾ GEL
+            </div>
+          </div>
+          <div class="transfer-price-sub">
+            <span>
+              {copy.officialGelWord} <strong>{MESTIA_PDF_GUIDE.priceGel} ₾ GEL</strong>
+            </span>
+            <span>{MESTIA_PDF_GUIDE.serviceLabel[lang]}</span>
+          </div>
+        </div>
+
+        <p class="transfer-summary">{MESTIA_PDF_GUIDE.summary[lang]}</p>
+
+        <div>
+          <p class="pdf-chapters-heading">{copy.pdfInsideTitle}</p>
+          <ul class="transfer-highlights">
+            {MESTIA_PDF_GUIDE.chapters[lang].map((chapter) => (
+              <li>{chapter}</li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="transfer-card-footer">
+          <a
+            class="btn btn-coral"
+            href={pdfOrderHref}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {copy.pdfOrderWa}
+          </a>
+          <a
+            class="btn btn-outline"
+            href={SITE.telegramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {copy.pdfOrderTg}
+          </a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
 <section class="section section-surface">
   <div class="container">
     <div class="section-header">
@@ -492,6 +801,53 @@ const copy = isKa
               );
             })
           }
+          <tr>
+            <th scope="row">{SVANETI_HORSE_RIDING.title[lang]}</th>
+            <td>{SVANETI_HORSE_RIDING.unitLabel[lang]}</td>
+            <td>{SVANETI_HORSE_RIDING.serviceLabel[lang]}</td>
+            <td
+              class="table-price-cell"
+              data-price-gel={SVANETI_HORSE_RIDING.pricePerHorseGel}
+              data-price-eur={horsePricing.eur}
+              data-price-usd={horsePricing.usd}
+              data-price-suffix={copy.perHorseSuffix}
+            >
+              {SVANETI_HORSE_RIDING.pricePerHorseGel} ₾ GEL{copy.perHorseSuffix}
+            </td>
+            <td>
+              <a
+                class="btn btn-forest btn-sm"
+                href={`${SITE.whatsappUrl}?text=${encodeURIComponent(SVANETI_HORSE_RIDING.whatsappPrefix[lang])}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {copy.orderShort}
+              </a>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">{MESTIA_PDF_GUIDE.title[lang]}</th>
+            <td>{MESTIA_PDF_GUIDE.unitLabel[lang]}</td>
+            <td>{MESTIA_PDF_GUIDE.serviceLabel[lang]}</td>
+            <td
+              class="table-price-cell"
+              data-price-gel={MESTIA_PDF_GUIDE.priceGel}
+              data-price-eur={pdfPricing.eur}
+              data-price-usd={pdfPricing.usd}
+            >
+              {MESTIA_PDF_GUIDE.priceGel} ₾ GEL
+            </td>
+            <td>
+              <a
+                class="btn btn-forest btn-sm"
+                href={pdfOrderHref}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {copy.orderShort}
+              </a>
+            </td>
+          </tr>
         </tbody>
       </table>
     </div>
@@ -561,12 +917,45 @@ const copy = isKa
 <script is:inline>
   (() => {
     const buttons = document.querySelectorAll('[data-transfer-currency]');
-    if (!buttons.length) return;
-
     const mainPrices = document.querySelectorAll('[data-price-gel]');
     const splitPrices = document.querySelectorAll('[data-split-gel]');
+    const horseSelect = document.getElementById('horse-count-select');
+    const horseTotalEl = document.getElementById('horse-total-price');
+    const horseWaBtn = document.getElementById('horse-wa-btn');
+
+    let activeCurrency = 'GEL';
+
+    const updateHorseTotal = () => {
+      if (!(horseSelect instanceof HTMLSelectElement) || !horseTotalEl) return;
+      const qty = Math.max(1, Math.min(10, Number(horseSelect.value || '2')));
+      const rateGel = Number(horseSelect.getAttribute('data-horse-rate') || '200');
+      const gelPerEur = Number(horseSelect.getAttribute('data-eur-rate') || '2.85');
+      const usdPerEur = Number(horseSelect.getAttribute('data-usd-rate') || '1.06');
+
+      const totalGel = qty * rateGel;
+      const totalEur = Math.round(totalGel / gelPerEur);
+      const totalUsd = Math.round(totalEur * usdPerEur);
+
+      if (activeCurrency === 'EUR') {
+        horseTotalEl.textContent = `~€${totalEur} (${totalGel} ₾ GEL)`;
+      } else if (activeCurrency === 'USD') {
+        horseTotalEl.textContent = `~$${totalUsd} (${totalGel} ₾ GEL)`;
+      } else {
+        horseTotalEl.textContent = `${totalGel} ₾ GEL`;
+      }
+
+      if (horseWaBtn instanceof HTMLAnchorElement) {
+        const waBase = horseWaBtn.getAttribute('data-wa-base') || '';
+        const prefix = horseWaBtn.getAttribute('data-wa-prefix') || '';
+        const unitWord = horseWaBtn.getAttribute('data-unit-word') || 'horses';
+        const message = `${prefix} — ${qty} ${unitWord} (${totalGel} GEL)`;
+        horseWaBtn.href = `${waBase}?text=${encodeURIComponent(message)}`;
+      }
+    };
 
     const renderCurrency = (currency) => {
+      activeCurrency = currency;
+
       buttons.forEach((btn) => {
         const isSelected = btn.getAttribute('data-transfer-currency') === currency;
         btn.classList.toggle('active', isSelected);
@@ -577,12 +966,14 @@ const copy = isKa
         const gel = el.getAttribute('data-price-gel');
         const eur = el.getAttribute('data-price-eur');
         const usd = el.getAttribute('data-price-usd');
+        const suffix = el.getAttribute('data-price-suffix') || '';
+
         if (currency === 'EUR' && eur) {
-          el.textContent = `~€${eur} (${gel} ₾)`;
+          el.textContent = `~€${eur} (${gel} ₾)${suffix}`;
         } else if (currency === 'USD' && usd) {
-          el.textContent = `~$${usd} (${gel} ₾)`;
+          el.textContent = `~$${usd} (${gel} ₾)${suffix}`;
         } else {
-          el.textContent = `${gel} ₾ GEL`;
+          el.textContent = `${gel} ₾ GEL${suffix}`;
         }
       });
 
@@ -598,6 +989,8 @@ const copy = isKa
           el.textContent = `~${gel} ₾`;
         }
       });
+
+      updateHorseTotal();
     };
 
     buttons.forEach((btn) => {
@@ -606,6 +999,11 @@ const copy = isKa
         renderCurrency(selected);
       });
     });
+
+    if (horseSelect) {
+      horseSelect.addEventListener('change', updateHorseTotal);
+      updateHorseTotal();
+    }
   })();
 </script>
 
@@ -728,7 +1126,9 @@ const copy = isKa
     margin-bottom: 0.65rem;
   }
 
-  .transfer-card-head h3 {
+  .transfer-card-head h3,
+  .addon-feature-main h3,
+  .pdf-details-col h3 {
     margin: 0 0 0.25rem;
     font-size: 1.32rem;
   }
@@ -763,7 +1163,7 @@ const copy = isKa
 
   .transfer-price-main {
     font-family: var(--font-display);
-    font-size: clamp(1.45rem, 2.5vw, 1.85rem);
+    font-size: clamp(1.38rem, 2.3vw, 1.75rem);
     font-weight: 700;
     color: var(--forest-900);
     line-height: 1.15;
@@ -811,11 +1211,161 @@ const copy = isKa
     padding-top: 0.25rem;
   }
 
+  /* Horse Riding Featured Card */
+  .addon-feature-card {
+    background-color: var(--bg-page);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-xs);
+    padding: clamp(1.35rem, 3vw, 2rem);
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: 1fr;
+    scroll-margin-top: 6rem;
+  }
+
+  @media (min-width: 58rem) {
+    .addon-feature-card {
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: start;
+    }
+  }
+
+  .addon-feature-main,
+  .addon-booking-panel {
+    display: grid;
+    gap: 0.9rem;
+    align-content: start;
+  }
+
+  .horse-calc-box {
+    display: grid;
+    gap: 0.75rem;
+    padding: 0.95rem 1.05rem;
+    border-radius: var(--radius-lg);
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .horse-total-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-top: 0.6rem;
+    border-top: 1px solid var(--border-subtle);
+    font-size: 0.92rem;
+    color: var(--ink-700);
+  }
+
+  .horse-total-row strong {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    color: var(--forest-900);
+  }
+
+  /* Mestia PDF Guide Showcase */
+  .pdf-showcase-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-xs);
+    padding: clamp(1.35rem, 3vw, 2rem);
+    display: grid;
+    gap: 1.75rem;
+    grid-template-columns: 1fr;
+    scroll-margin-top: 6rem;
+  }
+
+  @media (min-width: 56rem) {
+    .pdf-showcase-card {
+      grid-template-columns: minmax(15rem, 21rem) 1fr;
+      align-items: center;
+    }
+  }
+
+  .pdf-cover-mock {
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    aspect-ratio: 3 / 4;
+    border: 1px solid var(--border-strong);
+    box-shadow: var(--shadow-md);
+    background-color: var(--forest-900);
+  }
+
+  .pdf-cover-mock img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .pdf-cover-overlay {
+    position: absolute;
+    inset: 0;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 0.55rem;
+    background: linear-gradient(
+      to top,
+      rgba(12, 24, 18, 0.92) 0%,
+      rgba(12, 24, 18, 0.52) 48%,
+      rgba(12, 24, 18, 0.14) 100%
+    );
+    color: #ffffff;
+  }
+
+  .pdf-cover-tag {
+    align-self: flex-start;
+    padding: 0.24rem 0.65rem;
+    border-radius: var(--radius-pill);
+    background-color: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.34);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .pdf-cover-title {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    line-height: 1.22;
+    color: #ffffff;
+  }
+
+  .pdf-cover-price {
+    align-self: flex-start;
+    padding: 0.32rem 0.78rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--coral-600);
+    color: #ffffff;
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+
+  .pdf-details-col {
+    display: grid;
+    gap: 0.95rem;
+    align-content: start;
+  }
+
+  .pdf-chapters-heading {
+    margin: 0 0 0.45rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--forest-800);
+  }
+
   /* Responsive Table (Modern Web Guidance container-query stacked layout) */
   .transfers-table-wrap {
     overflow: auto;
     max-inline-size: 100%;
-    max-block-size: min(560px, 82vh);
+    max-block-size: min(600px, 82vh);
     container-type: inline-size;
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-lg);

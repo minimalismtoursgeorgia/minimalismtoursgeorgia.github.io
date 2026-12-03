@@ -2,7 +2,12 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import TransfersHub from '../../../components/TransfersHub.astro';
 import { SITE } from '../../../data/site';
-import { SVANETI_TRANSFERS, TRANSFERS_FAQS } from '../../../data/transfers';
+import {
+  MESTIA_PDF_GUIDE,
+  SVANETI_HORSE_RIDING,
+  SVANETI_TRANSFERS,
+  TRANSFERS_FAQS,
+} from '../../../data/transfers';
 import { absoluteUrl } from '../../../lib/urls';
 
 const canonicalPath = '/pl/transfers/';
@@ -17,8 +22,8 @@ const breadcrumbJsonLd = {
 
 const serviceJsonLd = {
   '@type': 'Service',
-  name: 'Prywatne transfery 4x4 w Swanetii z Mestii (maks. 5 osób)',
-  serviceType: '4x4 Mountain Transfer',
+  name: 'Transfery 4x4 i jazda konna w Swanetii z Mestii',
+  serviceType: '4x4 Mountain Transfer & Horseback Trail Riding',
   provider: { '@id': `${absoluteUrl('/', Astro.site)}#organization` },
   areaServed: [
     { '@type': 'Place', name: 'Mestia, Górna Swanetia, Gruzja' },
@@ -29,16 +34,43 @@ const serviceJsonLd = {
   ],
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
-    name: 'Cennik transferów 4x4 z Mestii (GEL)',
-    itemListElement: SVANETI_TRANSFERS.map((route) => ({
-      '@type': 'Offer',
-      name: route.routeTitle.pl,
-      description: `${route.vehicleLabel.pl} — ${route.tripTypeLabel.pl}. ${route.summary.pl}`,
-      price: String(route.priceGel),
-      priceCurrency: 'GEL',
-      url: `${absoluteUrl(canonicalPath, Astro.site)}#${route.slug}`,
-      availability: 'https://schema.org/InStock',
-    })),
+    name: 'Cennik transferów 4x4 i jazdy konnej w Mestii (GEL)',
+    itemListElement: [
+      ...SVANETI_TRANSFERS.map((route) => ({
+        '@type': 'Offer',
+        name: route.routeTitle.pl,
+        description: `${route.vehicleLabel.pl} — ${route.tripTypeLabel.pl}. ${route.summary.pl}`,
+        price: String(route.priceGel),
+        priceCurrency: 'GEL',
+        url: `${absoluteUrl(canonicalPath, Astro.site)}#${route.slug}`,
+        availability: 'https://schema.org/InStock',
+      })),
+      {
+        '@type': 'Offer',
+        name: `${SVANETI_HORSE_RIDING.title.pl} (${SVANETI_HORSE_RIDING.badgePrice.pl})`,
+        description: `${SVANETI_HORSE_RIDING.unitLabel.pl} — ${SVANETI_HORSE_RIDING.serviceLabel.pl}. Cena za konia, do ${SVANETI_HORSE_RIDING.maxHorses} koni.`,
+        price: String(SVANETI_HORSE_RIDING.pricePerHorseGel),
+        priceCurrency: 'GEL',
+        url: `${absoluteUrl(canonicalPath, Astro.site)}#${SVANETI_HORSE_RIDING.slug}`,
+        availability: 'https://schema.org/InStock',
+      },
+    ],
+  },
+};
+
+const bookJsonLd = {
+  '@type': 'Book',
+  name: MESTIA_PDF_GUIDE.title.pl,
+  description: MESTIA_PDF_GUIDE.summary.pl,
+  bookFormat: 'https://schema.org/EBook',
+  inLanguage: 'pl',
+  author: { '@id': `${absoluteUrl('/', Astro.site)}#organization` },
+  offers: {
+    '@type': 'Offer',
+    price: String(MESTIA_PDF_GUIDE.priceGel),
+    priceCurrency: 'GEL',
+    url: `${absoluteUrl(canonicalPath, Astro.site)}#${MESTIA_PDF_GUIDE.slug}`,
+    availability: 'https://schema.org/InStock',
   },
 };
 
@@ -56,8 +88,8 @@ const faqJsonLd = {
 ---
 
 <BaseLayout
-  title={`Transfery 4x4 w Swanetii z Mestii | ${SITE.shortBrand}`}
-  description="Prywatne transfery 4x4 z Mestii (maks. 5 osób, w obie strony + postój): Jeziora Koruldi 150 GEL, Lodowiec Chalaadi 320 GEL, Uszguli 350 GEL, Becho i Wodospad Uszby 450 GEL."
+  title={`Transfery 4x4, Konie i Przewodnik PDF Mestia | ${SITE.shortBrand}`}
+  description="Transfery 4x4 z Mestii (maks. 5 os.: Koruldi 150, Chalaadi 320, Uszguli 350, Becho 450 GEL), jazda konna (200 GEL/koń, do 10 koni) oraz e-book PDF o Mestii (25 GEL)."
   canonicalPath="/pl/transfers/"
   alternateEnPath="/transfers/"
   alternateKaPath="/ka/transfers/"
@@ -68,13 +100,12 @@ const faqJsonLd = {
   ogImage="/images/mestia-svaneti.webp"
   keywords={[
     'transfery 4x4 Mestia Swanetia',
-    'Mestia Jeziora Koruldi transfer cena',
-    'Mestia Lodowiec Chalaadi przejazd',
-    'Mestia Uszguli 4x4 cena',
-    'Mestia Becho Wodospad Uszby',
+    'jazda konna Swanetia Mestia cena',
+    'przewodnik PDF Mestia Swanetia',
+    'Mestia Koruldi Uszguli Becho Chalaadi',
     SITE.brandName,
   ]}
-  jsonLd={[breadcrumbJsonLd, serviceJsonLd, faqJsonLd]}
+  jsonLd={[breadcrumbJsonLd, serviceJsonLd, bookJsonLd, faqJsonLd]}
 >
   <TransfersHub lang="pl" />
 </BaseLayout>

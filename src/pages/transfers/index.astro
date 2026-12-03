@@ -2,7 +2,12 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import TransfersHub from '../../components/TransfersHub.astro';
 import { SITE } from '../../data/site';
-import { SVANETI_TRANSFERS, TRANSFERS_FAQS } from '../../data/transfers';
+import {
+  MESTIA_PDF_GUIDE,
+  SVANETI_HORSE_RIDING,
+  SVANETI_TRANSFERS,
+  TRANSFERS_FAQS,
+} from '../../data/transfers';
 import { absoluteUrl } from '../../lib/urls';
 
 const canonicalPath = '/transfers/';
@@ -17,8 +22,8 @@ const breadcrumbJsonLd = {
 
 const serviceJsonLd = {
   '@type': 'Service',
-  name: 'Private 4x4 Svaneti Transfers from Mestia (Max 5 Passengers)',
-  serviceType: '4x4 Mountain Transfer',
+  name: 'Svaneti 4x4 Transfers & Horse Riding from Mestia',
+  serviceType: '4x4 Mountain Transfer & Horseback Trail Riding',
   provider: { '@id': `${absoluteUrl('/', Astro.site)}#organization` },
   areaServed: [
     { '@type': 'Place', name: 'Mestia, Upper Svaneti, Georgia' },
@@ -29,16 +34,43 @@ const serviceJsonLd = {
   ],
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
-    name: 'Mestia Private 4x4 Transfer Tariffs (GEL)',
-    itemListElement: SVANETI_TRANSFERS.map((route) => ({
-      '@type': 'Offer',
-      name: route.routeTitle.en,
-      description: `${route.vehicleLabel.en} — ${route.tripTypeLabel.en}. ${route.summary.en}`,
-      price: String(route.priceGel),
-      priceCurrency: 'GEL',
-      url: `${absoluteUrl(canonicalPath, Astro.site)}#${route.slug}`,
-      availability: 'https://schema.org/InStock',
-    })),
+    name: 'Mestia 4x4 Transfers & Horse Riding Tariffs (GEL)',
+    itemListElement: [
+      ...SVANETI_TRANSFERS.map((route) => ({
+        '@type': 'Offer',
+        name: route.routeTitle.en,
+        description: `${route.vehicleLabel.en} — ${route.tripTypeLabel.en}. ${route.summary.en}`,
+        price: String(route.priceGel),
+        priceCurrency: 'GEL',
+        url: `${absoluteUrl(canonicalPath, Astro.site)}#${route.slug}`,
+        availability: 'https://schema.org/InStock',
+      })),
+      {
+        '@type': 'Offer',
+        name: `${SVANETI_HORSE_RIDING.title.en} (${SVANETI_HORSE_RIDING.badgePrice.en})`,
+        description: `${SVANETI_HORSE_RIDING.unitLabel.en} — ${SVANETI_HORSE_RIDING.serviceLabel.en}. Price per horse, up to ${SVANETI_HORSE_RIDING.maxHorses} horses.`,
+        price: String(SVANETI_HORSE_RIDING.pricePerHorseGel),
+        priceCurrency: 'GEL',
+        url: `${absoluteUrl(canonicalPath, Astro.site)}#${SVANETI_HORSE_RIDING.slug}`,
+        availability: 'https://schema.org/InStock',
+      },
+    ],
+  },
+};
+
+const bookJsonLd = {
+  '@type': 'Book',
+  name: MESTIA_PDF_GUIDE.title.en,
+  description: MESTIA_PDF_GUIDE.summary.en,
+  bookFormat: 'https://schema.org/EBook',
+  inLanguage: 'en',
+  author: { '@id': `${absoluteUrl('/', Astro.site)}#organization` },
+  offers: {
+    '@type': 'Offer',
+    price: String(MESTIA_PDF_GUIDE.priceGel),
+    priceCurrency: 'GEL',
+    url: `${absoluteUrl(canonicalPath, Astro.site)}#${MESTIA_PDF_GUIDE.slug}`,
+    availability: 'https://schema.org/InStock',
   },
 };
 
@@ -56,8 +88,8 @@ const faqJsonLd = {
 ---
 
 <BaseLayout
-  title={`Svaneti 4x4 Transfers from Mestia | ${SITE.shortBrand}`}
-  description="Private 4x4 transfers from Mestia (max 5 guests, round-trip + waiting): Koruldi Lakes 150 GEL, Chalaadi Glacier 320 GEL, Ushguli 350 GEL, Becho & Ushba Waterfall 450 GEL."
+  title={`Svaneti 4x4 Transfers, Horse Riding & Mestia PDF | ${SITE.shortBrand}`}
+  description="Mestia 4x4 transfers (max 5 pax: Koruldi 150, Chalaadi 320, Ushguli 350, Becho 450 GEL), horse riding (200 GEL/horse, up to 10), and Mestia PDF guide (25 GEL)."
   canonicalPath="/transfers/"
   alternateEnPath="/transfers/"
   alternateKaPath="/ka/transfers/"
@@ -67,14 +99,13 @@ const faqJsonLd = {
   ogImage="/images/mestia-svaneti.webp"
   keywords={[
     'Mestia 4x4 transfers',
-    'Mestia to Koruldi Lakes transfer price',
-    'Mestia to Chalaadi Glacier transfer',
-    'Mestia to Ushguli 4x4 price',
-    'Mestia to Becho Ushba Waterfall transfer',
+    'Mestia to Koruldi Ushguli Becho Chalaadi transfer',
+    'Svaneti horse riding Mestia price',
+    'Mestia PDF travel guide book',
     'Svaneti private transfer GEL',
     SITE.brandName,
   ]}
-  jsonLd={[breadcrumbJsonLd, serviceJsonLd, faqJsonLd]}
+  jsonLd={[breadcrumbJsonLd, serviceJsonLd, bookJsonLd, faqJsonLd]}
 >
   <TransfersHub lang="en" />
 </BaseLayout>

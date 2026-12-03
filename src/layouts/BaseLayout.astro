@@ -502,6 +502,12 @@ const navLinks = [
               <option value={isKa ? 'სვანეთის 4x4 ტრანსფერი მესტიიდან (მაქს. 5 მგზავრი)' : isPl ? 'Transfer 4x4 z Mestii w Swanetii (maks. 5 os.)' : isUk ? '4x4 Трансфер з Местії у Сванетії (до 5 осіб)' : isHe ? 'הסעת 4x4 ממסטיה בסוואנתי (עד 5 נוסעים)' : 'Mestia / Svaneti 4x4 Transfer (Max 5 pax)'}>
                 {isKa ? 'სვანეთის 4x4 ტრანსფერი მესტიიდან (მაქს. 5 კაცი · 150–450 ₾)' : isPl ? 'Transfer 4x4 z Mestii w Swanetii (maks. 5 os. · 150–450 ₾)' : isUk ? '4x4 Трансфер з Местії у Сванетії (до 5 осіб · 150–450 ₾)' : isHe ? 'הסעת 4x4 ממסטיה בסוואנתי (עד 5 נוסעים · 150–450 ₾)' : 'Mestia / Svaneti 4x4 Transfer (Max 5 pax · 150–450 ₾)'}
               </option>
+              <option value={isKa ? 'სვანეთის საცხენოსნო ტური (200 ₾ / ცხენი · 1–10 ცხენი)' : isPl ? 'Jazda konna w Swanetii (200 ₾ / koń · 1–10 koni)' : isUk ? 'Кінна прогулянка у Сванетії (200 ₾ / кінь · 1–10 коней)' : isHe ? 'רכיבה על סוסים בסוואנתי (200 ₾ / סוס · עד 10 סוסים)' : 'Svaneti Horse Riding (200 ₾ / horse · 1–10 horses)'}>
+                {isKa ? 'სვანეთის საცხენოსნო ტური (200 ₾ / ცხენი · მაქს. 10 ცხენი)' : isPl ? 'Jazda konna w Swanetii (200 ₾ / koń · maks. 10 koni)' : isUk ? 'Кінна прогулянка у Сванетії (200 ₾ / кінь · до 10 коней)' : isHe ? 'רכיבה על סוסים בסוואנתי (200 ₾ / סוס · עד 10 סוסים)' : 'Svaneti Horse Riding (200 ₾ / horse · 1–10 horses)'}
+              </option>
+              <option value={isKa ? 'მესტიის PDF გზამკვლევი წიგნი (25 ₾)' : isPl ? 'Przewodnik PDF po Mestii (25 ₾)' : isUk ? 'PDF-путівник по Местії (25 ₾)' : isHe ? 'ספר PDF על מסטיה (25 ₾)' : 'Mestia Digital PDF Guidebook (25 ₾)'}>
+                {isKa ? 'მესტიის PDF გზამკვლევი წიგნი (25 ₾)' : isPl ? 'Przewodnik PDF po Mestii (25 ₾)' : isUk ? 'PDF-путівник по Местії (25 ₾)' : isHe ? 'ספר PDF על מסטיה (25 ₾)' : 'Mestia Digital PDF Guidebook (25 ₾)'}
+              </option>
               {
                 TOURS.map((t) => (
                   <option value={t.shortTitle}>{t.shortTitle} ({t.duration})</option>

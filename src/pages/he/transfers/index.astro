@@ -2,7 +2,12 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import TransfersHub from '../../../components/TransfersHub.astro';
 import { SITE } from '../../../data/site';
-import { SVANETI_TRANSFERS, TRANSFERS_FAQS } from '../../../data/transfers';
+import {
+  MESTIA_PDF_GUIDE,
+  SVANETI_HORSE_RIDING,
+  SVANETI_TRANSFERS,
+  TRANSFERS_FAQS,
+} from '../../../data/transfers';
 import { absoluteUrl } from '../../../lib/urls';
 
 const canonicalPath = '/he/transfers/';
@@ -17,8 +22,8 @@ const breadcrumbJsonLd = {
 
 const serviceJsonLd = {
   '@type': 'Service',
-  name: 'הסעות 4x4 פרטיות בסוואנתי ממסטיה (עד 5 נוסעים)',
-  serviceType: '4x4 Mountain Transfer',
+  name: 'הסעות 4x4 ורכיבה על סוסים ממסטיה בסוואנתי',
+  serviceType: '4x4 Mountain Transfer & Horseback Trail Riding',
   provider: { '@id': `${absoluteUrl('/', Astro.site)}#organization` },
   areaServed: [
     { '@type': 'Place', name: 'מסטיה, סוואנתי העליונה, גאורגיה' },
@@ -29,16 +34,43 @@ const serviceJsonLd = {
   ],
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
-    name: 'תעריפי הסעות 4x4 ממסטיה (GEL)',
-    itemListElement: SVANETI_TRANSFERS.map((route) => ({
-      '@type': 'Offer',
-      name: route.routeTitle.he,
-      description: `${route.vehicleLabel.he} — ${route.tripTypeLabel.he}. ${route.summary.he}`,
-      price: String(route.priceGel),
-      priceCurrency: 'GEL',
-      url: `${absoluteUrl(canonicalPath, Astro.site)}#${route.slug}`,
-      availability: 'https://schema.org/InStock',
-    })),
+    name: 'תעריפי הסעות 4x4 ורכיבה על סוסים ממסטיה (GEL)',
+    itemListElement: [
+      ...SVANETI_TRANSFERS.map((route) => ({
+        '@type': 'Offer',
+        name: route.routeTitle.he,
+        description: `${route.vehicleLabel.he} — ${route.tripTypeLabel.he}. ${route.summary.he}`,
+        price: String(route.priceGel),
+        priceCurrency: 'GEL',
+        url: `${absoluteUrl(canonicalPath, Astro.site)}#${route.slug}`,
+        availability: 'https://schema.org/InStock',
+      })),
+      {
+        '@type': 'Offer',
+        name: `${SVANETI_HORSE_RIDING.title.he} (${SVANETI_HORSE_RIDING.badgePrice.he})`,
+        description: `${SVANETI_HORSE_RIDING.unitLabel.he} — ${SVANETI_HORSE_RIDING.serviceLabel.he}. מחיר לסוס, עד ${SVANETI_HORSE_RIDING.maxHorses} סוסים.`,
+        price: String(SVANETI_HORSE_RIDING.pricePerHorseGel),
+        priceCurrency: 'GEL',
+        url: `${absoluteUrl(canonicalPath, Astro.site)}#${SVANETI_HORSE_RIDING.slug}`,
+        availability: 'https://schema.org/InStock',
+      },
+    ],
+  },
+};
+
+const bookJsonLd = {
+  '@type': 'Book',
+  name: MESTIA_PDF_GUIDE.title.he,
+  description: MESTIA_PDF_GUIDE.summary.he,
+  bookFormat: 'https://schema.org/EBook',
+  inLanguage: 'he',
+  author: { '@id': `${absoluteUrl('/', Astro.site)}#organization` },
+  offers: {
+    '@type': 'Offer',
+    price: String(MESTIA_PDF_GUIDE.priceGel),
+    priceCurrency: 'GEL',
+    url: `${absoluteUrl(canonicalPath, Astro.site)}#${MESTIA_PDF_GUIDE.slug}`,
+    availability: 'https://schema.org/InStock',
   },
 };
 
@@ -56,8 +88,8 @@ const faqJsonLd = {
 ---
 
 <BaseLayout
-  title={`הסעות 4x4 בסוואנתי ממסטיה | ${SITE.shortBrand}`}
-  description="הסעות 4x4 פרטיות ממסטיה (עד 5 נוסעים, הלוך ושוב + המתנה): אגמי קורולדי 150 GEL, קרחון צ׳לאדי 320 GEL, אושגולי 350 GEL, בצ׳ו ומפל אושבה 450 GEL."
+  title={`הסעות 4x4, סוסים ומדריך PDF למסטיה | ${SITE.shortBrand}`}
+  description="הסעות 4x4 ממסטיה (עד 5 נוסעים: קורולדי 150, צ׳לאדי 320, אושגולי 350, בצ׳ו 450 GEL), רכיבה על סוסים (200 GEL לסוס, עד 10 סוסים) וספר PDF על מסטיה (25 GEL)."
   canonicalPath="/he/transfers/"
   alternateEnPath="/transfers/"
   alternateKaPath="/ka/transfers/"
@@ -68,13 +100,12 @@ const faqJsonLd = {
   ogImage="/images/mestia-svaneti.webp"
   keywords={[
     'הסעות 4x4 מסטיה סוואנתי',
-    'מסטיה אגמי קורולדי מחיר',
-    'מסטיה קרחון צלאדי גיפים',
-    'מסטיה אושגולי הסעה',
-    'מסטיה בצו מפל אושבה',
+    'טיולי סוסים מסטיה סוואנתי',
+    'מדריך PDF למסטיה סוואנתי',
+    'מסטיה קורולדי צלאדי אושגולי בצו',
     SITE.brandName,
   ]}
-  jsonLd={[breadcrumbJsonLd, serviceJsonLd, faqJsonLd]}
+  jsonLd={[breadcrumbJsonLd, serviceJsonLd, bookJsonLd, faqJsonLd]}
 >
   <TransfersHub lang="he" />
 </BaseLayout>

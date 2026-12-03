@@ -2,7 +2,12 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import TransfersHub from '../../../components/TransfersHub.astro';
 import { SITE } from '../../../data/site';
-import { SVANETI_TRANSFERS, TRANSFERS_FAQS } from '../../../data/transfers';
+import {
+  MESTIA_PDF_GUIDE,
+  SVANETI_HORSE_RIDING,
+  SVANETI_TRANSFERS,
+  TRANSFERS_FAQS,
+} from '../../../data/transfers';
 import { absoluteUrl } from '../../../lib/urls';
 
 const canonicalPath = '/ka/transfers/';
@@ -17,8 +22,8 @@ const breadcrumbJsonLd = {
 
 const serviceJsonLd = {
   '@type': 'Service',
-  name: 'მესტიის 4x4 ტრანსფერები (მაქს. 5 მგზავრი)',
-  serviceType: '4x4 Mountain Transfer',
+  name: 'მესტიის 4x4 ტრანსფერები და საცხენოსნო ტურები სვანეთში',
+  serviceType: '4x4 Mountain Transfer & Horseback Trail Riding',
   provider: { '@id': `${absoluteUrl('/', Astro.site)}#organization` },
   areaServed: [
     { '@type': 'Place', name: 'მესტია, ზემო სვანეთი' },
@@ -29,16 +34,43 @@ const serviceJsonLd = {
   ],
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
-    name: 'მესტიის 4x4 ტრანსფერების ფასები (GEL)',
-    itemListElement: SVANETI_TRANSFERS.map((route) => ({
-      '@type': 'Offer',
-      name: route.routeTitle.ka,
-      description: `${route.vehicleLabel.ka} — ${route.tripTypeLabel.ka}. ${route.summary.ka}`,
-      price: String(route.priceGel),
-      priceCurrency: 'GEL',
-      url: `${absoluteUrl(canonicalPath, Astro.site)}#${route.slug}`,
-      availability: 'https://schema.org/InStock',
-    })),
+    name: 'მესტიის 4x4 ტრანსფერები და ცხენების ფასები (GEL)',
+    itemListElement: [
+      ...SVANETI_TRANSFERS.map((route) => ({
+        '@type': 'Offer',
+        name: route.routeTitle.ka,
+        description: `${route.vehicleLabel.ka} — ${route.tripTypeLabel.ka}. ${route.summary.ka}`,
+        price: String(route.priceGel),
+        priceCurrency: 'GEL',
+        url: `${absoluteUrl(canonicalPath, Astro.site)}#${route.slug}`,
+        availability: 'https://schema.org/InStock',
+      })),
+      {
+        '@type': 'Offer',
+        name: `${SVANETI_HORSE_RIDING.title.ka} (${SVANETI_HORSE_RIDING.badgePrice.ka})`,
+        description: `${SVANETI_HORSE_RIDING.unitLabel.ka} — ${SVANETI_HORSE_RIDING.serviceLabel.ka}. ფასი თითო ცხენზე, მაქსიმუმ ${SVANETI_HORSE_RIDING.maxHorses} ცხენამდე.`,
+        price: String(SVANETI_HORSE_RIDING.pricePerHorseGel),
+        priceCurrency: 'GEL',
+        url: `${absoluteUrl(canonicalPath, Astro.site)}#${SVANETI_HORSE_RIDING.slug}`,
+        availability: 'https://schema.org/InStock',
+      },
+    ],
+  },
+};
+
+const bookJsonLd = {
+  '@type': 'Book',
+  name: MESTIA_PDF_GUIDE.title.ka,
+  description: MESTIA_PDF_GUIDE.summary.ka,
+  bookFormat: 'https://schema.org/EBook',
+  inLanguage: 'ka',
+  author: { '@id': `${absoluteUrl('/', Astro.site)}#organization` },
+  offers: {
+    '@type': 'Offer',
+    price: String(MESTIA_PDF_GUIDE.priceGel),
+    priceCurrency: 'GEL',
+    url: `${absoluteUrl(canonicalPath, Astro.site)}#${MESTIA_PDF_GUIDE.slug}`,
+    availability: 'https://schema.org/InStock',
   },
 };
 
@@ -56,8 +88,8 @@ const faqJsonLd = {
 ---
 
 <BaseLayout
-  title={`სვანეთის 4x4 ტრანსფერები მესტიიდან | ${SITE.shortBrand}`}
-  description="კერძო 4x4 ტრანსფერები მესტიიდან (მაქს. 5 კაცი, ორივე გზა + დალოდება): ქორულდი 150 ₾, ჭალაადი 320 ₾, უშგული 350 ₾, ბეჩო უშბის ჩანჩქერი 450 ₾."
+  title={`სვანეთის ტრანსფერები, ცხენები და მესტიის PDF | ${SITE.shortBrand}`}
+  description="მესტიიდან 4x4 ტრანსფერები (მაქს. 5 კაცი: ქორულდი 150 ₾, ჭალაადი 320 ₾, უშგული 350 ₾, ბეჩო 450 ₾), საცხენოსნო ტური (200 ₾ / ცხენი, მაქს. 10) და მესტიის PDF წიგნი (25 ₾)."
   canonicalPath="/ka/transfers/"
   alternateEnPath="/transfers/"
   alternateKaPath="/ka/transfers/"
@@ -68,14 +100,12 @@ const faqJsonLd = {
   ogImage="/images/mestia-svaneti.webp"
   keywords={[
     'მესტიიდან ტრანსფერები',
-    'მესტიიდან ქორულდი ფასი',
-    'მესტიიდან ჭალაადი 4x4',
-    'მესტიიდან უშგული ტრანსფერი',
-    'მესტიიდან ბეჩო უშბის ჩანჩქერი',
-    'სვანეთის ჯიპ ტურები და ტრანსფერი',
+    'მესტიიდან ქორულდი ჭალაადი უშგული ბეჩო',
+    'სვანეთი ცხენებით გასეირნება ფასი',
+    'მესტიის გზამკვლევი PDF წიგნი',
     SITE.brandName,
   ]}
-  jsonLd={[breadcrumbJsonLd, serviceJsonLd, faqJsonLd]}
+  jsonLd={[breadcrumbJsonLd, serviceJsonLd, bookJsonLd, faqJsonLd]}
 >
   <TransfersHub lang="ka" />
 </BaseLayout>
