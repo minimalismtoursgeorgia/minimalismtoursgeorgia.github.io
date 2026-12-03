@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TransfersHub from '../../components/TransfersHub.astro';
+import { SITE } from '../../data/site';
+import { SVANETI_TRANSFERS, TRANSFERS_FAQS } from '../../data/transfers';
+import { absoluteUrl } from '../../lib/urls';
+
+const canonicalPath = '/transfers/';
+
+const breadcrumbJsonLd = {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: absoluteUrl('/', Astro.site) },
+    { '@type': 'ListItem', position: 2, name: 'Transfers', item: absoluteUrl(canonicalPath, Astro.site) },
+  ],
+};
+
+const serviceJsonLd = {
+  '@type': 'Service',
+  name: 'Private 4x4 Svaneti Transfers from Mestia (Max 5 Passengers)',
+  serviceType: '4x4 Mountain Transfer',
+  provider: { '@id': `${absoluteUrl('/', Astro.site)}#organization` },
+  areaServed: [
+    { '@type': 'Place', name: 'Mestia, Upper Svaneti, Georgia' },
+    { '@type': 'Place', name: 'Koruldi Lakes' },
+    { '@type': 'Place', name: 'Chalaadi Glacier' },
+    { '@type': 'Place', name: 'Ushguli' },
+    { '@type': 'Place', name: 'Becho Valley & Ushba Waterfall' },
+  ],
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Mestia Private 4x4 Transfer Tariffs (GEL)',
+    itemListElement: SVANETI_TRANSFERS.map((route) => ({
+      '@type': 'Offer',
+      name: route.routeTitle.en,
+      description: `${route.vehicleLabel.en} — ${route.tripTypeLabel.en}. ${route.summary.en}`,
+      price: String(route.priceGel),
+      priceCurrency: 'GEL',
+      url: `${absoluteUrl(canonicalPath, Astro.site)}#${route.slug}`,
+      availability: 'https://schema.org/InStock',
+    })),
+  },
+};
+
+const faqJsonLd = {
+  '@type': 'FAQPage',
+  mainEntity: TRANSFERS_FAQS.map((faq) => ({
+    '@type': 'Question',
+    name: faq.question.en,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: faq.answer.en,
+    },
+  })),
+};
+---
+
+<BaseLayout
+  title={`Svaneti 4x4 Transfers from Mestia | ${SITE.shortBrand}`}
+  description="Private 4x4 transfers from Mestia (max 5 guests, round-trip + waiting): Koruldi Lakes 150 GEL, Chalaadi Glacier 320 GEL, Ushguli 350 GEL, Becho & Ushba Waterfall 450 GEL."
+  canonicalPath="/transfers/"
+  alternateEnPath="/transfers/"
+  alternateKaPath="/ka/transfers/"
+  alternatePlPath="/pl/transfers/"
+  alternateUkPath="/uk/transfers/"
+  alternateHePath="/he/transfers/"
+  ogImage="/images/mestia-svaneti.webp"
+  keywords={[
+    'Mestia 4x4 transfers',
+    'Mestia to Koruldi Lakes transfer price',
+    'Mestia to Chalaadi Glacier transfer',
+    'Mestia to Ushguli 4x4 price',
+    'Mestia to Becho Ushba Waterfall transfer',
+    'Svaneti private transfer GEL',
+    SITE.brandName,
+  ]}
+  jsonLd={[breadcrumbJsonLd, serviceJsonLd, faqJsonLd]}
+>
+  <TransfersHub lang="en" />
+</BaseLayout>

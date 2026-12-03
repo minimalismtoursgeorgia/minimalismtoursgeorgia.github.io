@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import TransfersHub from '../../../components/TransfersHub.astro';
+import { SITE } from '../../../data/site';
+import { SVANETI_TRANSFERS, TRANSFERS_FAQS } from '../../../data/transfers';
+import { absoluteUrl } from '../../../lib/urls';
+
+const canonicalPath = '/pl/transfers/';
+
+const breadcrumbJsonLd = {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Start', item: absoluteUrl('/pl/', Astro.site) },
+    { '@type': 'ListItem', position: 2, name: 'Transfery', item: absoluteUrl(canonicalPath, Astro.site) },
+  ],
+};
+
+const serviceJsonLd = {
+  '@type': 'Service',
+  name: 'Prywatne transfery 4x4 w Swanetii z Mestii (maks. 5 osób)',
+  serviceType: '4x4 Mountain Transfer',
+  provider: { '@id': `${absoluteUrl('/', Astro.site)}#organization` },
+  areaServed: [
+    { '@type': 'Place', name: 'Mestia, Górna Swanetia, Gruzja' },
+    { '@type': 'Place', name: 'Jeziora Koruldi' },
+    { '@type': 'Place', name: 'Lodowiec Chalaadi' },
+    { '@type': 'Place', name: 'Uszguli' },
+    { '@type': 'Place', name: 'Dolina Becho i Wodospad Uszby' },
+  ],
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Cennik transferów 4x4 z Mestii (GEL)',
+    itemListElement: SVANETI_TRANSFERS.map((route) => ({
+      '@type': 'Offer',
+      name: route.routeTitle.pl,
+      description: `${route.vehicleLabel.pl} — ${route.tripTypeLabel.pl}. ${route.summary.pl}`,
+      price: String(route.priceGel),
+      priceCurrency: 'GEL',
+      url: `${absoluteUrl(canonicalPath, Astro.site)}#${route.slug}`,
+      availability: 'https://schema.org/InStock',
+    })),
+  },
+};
+
+const faqJsonLd = {
+  '@type': 'FAQPage',
+  mainEntity: TRANSFERS_FAQS.map((faq) => ({
+    '@type': 'Question',
+    name: faq.question.pl,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: faq.answer.pl,
+    },
+  })),
+};
+---
+
+<BaseLayout
+  title={`Transfery 4x4 w Swanetii z Mestii | ${SITE.shortBrand}`}
+  description="Prywatne transfery 4x4 z Mestii (maks. 5 osób, w obie strony + postój): Jeziora Koruldi 150 GEL, Lodowiec Chalaadi 320 GEL, Uszguli 350 GEL, Becho i Wodospad Uszby 450 GEL."
+  canonicalPath="/pl/transfers/"
+  alternateEnPath="/transfers/"
+  alternateKaPath="/ka/transfers/"
+  alternatePlPath="/pl/transfers/"
+  alternateUkPath="/uk/transfers/"
+  alternateHePath="/he/transfers/"
+  lang="pl"
+  ogImage="/images/mestia-svaneti.webp"
+  keywords={[
+    'transfery 4x4 Mestia Swanetia',
+    'Mestia Jeziora Koruldi transfer cena',
+    'Mestia Lodowiec Chalaadi przejazd',
+    'Mestia Uszguli 4x4 cena',
+    'Mestia Becho Wodospad Uszby',
+    SITE.brandName,
+  ]}
+  jsonLd={[breadcrumbJsonLd, serviceJsonLd, faqJsonLd]}
+>
+  <TransfersHub lang="pl" />
+</BaseLayout>

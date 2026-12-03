@@ -1,0 +1,986 @@
+---
+import { SITE } from '../data/site';
+import {
+  SVANETI_TRANSFERS,
+  TRANSFERS_FAQS,
+  formatApproxCurrency,
+} from '../data/transfers';
+import { withBase } from '../lib/urls';
+import { localizePath, type Lang } from '../lib/i18n';
+
+export interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'en' } = Astro.props;
+const isKa = lang === 'ka';
+const isPl = lang === 'pl';
+const isUk = lang === 'uk';
+const isHe = lang === 'he';
+const homePath = withBase(localizePath('/', lang));
+const toursPath = withBase(localizePath('/tours/', lang));
+const svanetiTourPath = withBase(localizePath('/tours/svaneti-ski-touring-expedition/', lang));
+
+const copy = isKa
+  ? {
+      breadcrumbHome: 'მთავარი',
+      breadcrumbCurrent: 'ტრანსფერები',
+      eyebrow: 'ზემო სვანეთი · 4x4 კერძო ტრანსფერები მესტიიდან',
+      h1: 'სვანეთის 4x4 ტრანსფერები და ფასები',
+      intro:
+        'სანდო კერძო 4x4 ტრანსფერები მესტიიდან სვანეთის მთავარ ლოკაციებზე. ყველა ტარიფი მოცემულია ლარში (GEL) მთლიან მანქანაზე მაქსიმუმ 5 მგზავრისთვის, ორივე გზისა და მძღოლის ადგილზე დალოდების ჩათვლით.',
+      jumpRates: 'ტარიფების ნახვა',
+      jumpCustom: '6+ მგზავრი და სხვა ქალაქები',
+      pillMaxLabel: 'ტევადობა',
+      pillMaxValue: 'მაქს. 5 მგზავრი / 4x4 მანქანა',
+      pillTripLabel: 'მომსახურება',
+      pillTripValue: 'ორივე გზა + მძღოლის დალოდება',
+      pillBookLabel: 'დაჯავშნა',
+      pillBookValue: 'პირდაპირი შეკვეთა · 0% საკომისიო',
+      ratesEyebrow: 'ფიქსირებული მარშრუტები',
+      ratesHeading: 'ტრანსფერები მესტიიდან (მაქს. 5 კაციანი)',
+      ratesLead:
+        'ფასი ეხება მთლიან 4x4 ჯიპს და მოიცავს სასტუმროდან წაყვანას, ადგილზე დალოდებას და მესტიაში დაბრუნებას.',
+      currencyNote: 'ვალუტის ჩვენება (ოფიციალური ტარიფი GEL-შია):',
+      maxBadge: 'მაქს. 5 მგზავრი',
+      roundTripBadge: 'ორივე გზა + დალოდება',
+      perVehicleLabel: 'მთლიანი 4x4 მანქანა',
+      splitLabel: '5 მგზავრზე გაყოფისას:',
+      perPersonWord: 'კაცზე',
+      officialGelWord: 'ოფიციალური ფასი:',
+      bookWa: 'დაჯავშნა WhatsApp-ით',
+      bookTg: 'Telegram',
+      tableEyebrow: 'სწრაფი შედარება',
+      tableHeading: 'მესტიის 4x4 ტრანსფერების ცხრილი',
+      tableCaption: 'მესტიიდან კერძო 4x4 ტრანსფერების ფასები (მაქსიმუმ 5 მგზავრი, ორივე გზა)',
+      colRoute: 'მარშრუტი',
+      colVehicle: 'მანქანა და ტევადობა',
+      colType: 'პირობა',
+      colPrice: 'ფასი (მთლიანი მანქანა)',
+      colAction: 'დაჯავშნა',
+      customEyebrow: 'ინდივიდუალური ლოგისტიკა',
+      customHeading: '6+ მგზავრი ან ტრანსფერი ბათუმი / ქუთაისი / თბილისიდან',
+      customDesc:
+        'თუ ხართ 6 ან მეტი მგზავრი, გჭირდებათ რამდენიმე 4x4 მანქანა, სამთო მიკროავტობუსი ან ტრანსფერი ბათუმიდან, ქუთაისის აეროპორტიდან და თბილისიდან მესტიამდე — მოგვწერეთ ზუსტი კალკულაციისთვის.',
+      customInquiryBtn: 'ინდივიდუალური მოთხოვნა',
+      customWaBtn: 'მოგვწერეთ WhatsApp-ში',
+      svanetiTourLink: 'იხილეთ სვანეთის ტური',
+      allToursLink: 'ყველა ტური საქართველოში',
+      faqEyebrow: 'ხშირი კითხვები',
+      faqHeading: 'ტრანსფერების პირობები და გადახდა',
+      customWaPrefill:
+        'გამარჯობა Minimalism Tours Georgia! მაინტერესებს კერძო ტრანსფერი სვანეთში (მესტია / 6+ მგზავრი ან ქალაქშორისი მარშრუტი).',
+    }
+  : isPl
+  ? {
+      breadcrumbHome: 'Start',
+      breadcrumbCurrent: 'Transfery',
+      eyebrow: 'Górna Swanetia · Prywatne transfery 4x4 z Mestii',
+      h1: 'Transfery 4x4 w Swanetii (z Mestii)',
+      intro:
+        'Sprawdzone prywatne transfery 4x4 z Mestii do najważniejszych atrakcji Swanetii. Stałe ceny w GEL za cały samochód dla maksymalnie 5 pasażerów, w obie strony wraz z oczekiwaniem kierowcy.',
+      jumpRates: 'Zobacz cennik tras',
+      jumpCustom: 'Grupy 6+ i inne miasta',
+      pillMaxLabel: 'Pojemność',
+      pillMaxValue: 'Maks. 5 pasażerów / auto 4x4',
+      pillTripLabel: 'Zakres',
+      pillTripValue: 'W obie strony + postój kierowcy',
+      pillBookLabel: 'Rezerwacja',
+      pillBookValue: 'Bezpośrednio · 0% prowizji',
+      ratesEyebrow: 'Stałe trasy z Mestii',
+      ratesHeading: 'Cennik transferów 4x4 (maks. 5 osób)',
+      ratesLead:
+        'Podana kwota obejmuje cały samochód terenowy 4x4: odbiór spod pensjonatu w Mestii, oczekiwanie kierowcy i powrót.',
+      currencyNote: 'Podgląd waluty (oficjalna stawka w GEL):',
+      maxBadge: 'Maks. 5 osób',
+      roundTripBadge: 'W obie strony + postój',
+      perVehicleLabel: 'Cały samochód 4x4',
+      splitLabel: 'Przy 5 osobach:',
+      perPersonWord: 'os.',
+      officialGelWord: 'Oficjalna stawka:',
+      bookWa: 'Rezerwuj przez WhatsApp',
+      bookTg: 'Telegram',
+      tableEyebrow: 'Szybkie porównanie',
+      tableHeading: 'Tabela cen transferów z Mestii',
+      tableCaption: 'Prywatne transfery 4x4 z Mestii — maksymalnie 5 pasażerów, w obie strony z oczekiwaniem',
+      colRoute: 'Trasa',
+      colVehicle: 'Pojazd i limit miejsc',
+      colType: 'Warunki przejazdu',
+      colPrice: 'Cena za cały pojazd',
+      colAction: 'Rezerwacja',
+      customEyebrow: 'Indywidualna logistyka',
+      customHeading: '6+ osób lub transfer z Batumi, Kutaisi i Tbilisi do Mestii',
+      customDesc:
+        'Dla większych grup zapewniamy dwa auta 4x4 lub górskiego minibusa. Organizujemy również prywatne transfery lotniskowe i międzymiastowe z Batumi, Kutaisi oraz Tbilisi do Górnej Swanetii.',
+      customInquiryBtn: 'Zapytaj o wycenę',
+      customWaBtn: 'Napisz na WhatsApp',
+      svanetiTourLink: 'Zobacz wyprawę w Swanetii',
+      allToursLink: 'Wszystkie wycieczki',
+      faqEyebrow: 'Pytania i odpowiedzi',
+      faqHeading: 'Szczegóły transferów i płatności',
+      customWaPrefill:
+        'Dzień dobry Minimalism Tours Georgia! Chciałbym zapytać o indywidualny transfer do Swanetii / dla większej grupy.',
+    }
+  : isUk
+  ? {
+      breadcrumbHome: 'Головна',
+      breadcrumbCurrent: 'Трансфери',
+      eyebrow: 'Верхня Сванетія · Приватні 4x4 трансфери з Местії',
+      h1: '4x4 Трансфери у Сванетії (з Местії)',
+      intro:
+        'Надійні приватні позашляхові трансфери 4x4 з Местії до головних локацій Сванетії. Фіксована ціна в GEL за весь автомобіль до 5 пасажирів, включно з дорогою туди й назад та очікуванням водія.',
+      jumpRates: 'Дивитись тарифи',
+      jumpCustom: '6+ гостей і міжмісто',
+      pillMaxLabel: 'Місткість',
+      pillMaxValue: 'До 5 пасажирів / авто 4x4',
+      pillTripLabel: 'Формат',
+      pillTripValue: 'В обидві сторони + очікування',
+      pillBookLabel: 'Бронювання',
+      pillBookValue: 'Напряму · 0% комісії',
+      ratesEyebrow: 'Фіксовані маршрути',
+      ratesHeading: 'Трансфери з Местії (макс. 5 осіб)',
+      ratesLead:
+        'Вказана ціна діє за весь позашляховик 4x4 і включає посадку в Местії, очікування водія на локації та повернення назад.',
+      currencyNote: 'Показ валюти (офіційний тариф у GEL):',
+      maxBadge: 'Макс. 5 осіб',
+      roundTripBadge: 'Туди й назад + очікування',
+      perVehicleLabel: 'Весь автомобіль 4x4',
+      splitLabel: 'За 5 пасажирів:',
+      perPersonWord: 'особа',
+      officialGelWord: 'Офіційний тариф:',
+      bookWa: 'Замовити в WhatsApp',
+      bookTg: 'Telegram',
+      tableEyebrow: 'Швидке порівняння',
+      tableHeading: 'Таблиця тарифів 4x4 з Местії',
+      tableCaption: 'Приватні 4x4 трансфери з Местії (до 5 пасажирів, туди й назад з очікуванням водія)',
+      colRoute: 'Маршрут',
+      colVehicle: 'Авто і місткість',
+      colType: 'Умови',
+      colPrice: 'Ціна за весь авто',
+      colAction: 'Бронювання',
+      customEyebrow: 'Індивідуальна логістика',
+      customHeading: 'Групи 6+ або трансфер з Батумі, Кутаїсі й Тбілісі до Местії',
+      customDesc:
+        'Для груп від 6 осіб організовуємо два авто 4x4 або гірський мікроавтобус, а також приватні трансфери з Батумі, аеропорту Кутаїсі та Тбілісі у Верхню Сванетію.',
+      customInquiryBtn: 'Надіслати запит',
+      customWaBtn: 'Написати в WhatsApp',
+      svanetiTourLink: 'Тур у Сванетії',
+      allToursLink: 'Усі тури Грузією',
+      faqEyebrow: 'Часті запитання',
+      faqHeading: 'Умови трансферів та оплата',
+      customWaPrefill:
+        'Вітаю, Minimalism Tours Georgia! Цікавить індивідуальний трансфер у Сванетію або авто для групи 6+ гостей.',
+    }
+  : isHe
+  ? {
+      breadcrumbHome: 'ראשי',
+      breadcrumbCurrent: 'הסעות וטרנספרים',
+      eyebrow: 'סוואנתי העליונה · הסעות 4x4 פרטיות ממסטיה',
+      h1: 'הסעות 4x4 בסוואנתי (ממסטיה)',
+      intro:
+        'הסעות שטח 4x4 אמינות ממסטיה אל היעדים המרכזיים של סוואנתי. המחירים הם בלארי גאורגי (GEL) לכל הרכב עד 5 נוסעים, וכוללים נסיעה הלוך ושוב והמתנת נהג.',
+      jumpRates: 'למחירון המסלולים',
+      jumpCustom: 'קבוצות 6+ וערים אחרות',
+      pillMaxLabel: 'קיבולת רכב',
+      pillMaxValue: 'עד 5 נוסעים לרכב 4x4',
+      pillTripLabel: 'מה כלול',
+      pillTripValue: 'הלוך ושוב + המתנת נהג',
+      pillBookLabel: 'הזמנה',
+      pillBookValue: 'תיאום ישיר · ללא עמלת תיווך',
+      ratesEyebrow: 'מסלולים קבועים ממסטיה',
+      ratesHeading: 'מחירון הסעות 4x4 (עד 5 נוסעים)',
+      ratesLead:
+        'המחיר הוא לרכב 4x4 פרטי שלם וכולל איסוף ממקום הלינה במסטיה, המתנת נהג במהלך הטיול וחזרה למסטיה.',
+      currencyNote: 'הצגת מטבע (המחיר הרשמי הוא ב-GEL):',
+      maxBadge: 'עד 5 נוסעים',
+      roundTripBadge: 'הלוך ושוב + המתנה',
+      perVehicleLabel: 'לרכב 4x4 שלם',
+      splitLabel: 'בחלוקה ל-5 נוסעים:',
+      perPersonWord: 'לאדם',
+      officialGelWord: 'תעריף רשמי:',
+      bookWa: 'הזמנה ב-WhatsApp',
+      bookTg: 'Telegram',
+      tableEyebrow: 'השוואה מהירה',
+      tableHeading: 'טבלת תעריפי הסעות 4x4 ממסטיה',
+      tableCaption: 'הסעות 4x4 פרטיות ממסטיה — עד 5 נוסעים, הלוך ושוב כולל המתנת נהג',
+      colRoute: 'מסלול',
+      colVehicle: 'רכב וקיבולת',
+      colType: 'תנאי נסיעה',
+      colPrice: 'מחיר לרכב שלם',
+      colAction: 'הזמנה',
+      customEyebrow: 'לוגיסטיקה מותאמת אישית',
+      customHeading: 'קבוצות של 6+ נוסעים או הסעה מבטומי, כותאיסי וטביליסי למסטיה',
+      customDesc:
+        'לקבוצות של 6 נוסעים ומעלה אנו מספקים שני רכבי 4x4 או מיניבוס הרים, וכן הסעות פרטיות משדה התעופה כותאיסי, בטומי וטביליסי אל סוואנתי העליונה.',
+      customInquiryBtn: 'בקשת הצעת מחיר',
+      customWaBtn: 'שליחת הודעה ב-WhatsApp',
+      svanetiTourLink: 'לסיור בסוואנתי',
+      allToursLink: 'לכל הסיורים בגאורגיה',
+      faqEyebrow: 'שאלות נפוצות',
+      faqHeading: 'פרטי הזמנה, המתנה ותשלום',
+      customWaPrefill:
+        'שלום Minimalism Tours Georgia! נשמח לפרטים על הסעה מותאמת בסוואנתי או ל-6+ נוסעים.',
+    }
+  : {
+      breadcrumbHome: 'Home',
+      breadcrumbCurrent: 'Transfers',
+      eyebrow: 'Upper Svaneti · Private 4x4 Transfers from Mestia',
+      h1: 'Svaneti 4x4 Transfers & Fixed Rates',
+      intro:
+        'Dependable private 4x4 mountain transfers departing from Mestia. Every fixed GEL rate covers the entire 4x4 vehicle for up to 5 passengers, including round-trip driving and driver waiting time.',
+      jumpRates: 'View Transfer Rates',
+      jumpCustom: '6+ Guests & Intercity',
+      pillMaxLabel: 'Vehicle Capacity',
+      pillMaxValue: 'Max 5 passengers per 4x4',
+      pillTripLabel: 'Included Service',
+      pillTripValue: 'Round-trip + driver waiting',
+      pillBookLabel: 'Direct Booking',
+      pillBookValue: 'Zero platform middleman fees',
+      ratesEyebrow: 'Fixed Mestia Routes',
+      ratesHeading: 'Private 4x4 Transfers (Max 5 Guests)',
+      ratesLead:
+        'Rates are quoted per complete 4x4 vehicle and include pickup in Mestia, waiting time at the viewpoint or trailhead, and return.',
+      currencyNote: 'Currency preview (official fixed rate is in GEL):',
+      maxBadge: 'Max 5 pax',
+      roundTripBadge: 'Round-trip + waiting',
+      perVehicleLabel: 'Total per 4x4 vehicle',
+      splitLabel: 'Split across 5 passengers:',
+      perPersonWord: 'person',
+      officialGelWord: 'Official tariff:',
+      bookWa: 'Book via WhatsApp',
+      bookTg: 'Telegram',
+      tableEyebrow: 'Quick Comparison',
+      tableHeading: 'Mestia 4x4 Transfer Rates Table',
+      tableCaption: 'Private 4x4 mountain transfers from Mestia — max 5 passengers, round-trip with driver waiting',
+      colRoute: 'Route',
+      colVehicle: 'Vehicle & Capacity',
+      colType: 'Service Included',
+      colPrice: 'Total Vehicle Rate',
+      colAction: 'Book',
+      customEyebrow: 'Custom Logistics',
+      customHeading: '6+ Travelers or Airport / City Transfers to Mestia',
+      customDesc:
+        'Need transport for 6+ passengers (multiple 4x4s or mountain Sprinter) or a private transfer connecting Batumi, Kutaisi Airport, or Tbilisi with Upper Svaneti? Message us for an exact vehicle quote.',
+      customInquiryBtn: 'Request Custom Transfer',
+      customWaBtn: 'Message on WhatsApp',
+      svanetiTourLink: 'Explore Svaneti Expedition',
+      allToursLink: 'Browse All Tours',
+      faqEyebrow: 'Transfer FAQs',
+      faqHeading: 'Vehicle Capacity, Waiting Time & Payment',
+      customWaPrefill:
+        'Hello Minimalism Tours Georgia! I would like to ask about a custom transfer in Svaneti or an intercity pickup to/from Mestia.',
+    };
+---
+
+<section class="page-banner">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href={homePath}>{copy.breadcrumbHome}</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{copy.breadcrumbCurrent}</span>
+    </nav>
+    <span class="eyebrow">{copy.eyebrow}</span>
+    <h1>{copy.h1}</h1>
+    <p style="max-width: 46rem; font-size: 1.05rem;">
+      {copy.intro}
+    </p>
+    <div class="transfers-hero-actions">
+      <a class="btn btn-coral" href="#transfer-rates">{copy.jumpRates}</a>
+      <a class="btn btn-outline" href="#custom-transfer">{copy.jumpCustom}</a>
+    </div>
+  </div>
+</section>
+
+<section class="section-surface section-tight" aria-label={copy.pillTripLabel}>
+  <div class="container">
+    <div class="transfers-terms-strip">
+      <div class="term-pill">
+        <span class="term-label">{copy.pillMaxLabel}</span>
+        <strong>{copy.pillMaxValue}</strong>
+      </div>
+      <div class="term-pill">
+        <span class="term-label">{copy.pillTripLabel}</span>
+        <strong>{copy.pillTripValue}</strong>
+      </div>
+      <div class="term-pill">
+        <span class="term-label">{copy.pillBookLabel}</span>
+        <strong>{copy.pillBookValue}</strong>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="transfer-rates" class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">{copy.ratesEyebrow}</span>
+        <h2>{copy.ratesHeading}</h2>
+        <p>{copy.ratesLead}</p>
+      </div>
+
+      <div class="currency-toggle-wrap" role="group" aria-label={copy.currencyNote}>
+        <span class="currency-toggle-label">{copy.currencyNote}</span>
+        <div class="currency-toggle-pills">
+          <button type="button" class="currency-btn active" data-transfer-currency="GEL" aria-pressed="true">
+            GEL (₾)
+          </button>
+          <button type="button" class="currency-btn" data-transfer-currency="EUR" aria-pressed="false">
+            EUR (€)
+          </button>
+          <button type="button" class="currency-btn" data-transfer-currency="USD" aria-pressed="false">
+            USD ($)
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <ul class="transfers-grid">
+      {
+        SVANETI_TRANSFERS.map((route) => {
+          const { eur, usd, perPaxGel } = formatApproxCurrency(route.priceGel);
+          const waHref = `${SITE.whatsappUrl}?text=${encodeURIComponent(
+            isKa
+              ? `გამარჯობა! მსურს 4x4 ტრანსფერის დაჯავშნა: ${route.whatsappLabel.ka}`
+              : isPl
+              ? `Dzień dobry! Chcę zarezerwować transfer: ${route.whatsappLabel.pl}`
+              : isUk
+              ? `Вітаю! Хочу замовити трансфер: ${route.whatsappLabel.uk}`
+              : isHe
+              ? `שלום! אשמח להזמין הסעת 4x4: ${route.whatsappLabel.he}`
+              : `Hello! I would like to book a transfer: ${route.whatsappLabel.en}`
+          )}`;
+          return (
+            <li id={route.slug}>
+              <article class="transfer-card reveal-on-scroll">
+                <header class="transfer-card-head">
+                  <div class="transfer-card-badges">
+                    <span class="badge badge-forest">{copy.maxBadge}</span>
+                    <span class="badge badge-sea">{copy.roundTripBadge}</span>
+                  </div>
+                  <h3>{route.routeTitle[lang]}</h3>
+                  <p class="transfer-route-endpoints">
+                    {route.fromLabel[lang]} {isHe ? '–' : '→'} {route.toLabel[lang]}
+                  </p>
+                </header>
+
+                <div class="transfer-price-box">
+                  <div>
+                    <span class="transfer-price-caption">{copy.perVehicleLabel}</span>
+                    <div
+                      class="transfer-price-main"
+                      data-price-gel={route.priceGel}
+                      data-price-eur={eur}
+                      data-price-usd={usd}
+                    >
+                      {route.priceGel} ₾ GEL
+                    </div>
+                  </div>
+                  <div class="transfer-price-sub">
+                    <span>
+                      {copy.officialGelWord} <strong>{route.priceGel} ₾ GEL</strong>
+                    </span>
+                    <span>
+                      {copy.splitLabel}{' '}
+                      <strong
+                        data-split-gel={perPaxGel}
+                        data-split-eur={Math.round(eur / 5)}
+                        data-split-usd={Math.round(usd / 5)}
+                      >
+                        ~{perPaxGel} ₾
+                      </strong>{' '}
+                      / {copy.perPersonWord}
+                    </span>
+                  </div>
+                </div>
+
+                <div class="transfer-card-body">
+                  <p class="transfer-summary">{route.summary[lang]}</p>
+                  <ul class="transfer-highlights">
+                    {route.highlights[lang].map((item) => (
+                      <li>{item}</li>
+                    ))}
+                  </ul>
+                  <p class="transfer-vehicle-line">{route.vehicleLabel[lang]}</p>
+                </div>
+
+                <footer class="transfer-card-footer">
+                  <a
+                    class="btn btn-coral btn-sm"
+                    href={waHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {copy.bookWa}
+                  </a>
+                  <a
+                    class="btn btn-outline btn-sm"
+                    href={SITE.telegramUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {copy.bookTg}
+                  </a>
+                </footer>
+              </article>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </div>
+</section>
+
+<section class="section section-surface">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">{copy.tableEyebrow}</span>
+        <h2>{copy.tableHeading}</h2>
+      </div>
+    </div>
+
+    <div
+      tabindex="0"
+      role="region"
+      aria-labelledby="transfers-table-caption"
+      class="transfers-table-wrap"
+    >
+      <table
+        class="transfers-table"
+        style={`--label-vehicle: "${copy.colVehicle}"; --label-type: "${copy.colType}"; --label-price: "${copy.colPrice}"; --label-action: "${copy.colAction}";`}
+      >
+        <caption id="transfers-table-caption">{copy.tableCaption}</caption>
+        <thead>
+          <tr>
+            <th scope="col">{copy.colRoute}</th>
+            <th scope="col">{copy.colVehicle}</th>
+            <th scope="col">{copy.colType}</th>
+            <th scope="col">{copy.colPrice}</th>
+            <th scope="col">{copy.colAction}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            SVANETI_TRANSFERS.map((route) => {
+              const { eur, usd } = formatApproxCurrency(route.priceGel);
+              const waHref = `${SITE.whatsappUrl}?text=${encodeURIComponent(route.whatsappLabel[lang])}`;
+              return (
+                <tr>
+                  <th scope="row">{route.routeTitle[lang]}</th>
+                  <td>{route.vehicleLabel[lang]}</td>
+                  <td>{route.tripTypeLabel[lang]}</td>
+                  <td
+                    class="table-price-cell"
+                    data-price-gel={route.priceGel}
+                    data-price-eur={eur}
+                    data-price-usd={usd}
+                  >
+                    {route.priceGel} ₾ GEL
+                  </td>
+                  <td>
+                    <a
+                      class="btn btn-forest btn-sm"
+                      href={waHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {copy.bookWa}
+                    </a>
+                  </td>
+                </tr>
+              );
+            })
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="custom-transfer" class="section">
+  <div class="container">
+    <div class="custom-transfer-card reveal-on-scroll">
+      <div>
+        <span class="eyebrow">{copy.customEyebrow}</span>
+        <h2>{copy.customHeading}</h2>
+        <p>{copy.customDesc}</p>
+        <div class="custom-transfer-actions">
+          <button
+            type="button"
+            class="btn btn-coral"
+            command="show-modal"
+            commandfor="quick-inquiry-dialog"
+          >
+            {copy.customInquiryBtn}
+          </button>
+          <a
+            class="btn btn-forest"
+            href={`${SITE.whatsappUrl}?text=${encodeURIComponent(copy.customWaPrefill)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {copy.customWaBtn}
+          </a>
+          <a class="btn btn-outline" href={svanetiTourPath}>
+            {copy.svanetiTourLink}
+          </a>
+          <a class="btn btn-outline" href={toursPath}>
+            {copy.allToursLink}
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="transfers-faq" class="section section-surface">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">{copy.faqEyebrow}</span>
+        <h2>{copy.faqHeading}</h2>
+      </div>
+    </div>
+
+    <div class="accordion">
+      {
+        TRANSFERS_FAQS.map((faq, idx) => (
+          <details open={idx === 0}>
+            <summary>{faq.question[lang]}</summary>
+            <div class="accordion-body">
+              <p>{faq.answer[lang]}</p>
+            </div>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    const buttons = document.querySelectorAll('[data-transfer-currency]');
+    if (!buttons.length) return;
+
+    const mainPrices = document.querySelectorAll('[data-price-gel]');
+    const splitPrices = document.querySelectorAll('[data-split-gel]');
+
+    const renderCurrency = (currency) => {
+      buttons.forEach((btn) => {
+        const isSelected = btn.getAttribute('data-transfer-currency') === currency;
+        btn.classList.toggle('active', isSelected);
+        btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+      });
+
+      mainPrices.forEach((el) => {
+        const gel = el.getAttribute('data-price-gel');
+        const eur = el.getAttribute('data-price-eur');
+        const usd = el.getAttribute('data-price-usd');
+        if (currency === 'EUR' && eur) {
+          el.textContent = `~€${eur} (${gel} ₾)`;
+        } else if (currency === 'USD' && usd) {
+          el.textContent = `~$${usd} (${gel} ₾)`;
+        } else {
+          el.textContent = `${gel} ₾ GEL`;
+        }
+      });
+
+      splitPrices.forEach((el) => {
+        const gel = el.getAttribute('data-split-gel');
+        const eur = el.getAttribute('data-split-eur');
+        const usd = el.getAttribute('data-split-usd');
+        if (currency === 'EUR' && eur) {
+          el.textContent = `~€${eur}`;
+        } else if (currency === 'USD' && usd) {
+          el.textContent = `~$${usd}`;
+        } else {
+          el.textContent = `~${gel} ₾`;
+        }
+      });
+    };
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const selected = btn.getAttribute('data-transfer-currency') || 'GEL';
+        renderCurrency(selected);
+      });
+    });
+  })();
+</script>
+
+<style>
+  .transfers-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+  }
+
+  .transfers-terms-strip {
+    display: grid;
+    gap: 0.85rem;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  }
+
+  .term-pill {
+    display: grid;
+    gap: 0.25rem;
+    padding: 0.95rem 1.15rem;
+    border-radius: var(--radius-lg);
+    background-color: var(--bg-page);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .term-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--forest-700);
+  }
+
+  .term-pill strong {
+    font-size: 0.98rem;
+    color: var(--ink-900);
+  }
+
+  .currency-toggle-wrap {
+    display: grid;
+    gap: 0.45rem;
+    justify-items: start;
+  }
+
+  .currency-toggle-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--ink-600);
+  }
+
+  .currency-toggle-pills {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    padding: 0.22rem;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-pill);
+  }
+
+  .currency-btn {
+    padding: 0.36rem 0.78rem;
+    border-radius: var(--radius-pill);
+    border: none;
+    background: transparent;
+    color: var(--ink-700);
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.16s ease, color 0.16s ease;
+  }
+
+  .currency-btn:hover {
+    background-color: var(--forest-100);
+    color: var(--forest-900);
+  }
+
+  .currency-btn.active {
+    background-color: var(--forest-800);
+    color: #ffffff;
+  }
+
+  .transfers-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 56rem) {
+    .transfers-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .transfers-grid > li {
+    display: flex;
+  }
+
+  .transfer-card {
+    width: 100%;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-xs);
+    padding: 1.4rem;
+    display: grid;
+    gap: 1.05rem;
+    grid-template-rows: auto auto 1fr auto;
+    scroll-margin-top: 6rem;
+  }
+
+  .transfer-card-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .transfer-card-head h3 {
+    margin: 0 0 0.25rem;
+    font-size: 1.32rem;
+  }
+
+  .transfer-route-endpoints {
+    margin: 0;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--forest-700);
+  }
+
+  .transfer-price-box {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.95rem 1.05rem;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(135deg, var(--forest-100) 0%, var(--bg-page) 100%);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .transfer-price-caption {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--forest-700);
+  }
+
+  .transfer-price-main {
+    font-family: var(--font-display);
+    font-size: clamp(1.45rem, 2.5vw, 1.85rem);
+    font-weight: 700;
+    color: var(--forest-900);
+    line-height: 1.15;
+  }
+
+  .transfer-price-sub {
+    display: grid;
+    gap: 0.15rem;
+    font-size: 0.82rem;
+    color: var(--ink-700);
+    text-align: start;
+  }
+
+  .transfer-card-body {
+    display: grid;
+    gap: 0.8rem;
+    align-content: start;
+  }
+
+  .transfer-summary {
+    margin: 0;
+    font-size: 0.95rem;
+  }
+
+  .transfer-highlights {
+    margin: 0;
+    padding-inline-start: 1.15rem;
+    display: grid;
+    gap: 0.35rem;
+    font-size: 0.9rem;
+    color: var(--ink-700);
+  }
+
+  .transfer-vehicle-line {
+    margin: 0;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--sea-800);
+  }
+
+  .transfer-card-footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    padding-top: 0.25rem;
+  }
+
+  /* Responsive Table (Modern Web Guidance container-query stacked layout) */
+  .transfers-table-wrap {
+    overflow: auto;
+    max-inline-size: 100%;
+    max-block-size: min(560px, 82vh);
+    container-type: inline-size;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    background-color: var(--bg-page);
+    box-shadow: var(--shadow-xs);
+  }
+
+  .transfers-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    text-align: start;
+  }
+
+  .transfers-table caption {
+    padding: 0.85rem 1.1rem;
+    font-weight: 700;
+    font-size: 0.92rem;
+    text-align: start;
+    color: var(--ink-800);
+    background-color: var(--bg-surface);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .transfers-table thead {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 2;
+  }
+
+  .transfers-table th,
+  .transfers-table td {
+    padding: 0.9rem 1rem;
+    border-bottom: 1px solid var(--border-subtle);
+    vertical-align: middle;
+    text-align: start;
+  }
+
+  .transfers-table thead th {
+    background-color: var(--forest-900);
+    color: #ffffff;
+    font-size: 0.84rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+  }
+
+  .transfers-table tbody th {
+    position: sticky;
+    inset-inline-start: 0;
+    z-index: 1;
+    background-color: var(--bg-surface);
+    font-weight: 700;
+    color: var(--ink-900);
+  }
+
+  .transfers-table tbody tr:last-child th,
+  .transfers-table tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .table-price-cell {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--forest-800);
+    white-space: nowrap;
+  }
+
+  @container (width < 600px) {
+    .transfers-table-wrap {
+      max-block-size: none;
+      border: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+
+    .transfers-table,
+    .transfers-table caption,
+    .transfers-table tbody,
+    .transfers-table tr,
+    .transfers-table th,
+    .transfers-table td {
+      display: block;
+    }
+
+    .transfers-table caption {
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 0.85rem;
+    }
+
+    .transfers-table thead {
+      display: none;
+    }
+
+    .transfers-table tbody tr {
+      margin-block-end: 1rem;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      background-color: var(--bg-surface);
+      overflow: hidden;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .transfers-table tbody th {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 2;
+      background-color: var(--forest-100);
+      color: var(--forest-900);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .transfers-table td {
+      display: grid;
+      gap: 0.2rem;
+      padding: 0.7rem 1rem;
+    }
+
+    .transfers-table td::before {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-600);
+    }
+
+    .transfers-table td:nth-child(2)::before {
+      content: var(--label-vehicle) ": ";
+    }
+
+    .transfers-table td:nth-child(3)::before {
+      content: var(--label-type) ": ";
+    }
+
+    .transfers-table td:nth-child(4)::before {
+      content: var(--label-price) ": ";
+    }
+
+    .transfers-table td:nth-child(5)::before {
+      content: var(--label-action) ": ";
+    }
+  }
+
+  .custom-transfer-card {
+    background: linear-gradient(145deg, var(--bg-surface) 0%, var(--forest-100) 100%);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-xl);
+    padding: clamp(1.5rem, 3vw, 2.4rem);
+    box-shadow: var(--shadow-xs);
+  }
+
+  .custom-transfer-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+  }
+
+  .accordion-body {
+    padding-bottom: 1rem;
+  }
+
+  .accordion-body p {
+    margin: 0;
+  }
+</style>

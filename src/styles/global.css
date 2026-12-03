@@ -754,7 +754,7 @@ a:hover {
   }
 }
 
-@media (min-width: 70rem) {
+@media (min-width: 76rem) {
   .primary-nav {
     display: flex;
   }
@@ -768,7 +768,7 @@ a:hover {
   }
 }
 
-@media (min-width: 82rem) {
+@media (min-width: 86rem) {
   .primary-nav {
     gap: 0.35rem;
   }

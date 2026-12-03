@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import TransfersHub from '../../../components/TransfersHub.astro';
+import { SITE } from '../../../data/site';
+import { SVANETI_TRANSFERS, TRANSFERS_FAQS } from '../../../data/transfers';
+import { absoluteUrl } from '../../../lib/urls';
+
+const canonicalPath = '/uk/transfers/';
+
+const breadcrumbJsonLd = {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Головна', item: absoluteUrl('/uk/', Astro.site) },
+    { '@type': 'ListItem', position: 2, name: 'Трансфери', item: absoluteUrl(canonicalPath, Astro.site) },
+  ],
+};
+
+const serviceJsonLd = {
+  '@type': 'Service',
+  name: 'Приватні 4x4 трансфери у Сванетії з Местії (до 5 осіб)',
+  serviceType: '4x4 Mountain Transfer',
+  provider: { '@id': `${absoluteUrl('/', Astro.site)}#organization` },
+  areaServed: [
+    { '@type': 'Place', name: 'Местія, Верхня Сванетія, Грузія' },
+    { '@type': 'Place', name: 'Озера Корулді' },
+    { '@type': 'Place', name: 'Льодовик Чалааді' },
+    { '@type': 'Place', name: 'Ушгулі' },
+    { '@type': 'Place', name: 'Бечо та Водоспад Ушби' },
+  ],
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Тарифи 4x4 трансферів з Местії (GEL)',
+    itemListElement: SVANETI_TRANSFERS.map((route) => ({
+      '@type': 'Offer',
+      name: route.routeTitle.uk,
+      description: `${route.vehicleLabel.uk} — ${route.tripTypeLabel.uk}. ${route.summary.uk}`,
+      price: String(route.priceGel),
+      priceCurrency: 'GEL',
+      url: `${absoluteUrl(canonicalPath, Astro.site)}#${route.slug}`,
+      availability: 'https://schema.org/InStock',
+    })),
+  },
+};
+
+const faqJsonLd = {
+  '@type': 'FAQPage',
+  mainEntity: TRANSFERS_FAQS.map((faq) => ({
+    '@type': 'Question',
+    name: faq.question.uk,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: faq.answer.uk,
+    },
+  })),
+};
+---
+
+<BaseLayout
+  title={`4x4 Трансфери у Сванетії з Местії | ${SITE.shortBrand}`}
+  description="Приватні 4x4 трансфери з Местії (до 5 осіб, туди й назад + очікування): Озера Корулді 150 GEL, Льодовик Чалааді 320 GEL, Ушгулі 350 GEL, Бечо та Водоспад Ушби 450 GEL."
+  canonicalPath="/uk/transfers/"
+  alternateEnPath="/transfers/"
+  alternateKaPath="/ka/transfers/"
+  alternatePlPath="/pl/transfers/"
+  alternateUkPath="/uk/transfers/"
+  alternateHePath="/he/transfers/"
+  lang="uk"
+  ogImage="/images/mestia-svaneti.webp"
+  keywords={[
+    'трансфери 4x4 Местія Сванетія',
+    'Местія Озера Корулді ціна',
+    'Местія Льодовик Чалааді трансфер',
+    'Местія Ушгулі 4x4 вартість',
+    'Местія Бечо Водоспад Ушби',
+    SITE.brandName,
+  ]}
+  jsonLd={[breadcrumbJsonLd, serviceJsonLd, faqJsonLd]}
+>
+  <TransfersHub lang="uk" />
+</BaseLayout>

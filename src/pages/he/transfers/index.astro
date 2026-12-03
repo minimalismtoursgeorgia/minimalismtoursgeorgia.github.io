@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import TransfersHub from '../../../components/TransfersHub.astro';
+import { SITE } from '../../../data/site';
+import { SVANETI_TRANSFERS, TRANSFERS_FAQS } from '../../../data/transfers';
+import { absoluteUrl } from '../../../lib/urls';
+
+const canonicalPath = '/he/transfers/';
+
+const breadcrumbJsonLd = {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'ראשי', item: absoluteUrl('/he/', Astro.site) },
+    { '@type': 'ListItem', position: 2, name: 'הסעות', item: absoluteUrl(canonicalPath, Astro.site) },
+  ],
+};
+
+const serviceJsonLd = {
+  '@type': 'Service',
+  name: 'הסעות 4x4 פרטיות בסוואנתי ממסטיה (עד 5 נוסעים)',
+  serviceType: '4x4 Mountain Transfer',
+  provider: { '@id': `${absoluteUrl('/', Astro.site)}#organization` },
+  areaServed: [
+    { '@type': 'Place', name: 'מסטיה, סוואנתי העליונה, גאורגיה' },
+    { '@type': 'Place', name: 'אגמי קורולדי' },
+    { '@type': 'Place', name: 'קרחון צ׳לאדי' },
+    { '@type': 'Place', name: 'אושגולי' },
+    { '@type': 'Place', name: 'בצ׳ו ומפל אושבה' },
+  ],
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'תעריפי הסעות 4x4 ממסטיה (GEL)',
+    itemListElement: SVANETI_TRANSFERS.map((route) => ({
+      '@type': 'Offer',
+      name: route.routeTitle.he,
+      description: `${route.vehicleLabel.he} — ${route.tripTypeLabel.he}. ${route.summary.he}`,
+      price: String(route.priceGel),
+      priceCurrency: 'GEL',
+      url: `${absoluteUrl(canonicalPath, Astro.site)}#${route.slug}`,
+      availability: 'https://schema.org/InStock',
+    })),
+  },
+};
+
+const faqJsonLd = {
+  '@type': 'FAQPage',
+  mainEntity: TRANSFERS_FAQS.map((faq) => ({
+    '@type': 'Question',
+    name: faq.question.he,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: faq.answer.he,
+    },
+  })),
+};
+---
+
+<BaseLayout
+  title={`הסעות 4x4 בסוואנתי ממסטיה | ${SITE.shortBrand}`}
+  description="הסעות 4x4 פרטיות ממסטיה (עד 5 נוסעים, הלוך ושוב + המתנה): אגמי קורולדי 150 GEL, קרחון צ׳לאדי 320 GEL, אושגולי 350 GEL, בצ׳ו ומפל אושבה 450 GEL."
+  canonicalPath="/he/transfers/"
+  alternateEnPath="/transfers/"
+  alternateKaPath="/ka/transfers/"
+  alternatePlPath="/pl/transfers/"
+  alternateUkPath="/uk/transfers/"
+  alternateHePath="/he/transfers/"
+  lang="he"
+  ogImage="/images/mestia-svaneti.webp"
+  keywords={[
+    'הסעות 4x4 מסטיה סוואנתי',
+    'מסטיה אגמי קורולדי מחיר',
+    'מסטיה קרחון צלאדי גיפים',
+    'מסטיה אושגולי הסעה',
+    'מסטיה בצו מפל אושבה',
+    SITE.brandName,
+  ]}
+  jsonLd={[breadcrumbJsonLd, serviceJsonLd, faqJsonLd]}
+>
+  <TransfersHub lang="he" />
+</BaseLayout>

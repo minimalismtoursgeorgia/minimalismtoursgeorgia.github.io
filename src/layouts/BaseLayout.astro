@@ -31,6 +31,7 @@ const kaSwitchHref = withBase(props.alternateKaPath || '/ka/');
 const navLinks = [
   { label: isKa ? 'მთავარი' : isPl ? 'Start' : isUk ? 'Головна' : isHe ? 'ראשי' : 'Home', href: lp('/') },
   { label: isKa ? 'ტურები' : isPl ? 'Wycieczki' : isUk ? 'Екскурсії' : isHe ? 'סיורים' : 'Tours', href: lp('/tours/') },
+  { label: isKa ? 'ტრანსფერები' : isPl ? 'Transfery' : isUk ? 'Трансфери' : isHe ? 'הסעות' : 'Transfers', href: lp('/transfers/') },
   {
     label: isKa ? 'ბათუმის სიახლეები' : isPl ? 'Batumi News' : isUk ? 'Новини Батумі' : isHe ? 'חדשות בטומי' : 'Batumi News',
     href: lp('/batumi-news/'),
@@ -293,8 +294,13 @@ const navLinks = [
           </div>
 
           <div>
-            <h3>{isPl ? 'Usługi i B2B' : isUk ? 'Послуги та B2B' : isHe ? 'שירותים ו-B2B' : 'Services & B2B'}</h3>
+            <h3>{isKa ? 'სერვისები და B2B' : isPl ? 'Usługi i B2B' : isUk ? 'Послуги та B2B' : isHe ? 'שירותים ו-B2B' : 'Services & B2B'}</h3>
             <ul class="footer-links">
+              <li>
+                <a href={lp('/transfers/')}>
+                  {isKa ? 'სვანეთის 4x4 ტრანსფერები (მესტია)' : isPl ? 'Transfery 4x4 Swanetia (Mestia)' : isUk ? 'Трансфери 4x4 Сванетія (Местія)' : isHe ? 'הסעות 4x4 בסוואנתי (מסטיה)' : 'Svaneti 4x4 Transfers (Mestia)'}
+                </a>
+              </li>
               <li><a href={lp('/partners/')}>{isPl ? 'B2B i obsługa DMC w Adżarii' : isUk ? 'B2B та DMC обслуговування в Аджарії' : isHe ? 'שירותי B2B ו-DMC באג׳רה' : 'B2B & Adjara DMC Handling'}</a></li>
               <li><a href={lp('/partners/#partner-types')}>{isPl ? 'Wycieczki dla hoteli i rejsów' : isUk ? 'Екскурсії для готелів і круїзів' : isHe ? 'סיורים למלונות ולקרוזים' : 'Hotel & Cruise Excursions'}</a></li>
               <li><a href={lp('/partners/#b2b-inquiry')}>{isPl ? 'Wyjazdy firmowe i integracyjne' : isUk ? 'Корпоративні та командні виїзди' : isHe ? 'ימי גיבוש וטיולי חברות' : 'Corporate & Team Retreats'}</a></li>
@@ -493,6 +499,9 @@ const navLinks = [
           <div class="field">
             <label for="quick-tour">{isPl ? 'Wycieczka lub kierunek' : isUk ? 'Екскурсія або напрямок' : isHe ? 'סיור או יעד' : 'Tour or Destination'}</label>
             <select id="quick-tour" name="tour">
+              <option value={isKa ? 'სვანეთის 4x4 ტრანსფერი მესტიიდან (მაქს. 5 მგზავრი)' : isPl ? 'Transfer 4x4 z Mestii w Swanetii (maks. 5 os.)' : isUk ? '4x4 Трансфер з Местії у Сванетії (до 5 осіб)' : isHe ? 'הסעת 4x4 ממסטיה בסוואנתי (עד 5 נוסעים)' : 'Mestia / Svaneti 4x4 Transfer (Max 5 pax)'}>
+                {isKa ? 'სვანეთის 4x4 ტრანსფერი მესტიიდან (მაქს. 5 კაცი · 150–450 ₾)' : isPl ? 'Transfer 4x4 z Mestii w Swanetii (maks. 5 os. · 150–450 ₾)' : isUk ? '4x4 Трансфер з Местії у Сванетії (до 5 осіб · 150–450 ₾)' : isHe ? 'הסעת 4x4 ממסטיה בסוואנתי (עד 5 נוסעים · 150–450 ₾)' : 'Mestia / Svaneti 4x4 Transfer (Max 5 pax · 150–450 ₾)'}
+              </option>
               {
                 TOURS.map((t) => (
                   <option value={t.shortTitle}>{t.shortTitle} ({t.duration})</option>
