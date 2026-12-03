@@ -70,7 +70,7 @@ const analyticsPagePath = props.canonicalPath || currentPath;
 <html lang={lang} dir={isHe ? 'rtl' : 'ltr'}>
   <head>
     <!-- Google Tag Manager + GA4 DataLayer Context -->
-    <script is:inline define:vars={{ ga4Id: SITE.ga4MeasurementId, gtmId: SITE.gtmId, pageLanguage: lang, pageSeason: analyticsPageSeason, pagePath: analyticsPagePath }}>
+    <script is:inline define:vars={{ gtmId: SITE.gtmId, pageLanguage: lang, pageSeason: analyticsPageSeason, pagePath: analyticsPagePath }}>
       window.dataLayer = window.dataLayer || [];
       function gtag(){window.dataLayer.push(arguments);}
       window.gtag = gtag;
@@ -88,17 +88,7 @@ const analyticsPagePath = props.canonicalPath || currentPath;
         })(window,document,'script','dataLayer',gtmId);
       }
       gtag('js', new Date());
-      if (ga4Id) {
-        gtag('config', ga4Id, {
-          page_language: pageLanguage,
-          page_season: pageSeason,
-          transport_type: 'beacon',
-        });
-      }
     </script>
-    {SITE.ga4MeasurementId && (
-      <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${SITE.ga4MeasurementId}`}></script>
-    )}
     <SeoHead {...props} />
   </head>
   <body data-season={seasonAttr} data-winter-shell={isWinterPage ? 'true' : undefined}>

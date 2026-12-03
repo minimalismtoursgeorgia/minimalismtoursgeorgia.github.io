@@ -79,7 +79,7 @@ export const SITE = {
   youtubeUrl: 'https://www.youtube.com/@MinimalismToursGeorgia',
   getYourGuideSupplierUrl: 'https://www.getyourguide.com/minimalism-tours-georgia-s433573/',
   getYourGuideTourUrl: 'https://www.getyourguide.com/-t1525407/',
-  ga4MeasurementId: 'G-840PCHKNH4',
+  ga4MeasurementId: 'G-5H108HZB43',
   gtmId: 'GTM-PM64WK9M',
   /**
    * Optional free form backend (e.g. Formspree or Web3Forms endpoint).
