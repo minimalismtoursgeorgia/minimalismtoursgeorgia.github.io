@@ -16,6 +16,16 @@ const isHe = lang === 'he';
 
 const summerHomeHref = withBase(localizePath('/', lang));
 const snowshoeTourHref = withBase(localizePath('/tours/snowshoe-tour-in-georgia/', lang));
+const mestiaWinterHref = withBase(localizePath('/tours/mestia-svaneti-winter-adventure/', lang));
+const skiTouringHref = withBase(localizePath('/tours/svaneti-ski-touring-expedition/', lang));
+
+const snowshoePdfHref = withBase('/docs/snowshoe-tour-in-georgia-itinerary.pdf');
+const snowshoeSheetHref = withBase('/itinerary/snowshoe-tour-in-georgia/');
+const mestiaPdfHref = withBase('/docs/mestia-svaneti-winter-adventure-itinerary.pdf');
+const mestiaSheetHref = withBase('/itinerary/mestia-svaneti-winter-adventure/');
+const skiTouringPdfHref = withBase('/docs/svaneti-ski-touring-expedition-itinerary.pdf');
+const skiTouringSheetHref = withBase('/itinerary/svaneti-ski-touring-expedition/');
+
 const snowshoeWaHref = `${SITE.whatsappUrl}?text=${encodeURIComponent(
   isKa
     ? 'გამარჯობა Minimalism Tours Georgia! მაინტერესებს ზამთრის ტური თოვლის ფეხსაცმელებით (Snowshoe Tour in Georgia).'
@@ -27,6 +37,19 @@ const snowshoeWaHref = `${SITE.whatsappUrl}?text=${encodeURIComponent(
     ? 'שלום Minimalism Tours Georgia! אשמח לפרטים על טיול סנדלי השלג בגאורגיה (Snowshoe Tour in Georgia).'
     : 'Hello Minimalism Tours Georgia! I would like to ask about the Snowshoe Tour in Georgia (Winter Edition).'
 )}`;
+
+const mestiaWaHref = `${SITE.whatsappUrl}?text=${encodeURIComponent(
+  isKa
+    ? 'გამარჯობა Minimalism Tours Georgia! მაინტერესებს მესტიისა და სვანეთის 8-დღიანი ზამთრის ტური (8-Day Mestia & Svaneti Winter Tour).'
+    : isPl
+    ? 'Dzień dobry Minimalism Tours Georgia! Pytam o 8-dniową zimową wycieczkę do Mestii i Swanetii (8-Day Mestia & Svaneti Winter Tour).'
+    : isUk
+    ? 'Вітаю, Minimalism Tours Georgia! Цікавить 8-денний зимовий тур у Местію та Сванетію (8-Day Mestia & Svaneti Winter Tour).'
+    : isHe
+    ? 'שלום Minimalism Tours Georgia! אשמח לפרטים על טיול החורף בן 8 הימים במסטיה ובסוואנתי (8-Day Mestia & Svaneti Winter Tour).'
+    : 'Hello Minimalism Tours Georgia! I would like to ask about the 8-Day Mestia & Svaneti Winter Ski & Adventure Tour.'
+)}`;
+
 const winterWaHref = `${SITE.whatsappUrl}?text=${encodeURIComponent(
   isKa
     ? 'გამარჯობა Minimalism Tours Georgia! მაინტერესებს ზამთრის ტურები და ტრანსფერები.'
@@ -42,14 +65,17 @@ const winterWaHref = `${SITE.whatsappUrl}?text=${encodeURIComponent(
 const copy = isKa
   ? {
       eyebrow: '❄️ ზამთრის სეზონი',
-      h1: 'ზამთრის ტურები და ტრანსფერები',
-      intro: 'ისიამოვნეთ საქართველოს მშვიდი, დათოვლილი მთებით ნაკლები ტურისტის სეზონზე — დაჯავშნეთ ზამთრის ტური თოვლის ფეხსაცმელებით ან ზამთრის 4x4 ტრანსფერი.',
+      h1: 'ზამთრის ტურები, პროგრამები და ტრანსფერები',
+      intro:
+        'აღმოაჩინეთ დათოვლილი სვანეთი და კავკასიონი — 8-დღიანი მესტიის სათხილამურო და სათავგადასავლო ტური, გასვლები თოვლის ფეხსაცმელებით, გადმოსაწერი PDF პროგრამები და ზამთრის 4x4 ტრანსფერები.',
       toursBtn: 'ზამთრის ტურები',
+      docsBtn: '📄 ტურის დოკუმენტები (PDF)',
       transfersBtn: 'ზამთრის ტრანსფერები',
       backSummer: '☀️ ზაფხულის ვერსიაზე დაბრუნება',
       toursEyebrow: 'განყოფილება 01 · ზამთარი',
       toursHeading: 'ზამთრის ტურები',
-      toursNote: 'საქართველოს დათოვლილი მთების თავგადასავლები მშვიდ, ხალხმრავლობისგან თავისუფალ გარემოში.',
+      toursNote:
+        'საქართველოს დათოვლილი მთების თავგადასავლები მესტიაში, უშგულში, ყაზბეგსა და გოდერძიზე — მოქნილი და რედაქტირებადი პროგრამებით.',
       snowshoeTag1: '❄️ დეკ–მარ',
       snowshoeTag2: '1–6 დღე',
       snowshoeTag3: 'მარტივი–საშუალო',
@@ -63,11 +89,32 @@ const copy = isKa
         'შედის სერტიფიცირებული გიდი, თოვლის ფეხსაცმელები, საფეხმავლო ჯოხები და ზამთრის 4x4 ტრანსპორტი',
       ],
       snowshoeAlt: 'დათოვლილი მყინვარწვერი და კავკასიონის ქედი ზამთრის ტურზე საქართველოში',
+      mestiaTag1: '❄️ იან–თებ · დეკ–მარ',
+      mestiaTag2: '8 დღე / 7 ღამე',
+      mestiaTag3: 'თხილამური · სვანეთი',
+      mestiaTitle: 'მესტია და სვანეთი — 8-დღიანი ზამთრის სათხილამურო და სათავგადასავლო ტური',
+      mestiaSub: 'თბილისი → მესტია · ჰაწვალი · თეთნულდი · უშგული → თბილისი',
+      mestiaSummary:
+        'სრული კვირა ზამთრის სვანეთში მესტიის ბაზით: სრიალი ჰაწვალსა და თეთნულდზე, ზამთრის ლაშქრობა სვანურ კოშკებს შორის, 4x4 გასვლა უშგულში და ტრადიციული სვანური სამზარეულო.',
+      mestiaBullets: [
+        '7 ღამე მესტიაში + ზამთრის ტრანსფერი თბილისიდან ზუგდიდის გავლით (შესაძლებელია მორგება ქუთაისიდან ან ბათუმიდან)',
+        'ჰაწვალისა და თეთნულდის სათხილამურო დღეები, ზამთრის საფეხმავლო/Snowshoe გასვლა და 4x4 ტური უშგულში',
+        'სრულად მოქნილი პროგრამა — მარტივად რედაქტირდება დღეების განრიგი, სასტუმროს კატეგორია და ჯგუფის ზომა',
+      ],
+      mestiaAlt: 'დათოვლილი მესტია, სვანური კოშკები და კავკასიონის მწვერვალები ზამთარში',
       viewItinerary: 'სრული მარშრუტის ნახვა →',
+      downloadPdf: '⬇️ PDF პროგრამა',
+      customizeSheet: '✏️ პროგრამის ჩასწორება',
       bookWa: 'დაჯავშნა WhatsApp-ით',
-      tourSlot2: 'ზამთრის ტური #2',
-      slotPending: 'მალე დაემატება · დამატებითი ზამთრის მარშრუტი და ფასები',
       askWaTours: 'ზამთრის თარიღებზე მოწერა WhatsApp-ში',
+      docsEyebrow: 'ღია დოკუმენტები · A4 PDF და რედაქტორი',
+      docsHeading: 'ზამთრის ტურების პროგრამები (გადმოწერა და ჩასწორება)',
+      docsNote:
+        'ყველა ზამთრის მარშრუტის ოფიციალური A4 PDF ხელმისაწვდომია პირდაპირ საიტიდან. ასევე შეგიძლიათ გახსნათ რედაქტირებადი ფურცელი, შეცვალოთ თარიღები/დეტალები და შეინახოთ განახლებული PDF.',
+      skiTourTitle: 'სვანეთის სკი-ტურინგის კვირეული (7 დღე / 6 ღამე)',
+      skiTourDesc: 'მესტია · ჰაწვალი · თეთნულდი · ეცერი · ბეჩო · უშგული — გაუკვალავი თოვლის ექსპედიცია გიდთან ერთად.',
+      openPrintable: '📄 დასაბეჭდი ფურცელი',
+      openTourPage: 'ტურის გვერდი ↗',
       transfersEyebrow: 'განყოფილება 02 · ზამთარი',
       transfersHeading: 'ზამთრის ტრანსფერები',
       transfersNote: 'ცარიელი ზამთრის სექცია — მზად არის ზამთრის 4x4 ტრანსფერების დასამატებლად.',
@@ -79,14 +126,16 @@ const copy = isKa
   : isPl
   ? {
       eyebrow: '❄️ Edycja Zimowa',
-      h1: 'Zimowe Wycieczki i Transfery',
-      intro: 'Odkryj spokojne, ośnieżone góry Gruzji z dala od letniego tłoku — rakiety śnieżne przez Kaukaz oraz zimowe transfery 4x4.',
+      h1: 'Zimowe Wycieczki, Dokumenty i Transfery',
+      intro:
+        'Odkryj spokojne, ośnieżone góry Gruzji z dala od tłumów — 8-dniowa wyprawa zimowa do Mestii i Swanetii, rakiety śnieżne, gotowe programy PDF do pobrania i edycji oraz transfery 4x4.',
       toursBtn: 'Zimowe Wycieczki',
+      docsBtn: '📄 Dokumenty PDF',
       transfersBtn: 'Zimowe Transfery',
       backSummer: '☀️ Wróć do wersji letniej',
       toursEyebrow: 'Sekcja 01 · Zima',
       toursHeading: 'Zimowe Wycieczki',
-      toursNote: 'Ośnieżone szlaki górskie Gruzji w kameralnym zimowym wydaniu bez tłumów.',
+      toursNote: 'Ośnieżone szlaki Swanetii, Kazbegi i Adżarii z elastycznymi programami do pobrania i modyfikacji.',
       snowshoeTag1: '❄️ Gru–Mar',
       snowshoeTag2: '1–6 dni',
       snowshoeTag3: 'Łatwy–Umiarkowany',
@@ -100,11 +149,32 @@ const copy = isKa
         'W cenie rakiety śnieżne, kije, certyfikowany przewodnik górski oraz transport 4x4',
       ],
       snowshoeAlt: 'Ośnieżone szczyty Kaukazu podczas wyprawy na rakietach śnieżnych w Gruzji',
+      mestiaTag1: '❄️ Sty–Lut · Gru–Mar',
+      mestiaTag2: '8 dni / 7 nocy',
+      mestiaTag3: 'Narty i Swanetia',
+      mestiaTitle: '8-dniowa zimowa wyprawa narciarska i przygodowa: Mestia i Swanetia',
+      mestiaSub: 'Tbilisi → Mestia · Hatsvali · Tetnuldi · Uszguli → Tbilisi',
+      mestiaSummary:
+        'Pełny tydzień zimowy z bazą w Mestii: narty i snowboard na stokach Hatsvali i Tetnuldi, zimowe wędrówki wśród średniowiecznych wież, wyprawa 4x4 do Uszguli (UNESCO) i kuchnia swańska.',
+      mestiaBullets: [
+        '7 noclegów w Mestii + zimowy transfer z Tbilisi przez Zugdidi (możliwość startu z Kutaisi lub Batumi)',
+        'Dni na stokach Hatsvali i Tetnuldi, spacer zimowy / rakiety śnieżne oraz dzień 4x4 w Uszguli',
+        'Modułowy plan — łatwe dopasowanie liczby dni narciarskich, standardu noclegu i wielkości grupy',
+      ],
+      mestiaAlt: 'Ośnieżone wieże obronne w Mestii i szczyty Górnej Swanetii zimą',
       viewItinerary: 'Zobacz plan i szczegóły →',
+      downloadPdf: '⬇️ Program PDF',
+      customizeSheet: '✏️ Edytuj plan',
       bookWa: 'Rezerwuj przez WhatsApp',
-      tourSlot2: 'Zimowa Wycieczka #2',
-      slotPending: 'Miejsce gotowe na kolejną zimową trasę, ceny i opis',
       askWaTours: 'Zapytaj o terminy zimowe na WhatsApp',
+      docsEyebrow: 'Dokumenty do pobrania · PDF i Edytor',
+      docsHeading: 'Programy wycieczek zimowych (PDF i edytowalna karta)',
+      docsNote:
+        'Pobierz gotowe broszury A4 PDF bezpośrednio ze strony lub otwórz edytowalny arkusz planu, aby dostosować daty, miasto wyjazdu lub szczegóły dni i zapisać własny PDF.',
+      skiTourTitle: 'Tydzień Ski-Touringu w Swanetii (7 dni / 6 nocy)',
+      skiTourDesc: 'Mestia · Hatsvali · Tetnuldi · Etseri · Becho · Uszguli — wyprawa skiturowa z przewodnikiem.',
+      openPrintable: '📄 Karta do druku',
+      openTourPage: 'Strona wycieczki ↗',
       transfersEyebrow: 'Sekcja 02 · Zima',
       transfersHeading: 'Zimowe Transfery',
       transfersNote: 'Pusta sekcja startowa — gotowa na wpisanie zimowych transferów 4x4.',
@@ -116,14 +186,16 @@ const copy = isKa
   : isUk
   ? {
       eyebrow: '❄️ Зимова версія',
-      h1: 'Зимові Тури та Трансфери',
-      intro: 'Відкрийте спокійні засніжені гори Грузії без туристичних натовпів — тур на снігоступах Кавказом і зимові трансфери 4x4.',
+      h1: 'Зимові Тури, Програми PDF та Трансфери',
+      intro:
+        'Відкрийте засніжені гори Грузії — 8-денний зимовий тур у Местію та Сванетію, походи на снігоступах, відкриті PDF-програми з можливістю редагування та зимові трансфери 4x4.',
       toursBtn: 'Зимові Тури',
+      docsBtn: '📄 Документи PDF',
       transfersBtn: 'Зимові Трансфери',
       backSummer: '☀️ Повернутись до літньої версії',
       toursEyebrow: 'Розділ 01 · Зима',
       toursHeading: 'Зимові Тури',
-      toursNote: 'Засніжені гірські пригоди Грузії в тихому зимовому форматі з меншою кількістю гостей.',
+      toursNote: 'Засніжені маршрути Сванетії, Казбегі та Аджарії з гнучкими програмами для завантаження й адаптації.',
       snowshoeTag1: '❄️ Гру–Бер',
       snowshoeTag2: '1–6 днів',
       snowshoeTag3: 'Легкий–Помірний',
@@ -137,11 +209,32 @@ const copy = isKa
         'У вартості снігоступи, трекінгові палиці, сертифікований гід та зимовий 4x4 транспорт',
       ],
       snowshoeAlt: 'Засніжені вершини Кавказу під час туру на снігоступах у Грузії',
+      mestiaTag1: '❄️ Січ–Лют · Гру–Бер',
+      mestiaTag2: '8 днів / 7 ночей',
+      mestiaTag3: 'Лижі та Сванетія',
+      mestiaTitle: '8-денний зимовий гірськолижний та пригодницький тур: Местія і Сванетія',
+      mestiaSub: 'Тбілісі → Местія · Хацвалі · Тетнулді · Ушгулі → Тбілісі',
+      mestiaSummary:
+        'Повний зимовий тиждень із базою в Местії: катання на Хацвалі й Тетнулді, зимові прогулянки біля сванських веж, 4x4-виїзд в Ушгулі (UNESCO) та сванська кухня.',
+      mestiaBullets: [
+        '7 ночей у Местії + зимовий трансфер із Тбілісі через Зугдіді (можливий виїзд із Кутаїсі чи Батумі)',
+        'Катання на Хацвалі й Тетнулді, зимовий похід / снігоступи та день 4x4 в Ушгулі',
+        'Гнучка програма — легко адаптувати кількість лижних днів, категорію готелю та розмір групи',
+      ],
+      mestiaAlt: 'Засніжені сванські вежі в Местії та вершини Верхньої Сванетії взимку',
       viewItinerary: 'Детальна програма →',
+      downloadPdf: '⬇️ Програма PDF',
+      customizeSheet: '✏️ Редагувати план',
       bookWa: 'Замовити в WhatsApp',
-      tourSlot2: 'Зимовий Тур #2',
-      slotPending: 'Готовий блок для наступного зимового маршруту й цін',
       askWaTours: 'Запитати про зимові дати в WhatsApp',
+      docsEyebrow: 'Відкриті документи · PDF та Редактор',
+      docsHeading: 'Документи зимових турів (завантаження PDF та редагування)',
+      docsNote:
+        'Завантажуйте готові маршрутні листи A4 PDF прямо з сайту або відкривайте інтерактивну сторінку для редагування дат, деталей і збереження оновленого PDF.',
+      skiTourTitle: 'Тиждень скі-турингу у Сванетії (7 днів / 6 ночей)',
+      skiTourDesc: 'Местія · Хацвалі · Тетнулді · Ецері · Бечо · Ушгулі — беккантрі-тиждень із гідом.',
+      openPrintable: '📄 Аркуш для друку',
+      openTourPage: 'Сторінка туру ↗',
       transfersEyebrow: 'Розділ 02 · Зима',
       transfersHeading: 'Зимові Трансфери',
       transfersNote: 'Чиста зимова секція — готова для додавання зимових 4x4 трансферів.',
@@ -153,14 +246,16 @@ const copy = isKa
   : isHe
   ? {
       eyebrow: '❄️ מהדורת חורף',
-      h1: 'סיורי חורף והסעות חורף',
-      intro: 'גלו את ההרים המושלגים והשלווים של גאורגיה בחורף עם פחות תיירים — טיול סנדלי שלג בקווקז והסעות 4x4 חורפיות.',
+      h1: 'סיורי חורף, מסמכי מסלול והסעות',
+      intro:
+        'גלו את ההרים המושלגים של גאורגיה בחורף — טיול סקי והרפתקה בן 8 ימים במסטיה ובסוואנתי, טיולי סנדלי שלג, קובצי PDF להורדה ולעריכה והסעות 4x4.',
       toursBtn: 'סיורי חורף',
+      docsBtn: '📄 מסמכי PDF',
       transfersBtn: 'הסעות חורף',
       backSummer: '☀️ חזרה לגרסת הקיץ',
       toursEyebrow: 'חלק 01 · חורף',
       toursHeading: 'סיורי חורף',
-      toursNote: 'הרפתקאות החורף המושלגות של גאורגיה בשקט של העונה הקרה.',
+      toursNote: 'הרפתקאות חורף מושלגות בסוואנתי, קזבגי ואג׳רה עם תוכניות גמישות להורדה ולהתאמה אישית.',
       snowshoeTag1: '❄️ דצמ–מרץ',
       snowshoeTag2: '1–6 ימים',
       snowshoeTag3: 'קל–בינוני',
@@ -174,11 +269,32 @@ const copy = isKa
         'כולל סנדלי שלג, מקלות הליכה, מדריך הרים מוסמך והסעות 4x4',
       ],
       snowshoeAlt: 'פסגות הקווקז המושלגות בטיול סנדלי שלג בחורף בגאורגיה',
+      mestiaTag1: '❄️ ינו–פבר · דצמ–מרץ',
+      mestiaTag2: '8 ימים / 7 לילות',
+      mestiaTag3: 'סקי וסוואנתי',
+      mestiaTitle: 'טיול חורף וסקי בן 8 ימים במסטיה ובסוואנתי',
+      mestiaSub: 'טביליסי → מסטיה · הצוואלי · תתנולדי · אושגולי → טביליסי',
+      mestiaSummary:
+        'שבוע חורף מלא עם בסיס במסטיה: גלישה באתרי הצוואלי ותתנולדי, הליכת שלג בין מגדלי האבן העתיקים, סיור 4x4 לאושגולי (UNESCO) ומטבח סוואני חם.',
+      mestiaBullets: [
+        '7 לילות במסטיה + הסעת חורף מטביליסי דרך זוגדידי (אפשרות התאמה מכותאיסי או מבטומי)',
+        'ימי גלישה בהצוואלי ובתתנולדי, טיול חורף / סנדלי שלג ויום שטח 4x4 באושגולי',
+        'תוכנית גמישה לחלוטין — ניתן לערוך ולהתאים ימי סקי, רמת אירוח וגודל קבוצה',
+      ],
+      mestiaAlt: 'מגדלי סוואנתי המושלגים במסטיה ופסגות הקווקז בחורף',
       viewItinerary: 'למסלול המלא ←',
+      downloadPdf: '⬇️ קובץ PDF',
+      customizeSheet: '✏️ עריכת מסלול',
       bookWa: 'הזמנה ב-WhatsApp',
-      tourSlot2: 'סיור חורף #2',
-      slotPending: 'מקום שמור למסלול חורף נוסף, תאריכים ומחירים',
       askWaTours: 'בדיקת תאריכי חורף ב-WhatsApp',
+      docsEyebrow: 'מסמכים זמינים · PDF ועריכה',
+      docsHeading: 'מסמכי מסלול לחורף (הורדת PDF והתאמה אישית)',
+      docsNote:
+        'כל תוכניות החורף זמינות להורדה ישירה כקובץ PDF או כדף מסלול ניתן לעריכה שבו ניתן לשנות תאריכים ופרטים ולשמור מחדש כ-PDF.',
+      skiTourTitle: 'שבוע סקי-טורינג בסוואנתי (7 ימים / 6 לילות)',
+      skiTourDesc: 'מסטיה · הצוואלי · תתנולדי · אצרי · בצ׳ו · אושגולי — גלישת שטח מודרכת.',
+      openPrintable: '📄 דף להדפסה',
+      openTourPage: 'לעמוד הסיור ↗',
       transfersEyebrow: 'חלק 02 · חורף',
       transfersHeading: 'הסעות חורף',
       transfersNote: 'אזור חורף נקי — מוכן להוספת הסעות ה-4x4 של החורף.',
@@ -189,14 +305,17 @@ const copy = isKa
     }
   : {
       eyebrow: '❄️ Winter Edition',
-      h1: 'Winter Tours & Transfers',
-      intro: 'Surrounded by mountains, Georgia is breathtaking in winter too — explore tranquil snow-capped peaks with fewer visitors on guided snowshoe journeys and winter 4x4 transfers.',
+      h1: 'Winter Tours, Itinerary Documents & Transfers',
+      intro:
+        'Explore Georgia’s snow-draped Caucasus mountains — featuring our universal 8-day Mestia & Svaneti winter ski & adventure tour, guided snowshoe journeys, downloadable & editable itinerary PDFs, and winter 4x4 transfers.',
       toursBtn: 'Winter Tours',
+      docsBtn: '📄 Tour Documents (PDF)',
       transfersBtn: 'Winter Transfers',
       backSummer: '☀️ Back to Summer Site',
       toursEyebrow: 'Section 01 · Winter',
       toursHeading: 'Winter Tours',
-      toursNote: 'Quiet snow-covered Caucasus & Adjara trails curated for refreshing winter travel.',
+      toursNote:
+        'Curated Upper Svaneti, Kazbegi & Adjara winter routes built with flexible, customizable itineraries.',
       snowshoeTag1: '❄️ Dec–Mar',
       snowshoeTag2: '1–6 Days',
       snowshoeTag3: 'Easy–Moderate',
@@ -210,11 +329,32 @@ const copy = isKa
         'Includes snowshoes, trekking poles, certified winter guide & private 4x4 transport',
       ],
       snowshoeAlt: 'Snow-capped Caucasus peaks and serene alpine winter trail in Georgia',
+      mestiaTag1: '❄️ Jan–Feb · Dec–Mar',
+      mestiaTag2: '8 Days / 7 Nights',
+      mestiaTag3: 'Ski & Svaneti Adventure',
+      mestiaTitle: '8-Day Mestia & Svaneti Winter Ski & Adventure Tour',
+      mestiaSub: 'Tbilisi → Mestia · Hatsvali · Tetnuldi · Ushguli → Tbilisi',
+      mestiaSummary:
+        'A full week in winter Svaneti based in Mestia: combine skiing and snowboarding at Hatsvali and Tetnuldi resorts with winter snowshoe walks among Svan defense towers, a 4x4 excursion to UNESCO Ushguli, and warm Svanetian cuisine.',
+      mestiaBullets: [
+        '7 nights in Mestia + round-trip winter transfer from Tbilisi via Zugdidi (adjustable to Kutaisi or Batumi)',
+        'Hatsvali & Tetnuldi ski days, guided winter tower walk / snowshoeing & 4x4 adventure day in Ushguli',
+        'Modular & adjustable: easily tailor ski vs. sightseeing days, hotel/guesthouse tier, and group size',
+      ],
+      mestiaAlt: 'Snow-covered medieval Svaneti towers in Mestia beneath Caucasus winter peaks',
       viewItinerary: 'View Full Itinerary →',
+      downloadPdf: '⬇️ Itinerary PDF',
+      customizeSheet: '✏️ Customize / Edit',
       bookWa: 'Book via WhatsApp',
-      tourSlot2: 'Winter Tour #2',
-      slotPending: 'Ready for next winter route details, dates & GEL pricing',
       askWaTours: 'Ask about winter dates via WhatsApp',
+      docsEyebrow: 'Open Access · PDF & Editable Sheets',
+      docsHeading: 'Winter Tour Documents & Customizable Itineraries',
+      docsNote:
+        'Download clean A4 PDF itineraries directly from the site, or open any tour’s interactive sheet to edit dates, departure cities, lodging notes, or daily plans for future adjustments.',
+      skiTourTitle: 'Svaneti Backcountry Ski Touring Week (7 Days / 6 Nights)',
+      skiTourDesc: 'Mestia · Hatsvali · Tetnuldi · Etseri · Becho · Ushguli — guided backcountry powder itinerary.',
+      openPrintable: '📄 Printable Sheet',
+      openTourPage: 'Tour Page ↗',
       transfersEyebrow: 'Section 02 · Winter',
       transfersHeading: 'Winter Transfers',
       transfersNote: 'Blank winter section — ready for you to add your winter 4x4 transfers.',
@@ -232,6 +372,7 @@ const copy = isKa
     <p class="winter-intro">{copy.intro}</p>
     <div class="winter-hero-actions">
       <a class="btn btn-coral" href="#winter-tours">{copy.toursBtn}</a>
+      <a class="btn btn-outline-light" href="#winter-documents">{copy.docsBtn}</a>
       <a class="btn btn-outline-light" href="#winter-transfers">{copy.transfersBtn}</a>
       <a class="btn btn-outline-light" href={summerHomeHref}>{copy.backSummer}</a>
     </div>
@@ -257,6 +398,53 @@ const copy = isKa
     </div>
 
     <div class="winter-canvas-grid">
+      <article id="mestia-svaneti-winter-adventure" class="winter-tour-featured reveal-on-scroll">
+        <div class="winter-tour-media">
+          <img
+            src={withBase('/images/mestia-svaneti.webp')}
+            alt={copy.mestiaAlt}
+            loading="lazy"
+            width="800"
+            height="520"
+          />
+        </div>
+        <div class="winter-tour-body">
+          <div class="winter-badges">
+            <span class="badge badge-coral">{copy.mestiaTag1}</span>
+            <span class="badge badge-sea">{copy.mestiaTag2}</span>
+            <span class="badge badge-forest">{copy.mestiaTag3}</span>
+          </div>
+          <h3>{copy.mestiaTitle}</h3>
+          <p class="winter-tour-sub">{copy.mestiaSub}</p>
+          <p class="winter-tour-summary">{copy.mestiaSummary}</p>
+          <ul class="winter-tour-bullets">
+            {copy.mestiaBullets.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+          <div class="winter-tour-actions">
+            <a class="btn btn-coral btn-sm" href={mestiaWinterHref}>
+              {copy.viewItinerary} <span class="sr-only">({copy.mestiaTitle})</span>
+            </a>
+            <a class="btn btn-outline btn-sm" href={mestiaPdfHref} download>
+              {copy.downloadPdf} <span class="sr-only">({copy.mestiaTitle})</span>
+            </a>
+            <a class="btn btn-outline btn-sm" href={`${mestiaSheetHref}?edit=1`}>
+              {copy.customizeSheet} <span class="sr-only">({copy.mestiaTitle})</span>
+            </a>
+            <a
+              class="btn btn-forest btn-sm"
+              href={mestiaWaHref}
+              data-cta="winter-mestia-wa"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {copy.bookWa} <span class="sr-only">({copy.mestiaTitle})</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
       <article id="snowshoe-tour-in-georgia" class="winter-tour-featured reveal-on-scroll">
         <div class="winter-tour-media">
           <img
@@ -283,7 +471,13 @@ const copy = isKa
           </ul>
           <div class="winter-tour-actions">
             <a class="btn btn-coral btn-sm" href={snowshoeTourHref}>
-              {copy.viewItinerary}
+              {copy.viewItinerary} <span class="sr-only">({copy.snowshoeTitle})</span>
+            </a>
+            <a class="btn btn-outline btn-sm" href={snowshoePdfHref} download>
+              {copy.downloadPdf} <span class="sr-only">({copy.snowshoeTitle})</span>
+            </a>
+            <a class="btn btn-outline btn-sm" href={`${snowshoeSheetHref}?edit=1`}>
+              {copy.customizeSheet} <span class="sr-only">({copy.snowshoeTitle})</span>
             </a>
             <a
               class="btn btn-forest btn-sm"
@@ -292,17 +486,82 @@ const copy = isKa
               target="_blank"
               rel="noopener noreferrer"
             >
-              {copy.bookWa}
+              {copy.bookWa} <span class="sr-only">({copy.snowshoeTitle})</span>
             </a>
           </div>
         </div>
       </article>
+    </div>
 
-      <article class="winter-slot-card">
-        <span class="badge badge-sea">❄️ {copy.toursBtn}</span>
-        <h3>{copy.tourSlot2}</h3>
-        <p>{copy.slotPending}</p>
-      </article>
+    <!-- Accessible Tour Documents & Editable Itinerary Hub -->
+    <div id="winter-documents" class="winter-docs-hub">
+      <div class="winter-docs-header">
+        <span class="eyebrow">{copy.docsEyebrow}</span>
+        <h3>{copy.docsHeading}</h3>
+        <p>{copy.docsNote}</p>
+      </div>
+
+      <div class="winter-docs-grid">
+        <article class="winter-doc-item">
+          <div>
+            <span class="badge badge-coral">{copy.mestiaTag2}</span>
+            <h4>{copy.mestiaTitle}</h4>
+            <p>{copy.mestiaSub}</p>
+          </div>
+          <div class="winter-doc-links">
+            <a class="btn btn-forest btn-sm" href={mestiaPdfHref} download>
+              {copy.downloadPdf} <span class="sr-only">— {copy.mestiaTitle}</span>
+            </a>
+            <a class="btn btn-outline btn-sm" href={mestiaSheetHref}>
+              {copy.openPrintable} <span class="sr-only">— {copy.mestiaTitle}</span>
+            </a>
+            <a class="btn btn-outline btn-sm" href={`${mestiaSheetHref}?edit=1`}>
+              {copy.customizeSheet} <span class="sr-only">— {copy.mestiaTitle}</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="winter-doc-item">
+          <div>
+            <span class="badge badge-sea">{copy.snowshoeTag2}</span>
+            <h4>{copy.snowshoeTitle}</h4>
+            <p>{copy.snowshoeSub}</p>
+          </div>
+          <div class="winter-doc-links">
+            <a class="btn btn-forest btn-sm" href={snowshoePdfHref} download>
+              {copy.downloadPdf} <span class="sr-only">— {copy.snowshoeTitle}</span>
+            </a>
+            <a class="btn btn-outline btn-sm" href={snowshoeSheetHref}>
+              {copy.openPrintable} <span class="sr-only">— {copy.snowshoeTitle}</span>
+            </a>
+            <a class="btn btn-outline btn-sm" href={`${snowshoeSheetHref}?edit=1`}>
+              {copy.customizeSheet} <span class="sr-only">— {copy.snowshoeTitle}</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="winter-doc-item">
+          <div>
+            <span class="badge badge-forest">7 Days / 6 Nights</span>
+            <h4>{copy.skiTourTitle}</h4>
+            <p>{copy.skiTourDesc}</p>
+          </div>
+          <div class="winter-doc-links">
+            <a class="btn btn-forest btn-sm" href={skiTouringPdfHref} download>
+              {copy.downloadPdf} <span class="sr-only">— {copy.skiTourTitle}</span>
+            </a>
+            <a class="btn btn-outline btn-sm" href={skiTouringSheetHref}>
+              {copy.openPrintable} <span class="sr-only">— {copy.skiTourTitle}</span>
+            </a>
+            <a class="btn btn-outline btn-sm" href={`${skiTouringSheetHref}?edit=1`}>
+              {copy.customizeSheet} <span class="sr-only">— {copy.skiTourTitle}</span>
+            </a>
+            <a class="btn btn-outline btn-sm" href={skiTouringHref}>
+              {copy.openTourPage} <span class="sr-only">— {copy.skiTourTitle}</span>
+            </a>
+          </div>
+        </article>
+      </div>
     </div>
 
     <TravelDatesTable lang={lang} sectionId="winter-travel-dates-2027" />
@@ -373,7 +632,7 @@ const copy = isKa
   }
 
   .winter-intro {
-    max-width: 44rem;
+    max-width: 46rem;
     font-size: 1.05rem;
     color: rgba(239, 246, 255, 0.88);
     margin-bottom: 1.5rem;
@@ -430,13 +689,13 @@ const copy = isKa
 
   .winter-tour-body h3 {
     margin: 0;
-    font-size: 1.35rem;
+    font-size: 1.32rem;
     color: var(--ink-900);
   }
 
   .winter-tour-sub {
     margin: 0;
-    font-size: 0.86rem;
+    font-size: 0.84rem;
     font-weight: 700;
     color: var(--forest-700);
     text-transform: uppercase;
@@ -461,8 +720,77 @@ const copy = isKa
   .winter-tour-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.6rem;
+    gap: 0.55rem;
     padding-top: 0.35rem;
+  }
+
+  .winter-docs-hub {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    border-radius: var(--radius-xl);
+    background: linear-gradient(155deg, #f8fbff 0%, #eef5fc 100%);
+    border: 1px solid var(--border-strong);
+    display: grid;
+    gap: 1.15rem;
+  }
+
+  .winter-docs-header {
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .winter-docs-header h3 {
+    margin: 0;
+    font-size: 1.3rem;
+    color: var(--ink-900);
+  }
+
+  .winter-docs-header p {
+    margin: 0;
+    font-size: 0.94rem;
+    color: var(--ink-700);
+    max-width: 50rem;
+  }
+
+  .winter-docs-grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 60rem) {
+    .winter-docs-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .winter-doc-item {
+    background: #ffffff;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg, 0.85rem);
+    padding: 1.15rem;
+    display: grid;
+    gap: 0.85rem;
+    align-content: space-between;
+    text-align: start;
+  }
+
+  .winter-doc-item h4 {
+    margin: 0.45rem 0 0.25rem;
+    font-size: 1.02rem;
+    color: var(--ink-900);
+  }
+
+  .winter-doc-item p {
+    margin: 0;
+    font-size: 0.86rem;
+    color: var(--ink-600);
+  }
+
+  .winter-doc-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
   }
 
   .winter-slot-card {
@@ -489,5 +817,17 @@ const copy = isKa
     margin: 0;
     font-size: 0.94rem;
     color: var(--ink-600);
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
   }
 </style>

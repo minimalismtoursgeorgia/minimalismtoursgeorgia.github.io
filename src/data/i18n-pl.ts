@@ -1243,6 +1243,136 @@ const PL_TOURS_MAP: Record<string, TourOverride> = {
       'Wyprawa na rakietach śnieżnych w Gruzji (gru–mar): ośnieżone lasy Adżarii (Goderdzi), Bakuriani, Kazbegi i Swanetii bez tłumów turystów.',
     keywords: ['rakiety śnieżne Gruzja', 'zima w Gruzji wycieczki', 'Goderdzi zima trekking', 'Mestia Kazbegi zima'],
   },
+  'mestia-svaneti-winter-adventure': {
+    title: '8-dniowa zimowa wyprawa narciarska i przygodowa: Mestia i Swanetia',
+    shortTitle: 'Mestia i Swanetia — Zima 8 Dni',
+    statusLabel: 'Narty i Zima · Gru–Mar',
+    pricingNote: '8 Dni / 7 Nocy · Baza w Mestii · Szczyt śniegu Sty–Lut · Wycena indywidualna i grupowa',
+    region: 'Mestia i Górna Swanetia (Hatsvali · Tetnuldi · Uszguli)',
+    duration: '8 dni / 7 nocy',
+    groupSize: '1–16+ gości (prywatnie, małe grupy i wyjazdy na zamówienie)',
+    minAge: 'Od 10 lat',
+    meals: 'Górskie śniadania i tradycyjne swańskie kolacje',
+    season: 'Grudzień – Marzec (szczyt śniegu: Styczeń – Luty)',
+    cardTags: ['8 dni / 7 nocy', 'Narty i Rakiety', 'Mestia i Uszguli'],
+    quoteLabel: 'Wycena Zimowa Swanetia',
+    defaultGroupSize: '4–12 osób',
+    heroAlt: 'Ośnieżone średniowieczne wieże Swanetii i szczyty Kaukazu wokół Mestii, Hatsvali i Tetnuldi zimą',
+    summary:
+      'Pełny 8-dniowy (7 nocy) zimowy tydzień z bazą w Mestii i Górnej Swanetii. Połącz jazdę na nartach i snowboardzie w ośrodkach Hatsvali i Tetnuldi ze spokojnym zimowym trekkingiem w rakietach śnieżnych wśród średniowiecznych wież obronnych, wyprawą 4x4 do wioski UNESCO Uszguli oraz kuchnią swańską — z zimowym transferem z Tbilisi (lub Kutaisi/Batumi na życzenie).',
+    highlights: [
+      'Pełny 8-dniowy / 7-noclegowy program zimowy w Górnej Swanetii ze stałą bazą w Mestii',
+      'Jazda na nartach i snowboardzie na trasach Hatsvali (grzbiet Zuruldi) oraz szerokich stokach Tetnuldi',
+      'Dzień zimowej wędrówki / rakiet śnieżnych oraz zwiedzanie średniowiecznych kamiennych wież swańskich',
+      'Zimowa wyprawa 4x4 do wpisanej na listę UNESCO wioski Uszguli u stóp góry Szchara (5 193 m)',
+      'Zimowy transfer górski w obie strony z Tbilisi przez Zugdidi (możliwość startu z Kutaisi lub Batumi)',
+      'Elastyczna formuła: łatwe dopasowanie liczby dni narciarskich, standardu noclegu i wielkości grupy',
+    ],
+    itinerary: [
+      {
+        timeOrDuration: 'Dzień 1',
+        title: 'Wyjazd z Tbilisi · Malowniczy transfer przez Zugdidi do Mestii',
+        detail:
+          'Poranny wyjazd z Tbilisi (lub Kutaisi/Batumi po uzgodnieniu) zimowym pojazdem górskim wzdłuż przełomu rzeki Inguri. Zakwaterowanie w Mestii (7 nocy) i wieczorny spacer wśród oświetlonych wież.',
+        ticketNote: 'Transfer zimowy i nocleg',
+      },
+      {
+        timeOrDuration: 'Dzień 2',
+        title: 'Pierwszy dzień na stokach Hatsvali i kultura Swanetii',
+        detail:
+          'Wjazd kolejką Hatsvali prosto z Mestii na grzbiet Zuruldi z panoramą na Uszbę, a po południu wizyta w Muzeum Historii i Etnografii Swanetii oraz przy historycznych wieżach.',
+        ticketNote: 'Stoki Hatsvali i kultura',
+      },
+      {
+        timeOrDuration: 'Dzień 3',
+        title: 'Pełny dzień narciarski i puch na Tetnuldi',
+        detail:
+          'Poranny dojazd 4x4 do ośrodka narciarskiego Tetnuldi na szerokie alpejskie trasy pod szczytem Tetnuldi, a wieczorem odpoczynek i ciepła kolacja w Mestii.',
+        ticketNote: 'Transfer 4x4 na Tetnuldi',
+      },
+      {
+        timeOrDuration: 'Dzień 4',
+        title: 'Zimowy trekking / rakiety śnieżne i wieże swańskie',
+        detail:
+          'Spokojne wyjście z przewodnikiem na zimowy szlak lub rakiety śnieżne ponad Mestią wśród ośnieżonych lasów sosnowych i historycznych wież rodowych.',
+        ticketNote: 'Zimowy spacer z przewodnikiem',
+      },
+      {
+        timeOrDuration: 'Dzień 5',
+        title: 'Wyprawa 4x4 do wioski UNESCO Uszguli',
+        detail:
+          'Przejazd 4x4 w głąb Górnej Swanetii do Uszguli (~2 100 m) — jednej z najwyżej położonych osad w Europie. Spacer wśród ośnieżonych wież, cerkiew Lamaria i panorama Szchary.',
+        ticketNote: 'Wyprawa 4x4 do Uszguli',
+      },
+      {
+        timeOrDuration: 'Dzień 6',
+        title: 'Finałowy dzień na stoku (Tetnuldi lub Hatsvali) i odpoczynek',
+        detail:
+          'Powrót na wybrane trasy Tetnuldi lub Hatsvali (lub opcjonalny spacer dolinny / zimowa jazda konna) oraz wolne popołudnie na regenerację.',
+        ticketNote: 'Elastyczny dzień na śniegu',
+      },
+      {
+        timeOrDuration: 'Dzień 7',
+        title: 'Swobodny dzień w Mestii i pożegnalna kolacja swańska',
+        detail:
+          'Spokojny dzień zapasowy w Mestii na lokalne piekarnie, rzemiosło, zdjęcia lub dodatkowe zjazdy, zwieńczony tradycyjną kolacją z kubdari i specjałami regionu.',
+        ticketNote: 'Pożegnalna kolacja',
+      },
+      {
+        timeOrDuration: 'Dzień 8',
+        title: 'Wyjazd z gór i powrót do Tbilisi',
+        detail:
+          'Po śniadaniu wyjazd z Mestii malowniczą drogą górską z powrotem do Tbilisi (lub uzgodniony wcześniej powrót do Kutaisi / Batumi).',
+        ticketNote: 'Transfer powrotny w cenie',
+      },
+    ],
+    included: [
+      '7 noclegów w Mestii (rodzinny pensjonat górski lub hotel — standard dopasowany do preferencji)',
+      'Zimowy transfer Tbilisi ↔ Mestia oraz codzienne dojazdy 4x4 pod Hatsvali, Tetnuldi i do Uszguli',
+      'Lokalna koordynacja trasy oraz przewodnik podczas dni trekkingowych i kulturowych (Dni 2, 4 i 5)',
+      'Codzienne śniadania oraz uroczysta pożegnalna kolacja swańska (możliwość opcji HB / FB)',
+    ],
+    excluded: [
+      'Karnety narciarskie Hatsvali / Tetnuldi oraz wypożyczenie sprzętu narciarskiego/snowboardowego',
+      'Lunche na stoku, przekąski i atrakcje opcjonalne spoza uzgodnionej wyceny',
+      'Bilety lotnicze oraz ubezpieczenie narciarskie / podróżne',
+    ],
+    customizationNote:
+      'Każdy element programu można łatwo dostosować: miasto startu (Tbilisi, Kutaisi lub Batumi), długość pobytu (5–10 dni), standard noclegu, wyżywienie oraz proporcję dni narciarskich do wycieczek zimowych.',
+    weatherPlan:
+      'Styczeń i luty zapewniają najgłębszą pokrywę śnieżną w Swanetii, a sezon trwa od końca grudnia do marca. Dzień 7 pełni rolę bufora pogodowego pozwalającego zamienić dni Uszguli i Tetnuldi.',
+    packingList: [
+      'Wodoodporna kurtka i spodnie narciarskie/zimowe, bielizna termiczna oraz ciepły polar lub puchówka',
+      'Wodoodporne ocieplane buty zimowe z dobrą przyczepnością na spacery po Mestii i Uszguli',
+      'Sprzęt narciarski/snowboardowy (lub wypożyczenie na miejscu w Mestii), kask, gogle, rękawice i czapka',
+      'Okulary przeciwsłoneczne UV, krem z filtrem SPF, pomadka ochronna i mały plecak dzienny',
+    ],
+    faqs: [
+      {
+        question: 'Kiedy przypadają najlepsze warunki śniegowe na 8-dniowy wyjazd do Mestii?',
+        answer:
+          'Styczeń i luty oferują najgłębszy i najbardziej pewny śnieg na stokach Tetnuldi i Hatsvali, natomiast koniec grudnia oraz marzec łączą dobre warunki narciarskie z dłuższym słonecznym dniem.',
+      },
+      {
+        question: 'Czy w wyjeździe mogą uczestniczyć osoby niejeżdżące na nartach i czy plan można zmienić?',
+        answer:
+          'Tak — program jest w pełni modułowy. Dni na stoku można zamienić na spacery w rakietach śnieżnych, wjazd widokowy kolejką, warsztaty kulinarne lub jazdę konną, a także dopasować miasto startu i standard hotelu.',
+      },
+      {
+        question: 'Czy narty i snowboard można wypożyczyć na miejscu w Mestii?',
+        answer:
+          'Oczywiście. W centrum Mestii oraz przy dolnych stacjach Hatsvali i Tetnuldi działają wypożyczalnie nart, desek, butów i kasków.',
+      },
+    ],
+    seoDescription:
+      '8-dniowa (7 nocy) zimowa wycieczka narciarska i przygodowa do Mestii i Swanetii z Tbilisi: stoki Hatsvali i Tetnuldi, rakiety śnieżne, wyprawa 4x4 do Uszguli i kuchnia swańska.',
+    keywords: [
+      'Mestia zima 8 dni wycieczka',
+      'Swanetia narty Hatsvali Tetnuldi',
+      'Mestia Uszguli plan zimowy',
+      'Gruzja zimowa wyprawa narciarska',
+    ],
+  },
 };
 
 export function getToursForLang(lang: Lang): Tour[] {

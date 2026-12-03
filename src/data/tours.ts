@@ -100,6 +100,9 @@ export interface Tour {
   excluded: string[];
   optionalExtras?: OptionalExtra[];
   travelDates?: TravelDateWindow[];
+  itineraryPdfPath?: string;
+  editableSheetPath?: string;
+  customizationNote?: string;
   weatherPlan: string;
   packingList: string[];
   faqs: TourFaq[];
@@ -1013,6 +1016,11 @@ export const TOURS: Tour[] = [
       'Personal ski clothing & winter travel/ski insurance',
       'Optional personal ski pass or rental upgrades outside the group package (quoted transparently)',
     ],
+    travelDates: TRAVEL_DATES_2027,
+    itineraryPdfPath: '/docs/student-beginner-ski-bakuriani-itinerary.pdf',
+    editableSheetPath: '/itinerary/student-beginner-ski-bakuriani/',
+    customizationNote:
+      'Group size, student-to-instructor ratio, Tbilisi hotel nights, and Bakuriani ski sessions can be tailored for schools, universities, or youth clubs.',
     weatherPlan:
       'Bakuriani’s moderate elevation and sheltered nursery slopes keep conditions beginner-friendly. On the Borjomi-Kharagauli National Park hike day, morning trail condition checks with the Park Administration (9:00 AM–6:00 PM) ensure an avalanche-safe, sheltered forest loop.',
     packingList: [
@@ -1282,6 +1290,11 @@ export const TOURS: Tour[] = [
       'Hatsvali / Tetnuldi lift passes (approx. day-pass rates paid as used)',
       'Personal ski touring / splitboard setup and mandatory avalanche kit (transceiver, probe, shovel — rental advice provided)',
     ],
+    travelDates: TRAVEL_DATES_2027,
+    itineraryPdfPath: '/docs/svaneti-ski-touring-expedition-itinerary.pdf',
+    editableSheetPath: '/itinerary/svaneti-ski-touring-expedition/',
+    customizationNote:
+      'Adjustable duration (5–8 days), starting city (Tbilisi, Kutaisi, or Batumi), lodging tier, and lift-assisted vs. pure backcountry touring balance.',
     weatherPlan:
       'Svaneti’s winter snowpack and weather shift rapidly between December and April. Guides select daily objectives between high alpine Tetnuldi/Ushguli bowls and sheltered Hatsvali/Etseri/Becho forest lines based on live avalanche and visibility assessments.',
     packingList: [
@@ -1422,6 +1435,10 @@ export const TOURS: Tour[] = [
       'Lunches & optional spa/hot-drink stops unless specified in custom multi-day quotes',
     ],
     travelDates: TRAVEL_DATES_2027,
+    itineraryPdfPath: '/docs/snowshoe-tour-in-georgia-itinerary.pdf',
+    editableSheetPath: '/itinerary/snowshoe-tour-in-georgia/',
+    customizationNote:
+      'Flexible from a 1-day Goderdzi/Mestia snowshoe hike up to a 6-day multi-region winter route, with customizable pickup city, guesthouse/hotel level, and pace.',
     weatherPlan:
       'Winter snowfall varies by elevation between Adjara, Bakuriani, Kazbegi, and Svaneti. Your guide selects calm forested valleys when high ridges are windy and ensures standby warm 4x4 support throughout.',
     packingList: [
@@ -1454,6 +1471,165 @@ export const TOURS: Tour[] = [
       'Georgia winter snowshoeing',
       'Batumi Goderdzi snowshoe hike',
       'Mestia Kazbegi winter walking tour',
+    ],
+  },
+  {
+    slug: 'mestia-svaneti-winter-adventure',
+    title: '8-Day Mestia & Svaneti Winter Ski & Adventure Tour',
+    shortTitle: 'Mestia & Svaneti 8-Day Winter Tour',
+    seasonTheme: 'winter',
+    status: 'inquiry',
+    statusLabel: 'Winter Ski & Svaneti · Dec–Mar',
+    pricingNote: '8 Days / 7 Nights · Mestia Base · Peak Snow Jan–Feb · Custom & Group Quotes',
+    region: 'Mestia & Upper Svaneti (Hatsvali · Tetnuldi · Ushguli)',
+    regionSlug: 'kazbegi-svaneti',
+    category: 'Multi-Day Trek',
+    duration: '8 Days / 7 Nights',
+    durationHours: 192,
+    durationBucket: 'multi-day',
+    difficulty: 'Easy–Moderate',
+    groupSize: '1–16+ guests (Private, Small-Group & Custom)',
+    minAge: 'Ages 10+',
+    meals: 'Mountain Hotel / Guesthouse Breakfasts & Traditional Svan Dinners',
+    season: 'December – March (Peak Snow: January – February)',
+    cardTags: ['8 Days / 7 Nights', 'Ski & Snowshoe', 'Mestia & Ushguli'],
+    quoteLabel: 'Mestia Winter Quote',
+    isGroupProgram: true,
+    defaultGroupSize: '4–12 guests',
+    startingPriceEur: null,
+    pricingTiers: [],
+    heroImage: '/images/mestia-svaneti.webp',
+    heroAlt: 'Snow-covered medieval Svaneti towers and Caucasus peaks around Mestia, Hatsvali, and Tetnuldi in winter',
+    gallery: [
+      {
+        src: '/images/mestia-svaneti.webp',
+        alt: 'Upper Svaneti valleys and snow-draped Caucasus peaks surrounding Mestia',
+      },
+      {
+        src: '/images/kazbegi-glacier.webp',
+        alt: 'High Caucasus winter snowfields and alpine ridges in Georgia',
+      },
+      {
+        src: '/images/kazbegi-peak.webp',
+        alt: 'Crisp winter mountain light across Greater Caucasus ridgelines',
+      },
+    ],
+    summary:
+      'Spend a full 8-day / 7-night winter week based in Mestia and Upper Svaneti. Combine scenic resort skiing and snowboarding at Hatsvali and Tetnuldi with peaceful winter walking or snowshoeing among medieval Svan defensive towers, a 4x4 winter excursion to UNESCO-listed Ushguli, and authentic Svanetian mountain cuisine — with round-trip winter transfers from Tbilisi (or Kutaisi/Batumi on request).',
+    highlights: [
+      'Full 8-day / 7-night Upper Svaneti winter itinerary centered in Mestia with zero mid-week hotel repacking',
+      'Resort ski & snowboard days on both Hatsvali (Zuruldi Ridge) and expansive Tetnuldi alpine slopes',
+      'Guided winter trail walking / snowshoeing day and cultural immersion among medieval Svan stone towers',
+      'Dedicated 4x4 winter adventure day to historic UNESCO Ushguli village beneath Mount Shkhara (5,193 m)',
+      'Round-trip winter mountain transfer from Tbilisi via Zugdidi (adjustable to Kutaisi or Batumi)',
+      'Flexible structure: easily adjust ski days vs. non-ski winter sightseeing, hotel category, and group size',
+    ],
+    itinerary: [
+      {
+        timeOrDuration: 'Day 1',
+        title: 'Departure from Tbilisi · Scenic Transfer via Zugdidi to Mestia',
+        detail:
+          'Morning departure from Tbilisi (or Kutaisi/Batumi by arrangement) in a winter-equipped mountain vehicle via Zugdidi and the Enguri gorge. Settle into your Mestia mountain accommodation (7 nights) followed by an evening orientation walk among illuminated Svan towers.',
+        ticketNote: 'Winter transfer & check-in',
+      },
+      {
+        timeOrDuration: 'Day 2',
+        title: 'First Day on the Slopes at Hatsvali & Svanetian Cultural Immersion',
+        detail:
+          'Ride the Hatsvali cableway directly from Mestia up to Zuruldi Ridge for panoramic runs facing Mount Ushba, then spend the afternoon exploring the Svaneti Museum of History and Ethnography and historic stone watchtowers.',
+        ticketNote: 'Hatsvali slopes & culture',
+      },
+      {
+        timeOrDuration: 'Day 3',
+        title: 'Full Ski & Powder Day at Tetnuldi Resort',
+        detail:
+          '4x4 morning shuttle to Tetnuldi Ski Resort for wide alpine pistes and powder bowls beneath Tetnuldi peak, followed by unhurried evening rest and warm mountain dining back in Mestia.',
+        ticketNote: 'Tetnuldi resort shuttle',
+      },
+      {
+        timeOrDuration: 'Day 4',
+        title: 'Winter Trail Walking / Snowshoeing & Historic Svan Towers',
+        detail:
+          'Swap ski boots for a peaceful guided winter hike or snowshoe outing along snow-blanketed pine valleys and viewpoints above Mestia, discovering family tower heritage and quiet Caucasus scenery.',
+        ticketNote: 'Guided winter walk',
+      },
+      {
+        timeOrDuration: 'Day 5',
+        title: '4x4 Winter Adventure Day in UNESCO Ushguli Village',
+        detail:
+          'Journey deeper into Upper Svaneti by 4x4 to Ushguli (~2,100 m), one of Europe’s highest continuously inhabited settlements. Walk among snow-covered medieval towers, visit Lamaria Church, and take in views of Mount Shkhara.',
+        ticketNote: '4x4 Ushguli excursion',
+      },
+      {
+        timeOrDuration: 'Day 6',
+        title: 'Final Ski Day (Tetnuldi or Hatsvali) & Afternoon Rest',
+        detail:
+          'Return to your favorite slopes at Tetnuldi or Hatsvali for a full or half day on the snow (or choose an optional guided valley walk / horseback snow ride), leaving the afternoon free to unwind.',
+        ticketNote: 'Flexible ski / rest day',
+      },
+      {
+        timeOrDuration: 'Day 7',
+        title: 'Unhurried Day in Mestia & Farewell Svanetian Dinner',
+        detail:
+          'Enjoy a relaxed buffer day in Mestia for local bakeries, artisan crafts, photography, or optional extra runs, capped with a traditional farewell Svanetian dinner featuring fresh Kubdari, Tashmijabi, and local specialties.',
+        ticketNote: 'Farewell Svan dinner',
+      },
+      {
+        timeOrDuration: 'Day 8',
+        title: 'Departure from the Mountains · Return Transfer to Tbilisi',
+        detail:
+          'After breakfast in Mestia, descend along the scenic Enguri mountain road back to Tbilisi (or onward drop-off in Kutaisi / Batumi if arranged in advance).',
+        ticketNote: 'Return transfer included',
+      },
+    ],
+    included: [
+      '7 nights accommodation in Mestia (cozy mountain guesthouse or hotel tier adjustable on request)',
+      'Round-trip winter ground transfer Tbilisi ↔ Mestia plus daily 4x4 shuttles to Hatsvali, Tetnuldi & Ushguli',
+      'Local English/Georgian mountain tour coordination & guided winter walking / cultural days (Days 2, 4 & 5)',
+      'Daily breakfasts plus farewell Svanetian dinner (Half Board or Full Board upgrades available)',
+    ],
+    excluded: [
+      'Hatsvali & Tetnuldi ski lift passes and personal ski/snowboard equipment rental (arranged easily on site)',
+      'Lunches on the slopes, personal snacks, and optional activities unless added to a custom quote',
+      'International flights & winter sports travel insurance',
+    ],
+    travelDates: TRAVEL_DATES_2027,
+    itineraryPdfPath: '/docs/mestia-svaneti-winter-adventure-itinerary.pdf',
+    editableSheetPath: '/itinerary/mestia-svaneti-winter-adventure/',
+    customizationNote:
+      'Every element can be adjusted: departure city (Tbilisi, Kutaisi Airport, or Batumi), trip length (5–10 days), accommodation style (family guesthouse or mountain hotel), board basis, and ratio of ski days to guided snowshoe/cultural outings.',
+    weatherPlan:
+      'January and February bring peak snow depth in Upper Svaneti, with reliable skiing from late December through March. Day 7 acts as a built-in weather buffer so Ushguli or Tetnuldi days can swap smoothly around mountain snowfall.',
+    packingList: [
+      'Waterproof ski/winter jacket, insulated snow pants, thermal base layers, and warm fleece/down mid-layer',
+      'Waterproof winter boots with good snow grip for Mestia & Ushguli village walks',
+      'Ski/snowboard gear (or rent locally in Mestia), helmet, goggles, warm gloves, and beanie',
+      'UV sunglasses, high-SPF alpine sunscreen, lip balm, and small daypack',
+    ],
+    faqs: [
+      {
+        question: 'When is the best winter period for this 8-day Mestia & Svaneti tour?',
+        answer:
+          'January and February offer the deepest, most reliable snowpack across Tetnuldi, Hatsvali, and Mestia’s winter trails, while late December and March provide great snow with milder sunny afternoons.',
+      },
+      {
+        question: 'Can non-skiers join, or can we adjust the itinerary for our group?',
+        answer:
+          'Yes! The itinerary is completely modular: non-skiers can swap ski days for guided snowshoe walks, scenic cable-car viewpoints, Svan culinary workshops, or winter horseback rides, and we can adjust hotel tiers, meal plans, or Kutaisi/Batumi transfers.',
+      },
+      {
+        question: 'Can we rent skis and snowboards in Mestia instead of bringing our own?',
+        answer:
+          'Absolutely. Mestia and the base stations of Hatsvali and Tetnuldi have rental shops for skis, snowboards, boots, helmets, and poles — your guide helps fit gear on arrival.',
+      },
+    ],
+    seoDescription:
+      '8-day / 7-night Mestia & Svaneti winter ski and adventure tour from Tbilisi: ski Hatsvali & Tetnuldi, winter snowshoe walks, 4x4 UNESCO Ushguli excursion, and Svanetian cuisine.',
+    keywords: [
+      'Mestia winter tour 8 days',
+      'Svaneti ski tour Hatsvali Tetnuldi',
+      'Mestia Ushguli winter itinerary',
+      'Georgia winter ski and snowshoe tour',
     ],
   },
 ];

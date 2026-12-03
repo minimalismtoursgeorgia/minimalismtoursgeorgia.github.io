@@ -1,0 +1,778 @@
+---
+import { SITE } from '../../data/site';
+import { TOURS, type Tour } from '../../data/tours';
+import { withBase, absoluteUrl } from '../../lib/urls';
+
+export function getStaticPaths() {
+  return TOURS.map((tour) => ({
+    params: { slug: tour.slug },
+    props: { tour },
+  }));
+}
+
+interface Props {
+  tour: Tour;
+}
+
+const { tour } = Astro.props;
+const canonicalUrl = absoluteUrl(`/itinerary/${tour.slug}/`, Astro.site);
+const tourPageHref = withBase(`/tours/${tour.slug}/`);
+const winterHubHref = withBase('/winter/');
+const pdfHref = tour.itineraryPdfPath ? withBase(tour.itineraryPdfPath) : '';
+const defaultPriceLabel =
+  tour.startingPriceEur !== null
+    ? `From €${tour.startingPriceEur} / adult (custom group tiers available)`
+    : tour.quoteLabel || 'Custom Quote (adjustable by dates, group size & lodging)';
+const defaultDeparture =
+  tour.regionSlug === 'kazbegi-svaneti'
+    ? 'Tbilisi (adjustable to Kutaisi or Batumi)'
+    : 'Batumi (4 central pickup points or hotel)';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{tour.title} — Printable &amp; Customizable Itinerary | {SITE.brandName}</title>
+    <meta
+      name="description"
+      content={`Printable and customizable itinerary sheet for ${tour.title} by ${SITE.brandName}. Adjust dates, route details, or notes and save as PDF.`}
+    />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/png" href={withBase('/favicon.png')} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Montserrat:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --mtg-dark-green: #1a3422;
+        --mtg-moss: #4a7c3f;
+        --mtg-sage: #eaf2e8;
+        --mtg-warm: #f7f8f5;
+        --mtg-border: #d5ddd6;
+        --mtg-charcoal: #1f2933;
+        --mtg-muted: #52606d;
+        --mtg-white: #ffffff;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: #eef2ee;
+        color: var(--mtg-charcoal);
+        font-family: 'Lato', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        line-height: 1.5;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      h1,
+      h2,
+      h3,
+      .brand-kicker,
+      .sheet-badge {
+        font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      }
+
+      /* Top Screen Action Bar */
+      .sheet-toolbar {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        background: var(--mtg-dark-green);
+        color: var(--mtg-white);
+        border-bottom: 2px solid var(--mtg-moss);
+        padding: 0.7rem 1.25rem;
+        box-shadow: 0 4px 14px rgba(15, 28, 19, 0.16);
+      }
+
+      .sheet-toolbar-inner {
+        max-width: 62rem;
+        margin: 0 auto;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+      }
+
+      .toolbar-nav,
+      .toolbar-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .tb-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        min-block-size: 2.25rem;
+        padding: 0.42rem 0.85rem;
+        border-radius: 999px;
+        border: 1px solid rgba(234, 242, 232, 0.35);
+        background: rgba(255, 255, 255, 0.1);
+        color: var(--mtg-white);
+        font-family: 'Montserrat', sans-serif;
+        font-size: 0.8rem;
+        font-weight: 700;
+        text-decoration: none;
+        cursor: pointer;
+        transition: background-color 0.15s ease, border-color 0.15s ease;
+      }
+
+      .tb-btn:hover {
+        background: rgba(255, 255, 255, 0.2);
+        border-color: rgba(234, 242, 232, 0.7);
+      }
+
+      .tb-btn:focus-visible {
+        outline: 3px solid #fde047;
+        outline-offset: 2px;
+      }
+
+      .tb-btn-primary {
+        background: var(--mtg-moss);
+        border-color: #6ea362;
+      }
+
+      .tb-btn-primary:hover {
+        background: #3d6934;
+      }
+
+      .tb-btn-edit[aria-pressed='true'] {
+        background: #fef3c7;
+        color: #78350f;
+        border-color: #f59e0b;
+      }
+
+      .edit-banner {
+        max-width: 56rem;
+        margin: 1rem auto 0;
+        padding: 0.75rem 1.1rem;
+        border-radius: 0.75rem;
+        background: #fffbeb;
+        border: 1px solid #f59e0b;
+        color: #78350f;
+        font-size: 0.88rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.65rem;
+      }
+
+      .edit-banner[hidden] {
+        display: none;
+      }
+
+      .edit-banner-controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem;
+      }
+
+      .mini-btn {
+        min-block-size: 1.9rem;
+        padding: 0.28rem 0.68rem;
+        border-radius: 0.5rem;
+        border: 1px solid #d97706;
+        background: #ffffff;
+        color: #78350f;
+        font-size: 0.78rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .mini-btn:hover {
+        background: #fef3c7;
+      }
+
+      .mini-btn:focus-visible {
+        outline: 2px solid var(--mtg-dark-green);
+        outline-offset: 2px;
+      }
+
+      /* A4 Printable Sheet Container */
+      .sheet-wrap {
+        max-width: 56rem;
+        margin: 1.25rem auto 2.5rem;
+        padding-inline: 1rem;
+      }
+
+      .a4-sheet {
+        background: var(--mtg-white);
+        border: 1px solid var(--mtg-border);
+        border-radius: 0.9rem;
+        box-shadow: 0 12px 32px rgba(26, 52, 34, 0.08);
+        overflow: hidden;
+      }
+
+      .sheet-header {
+        background: var(--mtg-dark-green);
+        color: var(--mtg-white);
+        padding: 1.5rem 1.85rem;
+        display: grid;
+        gap: 0.65rem;
+      }
+
+      .sheet-header-top {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+      }
+
+      .brand-kicker {
+        font-size: 0.76rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--mtg-sage);
+      }
+
+      .sheet-badge {
+        display: inline-block;
+        padding: 0.22rem 0.65rem;
+        border-radius: 999px;
+        background: rgba(234, 242, 232, 0.16);
+        border: 1px solid rgba(234, 242, 232, 0.36);
+        color: var(--mtg-sage);
+        font-size: 0.72rem;
+        font-weight: 700;
+      }
+
+      .sheet-header h1 {
+        margin: 0;
+        font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+        line-height: 1.22;
+        color: var(--mtg-white);
+      }
+
+      .sheet-region {
+        margin: 0;
+        font-size: 0.94rem;
+        color: #d7e8d4;
+      }
+
+      .sheet-body {
+        padding: 1.5rem 1.85rem 1.75rem;
+        display: grid;
+        gap: 1.25rem;
+      }
+
+      /* Key Facts Table-Grid */
+      .facts-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.65rem;
+        background: var(--mtg-warm);
+        border: 1px solid var(--mtg-border);
+        border-radius: 0.65rem;
+        padding: 0.9rem 1rem;
+      }
+
+      @media (max-width: 42rem) {
+        .facts-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      .fact-cell {
+        display: grid;
+        gap: 0.15rem;
+      }
+
+      .fact-label {
+        font-size: 0.7rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--mtg-moss);
+      }
+
+      .fact-val {
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: var(--mtg-charcoal);
+      }
+
+      .summary-box {
+        background: var(--mtg-sage);
+        border-left: 4px solid var(--mtg-moss);
+        border-radius: 0.45rem;
+        padding: 0.85rem 1rem;
+        font-size: 0.92rem;
+        color: var(--mtg-charcoal);
+      }
+
+      .summary-box p {
+        margin: 0;
+      }
+
+      .section-title {
+        margin: 0 0 0.6rem;
+        font-size: 1rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--mtg-dark-green);
+        border-bottom: 2px solid var(--mtg-sage);
+        padding-bottom: 0.3rem;
+      }
+
+      /* Day-by-Day List */
+      .days-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 0.55rem;
+      }
+
+      .day-row {
+        display: grid;
+        grid-template-columns: 6.2rem 1fr;
+        gap: 0.75rem;
+        padding: 0.65rem 0.8rem;
+        border: 1px solid var(--mtg-border);
+        border-radius: 0.55rem;
+        background: var(--mtg-white);
+        break-inside: avoid;
+      }
+
+      @media (max-width: 36rem) {
+        .day-row {
+          grid-template-columns: 1fr;
+          gap: 0.3rem;
+        }
+      }
+
+      .day-pill {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        align-self: start;
+        padding: 0.25rem 0.55rem;
+        border-radius: 0.4rem;
+        background: var(--mtg-sage);
+        color: var(--mtg-dark-green);
+        font-family: 'Montserrat', sans-serif;
+        font-size: 0.76rem;
+        font-weight: 800;
+        text-align: center;
+      }
+
+      .day-content h3 {
+        margin: 0 0 0.2rem;
+        font-size: 0.94rem;
+        color: var(--mtg-dark-green);
+      }
+
+      .day-content p {
+        margin: 0;
+        font-size: 0.86rem;
+        color: var(--mtg-charcoal);
+      }
+
+      .two-col {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.9rem;
+        break-inside: avoid;
+      }
+
+      @media (max-width: 42rem) {
+        .two-col {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .list-card {
+        background: var(--mtg-warm);
+        border: 1px solid var(--mtg-border);
+        border-radius: 0.55rem;
+        padding: 0.8rem 0.95rem;
+      }
+
+      .list-card h3 {
+        margin: 0 0 0.45rem;
+        font-size: 0.86rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--mtg-dark-green);
+      }
+
+      .list-card ul {
+        margin: 0;
+        padding-inline-start: 1.1rem;
+        display: grid;
+        gap: 0.28rem;
+        font-size: 0.84rem;
+      }
+
+      .adjust-box {
+        border: 1px dashed var(--mtg-moss);
+        background: #f9fcf8;
+        border-radius: 0.55rem;
+        padding: 0.75rem 0.95rem;
+        font-size: 0.84rem;
+        color: var(--mtg-charcoal);
+        break-inside: avoid;
+      }
+
+      .adjust-box strong {
+        color: var(--mtg-dark-green);
+      }
+
+      .sheet-footer {
+        background: var(--mtg-warm);
+        border-top: 1px solid var(--mtg-border);
+        padding: 0.85rem 1.85rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        font-size: 0.8rem;
+        color: var(--mtg-muted);
+      }
+
+      .sheet-footer a {
+        color: var(--mtg-dark-green);
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      /* Inline Edit Mode Visuals */
+      body.is-editing [data-editable] {
+        outline: 1.5px dashed var(--mtg-moss);
+        outline-offset: 2px;
+        border-radius: 0.25rem;
+        cursor: text;
+      }
+
+      body.is-editing .sheet-header [data-editable] {
+        outline-color: #fde047;
+      }
+
+      body.is-editing [data-editable]:focus {
+        outline: 2px solid #d97706;
+        background: rgba(254, 243, 199, 0.22);
+      }
+
+      @page {
+        size: A4;
+        margin: 10mm;
+      }
+
+      @media print {
+        body {
+          background: #ffffff;
+        }
+
+        .no-print {
+          display: none !important;
+        }
+
+        .sheet-wrap {
+          max-width: 100%;
+          margin: 0;
+          padding: 0;
+        }
+
+        .a4-sheet {
+          border: none;
+          border-radius: 0;
+          box-shadow: none;
+        }
+
+        .sheet-header {
+          padding: 1.1rem 1.35rem;
+          border-radius: 0.45rem 0.45rem 0 0;
+        }
+
+        .sheet-body {
+          padding: 1rem 1.35rem;
+          gap: 0.85rem;
+        }
+
+        .day-row {
+          padding: 0.48rem 0.65rem;
+        }
+
+        .sheet-footer {
+          padding: 0.65rem 1.35rem;
+        }
+
+        [data-editable] {
+          outline: none !important;
+          background: transparent !important;
+        }
+      }
+    </style>
+  </head>
+  <body data-tour-slug={tour.slug}>
+    <header class="sheet-toolbar no-print">
+      <div class="sheet-toolbar-inner">
+        <nav class="toolbar-nav" aria-label="Itinerary document navigation">
+          <a class="tb-btn" href={tourPageHref}>← Back to Tour Page</a>
+          {tour.seasonTheme === 'winter' && <a class="tb-btn" href={winterHubHref}>❄️ Winter Tours</a>}
+        </nav>
+
+        <div class="toolbar-actions">
+          <button
+            type="button"
+            id="toggle-edit-btn"
+            class="tb-btn tb-btn-edit"
+            aria-pressed="false"
+          >
+            ✏️ Customize / Edit Text
+          </button>
+          <button type="button" id="print-pdf-btn" class="tb-btn tb-btn-primary">
+            🖨️ Print / Save as PDF
+          </button>
+          {
+            pdfHref && (
+              <a class="tb-btn" href={pdfHref} download>
+                ⬇️ Official PDF
+              </a>
+            )
+          }
+        </div>
+      </div>
+    </header>
+
+    <div id="edit-mode-banner" class="edit-banner no-print" role="status" aria-live="polite" hidden>
+      <div>
+        <strong>Edit Mode Active:</strong> Click any highlighted heading, date, day, or note below to customize this itinerary. Changes auto-save in your browser until reset, and print cleanly to A4 PDF.
+      </div>
+      <div class="edit-banner-controls">
+        <button type="button" id="add-day-btn" class="mini-btn">+ Add Day</button>
+        <button type="button" id="remove-day-btn" class="mini-btn">− Remove Last Day</button>
+        <button type="button" id="reset-sheet-btn" class="mini-btn">↺ Reset Default</button>
+      </div>
+    </div>
+
+    <main class="sheet-wrap">
+      <article id="itinerary-sheet-root" class="a4-sheet">
+        <header class="sheet-header">
+          <div class="sheet-header-top">
+            <span class="brand-kicker">{SITE.brandName} · Official Tour Itinerary</span>
+            <span class="sheet-badge" data-editable>{tour.statusLabel}</span>
+          </div>
+          <h1 data-editable>{tour.title}</h1>
+          <p class="sheet-region" data-editable>{tour.region}</p>
+        </header>
+
+        <div class="sheet-body">
+          <section aria-label="Key tour specifications">
+            <div class="facts-grid">
+              <div class="fact-cell">
+                <span class="fact-label">Duration</span>
+                <span class="fact-val" data-editable>{tour.duration}</span>
+              </div>
+              <div class="fact-cell">
+                <span class="fact-label">Season / Window</span>
+                <span class="fact-val" data-editable>{tour.season || 'Year-Round / Seasonal'}</span>
+              </div>
+              <div class="fact-cell">
+                <span class="fact-label">Departure &amp; Route</span>
+                <span class="fact-val" data-editable>{defaultDeparture}</span>
+              </div>
+              <div class="fact-cell">
+                <span class="fact-label">Difficulty &amp; Pace</span>
+                <span class="fact-val" data-editable>{tour.difficulty}</span>
+              </div>
+              <div class="fact-cell">
+                <span class="fact-label">Group / Format</span>
+                <span class="fact-val" data-editable>{tour.groupSize}</span>
+              </div>
+              <div class="fact-cell">
+                <span class="fact-label">Pricing / Quote</span>
+                <span class="fact-val" data-editable>{defaultPriceLabel}</span>
+              </div>
+            </div>
+          </section>
+
+          <div class="summary-box">
+            <p data-editable>{tour.summary}</p>
+          </div>
+
+          <section aria-labelledby="itinerary-days-heading">
+            <h2 id="itinerary-days-heading" class="section-title">Day-by-Day Program</h2>
+            <ol id="editable-days-list" class="days-list">
+              {
+                tour.itinerary.map((step) => (
+                  <li class="day-row">
+                    <span class="day-pill" data-editable>{step.timeOrDuration}</span>
+                    <div class="day-content">
+                      <h3 data-editable>{step.title}</h3>
+                      <p data-editable>{step.detail}</p>
+                    </div>
+                  </li>
+                ))
+              }
+            </ol>
+          </section>
+
+          <section aria-labelledby="inc-exc-heading">
+            <h2 id="inc-exc-heading" class="section-title">Inclusions &amp; Practical Details</h2>
+            <div class="two-col">
+              <div class="list-card">
+                <h3>Included</h3>
+                <ul>
+                  {tour.included.map((item) => <li data-editable>{item}</li>)}
+                </ul>
+              </div>
+              <div class="list-card">
+                <h3>Not Included / Optional</h3>
+                <ul>
+                  {tour.excluded.map((item) => <li data-editable>{item}</li>)}
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <div class="adjust-box">
+            <strong>Flexible Adjustments &amp; Custom Notes:</strong>{' '}
+            <span data-editable>
+              {tour.customizationNote ||
+                'Departure city, dates, accommodation category, meal plan, and daily pace can be tailored on request via WhatsApp or Email.'}
+            </span>
+          </div>
+        </div>
+
+        <footer class="sheet-footer">
+          <div>
+            <strong>{SITE.brandName}</strong> · WhatsApp: <a href={SITE.whatsappUrl}>{SITE.phoneDisplay}</a> ·{' '}
+            <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+          </div>
+          <div>
+            <a href="https://minimalismtoursgeorgia.github.io/">minimalismtoursgeorgia.github.io</a>
+          </div>
+        </footer>
+      </article>
+    </main>
+
+    <script>
+      const body = document.body;
+      const slug = body.dataset.tourSlug || 'default';
+      const storageKey = `mtg_itinerary_sheet_v1_${slug}`;
+      const sheetRoot = document.getElementById('itinerary-sheet-root');
+      const toggleBtn = document.getElementById('toggle-edit-btn');
+      const printBtn = document.getElementById('print-pdf-btn');
+      const banner = document.getElementById('edit-mode-banner');
+      const addDayBtn = document.getElementById('add-day-btn');
+      const removeDayBtn = document.getElementById('remove-day-btn');
+      const resetBtn = document.getElementById('reset-sheet-btn');
+
+      const defaultHtml = sheetRoot ? sheetRoot.innerHTML : '';
+      const isPdfRender = new URLSearchParams(window.location.search).get('pdf') === '1';
+
+      function applyEditState(editing: boolean) {
+        body.classList.toggle('is-editing', editing);
+        if (toggleBtn) {
+          toggleBtn.setAttribute('aria-pressed', String(editing));
+          toggleBtn.textContent = editing ? '✓ Done Editing' : '✏️ Customize / Edit Text';
+        }
+        if (banner) {
+          banner.hidden = !editing;
+        }
+        if (sheetRoot) {
+          sheetRoot.querySelectorAll<HTMLElement>('[data-editable]').forEach((el) => {
+            if (editing) {
+              el.setAttribute('contenteditable', 'true');
+              el.setAttribute('spellcheck', 'true');
+            } else {
+              el.removeAttribute('contenteditable');
+            }
+          });
+        }
+      }
+
+      function saveDraft() {
+        if (!sheetRoot || isPdfRender) return;
+        try {
+          localStorage.setItem(storageKey, sheetRoot.innerHTML);
+        } catch {
+          // Ignore storage quota issues in private browsing
+        }
+      }
+
+      if (!isPdfRender && sheetRoot) {
+        try {
+          const saved = localStorage.getItem(storageKey);
+          if (saved && saved.trim().length > 50) {
+            sheetRoot.innerHTML = saved;
+            applyEditState(false);
+          }
+        } catch {
+          // Ignore storage read errors
+        }
+
+        sheetRoot.addEventListener('input', () => {
+          saveDraft();
+        });
+      }
+
+      if (new URLSearchParams(window.location.search).get('edit') === '1' && !isPdfRender) {
+        applyEditState(true);
+      }
+
+      toggleBtn?.addEventListener('click', () => {
+        const next = !body.classList.contains('is-editing');
+        applyEditState(next);
+        if (!next) saveDraft();
+      });
+
+      printBtn?.addEventListener('click', () => {
+        window.print();
+      });
+
+      addDayBtn?.addEventListener('click', () => {
+        const currentDaysList = document.getElementById('editable-days-list');
+        if (!currentDaysList) return;
+        const nextNum = currentDaysList.children.length + 1;
+        const li = document.createElement('li');
+        li.className = 'day-row';
+        li.innerHTML = `
+          <span class="day-pill" data-editable contenteditable="true">Day ${nextNum}</span>
+          <div class="day-content">
+            <h3 data-editable contenteditable="true">Custom Day ${nextNum} Activity</h3>
+            <p data-editable contenteditable="true">Click to describe route, transfer, ski/hiking plan, or local experience.</p>
+          </div>
+        `;
+        currentDaysList.appendChild(li);
+        saveDraft();
+      });
+
+      removeDayBtn?.addEventListener('click', () => {
+        const currentDaysList = document.getElementById('editable-days-list');
+        if (!currentDaysList || currentDaysList.children.length <= 1) return;
+        currentDaysList.lastElementChild?.remove();
+        saveDraft();
+      });
+
+      resetBtn?.addEventListener('click', () => {
+        if (!sheetRoot) return;
+        try {
+          localStorage.removeItem(storageKey);
+        } catch {
+          // Ignore
+        }
+        sheetRoot.innerHTML = defaultHtml;
+        applyEditState(body.classList.contains('is-editing'));
+      });
+    </script>
+  </body>
+</html>

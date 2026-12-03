@@ -1,0 +1,154 @@
+---
+import type { Tour } from '../data/tours';
+import type { Lang } from '../lib/i18n';
+import { withBase } from '../lib/urls';
+
+export interface Props {
+  tour: Tour;
+  lang?: Lang;
+}
+
+const { tour, lang = 'en' } = Astro.props;
+const sheetHref = withBase(tour.editableSheetPath || `/itinerary/${tour.slug}/`);
+const editHref = `${sheetHref}?edit=1`;
+const pdfHref = tour.itineraryPdfPath ? withBase(tour.itineraryPdfPath) : '';
+
+const copy =
+  lang === 'ka'
+    ? {
+        badge: 'დოკუმენტები და რედაქტირება',
+        heading: 'ტურის პროგრამა (PDF და რედაქტირებადი ფურცელი)',
+        lead:
+          'გადმოწერეთ მზა A4 PDF პროგრამა ან გახსენით რედაქტირებადი გვერდი — შეგიძლიათ შეცვალოთ თარიღები, ქალაქი, სასტუმრო ან დღეების დეტალები და შეინახოთ განახლებული PDF.',
+        downloadPdf: '⬇️ გადმოწერე PDF პროგრამა',
+        openSheet: '📄 გახსენი დასაბეჭდი ვერსია',
+        editSheet: '✏️ პროგრამის ჩასწორება / მორგება',
+      }
+    : lang === 'pl'
+    ? {
+        badge: 'Dokumenty i edycja planu',
+        heading: 'Program wycieczki do pobrania i edycji (PDF)',
+        lead:
+          'Pobierz gotowy program A4 w formacie PDF lub otwórz edytowalną kartę wyjazdu, aby dopasować daty, miasto startu, noclegi czy plan dni i zapisać własny PDF.',
+        downloadPdf: '⬇️ Pobierz program PDF',
+        openSheet: '📄 Otwórz kartę do druku',
+        editSheet: '✏️ Edytuj / dopasuj plan',
+      }
+    : lang === 'uk'
+    ? {
+        badge: 'Документи та редагування',
+        heading: 'Програма туру для завантаження та редагування (PDF)',
+        lead:
+          'Завантажте готовий PDF-маршрут формату A4 або відкрийте інтерактивний аркуш програми, щоб змінити дати, місто виїзду чи деталі днів і зберегти оновлений PDF.',
+        downloadPdf: '⬇️ Завантажити PDF-програму',
+        openSheet: '📄 Відкрити версію для друку',
+        editSheet: '✏️ Редагувати / адаптувати план',
+      }
+    : lang === 'he'
+    ? {
+        badge: 'מסמכים והתאמת מסלול',
+        heading: 'תוכנית הטיול להורדה ולעריכה (PDF)',
+        lead:
+          'הורידו קובץ PDF מוכן להדפסה או פתחו את דף המסלול האינטראקטיבי כדי לערוך תאריכים, עיר יציאה, רמת לינה או פירוט ימים ולשמור כ-PDF מותאם.',
+        downloadPdf: '⬇️ הורדת תוכנית PDF',
+        openSheet: '📄 פתיחת גרסת הדפסה',
+        editSheet: '✏️ עריכה והתאמת המסלול',
+      }
+    : {
+        badge: 'Tour Documents & Editable Sheet',
+        heading: 'Downloadable & Customizable Itinerary Documents',
+        lead:
+          'Download the clean A4 PDF brochure directly, or open the interactive itinerary sheet to adjust dates, departure city, lodging, or daily notes and save an updated PDF anytime.',
+        downloadPdf: '⬇️ Download Itinerary PDF',
+        openSheet: '📄 View Printable Sheet',
+        editSheet: '✏️ Customize / Edit Itinerary',
+      };
+---
+
+<section class="detail-block tour-docs-card" aria-labelledby="tour-docs-heading">
+  <div class="tour-docs-head">
+    <span class="badge badge-forest">{copy.badge}</span>
+    <h2 id="tour-docs-heading">{copy.heading}</h2>
+    <p>{copy.lead}</p>
+  </div>
+
+  {
+    tour.customizationNote && (
+      <p class="tour-docs-note">
+        <strong>↗</strong> {tour.customizationNote}
+      </p>
+    )
+  }
+
+  <div class="tour-docs-actions">
+    {
+      pdfHref && (
+        <a class="btn btn-forest btn-sm" href={pdfHref} download>
+          {copy.downloadPdf} <span class="sr-only">({tour.shortTitle})</span>
+        </a>
+      )
+    }
+    <a class="btn btn-sea btn-sm" href={sheetHref}>
+      {copy.openSheet} <span class="sr-only">({tour.shortTitle})</span>
+    </a>
+    <a class="btn btn-outline btn-sm" href={editHref}>
+      {copy.editSheet} <span class="sr-only">({tour.shortTitle})</span>
+    </a>
+  </div>
+</section>
+
+<style>
+  .tour-docs-card {
+    background: linear-gradient(150deg, #f7faf6 0%, #eef6ec 100%);
+    border: 1px solid var(--border-strong, #c6d8c4);
+    border-radius: var(--radius-xl, 1rem);
+    padding: 1.35rem 1.5rem;
+    display: grid;
+    gap: 0.85rem;
+  }
+
+  .tour-docs-head {
+    display: grid;
+    gap: 0.45rem;
+    justify-items: start;
+  }
+
+  .tour-docs-head h2 {
+    margin: 0;
+    font-size: 1.25rem;
+  }
+
+  .tour-docs-head p {
+    margin: 0;
+    font-size: 0.94rem;
+    color: var(--ink-700);
+  }
+
+  .tour-docs-note {
+    margin: 0;
+    padding: 0.65rem 0.85rem;
+    background: #ffffff;
+    border-inline-start: 3px solid var(--forest-700, #1a3422);
+    border-radius: 0.5rem;
+    font-size: 0.88rem;
+    color: var(--ink-700);
+  }
+
+  .tour-docs-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+</style>

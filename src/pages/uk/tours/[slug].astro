@@ -5,6 +5,7 @@ import ReviewsSection from '../../../components/ReviewsSection.astro';
 import JorunnersRouteTabs from '../../../components/JorunnersRouteTabs.astro';
 import GroupInquiryForm from '../../../components/GroupInquiryForm.astro';
 import TravelDatesTable from '../../../components/TravelDatesTable.astro';
+import TourDocumentsBox from '../../../components/TourDocumentsBox.astro';
 import { SITE, PICKUP_POINTS } from '../../../data/site';
 import { type Tour } from '../../../data/tours';
 import {
@@ -342,6 +343,8 @@ const videoJsonLd = (tour.videos || []).map((v) => ({
           </ol>
         </section>
 
+        <TourDocumentsBox tour={tour} lang="uk" />
+
         <!-- Included / Excluded -->
         <section class="detail-block">
           <h2>Що включено та що оплачується окремо</h2>
@@ -649,6 +652,18 @@ const videoJsonLd = (tour.videos || []).map((v) => ({
               rel="noopener noreferrer"
             >
               Написати у Telegram
+            </a>
+
+            {
+              tour.itineraryPdfPath && (
+                <a class="btn btn-outline" href={withBase(tour.itineraryPdfPath)} download>
+                  ⬇️ Завантажити PDF-програму
+                </a>
+              )
+            }
+
+            <a class="btn btn-outline" href={withBase(tour.editableSheetPath || `/itinerary/${tour.slug}/`)}>
+              ✏️ Аркуш для друку / редагування
             </a>
           </div>
 
