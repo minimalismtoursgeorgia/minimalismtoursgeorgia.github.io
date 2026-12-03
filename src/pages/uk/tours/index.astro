@@ -2,6 +2,7 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import TourCard from '../../../components/TourCard.astro';
 import GroupInquiryForm from '../../../components/GroupInquiryForm.astro';
+import TravelDatesTable from '../../../components/TravelDatesTable.astro';
 import {
   UK_CATEGORY_LABELS,
   UK_DIFFICULTY_LABELS,
@@ -132,6 +133,8 @@ const categories = Array.from(new Set(ukTours.map((t) => t.category)));
           <a class="btn btn-coral" href={withBase('/uk/contact/')}>Запитати індивідуальний маршрут</a>
         </div>
       </div>
+
+      <TravelDatesTable lang="uk" />
 
       <GroupInquiryForm
         lang="uk"

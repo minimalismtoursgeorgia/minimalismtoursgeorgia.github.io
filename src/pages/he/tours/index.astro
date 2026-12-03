@@ -2,6 +2,7 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import TourCard from '../../../components/TourCard.astro';
 import GroupInquiryForm from '../../../components/GroupInquiryForm.astro';
+import TravelDatesTable from '../../../components/TravelDatesTable.astro';
 import {
   HE_CATEGORY_LABELS,
   HE_DIFFICULTY_LABELS,
@@ -132,6 +133,8 @@ const categories = Array.from(new Set(heTours.map((t) => t.category)));
           <a class="btn btn-coral" href={withBase('/he/contact/')}>בקשו מסלול מותאם אישית</a>
         </div>
       </div>
+
+      <TravelDatesTable lang="he" />
 
       <GroupInquiryForm
         lang="he"

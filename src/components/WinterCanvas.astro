@@ -2,6 +2,7 @@
 import { SITE } from '../data/site';
 import { withBase } from '../lib/urls';
 import { localizePath, type Lang } from '../lib/i18n';
+import TravelDatesTable from './TravelDatesTable.astro';
 
 export interface Props {
   lang?: Lang;
@@ -303,6 +304,8 @@ const copy = isKa
         <p>{copy.slotPending}</p>
       </article>
     </div>
+
+    <TravelDatesTable lang={lang} sectionId="winter-travel-dates-2027" />
   </div>
 </section>
 

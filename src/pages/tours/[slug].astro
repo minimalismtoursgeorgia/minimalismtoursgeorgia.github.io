@@ -4,6 +4,7 @@ import TourCard from '../../components/TourCard.astro';
 import ReviewsSection from '../../components/ReviewsSection.astro';
 import JorunnersRouteTabs from '../../components/JorunnersRouteTabs.astro';
 import GroupInquiryForm from '../../components/GroupInquiryForm.astro';
+import TravelDatesTable from '../../components/TravelDatesTable.astro';
 import { SITE, PICKUP_POINTS } from '../../data/site';
 import { TOURS, type Tour } from '../../data/tours';
 import { getReviewsByTourSlug } from '../../data/reviews';
@@ -413,6 +414,16 @@ const videoJsonLd = (tour.videos || []).map((v) => ({
                 ))}
               </div>
             </section>
+          )
+        }
+
+        {
+          tour.travelDates && tour.travelDates.length > 0 && (
+            <TravelDatesTable
+              dates={tour.travelDates}
+              tourTitle={tour.shortTitle}
+              compact={true}
+            />
           )
         }
 

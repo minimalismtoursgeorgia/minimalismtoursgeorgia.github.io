@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import TourCard from '../../components/TourCard.astro';
 import GroupInquiryForm from '../../components/GroupInquiryForm.astro';
+import TravelDatesTable from '../../components/TravelDatesTable.astro';
 import { TOURS } from '../../data/tours';
 import { absoluteUrl, withBase } from '../../lib/urls';
 
@@ -136,6 +137,8 @@ const categories = Array.from(new Set(TOURS.map((t) => t.category)));
           <a class="btn btn-coral" href={withBase('/contact/')}>Request Custom Route</a>
         </div>
       </div>
+
+      <TravelDatesTable lang="en" />
 
       <GroupInquiryForm
         heading="Custom Group Trips & Multi-Day Planning"

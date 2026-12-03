@@ -33,6 +33,33 @@ export interface OptionalExtra {
   detail: string;
 }
 
+export interface TravelDateWindow {
+  from: string;
+  to: string;
+  fromIso: string;
+  toIso: string;
+}
+
+export const TRAVEL_DATES_2027: TravelDateWindow[] = [
+  { from: '23/01/2027', to: '30/01/2027', fromIso: '2027-01-23', toIso: '2027-01-30' },
+  { from: '06/02/2027', to: '13/02/2027', fromIso: '2027-02-06', toIso: '2027-02-13' },
+  { from: '13/03/2027', to: '20/03/2027', fromIso: '2027-03-13', toIso: '2027-03-20' },
+  { from: '10/04/2027', to: '17/04/2027', fromIso: '2027-04-10', toIso: '2027-04-17' },
+  { from: '24/04/2027', to: '01/05/2027', fromIso: '2027-04-24', toIso: '2027-05-01' },
+  { from: '08/05/2027', to: '15/05/2027', fromIso: '2027-05-08', toIso: '2027-05-15' },
+  { from: '22/05/2027', to: '29/05/2027', fromIso: '2027-05-22', toIso: '2027-05-29' },
+  { from: '05/06/2027', to: '12/06/2027', fromIso: '2027-06-05', toIso: '2027-06-12' },
+  { from: '19/06/2027', to: '26/06/2027', fromIso: '2027-06-19', toIso: '2027-06-26' },
+  { from: '10/07/2027', to: '17/07/2027', fromIso: '2027-07-10', toIso: '2027-07-17' },
+  { from: '24/07/2027', to: '31/07/2027', fromIso: '2027-07-24', toIso: '2027-07-31' },
+  { from: '21/08/2027', to: '28/08/2027', fromIso: '2027-08-21', toIso: '2027-08-28' },
+  { from: '28/08/2027', to: '04/09/2027', fromIso: '2027-08-28', toIso: '2027-09-04' },
+  { from: '11/09/2027', to: '18/09/2027', fromIso: '2027-09-11', toIso: '2027-09-18' },
+  { from: '25/09/2027', to: '02/10/2027', fromIso: '2027-09-25', toIso: '2027-10-02' },
+  { from: '09/10/2027', to: '16/10/2027', fromIso: '2027-10-09', toIso: '2027-10-16' },
+  { from: '23/10/2027', to: '30/10/2027', fromIso: '2027-10-23', toIso: '2027-10-30' },
+];
+
 export interface Tour {
   slug: string;
   title: string;
@@ -72,6 +99,7 @@ export interface Tour {
   included: string[];
   excluded: string[];
   optionalExtras?: OptionalExtra[];
+  travelDates?: TravelDateWindow[];
   weatherPlan: string;
   packingList: string[];
   faqs: TourFaq[];
@@ -1393,6 +1421,7 @@ export const TOURS: Tour[] = [
       'Personal insulated winter boots, down layers, and goggles',
       'Lunches & optional spa/hot-drink stops unless specified in custom multi-day quotes',
     ],
+    travelDates: TRAVEL_DATES_2027,
     weatherPlan:
       'Winter snowfall varies by elevation between Adjara, Bakuriani, Kazbegi, and Svaneti. Your guide selects calm forested valleys when high ridges are windy and ensures standby warm 4x4 support throughout.',
     packingList: [

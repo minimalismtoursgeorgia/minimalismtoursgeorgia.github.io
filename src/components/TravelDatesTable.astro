@@ -1,0 +1,356 @@
+---
+import { SITE } from '../data/site';
+import { TRAVEL_DATES_2027, type TravelDateWindow } from '../data/tours';
+import type { Lang } from '../lib/i18n';
+
+export interface Props {
+  dates?: TravelDateWindow[];
+  lang?: Lang;
+  tourTitle?: string;
+  sectionId?: string;
+  compact?: boolean;
+}
+
+const {
+  dates = TRAVEL_DATES_2027,
+  lang = 'en',
+  tourTitle,
+  sectionId = 'travel-dates-2027',
+  compact = false,
+} = Astro.props;
+
+const captionId = `${sectionId}-caption`;
+
+const copy =
+  lang === 'ka'
+    ? {
+        eyebrow: '📅 2027 წლის განრიგი',
+        heading: 'Travel Dates · 2027 მოგზაურობის თარიღები',
+        note: 'დაგეგმილი 8-დღიანი / 7-ღამიანი გამგზავრების თარიღები 2027 წლის სეზონისთვის (იანვარი – ოქტომბერი). ინდივიდუალური თარიღებიც ხელმისაწვდომია მოთხოვნით.',
+        caption: '2027 წლის მოგზაურობის თარიღების ცხრილი (From / To)',
+        colIndex: '#',
+        colFrom: 'From (დაწყება)',
+        colTo: 'To (დასრულება)',
+        colAction: 'დაჯავშნა',
+        inquireBtn: 'WhatsApp დაჯავშნა',
+        waPrefix: 'გამარჯობა Minimalism Tours Georgia! მაინტერესებს 2027 წლის მოგზაურობის თარიღები',
+      }
+    : lang === 'pl'
+    ? {
+        eyebrow: '📅 Terminarz 2027',
+        heading: 'Travel Dates · Terminy podróży 2027',
+        note: 'Zaplanowane 8-dniowe / 7-nocne okna wyjazdowe na sezon 2027 (styczeń – październik). Dostępne są również terminy indywidualne na zapytanie.',
+        caption: 'Tabela terminów podróży 2027 (From / To)',
+        colIndex: '#',
+        colFrom: 'From (Od)',
+        colTo: 'To (Do)',
+        colAction: 'Zapytanie',
+        inquireBtn: 'Zapytaj na WhatsApp',
+        waPrefix: 'Dzień dobry Minimalism Tours Georgia! Pytam o termin podróży 2027',
+      }
+    : lang === 'uk'
+    ? {
+        eyebrow: '📅 Розклад 2027',
+        heading: 'Travel Dates · Дати подорожей 2027',
+        note: 'Заплановані 8-денні / 7-нічні дати виїздів на сезон 2027 року (січень – жовтень). Індивідуальні дати також доступні за запитом.',
+        caption: 'Таблиця дат подорожей 2027 (From / To)',
+        colIndex: '#',
+        colFrom: 'From (З)',
+        colTo: 'To (До)',
+        colAction: 'Запит',
+        inquireBtn: 'Запитати у WhatsApp',
+        waPrefix: 'Вітаю, Minimalism Tours Georgia! Цікавлять дати подорожі 2027',
+      }
+    : lang === 'he'
+    ? {
+        eyebrow: '📅 לוח יציאות 2027',
+        heading: 'Travel Dates · תאריכי נסיעה 2027',
+        note: 'חלונות יציאה מתוכננים בני 8 ימים / 7 לילות לעונת 2027 (ינואר – אוקטובר). תאריכים פרטיים זמינים גם לפי בקשה.',
+        caption: 'טבלת תאריכי נסיעה לשנת 2027 (From / To)',
+        colIndex: '#',
+        colFrom: 'From (התחלה)',
+        colTo: 'To (סיום)',
+        colAction: 'הזמנה',
+        inquireBtn: 'בירור ב-WhatsApp',
+        waPrefix: 'שלום Minimalism Tours Georgia! אשמח לבדוק זמינות לתאריכי 2027',
+      }
+    : {
+        eyebrow: '📅 2027 Departure Schedule',
+        heading: 'Travel Dates · 2027',
+        note: 'Scheduled 8-day / 7-night departure windows across Georgia for 2027 (January – October). Private & custom dates are also available on request.',
+        caption: '2027 Travel Dates schedule (From and To)',
+        colIndex: '#',
+        colFrom: 'From',
+        colTo: 'To',
+        colAction: 'Availability',
+        inquireBtn: 'Ask on WhatsApp',
+        waPrefix: 'Hello Minimalism Tours Georgia! I would like to check availability for Travel Dates',
+      };
+
+const buildWaHref = (row: TravelDateWindow) => {
+  const routePart = tourTitle ? ` (${tourTitle})` : '';
+  const text = `${copy.waPrefix}${routePart}: ${row.from} – ${row.to}`;
+  return `${SITE.whatsappUrl}?text=${encodeURIComponent(text)}`;
+};
+---
+
+<section id={sectionId} class:list={['travel-dates-block', { 'detail-block': compact, 'travel-dates-standalone': !compact }]}>
+  <div class="travel-dates-header">
+    <div>
+      <span class="eyebrow">{copy.eyebrow}</span>
+      <h2>{copy.heading}</h2>
+      <p class="travel-dates-note">{copy.note}</p>
+    </div>
+    <span class="badge badge-forest">{dates.length} Departures · 2027</span>
+  </div>
+
+  <div
+    tabindex="0"
+    role="region"
+    aria-labelledby={captionId}
+    class="travel-dates-wrapper"
+  >
+    <table
+      class="travel-dates-table"
+      style={`--label-from: "${copy.colFrom}"; --label-to: "${copy.colTo}"; --label-action: "${copy.colAction}";`}
+    >
+      <caption id={captionId} class="visually-hidden">{copy.caption}</caption>
+      <thead>
+        <tr>
+          <th scope="col">{copy.colIndex}</th>
+          <th scope="col">{copy.colFrom}</th>
+          <th scope="col">{copy.colTo}</th>
+          <th scope="col">{copy.colAction}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          dates.map((row, idx) => (
+            <tr>
+              <th scope="row">{String(idx + 1).padStart(2, '0')}</th>
+              <td>
+                <time datetime={row.fromIso}>{row.from}</time>
+              </td>
+              <td>
+                <time datetime={row.toIso}>{row.to}</time>
+              </td>
+              <td class="travel-dates-action-cell">
+                <a
+                  class="travel-dates-wa-link"
+                  href={buildWaHref(row)}
+                  data-cta="travel-dates-wa"
+                  aria-label={`${copy.inquireBtn} (${row.from} – ${row.to})`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {copy.inquireBtn} →
+                </a>
+              </td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<style>
+  .visually-hidden:where(:not(:focus-within, :active)) {
+    position: absolute !important;
+    clip-path: inset(50%) !important;
+    overflow: hidden !important;
+    width: 1px !important;
+    height: 1px !important;
+    margin: -1px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    white-space: nowrap !important;
+  }
+
+  .travel-dates-standalone {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-xl);
+    padding: clamp(1.35rem, 3vw, 2.25rem);
+    box-shadow: var(--shadow-xs);
+    margin-block: 2rem;
+  }
+
+  .travel-dates-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.85rem 1.25rem;
+    margin-block-end: 1.15rem;
+  }
+
+  .travel-dates-header h2 {
+    margin: 0.2rem 0 0.45rem;
+    font-size: clamp(1.3rem, 2.3vw, 1.7rem);
+  }
+
+  .travel-dates-note {
+    margin: 0;
+    max-inline-size: 46rem;
+    font-size: 0.95rem;
+    color: var(--ink-700);
+  }
+
+  .travel-dates-wrapper {
+    overflow: auto;
+    max-inline-size: 100%;
+    max-block-size: min(500px, 75vh);
+    container-type: inline-size;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    background-color: var(--bg-surface);
+  }
+
+  .travel-dates-wrapper:focus-visible {
+    outline: 3px solid var(--forest-700, #1a3422);
+    outline-offset: 3px;
+  }
+
+  .travel-dates-table {
+    inline-size: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 0.94rem;
+  }
+
+  .travel-dates-table thead {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 2;
+  }
+
+  .travel-dates-table thead th {
+    background-color: var(--bg-muted, #f4f7f4);
+    color: var(--ink-900);
+    font-weight: 700;
+    text-align: start;
+    padding: 0.75rem 1rem;
+    border-block-end: 1px solid var(--border-subtle);
+    white-space: nowrap;
+  }
+
+  .travel-dates-table tbody th,
+  .travel-dates-table tbody td {
+    padding: 0.7rem 1rem;
+    border-block-end: 1px solid var(--border-subtle);
+    white-space: nowrap;
+    vertical-align: middle;
+  }
+
+  .travel-dates-table tbody tr:last-child th,
+  .travel-dates-table tbody tr:last-child td {
+    border-block-end: 0;
+  }
+
+  .travel-dates-table tbody th {
+    position: sticky;
+    inset-inline-start: 0;
+    z-index: 1;
+    background-color: var(--bg-surface);
+    color: var(--ink-600);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    text-align: start;
+  }
+
+  .travel-dates-table tbody tr:hover th,
+  .travel-dates-table tbody tr:hover td {
+    background-color: var(--bg-muted, #f7f9f7);
+  }
+
+  .travel-dates-table time {
+    font-weight: 600;
+    color: var(--ink-900);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .travel-dates-wa-link {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 28px;
+    min-inline-size: 28px;
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong, #c6d3c9);
+    background-color: var(--bg-surface);
+    color: var(--forest-800, #1a3422);
+    font-size: 0.84rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .travel-dates-wa-link:hover {
+    background-color: var(--forest-800, #1a3422);
+    border-color: var(--forest-800, #1a3422);
+    color: #ffffff;
+  }
+
+  .travel-dates-wa-link:focus-visible {
+    outline: 3px solid var(--forest-700, #1a3422);
+    outline-offset: 2px;
+  }
+
+  @container (width < 520px) {
+    .travel-dates-table,
+    .travel-dates-table thead,
+    .travel-dates-table tbody,
+    .travel-dates-table tr,
+    .travel-dates-table th,
+    .travel-dates-table td {
+      display: block;
+    }
+
+    .travel-dates-table thead {
+      display: none;
+    }
+
+    .travel-dates-table tbody tr {
+      margin: 0.65rem;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md, 0.65rem);
+      overflow: hidden;
+    }
+
+    .travel-dates-table tbody th {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 2;
+      background-color: var(--bg-muted, #f4f7f4);
+      padding: 0.45rem 0.85rem;
+      border-block-end: 1px solid var(--border-subtle);
+    }
+
+    .travel-dates-table tbody td {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.55rem 0.85rem;
+    }
+
+    .travel-dates-table tbody td:nth-child(2)::before {
+      content: var(--label-from) ": ";
+      font-weight: 600;
+      color: var(--ink-600);
+    }
+
+    .travel-dates-table tbody td:nth-child(3)::before {
+      content: var(--label-to) ": ";
+      font-weight: 600;
+      color: var(--ink-600);
+    }
+
+    .travel-dates-table tbody td:nth-child(4)::before {
+      content: var(--label-action) ": ";
+      font-weight: 600;
+      color: var(--ink-600);
+    }
+  }
+</style>
