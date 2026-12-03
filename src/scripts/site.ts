@@ -349,8 +349,142 @@ function initMobileLangMenu() {
   });
 }
 
+function initAnalyticsTracking() {
+  type AnalyticsWin = Window & {
+    dataLayer?: Record<string, unknown>[];
+    gtag?: (...args: unknown[]) => void;
+  };
+
+  const track = (eventName: string, params: Record<string, unknown> = {}) => {
+    const win = window as AnalyticsWin;
+    const context = {
+      page_path: window.location.pathname,
+      page_language: document.documentElement.lang || 'en',
+      page_season: document.body.getAttribute('data-winter-shell') === 'true'
+        ? 'winter'
+        : document.body.getAttribute('data-season') || 'summer',
+      ...params,
+    };
+    win.dataLayer = win.dataLayer || [];
+    win.dataLayer.push({ event: eventName, ...context });
+    win.gtag?.('event', eventName, context);
+  };
+
+  document.addEventListener('click', (e) => {
+    const target = e.target as Element | null;
+    if (!target) return;
+
+    const anchor = target.closest<HTMLAnchorElement>('a[href]');
+    if (anchor) {
+      const href = anchor.getAttribute('href') || '';
+      const label = (anchor.textContent || '').trim().slice(0, 80);
+
+      if (href.includes('wa.me') || href.includes('t.me') || href.startsWith('tel:')) {
+        const channel = href.includes('wa.me')
+          ? 'whatsapp'
+          : href.includes('t.me')
+          ? 'telegram'
+          : 'phone';
+        track('contact_click', {
+          contact_channel: channel,
+          link_text: label,
+          link_url: href,
+        });
+        if (anchor.id === 'quick-wa-send' || anchor.id === 'quick-tg-send') {
+          track('inquiry_submit', { inquiry_source: 'quick_inquiry_modal', channel });
+        }
+      }
+
+      if (
+        href.includes('getyourguide.com') ||
+        href.includes('tripadvisor.com') ||
+        href.includes('g.page') ||
+        href.includes('trustpilot.com')
+      ) {
+        const partner = href.includes('getyourguide.com')
+          ? 'getyourguide'
+          : href.includes('tripadvisor.com')
+          ? 'tripadvisor'
+          : href.includes('g.page')
+          ? 'google_reviews'
+          : 'trustpilot';
+        track('external_booking_click', {
+          partner_platform: partner,
+          link_url: href,
+        });
+      }
+
+      if (anchor.closest('.season-switcher, .mobile-season-row')) {
+        track('season_toggle', {
+          target_season: href.includes('/winter/') ? 'winter' : 'summer',
+        });
+      }
+
+      const hreflang = anchor.getAttribute('hreflang');
+      if (hreflang) {
+        track('language_switch', { target_language: hreflang });
+      }
+    }
+
+    const currencyBtn = target.closest<HTMLElement>('[data-transfer-currency]');
+    if (currencyBtn) {
+      track('currency_switch', {
+        selected_currency: currencyBtn.getAttribute('data-transfer-currency') || 'GEL',
+      });
+    }
+
+    const modalOpener = target.closest<HTMLElement>('[command="show-modal"][commandfor="quick-inquiry-dialog"]');
+    if (modalOpener) {
+      track('inquiry_modal_open', {
+        trigger_text: (modalOpener.textContent || '').trim().slice(0, 60),
+      });
+    }
+  });
+
+  document.addEventListener('change', (e) => {
+    const el = e.target as HTMLElement | null;
+    if (!el) return;
+
+    if (el.id === 'calc-currency' && el instanceof HTMLSelectElement) {
+      track('currency_switch', { selected_currency: el.value });
+    }
+
+    if (el.id === 'horse-count-select' && el instanceof HTMLSelectElement) {
+      const count = Number(el.value || '1');
+      const rate = Number(el.getAttribute('data-horse-rate') || '200');
+      track('horse_riding_select', {
+        horse_count: count,
+        value_gel: count * rate,
+        currency: 'GEL',
+      });
+    }
+  });
+
+  document.addEventListener('submit', (e) => {
+    const form = e.target as HTMLFormElement | null;
+    if (form?.id === 'group-inquiry-form') {
+      track('inquiry_submit', { inquiry_source: 'group_inquiry_form' });
+    }
+  });
+
+  const milestones = new Set<number>();
+  const onScroll = () => {
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    if (docHeight <= 0) return;
+    const pct = Math.round((window.scrollY / docHeight) * 100);
+    for (const threshold of [50, 90]) {
+      if (pct >= threshold && !milestones.has(threshold)) {
+        milestones.add(threshold);
+        track('scroll_depth', { percent_scrolled: threshold });
+      }
+    }
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+}
+
 initHeaderShrinkFallback();
 initDialogFallbacks();
 initAccessibleFormValidation();
 initQuickInquiryModal();
 initMobileLangMenu();
+initAnalyticsTracking();

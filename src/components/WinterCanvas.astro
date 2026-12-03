@@ -14,6 +14,18 @@ const isUk = lang === 'uk';
 const isHe = lang === 'he';
 
 const summerHomeHref = withBase(localizePath('/', lang));
+const snowshoeTourHref = withBase(localizePath('/tours/snowshoe-tour-in-georgia/', lang));
+const snowshoeWaHref = `${SITE.whatsappUrl}?text=${encodeURIComponent(
+  isKa
+    ? 'გამარჯობა Minimalism Tours Georgia! მაინტერესებს ზამთრის ტური თოვლის ფეხსაცმელებით (Snowshoe Tour in Georgia).'
+    : isPl
+    ? 'Dzień dobry Minimalism Tours Georgia! Pytam o wyprawę na rakietach śnieżnych w Gruzji (Snowshoe Tour in Georgia).'
+    : isUk
+    ? 'Вітаю, Minimalism Tours Georgia! Цікавить тур на снігоступах у Грузії (Snowshoe Tour in Georgia).'
+    : isHe
+    ? 'שלום Minimalism Tours Georgia! אשמח לפרטים על טיול סנדלי השלג בגאורגיה (Snowshoe Tour in Georgia).'
+    : 'Hello Minimalism Tours Georgia! I would like to ask about the Snowshoe Tour in Georgia (Winter Edition).'
+)}`;
 const winterWaHref = `${SITE.whatsappUrl}?text=${encodeURIComponent(
   isKa
     ? 'გამარჯობა Minimalism Tours Georgia! მაინტერესებს ზამთრის ტურები და ტრანსფერები.'
@@ -30,16 +42,30 @@ const copy = isKa
   ? {
       eyebrow: '❄️ ზამთრის სეზონი',
       h1: 'ზამთრის ტურები და ტრანსფერები',
-      intro: 'სუფთა ზამთრის გვერდი ალპურ დიზაინში — მზად არის თქვენი ზამთრის ტურებისა და ტრანსფერების დასამატებლად.',
+      intro: 'ისიამოვნეთ საქართველოს მშვიდი, დათოვლილი მთებით ნაკლები ტურისტის სეზონზე — დაჯავშნეთ ზამთრის ტური თოვლის ფეხსაცმელებით ან ზამთრის 4x4 ტრანსფერი.',
       toursBtn: 'ზამთრის ტურები',
       transfersBtn: 'ზამთრის ტრანსფერები',
       backSummer: '☀️ ზაფხულის ვერსიაზე დაბრუნება',
       toursEyebrow: 'განყოფილება 01 · ზამთარი',
       toursHeading: 'ზამთრის ტურები',
-      toursNote: 'ცარიელი ზამთრის სექცია — მზად არის ზამთრის ტურების დასამატებლად.',
-      tourSlot1: 'ზამთრის ტური #1',
+      toursNote: 'საქართველოს დათოვლილი მთების თავგადასავლები მშვიდ, ხალხმრავლობისგან თავისუფალ გარემოში.',
+      snowshoeTag1: '❄️ დეკ–მარ',
+      snowshoeTag2: '1–6 დღე',
+      snowshoeTag3: 'მარტივი–საშუალო',
+      snowshoeTitle: 'ტური თოვლის ფეხსაცმელებით საქართველოში',
+      snowshoeSub: 'საქართველოს დათოვლილი მთების თავგადასავლები',
+      snowshoeSummary:
+        'მთებით გარშემორტყმული საქართველო ზამთარში განსაკუთრებით ლამაზი და შთამბეჭდავია — ნაკლები ვიზიტორით, მშვიდი ბილიკებითა და დათოვლილი ხეობებით.',
+      snowshoeBullets: [
+        'აირჩიეთ 6-დღიანი ზამთრის მოგზაურობა (გოდერძი · ბაკურიანი · ყაზბეგი · მესტია) ან 1-დღიანი გასვლა ბათუმიდან / მესტიიდან',
+        'საჭირო არ არის სათხილამურო გამოცდილება — მარტივი სიარული თანამედროვე თოვლის ფეხსაცმელებით',
+        'შედის სერტიფიცირებული გიდი, თოვლის ფეხსაცმელები, საფეხმავლო ჯოხები და ზამთრის 4x4 ტრანსპორტი',
+      ],
+      snowshoeAlt: 'დათოვლილი მყინვარწვერი და კავკასიონის ქედი ზამთრის ტურზე საქართველოში',
+      viewItinerary: 'სრული მარშრუტის ნახვა →',
+      bookWa: 'დაჯავშნა WhatsApp-ით',
       tourSlot2: 'ზამთრის ტური #2',
-      slotPending: 'მალე დაემატება · ზამთრის მარშრუტი, ფასები და დეტალები',
+      slotPending: 'მალე დაემატება · დამატებითი ზამთრის მარშრუტი და ფასები',
       askWaTours: 'ზამთრის თარიღებზე მოწერა WhatsApp-ში',
       transfersEyebrow: 'განყოფილება 02 · ზამთარი',
       transfersHeading: 'ზამთრის ტრანსფერები',
@@ -53,16 +79,30 @@ const copy = isKa
   ? {
       eyebrow: '❄️ Edycja Zimowa',
       h1: 'Zimowe Wycieczki i Transfery',
-      intro: 'Czysta strona startowa w zimowej odsłonie alpejskiej — gotowa na dodanie zimowych wycieczek oraz transferów.',
+      intro: 'Odkryj spokojne, ośnieżone góry Gruzji z dala od letniego tłoku — rakiety śnieżne przez Kaukaz oraz zimowe transfery 4x4.',
       toursBtn: 'Zimowe Wycieczki',
       transfersBtn: 'Zimowe Transfery',
       backSummer: '☀️ Wróć do wersji letniej',
       toursEyebrow: 'Sekcja 01 · Zima',
       toursHeading: 'Zimowe Wycieczki',
-      toursNote: 'Pusta sekcja startowa — gotowa na wpisanie oferty zimowych wycieczek.',
-      tourSlot1: 'Zimowa Wycieczka #1',
+      toursNote: 'Ośnieżone szlaki górskie Gruzji w kameralnym zimowym wydaniu bez tłumów.',
+      snowshoeTag1: '❄️ Gru–Mar',
+      snowshoeTag2: '1–6 dni',
+      snowshoeTag3: 'Łatwy–Umiarkowany',
+      snowshoeTitle: 'Wyprawa na rakietach śnieżnych w Gruzji',
+      snowshoeSub: 'Ośnieżone przygody Gruzji',
+      snowshoeSummary:
+        'Otoczona górami Gruzja zachwyca zimą spokojem, niewielką liczbą turystów i bajkowymi ośnieżonymi dolinami Kaukazu.',
+      snowshoeBullets: [
+        '6-dniowa trasa (Goderdzi · Bakuriani · Kazbegi · Mestia) lub elastyczny wariant 1-dniowy z Batumi / Mestii',
+        'Brak wymogu jazdy na nartach — lekki marsz po białym puchu na nowoczesnych rakietach śnieżnych',
+        'W cenie rakiety śnieżne, kije, certyfikowany przewodnik górski oraz transport 4x4',
+      ],
+      snowshoeAlt: 'Ośnieżone szczyty Kaukazu podczas wyprawy na rakietach śnieżnych w Gruzji',
+      viewItinerary: 'Zobacz plan i szczegóły →',
+      bookWa: 'Rezerwuj przez WhatsApp',
       tourSlot2: 'Zimowa Wycieczka #2',
-      slotPending: 'Miejsce gotowe na nową zimową trasę, ceny i opis',
+      slotPending: 'Miejsce gotowe na kolejną zimową trasę, ceny i opis',
       askWaTours: 'Zapytaj o terminy zimowe na WhatsApp',
       transfersEyebrow: 'Sekcja 02 · Zima',
       transfersHeading: 'Zimowe Transfery',
@@ -76,16 +116,30 @@ const copy = isKa
   ? {
       eyebrow: '❄️ Зимова версія',
       h1: 'Зимові Тури та Трансфери',
-      intro: 'Чиста стартова сторінка в зимовому альпійському оформленні — готова для наповнення зимовими турами та трансферами.',
+      intro: 'Відкрийте спокійні засніжені гори Грузії без туристичних натовпів — тур на снігоступах Кавказом і зимові трансфери 4x4.',
       toursBtn: 'Зимові Тури',
       transfersBtn: 'Зимові Трансфери',
       backSummer: '☀️ Повернутись до літньої версії',
       toursEyebrow: 'Розділ 01 · Зима',
       toursHeading: 'Зимові Тури',
-      toursNote: 'Чиста зимова секція — готова для додавання ваших зимових турів.',
-      tourSlot1: 'Зимовий Тур #1',
+      toursNote: 'Засніжені гірські пригоди Грузії в тихому зимовому форматі з меншою кількістю гостей.',
+      snowshoeTag1: '❄️ Гру–Бер',
+      snowshoeTag2: '1–6 днів',
+      snowshoeTag3: 'Легкий–Помірний',
+      snowshoeTitle: 'Тур на снігоступах у Грузії',
+      snowshoeSub: 'Засніжені пригоди Грузії',
+      snowshoeSummary:
+        'Оточена горами Грузія прекрасна й велична навіть узимку — зі спокійними білими вершинами, чистим повітрям і меншою кількістю мандрівників.',
+      snowshoeBullets: [
+        '6-денний маршрут (Годердзі · Бакуріані · Казбегі · Местія) або гнучкий 1-денний вихід із Батумі / Местії',
+        'Не потрібен досвід катання на лижах — зручна хода в сучасних снігоступах',
+        'У вартості снігоступи, трекінгові палиці, сертифікований гід та зимовий 4x4 транспорт',
+      ],
+      snowshoeAlt: 'Засніжені вершини Кавказу під час туру на снігоступах у Грузії',
+      viewItinerary: 'Детальна програма →',
+      bookWa: 'Замовити в WhatsApp',
       tourSlot2: 'Зимовий Тур #2',
-      slotPending: 'Готовий блок для нового зимового маршруту, дат і цін',
+      slotPending: 'Готовий блок для наступного зимового маршруту й цін',
       askWaTours: 'Запитати про зимові дати в WhatsApp',
       transfersEyebrow: 'Розділ 02 · Зима',
       transfersHeading: 'Зимові Трансфери',
@@ -99,16 +153,30 @@ const copy = isKa
   ? {
       eyebrow: '❄️ מהדורת חורף',
       h1: 'סיורי חורף והסעות חורף',
-      intro: 'עמוד פתיחה נקי בעיצוב חורפי אלפיני — מוכן להוספת סיורי החורף וההסעות החורפיות שלכם.',
+      intro: 'גלו את ההרים המושלגים והשלווים של גאורגיה בחורף עם פחות תיירים — טיול סנדלי שלג בקווקז והסעות 4x4 חורפיות.',
       toursBtn: 'סיורי חורף',
       transfersBtn: 'הסעות חורף',
       backSummer: '☀️ חזרה לגרסת הקיץ',
       toursEyebrow: 'חלק 01 · חורף',
       toursHeading: 'סיורי חורף',
-      toursNote: 'אזור חורף נקי — מוכן להוספת סיורי החורף שלכם.',
-      tourSlot1: 'סיור חורף #1',
+      toursNote: 'הרפתקאות החורף המושלגות של גאורגיה בשקט של העונה הקרה.',
+      snowshoeTag1: '❄️ דצמ–מרץ',
+      snowshoeTag2: '1–6 ימים',
+      snowshoeTag3: 'קל–בינוני',
+      snowshoeTitle: 'טיול סנדלי שלג בגאורגיה',
+      snowshoeSub: 'הרפתקאות מושלגות בגאורגיה',
+      snowshoeSummary:
+        'גאורגיה המוקפת הרים מרשימה ומרהיבה גם בחורף השקט שלה, עם מעט מבקרים, נופים לבנים אינסופיים ואווירה מרוממת.',
+      snowshoeBullets: [
+        'מסלול חורף של 1–6 ימים (גודרדזי · בקוריאני · קזבגי · מסטיה) או טיול יום מבטומי / ממסטיה',
+        'ללא צורך בניסיון סקי — הליכה קלה ונעימה על סנדלי שלג איכותיים',
+        'כולל סנדלי שלג, מקלות הליכה, מדריך הרים מוסמך והסעות 4x4',
+      ],
+      snowshoeAlt: 'פסגות הקווקז המושלגות בטיול סנדלי שלג בחורף בגאורגיה',
+      viewItinerary: 'למסלול המלא ←',
+      bookWa: 'הזמנה ב-WhatsApp',
       tourSlot2: 'סיור חורף #2',
-      slotPending: 'מקום שמור למסלול חורף חדש, תאריכים ומחירים',
+      slotPending: 'מקום שמור למסלול חורף נוסף, תאריכים ומחירים',
       askWaTours: 'בדיקת תאריכי חורף ב-WhatsApp',
       transfersEyebrow: 'חלק 02 · חורף',
       transfersHeading: 'הסעות חורף',
@@ -121,16 +189,30 @@ const copy = isKa
   : {
       eyebrow: '❄️ Winter Edition',
       h1: 'Winter Tours & Transfers',
-      intro: 'A clean frosted starter canvas in Winter Alpine style — ready for your dedicated winter tours and winter transfers.',
+      intro: 'Surrounded by mountains, Georgia is breathtaking in winter too — explore tranquil snow-capped peaks with fewer visitors on guided snowshoe journeys and winter 4x4 transfers.',
       toursBtn: 'Winter Tours',
       transfersBtn: 'Winter Transfers',
       backSummer: '☀️ Back to Summer Site',
       toursEyebrow: 'Section 01 · Winter',
       toursHeading: 'Winter Tours',
-      toursNote: 'Blank winter section — ready for you to add your winter tours.',
-      tourSlot1: 'Winter Tour #1',
+      toursNote: 'Quiet snow-covered Caucasus & Adjara trails curated for refreshing winter travel.',
+      snowshoeTag1: '❄️ Dec–Mar',
+      snowshoeTag2: '1–6 Days',
+      snowshoeTag3: 'Easy–Moderate',
+      snowshoeTitle: 'Snowshoe Tour in Georgia',
+      snowshoeSub: 'Georgia’s Snow-Capped Adventures',
+      snowshoeSummary:
+        'Surrounded by mountains, Georgia shines even brighter in winter with far fewer visitors — crisp alpine air, peaceful white forests, and uplifting Caucasus ridges.',
+      snowshoeBullets: [
+        'Bookable as a 6-day Georgia snow-capped route (Goderdzi · Bakuriani · Kazbegi · Mestia) or a 1-day snowshoe hike',
+        'No ski skills needed — comfortable walking on lightweight modern snowshoes',
+        'Includes snowshoes, trekking poles, certified winter guide & private 4x4 transport',
+      ],
+      snowshoeAlt: 'Snow-capped Caucasus peaks and serene alpine winter trail in Georgia',
+      viewItinerary: 'View Full Itinerary →',
+      bookWa: 'Book via WhatsApp',
       tourSlot2: 'Winter Tour #2',
-      slotPending: 'Ready for winter route details, dates & GEL pricing',
+      slotPending: 'Ready for next winter route details, dates & GEL pricing',
       askWaTours: 'Ask about winter dates via WhatsApp',
       transfersEyebrow: 'Section 02 · Winter',
       transfersHeading: 'Winter Transfers',
@@ -174,11 +256,47 @@ const copy = isKa
     </div>
 
     <div class="winter-canvas-grid">
-      <article class="winter-slot-card">
-        <span class="badge badge-sea">❄️ {copy.toursBtn}</span>
-        <h3>{copy.tourSlot1}</h3>
-        <p>{copy.slotPending}</p>
+      <article id="snowshoe-tour-in-georgia" class="winter-tour-featured reveal-on-scroll">
+        <div class="winter-tour-media">
+          <img
+            src={withBase('/images/kazbegi-peak.webp')}
+            alt={copy.snowshoeAlt}
+            loading="lazy"
+            width="800"
+            height="520"
+          />
+        </div>
+        <div class="winter-tour-body">
+          <div class="winter-badges">
+            <span class="badge badge-coral">{copy.snowshoeTag1}</span>
+            <span class="badge badge-sea">{copy.snowshoeTag2}</span>
+            <span class="badge badge-forest">{copy.snowshoeTag3}</span>
+          </div>
+          <h3>{copy.snowshoeTitle}</h3>
+          <p class="winter-tour-sub">{copy.snowshoeSub}</p>
+          <p class="winter-tour-summary">{copy.snowshoeSummary}</p>
+          <ul class="winter-tour-bullets">
+            {copy.snowshoeBullets.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+          <div class="winter-tour-actions">
+            <a class="btn btn-coral btn-sm" href={snowshoeTourHref}>
+              {copy.viewItinerary}
+            </a>
+            <a
+              class="btn btn-forest btn-sm"
+              href={snowshoeWaHref}
+              data-cta="winter-snowshoe-wa"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {copy.bookWa}
+            </a>
+          </div>
+        </div>
       </article>
+
       <article class="winter-slot-card">
         <span class="badge badge-sea">❄️ {copy.toursBtn}</span>
         <h3>{copy.tourSlot2}</h3>
@@ -268,18 +386,87 @@ const copy = isKa
     display: grid;
     gap: 1.5rem;
     grid-template-columns: 1fr;
+    align-items: stretch;
   }
 
-  @media (min-width: 48rem) {
+  @media (min-width: 54rem) {
     .winter-canvas-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
+  .winter-tour-featured {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    text-align: start;
+  }
+
+  .winter-tour-media img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  .winter-tour-body {
+    padding: 1.4rem;
+    display: grid;
+    gap: 0.75rem;
+    align-content: start;
+  }
+
+  .winter-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .winter-tour-body h3 {
+    margin: 0;
+    font-size: 1.35rem;
+    color: var(--ink-900);
+  }
+
+  .winter-tour-sub {
+    margin: 0;
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--forest-700);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .winter-tour-summary {
+    margin: 0;
+    font-size: 0.95rem;
+    color: var(--ink-700);
+  }
+
+  .winter-tour-bullets {
+    margin: 0;
+    padding-inline-start: 1.15rem;
+    display: grid;
+    gap: 0.35rem;
+    font-size: 0.9rem;
+    color: var(--ink-700);
+  }
+
+  .winter-tour-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    padding-top: 0.35rem;
+  }
+
   .winter-slot-card {
     display: grid;
     gap: 0.7rem;
-    align-content: start;
+    align-content: center;
+    justify-items: start;
     min-height: 11.5rem;
     padding: 1.65rem;
     border-radius: var(--radius-xl);
@@ -287,10 +474,6 @@ const copy = isKa
     border: 2px dashed var(--border-strong);
     box-shadow: var(--shadow-xs);
     text-align: start;
-  }
-
-  .winter-slot-card .badge {
-    justify-self: start;
   }
 
   .winter-slot-card h3 {

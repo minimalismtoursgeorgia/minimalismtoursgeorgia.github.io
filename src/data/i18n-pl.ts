@@ -1146,6 +1146,103 @@ const PL_TOURS_MAP: Record<string, TourOverride> = {
       '7-dniowy skitouring w Swanetii (gru–kwi): Mestia, Hatsvali, Tetnuldi, Etseri, Becho, Uszguli i przełęcz Gorvashi z certyfikowanym przewodnikiem.',
     keywords: ['skitouring Swanetia Gruzja', 'Mestia backcountry narty', 'Tetnuldi freeride', 'Uszguli narty zima'],
   },
+  'snowshoe-tour-in-georgia': {
+    title: 'Wyprawa na rakietach śnieżnych w Gruzji — Ośnieżone przygody Kaukazu',
+    shortTitle: 'Rakiety śnieżne w Gruzji',
+    statusLabel: 'Zimowy trekking · Gru–Mar',
+    pricingNote: 'Grudzień – Marzec · Wyprawa wielodniowa lub 1 dzień (Goderdzi / Mestia)',
+    region: 'Adżaria (Goderdzi) · Bakuriani · Kazbegi · Swanetia',
+    duration: '1–6 dni (elastyczna trasa zimowa)',
+    groupSize: '1–12 osób (prywatnie i małe grupy)',
+    minAge: 'Od 8 lat',
+    meals: 'Śniadania i ciepłe kolacje w pensjonatach (opcja wielodniowa)',
+    season: 'Grudzień – Marzec',
+    cardTags: ['Rakiety śnieżne', '1–6 dni', 'Gru–Mar'],
+    quoteLabel: 'Wycena zimowej wyprawy',
+    heroAlt: 'Ośnieżone szczyty Kaukazu podczas spokojnej zimowej wyprawy na rakietach śnieżnych w Gruzji',
+    summary:
+      'Ośnieżone przygody w Gruzji: otoczona górami Gruzja zachwyca zimą ciszą i niewielką liczbą turystów. Przemierzaj białe lasy iglaste oraz alpejskie przełęcze na lekkich rakietach śnieżnych — w formie wielodniowej wyprawy po Kaukazie lub 1-dniowego wyjścia na przełęcz Goderdzi z Batumi albo w Mestii.',
+    highlights: [
+      'Spokojne, ośnieżone góry Gruzji z dala od letniego tłoku turystycznego',
+      'Elastyczny wybór: 1 dzień w rejonie Goderdzi/Mestii lub 6-dniowa zimowa trasa przez Gruzję',
+      'Łagodny, leśno-górski charakter trasy bez wymogu umiejętności narciarskich',
+      'Rakiety śnieżne, kije trekkingowe i certyfikowany przewodnik GMGA/FMGA w cenie',
+      'Bezpieczny transport zimowy 4x4 i gościnne rodzinne pensjonaty w górach',
+    ],
+    itinerary: [
+      {
+        timeOrDuration: 'Dzień 1',
+        title: 'Spotkanie grupy i dopasowanie sprzętu zimowego',
+        detail: 'Odprawa z przewodnikiem w Batumi lub Tbilisi, dobór rakiet śnieżnych, stuptutów i kijów oraz analiza prognozy pogodowej.',
+        ticketNote: 'Sprzęt i odprawa',
+      },
+      {
+        timeOrDuration: 'Dzień 2',
+        title: 'Góry Adżarii · Leśny szlak na przełęczy Goderdzi',
+        detail: 'Marsz na rakietach przez ciche ośnieżone bory jodłowo-bukowe w rejonie Goderdzi (~2 000 m) z panoramami południowej Gruzji.',
+        ticketNote: 'Dostępne jako wariant 1-dniowy',
+      },
+      {
+        timeOrDuration: 'Dzień 3',
+        title: 'Mały Kaukaz · Świerkowe polany Bakuriani i Mitardi',
+        detail: 'Przejazd na śnieżne płaskowyże wokół Bakuriani i łagodna pętla w zimowym słońcu zakończona gorącą herbatą górską.',
+        ticketNote: 'Śnieżne polany',
+      },
+      {
+        timeOrDuration: 'Dzień 4',
+        title: 'Kazbegi · Zimowa panorama pięciotysięcznika Kazbek',
+        detail: 'Wędrówka ponad Stepancmindą po udeptanych zimowych grzbietach z widokiem na potężny szczyt Kazbek (5 054 m).',
+        ticketNote: 'Panorama Kazbeku',
+      },
+      {
+        timeOrDuration: 'Dzień 5',
+        title: 'Górna Swanetia · Zimowe doliny nad Mestią',
+        detail: 'Cicha wędrówka na rakietach śnieżnych u podnóża bliźniaczych ścian Uszby i średniowiecznych wież obronnych.',
+        ticketNote: 'Dostępne jako wariant 1-dniowy',
+      },
+      {
+        timeOrDuration: 'Dzień 6',
+        title: 'Pożegnalny stół gruziński i powrót',
+        detail: 'Poranek w górach, ciepłe tradycyjne kubdari lub chaczapuri i transfer powrotny na lotnisko lub do Batumi/Tbilisi.',
+        ticketNote: 'Transfer i obiad',
+      },
+    ],
+    included: [
+      'Certyfikowany przewodnik górski GMGA/FMGA z przeszkoleniem pierwszej pomocy',
+      'Nowoczesne rakiety śnieżne, kije trekkingowe i ochraniacze na buty (stuptuty)',
+      'Prywatny zimowy transport 4x4 na potwierdzonych odcinkach trasy',
+      'Noclegi ze śniadaniami i obiadokolacjami przy wariantach wielodniowych',
+    ],
+    excluded: [
+      'Bilety lotnicze i obowiązkowe ubezpieczenie zimowe',
+      'Osobiste ocieplane buty górskie oraz odzież zimowa',
+      'Lunche w ciągu dnia poza punktami ujętymi w wycenie grupowej',
+    ],
+    weatherPlan:
+      'W razie silniejszego wiatru na graniach przewodnik przenosi trasę do osłoniętych lasów dolinnych z ogrzewanym autem 4x4 w pogotowiu.',
+    packingList: [
+      'Wodoodporne, wysokie i ocieplane buty trekkingowe',
+      'Kurtka i spodnie membranowe, bielizna termiczna oraz ciepły polar',
+      'Rękawiczki zimowe, czapka, okulary przeciwsłoneczne UV i termos 1L',
+    ],
+    faqs: [
+      {
+        question: 'Czy do chodzenia w rakietach śnieżnych potrzebne jest doświadczenie narciarskie?',
+        answer: 'Nie — rakiety śnieżne nie wymagają umiejętności narciarskich; już po kilku minutach naturalnie utrzymują ciężar ciała na głębokim śniegu.',
+      },
+      {
+        question: 'Czy można zarezerwować samą 1-dniową wycieczkę z Batumi lub Mestii?',
+        answer: 'Tak — organizujemy zarówno 4–6-dniowe wyprawy przez kilka regionów, jak i jednodniowe wyjścia w rejonie przełęczy Goderdzi z Batumi lub z Mestii.',
+      },
+      {
+        question: 'Kiedy śnieg jest najlepszy, a na szlakach panuje cisza?',
+        answer: 'Najlepsze warunki zimowe przypadają od końca grudnia do marca; w styczniu i lutym jest najspokojniej i najmniej turystów.',
+      },
+    ],
+    seoDescription:
+      'Wyprawa na rakietach śnieżnych w Gruzji (gru–mar): ośnieżone lasy Adżarii (Goderdzi), Bakuriani, Kazbegi i Swanetii bez tłumów turystów.',
+    keywords: ['rakiety śnieżne Gruzja', 'zima w Gruzji wycieczki', 'Goderdzi zima trekking', 'Mestia Kazbegi zima'],
+  },
 };
 
 export function getToursForLang(lang: Lang): Tour[] {

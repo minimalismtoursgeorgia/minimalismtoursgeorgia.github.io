@@ -1288,6 +1288,145 @@ export const TOURS: Tour[] = [
       'Ushguli winter ski touring',
     ],
   },
+  {
+    slug: 'snowshoe-tour-in-georgia',
+    title: 'Snowshoe Tour in Georgia — Georgia’s Snow-Capped Adventures',
+    shortTitle: 'Snowshoe Tour in Georgia',
+    seasonTheme: 'winter',
+    status: 'inquiry',
+    statusLabel: 'Winter Snowshoeing · Dec–Mar',
+    pricingNote: 'December – March · Multi-Day Caucasus & Adjara or 1-Day Goderdzi/Mestia Option',
+    region: 'Adjara (Goderdzi) · Bakuriani · Kazbegi · Svaneti',
+    regionSlug: 'kazbegi-svaneti',
+    category: 'Multi-Day Trek',
+    duration: '1–6 Days (Flexible Winter Route)',
+    durationHours: 144,
+    durationBucket: 'multi-day',
+    difficulty: 'Easy–Moderate',
+    groupSize: '1–12 guests (Private & Small-Group)',
+    minAge: 'Ages 8+',
+    meals: 'Warm Mountain Guesthouse Breakfasts & Dinners (Multi-Day)',
+    season: 'December – March',
+    cardTags: ['Winter Snowshoe', '1–6 Days', 'Dec–Mar'],
+    quoteLabel: 'Winter Snowshoe Quote',
+    isGroupProgram: true,
+    defaultGroupSize: '2–8 guests',
+    startingPriceEur: null,
+    pricingTiers: [],
+    heroImage: '/images/kazbegi-peak.webp',
+    heroAlt: 'Snow-capped Caucasus peaks and tranquil winter mountain ridge during a Georgia snowshoe tour',
+    gallery: [
+      {
+        src: '/images/kazbegi-peak.webp',
+        alt: 'Snow-covered Caucasus ridge overlooking Stepantsminda valley in crisp winter light',
+      },
+      {
+        src: '/images/mestia-svaneti.webp',
+        alt: 'High mountain trails of Upper Svaneti framed by Greater Caucasus peaks',
+      },
+      {
+        src: '/images/kazbegi-glacier.webp',
+        alt: 'Quiet high-altitude snowfields beneath Caucasus glaciers',
+      },
+    ],
+    summary:
+      'Georgia’s Snow-Capped Adventures: surrounded by the Caucasus mountains, Georgia reveals a remarkably peaceful side in winter with quiet trails and far fewer visitors. Walk across snow-blanketed pine forests and open alpine plateaus on lightweight snowshoes — bookable either as a multi-day Caucasus & Adjara winter journey or as a flexible 1-day snowshoe escape from Batumi (Goderdzi Pass) or Mestia.',
+    highlights: [
+      'Experience peaceful snow-covered Georgian mountain regions away from peak summer crowds',
+      'Flexible 1-day Goderdzi Pass / Mestia snowshoe outing or curated 6-day Georgia snow-capped route',
+      'Moderate forest and valley snowshoeing suited to fit beginners — zero technical ski skills needed',
+      'Quality snowshoes, adjustable trekking poles, and certified GMGA/FMGA winter guide included',
+      'Warm winter 4x4 ground transfers and family-run mountain guesthouse hospitality on multi-day trips',
+    ],
+    itinerary: [
+      {
+        timeOrDuration: 'Day 1',
+        title: 'Arrival & Winter Gear Fitting',
+        detail:
+          'Meet your winter guide in Batumi or Tbilisi, fit your modern snowshoes, gaiters, and trekking poles, and review weather windows and avalanche-safe valley routing.',
+        ticketNote: 'Snowshoes & briefing',
+      },
+      {
+        timeOrDuration: 'Day 2',
+        title: 'Adjara Highlands · Goderdzi Pass Forest Snowshoe Trail',
+        detail:
+          'Ascend into quiet evergreen fir and beech forests near Goderdzi Pass (~2,000 m), breaking gentle powder tracks with panoramic views across southern Georgia.',
+        ticketNote: 'Available as 1-day option',
+      },
+      {
+        timeOrDuration: 'Day 3',
+        title: 'Lesser Caucasus · Bakuriani & Mitardi Snowy Pine Plateau',
+        detail:
+          'Transfer east to cross frost-rimmed spruce meadows on wide snowshoe loops, followed by hot Georgian mountain tea around the hearth.',
+        ticketNote: 'Scenic pine plateau',
+      },
+      {
+        timeOrDuration: 'Day 4',
+        title: 'Kazbegi · Gergeti Ridge & Valley Overlooks of Mount Kazbek',
+        detail:
+          'Walk above Stepantsminda along wind-packed winter paths toward the foot of Mount Kazbek (5,054 m), enjoying quiet photography stops in crisp alpine air.',
+        ticketNote: '5,054 m Kazbek panorama',
+      },
+      {
+        timeOrDuration: 'Day 5',
+        title: 'Upper Svaneti · Mestia & Koruldi Foothills Snowshoe Traverse',
+        detail:
+          'Explore peaceful snow-covered trails above Mestia facing Mount Ushba’s twin granite towers and historic medieval stone koshki watchtowers.',
+        ticketNote: 'Available as 1-day option',
+      },
+      {
+        timeOrDuration: 'Day 6',
+        title: 'Georgian Winter Table & Return Transfer',
+        detail:
+          'Unhurried morning in the mountains, warm traditional Kubdari or Khachapuri lunch, and comfortable return transfer to Kutaisi, Batumi, or Tbilisi.',
+        ticketNote: 'Transfer & farewell meal',
+      },
+    ],
+    included: [
+      'Certified GMGA/FMGA mountain guide with winter & Red Cross first-aid credentials',
+      'Quality snowshoes, adjustable trekking poles, and winter gaiters',
+      'Private winter 4x4 transport along all confirmed route segments',
+      'Mountain guesthouse stays with warm breakfast & dinner on multi-day itineraries',
+    ],
+    excluded: [
+      'International flights & mandatory winter adventure travel insurance',
+      'Personal insulated winter boots, down layers, and goggles',
+      'Lunches & optional spa/hot-drink stops unless specified in custom multi-day quotes',
+    ],
+    weatherPlan:
+      'Winter snowfall varies by elevation between Adjara, Bakuriani, Kazbegi, and Svaneti. Your guide selects calm forested valleys when high ridges are windy and ensures standby warm 4x4 support throughout.',
+    packingList: [
+      'Waterproof insulated hiking boots (ankles supported for snowshoe bindings)',
+      'Waterproof breathable shell jacket & snow pants over thermal base + fleece layers',
+      'Warm gloves, beanie, UV sunglasses or ski goggles, and sunscreen',
+      '1L insulated thermos for hot tea and daypack (20–30L)',
+    ],
+    faqs: [
+      {
+        question: 'Do I need skiing or mountaineering experience for snowshoeing in Georgia?',
+        answer:
+          'No prior winter sports experience is required. If you are comfortable walking an Easy–Moderate trail, our modern snowshoes distribute your weight naturally over deep winter snow within minutes.',
+      },
+      {
+        question: 'Can we book a 1-day Snowshoe Tour from Batumi or Mestia instead of a 6-day trip?',
+        answer:
+          'Yes! While the full Georgia snow-capped route links multiple regions across 4–6 days, you can request a private or small-group 1-day snowshoe hike to Goderdzi Pass from Batumi or Koruldi foothills in Mestia.',
+      },
+      {
+        question: 'When is the best winter window with snow-covered trails and fewer tourists?',
+        answer:
+          'Consistent winter snowpack typically runs from late December through March, with tranquil trails in January and February and brighter sunny alpine afternoons in March.',
+      },
+    ],
+    seoDescription:
+      'Snowshoe Tour in Georgia (Dec–Mar): walk quiet snow-capped Caucasus and Adjara trails with fewer crowds. 1-day Goderdzi/Mestia hikes or multi-day Georgia winter itineraries.',
+    keywords: [
+      'Snowshoe Tour in Georgia',
+      'Georgia winter snowshoeing',
+      'Batumi Goderdzi snowshoe hike',
+      'Mestia Kazbegi winter walking tour',
+    ],
+  },
 ];
 
 export function getTourBySlug(slug: string): Tour | undefined {

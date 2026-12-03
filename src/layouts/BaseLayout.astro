@@ -62,22 +62,57 @@ const navLinks = isWinterPage
       { label: isKa ? 'ჩვენ შესახებ' : isPl ? 'O nas' : isUk ? 'Про нас' : isHe ? 'אודות' : 'About', href: lp('/about/') },
       { label: isKa ? 'კონტაქტი' : isPl ? 'Kontakt' : isUk ? 'Контакти' : isHe ? 'צור קשר' : 'Contact', href: lp('/contact/') },
     ];
+const analyticsPageSeason = isWinterPage ? 'winter' : seasonAttr || 'summer';
+const analyticsPagePath = props.canonicalPath || currentPath;
 ---
 
 <!doctype html>
 <html lang={lang} dir={isHe ? 'rtl' : 'ltr'}>
   <head>
-    <!-- Google tag (gtag.js) -->
-    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-840PCHKNH4"></script>
-    <script is:inline>
+    <!-- Google Tag Manager + GA4 DataLayer Context -->
+    <script is:inline define:vars={{ ga4Id: SITE.ga4MeasurementId, gtmId: SITE.gtmId, pageLanguage: lang, pageSeason: analyticsPageSeason, pagePath: analyticsPagePath }}>
       window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
+      function gtag(){window.dataLayer.push(arguments);}
+      window.gtag = gtag;
+      window.dataLayer.push({
+        event: 'page_context',
+        page_language: pageLanguage,
+        page_season: pageSeason,
+        page_path: pagePath,
+      });
+      if (gtmId) {
+        (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+        new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+        j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+        'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+        })(window,document,'script','dataLayer',gtmId);
+      }
       gtag('js', new Date());
-      gtag('config', 'G-840PCHKNH4');
+      if (ga4Id) {
+        gtag('config', ga4Id, {
+          page_language: pageLanguage,
+          page_season: pageSeason,
+          transport_type: 'beacon',
+        });
+      }
     </script>
+    {SITE.ga4MeasurementId && (
+      <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${SITE.ga4MeasurementId}`}></script>
+    )}
     <SeoHead {...props} />
   </head>
   <body data-season={seasonAttr} data-winter-shell={isWinterPage ? 'true' : undefined}>
+    {SITE.gtmId && (
+      <noscript>
+        <iframe
+          src={`https://www.googletagmanager.com/ns.html?id=${SITE.gtmId}`}
+          height="0"
+          width="0"
+          style="display:none;visibility:hidden"
+          title="Google Tag Manager"
+        ></iframe>
+      </noscript>
+    )}
     <a class="skip-link" href="#main-content">
       {isKa ? 'გადასვლა მთავარ შინაარსზე' : isPl ? 'Przejdź do treści głównej' : isUk ? 'Перейти до основного вмісту' : isHe ? 'דלג לתוכן הראשי' : 'Skip to main content'}
     </a>
