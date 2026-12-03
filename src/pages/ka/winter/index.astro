@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import WinterCanvas from '../../../components/WinterCanvas.astro';
+import { SITE } from '../../../data/site';
+import { absoluteUrl } from '../../../lib/urls';
+
+const canonicalPath = '/ka/winter/';
+
+const breadcrumbJsonLd = {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'მთავარი', item: absoluteUrl('/ka/', Astro.site) },
+    { '@type': 'ListItem', position: 2, name: 'ზამთრის ვერსია', item: absoluteUrl(canonicalPath, Astro.site) },
+  ],
+};
+---
+
+<BaseLayout
+  title={`ზამთრის ტურები და ტრანსფერები | ${SITE.shortBrand}`}
+  description="Minimalism Tours Georgia-ს ზამთრის განყოფილება — სუფთა გვერდი ზამთრის ტურებისა და ზამთრის ტრანსფერებისთვის."
+  canonicalPath="/ka/winter/"
+  alternateEnPath="/winter/"
+  alternateKaPath="/ka/winter/"
+  alternatePlPath="/pl/winter/"
+  alternateUkPath="/uk/winter/"
+  alternateHePath="/he/winter/"
+  lang="ka"
+  seasonTheme="winter"
+  winterShell={true}
+  ogImage="/images/mestia-svaneti.webp"
+  jsonLd={[breadcrumbJsonLd]}
+>
+  <WinterCanvas lang="ka" />
+</BaseLayout>

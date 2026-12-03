@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import WinterCanvas from '../../../components/WinterCanvas.astro';
+import { SITE } from '../../../data/site';
+import { absoluteUrl } from '../../../lib/urls';
+
+const canonicalPath = '/pl/winter/';
+
+const breadcrumbJsonLd = {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Start', item: absoluteUrl('/pl/', Astro.site) },
+    { '@type': 'ListItem', position: 2, name: 'Zima', item: absoluteUrl(canonicalPath, Astro.site) },
+  ],
+};
+---
+
+<BaseLayout
+  title={`Zimowe Wycieczki i Transfery | ${SITE.shortBrand}`}
+  description="Edycja zimowa Minimalism Tours Georgia — przejrzysta strona startowa na zimowe wycieczki i transfery."
+  canonicalPath="/pl/winter/"
+  alternateEnPath="/winter/"
+  alternateKaPath="/ka/winter/"
+  alternatePlPath="/pl/winter/"
+  alternateUkPath="/uk/winter/"
+  alternateHePath="/he/winter/"
+  lang="pl"
+  seasonTheme="winter"
+  winterShell={true}
+  ogImage="/images/mestia-svaneti.webp"
+  jsonLd={[breadcrumbJsonLd]}
+>
+  <WinterCanvas lang="pl" />
+</BaseLayout>

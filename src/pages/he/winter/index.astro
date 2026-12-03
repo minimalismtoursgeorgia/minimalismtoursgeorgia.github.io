@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import WinterCanvas from '../../../components/WinterCanvas.astro';
+import { SITE } from '../../../data/site';
+import { absoluteUrl } from '../../../lib/urls';
+
+const canonicalPath = '/he/winter/';
+
+const breadcrumbJsonLd = {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'ראשי', item: absoluteUrl('/he/', Astro.site) },
+    { '@type': 'ListItem', position: 2, name: 'מהדורת חורף', item: absoluteUrl(canonicalPath, Astro.site) },
+  ],
+};
+---
+
+<BaseLayout
+  title={`סיורי חורף והסעות חורף | ${SITE.shortBrand}`}
+  description="מהדורת החורף של Minimalism Tours Georgia — עמוד נקי לסיורי חורף והסעות חורף."
+  canonicalPath="/he/winter/"
+  alternateEnPath="/winter/"
+  alternateKaPath="/ka/winter/"
+  alternatePlPath="/pl/winter/"
+  alternateUkPath="/uk/winter/"
+  alternateHePath="/he/winter/"
+  lang="he"
+  seasonTheme="winter"
+  winterShell={true}
+  ogImage="/images/mestia-svaneti.webp"
+  jsonLd={[breadcrumbJsonLd]}
+>
+  <WinterCanvas lang="he" />
+</BaseLayout>

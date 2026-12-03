@@ -9,10 +9,12 @@ import { localizePath } from '../lib/i18n';
 
 export interface Props extends SeoProps {
   seasonTheme?: 'summer' | 'autumn' | 'winter' | 'all-season';
+  winterShell?: boolean;
 }
 
 const props = Astro.props;
 const lang = props.lang || 'en';
+const isWinterPage = Boolean(props.winterShell);
 const seasonAttr =
   props.seasonTheme && props.seasonTheme !== 'all-season' ? props.seasonTheme : undefined;
 const currentPath = Astro.url.pathname;
@@ -22,25 +24,44 @@ const isUk = lang === 'uk';
 const isHe = lang === 'he';
 const lp = (path: string) => withBase(localizePath(path, lang));
 
+const summerHref = lp('/');
+const winterHref = lp('/winter/');
+const summerShort = isKa ? 'ზაფხული' : isPl ? 'Lato' : isUk ? 'Літо' : isHe ? 'קיץ' : 'Summer';
+const winterShort = isKa ? 'ზამთარი' : isPl ? 'Zima' : isUk ? 'Зима' : isHe ? 'חורף' : 'Winter';
+const seasonSwitchLabel = isKa
+  ? 'სეზონური დიზაინის გადამრთველი'
+  : isPl
+  ? 'Przełącznik trybu Lato / Zima'
+  : isUk
+  ? 'Перемикач сезону Літо / Зима'
+  : isHe
+  ? 'בחירת עיצוב קיץ / חורף'
+  : 'Season design switcher';
+
 const enSwitchHref = withBase(props.alternateEnPath || localizePath(props.canonicalPath || '/', 'en'));
 const plSwitchHref = withBase(props.alternatePlPath || localizePath(props.canonicalPath || '/', 'pl'));
 const ukSwitchHref = withBase(props.alternateUkPath || localizePath(props.canonicalPath || '/', 'uk'));
 const heSwitchHref = withBase(props.alternateHePath || localizePath(props.canonicalPath || '/', 'he'));
 const kaSwitchHref = withBase(props.alternateKaPath || '/ka/');
 
-const navLinks = [
-  { label: isKa ? 'მთავარი' : isPl ? 'Start' : isUk ? 'Головна' : isHe ? 'ראשי' : 'Home', href: lp('/') },
-  { label: isKa ? 'ტურები' : isPl ? 'Wycieczki' : isUk ? 'Екскурсії' : isHe ? 'סיורים' : 'Tours', href: lp('/tours/') },
-  { label: isKa ? 'ტრანსფერები' : isPl ? 'Transfery' : isUk ? 'Трансфери' : isHe ? 'הסעות' : 'Transfers', href: lp('/transfers/') },
-  {
-    label: isKa ? 'ბათუმის სიახლეები' : isPl ? 'Batumi News' : isUk ? 'Новини Батумі' : isHe ? 'חדשות בטומי' : 'Batumi News',
-    href: lp('/batumi-news/'),
-  },
-  { label: isKa ? 'მიმართულებები' : isPl ? 'Kierunki' : isUk ? 'Напрямки' : isHe ? 'יעדים' : 'Destinations', href: lp('/destinations/') },
-  { label: isKa ? 'პარტნიორები' : isPl ? 'B2B i Partnerzy' : isUk ? 'B2B та Партнери' : isHe ? 'B2B ושותפים' : 'B2B & Partners', href: lp('/partners/') },
-  { label: isKa ? 'ჩვენ შესახებ' : isPl ? 'O nas' : isUk ? 'Про нас' : isHe ? 'אודות' : 'About', href: lp('/about/') },
-  { label: isKa ? 'კონტაქტი' : isPl ? 'Kontakt' : isUk ? 'Контакти' : isHe ? 'צור קשר' : 'Contact', href: lp('/contact/') },
-];
+const navLinks = isWinterPage
+  ? [
+      { label: isKa ? 'ზამთრის ტურები' : isPl ? 'Zimowe wycieczki' : isUk ? 'Зимові тури' : isHe ? 'סיורי חורף' : 'Tours', href: '#winter-tours' },
+      { label: isKa ? 'ზამთრის ტრანსფერები' : isPl ? 'Zimowe transfery' : isUk ? 'Зимові трансфери' : isHe ? 'הסעות חורף' : 'Transfers', href: '#winter-transfers' },
+    ]
+  : [
+      { label: isKa ? 'მთავარი' : isPl ? 'Start' : isUk ? 'Головна' : isHe ? 'ראשי' : 'Home', href: lp('/') },
+      { label: isKa ? 'ტურები' : isPl ? 'Wycieczki' : isUk ? 'Екскурсії' : isHe ? 'סיורים' : 'Tours', href: lp('/tours/') },
+      { label: isKa ? 'ტრანსფერები' : isPl ? 'Transfery' : isUk ? 'Трансфери' : isHe ? 'הסעות' : 'Transfers', href: lp('/transfers/') },
+      {
+        label: isKa ? 'ბათუმის სიახლეები' : isPl ? 'Batumi News' : isUk ? 'Новини Батумі' : isHe ? 'חדשות בטומי' : 'Batumi News',
+        href: lp('/batumi-news/'),
+      },
+      { label: isKa ? 'მიმართულებები' : isPl ? 'Kierunki' : isUk ? 'Напрямки' : isHe ? 'יעדים' : 'Destinations', href: lp('/destinations/') },
+      { label: isKa ? 'პარტნიორები' : isPl ? 'B2B i Partnerzy' : isUk ? 'B2B та Партнери' : isHe ? 'B2B ושותפים' : 'B2B & Partners', href: lp('/partners/') },
+      { label: isKa ? 'ჩვენ შესახებ' : isPl ? 'O nas' : isUk ? 'Про нас' : isHe ? 'אודות' : 'About', href: lp('/about/') },
+      { label: isKa ? 'კონტაქტი' : isPl ? 'Kontakt' : isUk ? 'Контакти' : isHe ? 'צור קשר' : 'Contact', href: lp('/contact/') },
+    ];
 ---
 
 <!doctype html>
@@ -56,14 +77,14 @@ const navLinks = [
     </script>
     <SeoHead {...props} />
   </head>
-  <body data-season={seasonAttr}>
+  <body data-season={seasonAttr} data-winter-shell={isWinterPage ? 'true' : undefined}>
     <a class="skip-link" href="#main-content">
       {isKa ? 'გადასვლა მთავარ შინაარსზე' : isPl ? 'Przejdź do treści głównej' : isUk ? 'Перейти до основного вмісту' : isHe ? 'דלג לתוכן הראשי' : 'Skip to main content'}
     </a>
 
     <header class="site-header">
       <div class="header-inner">
-        <a class="brand-link" href={lp('/')}>
+        <a class="brand-link" href={isWinterPage ? winterHref : lp('/')}>
           <span class="brand-logo-wrap">
             <img
               src={withBase(SITE.logoPath)}
@@ -74,7 +95,7 @@ const navLinks = [
           </span>
           <span class="brand-text">
             <span class="brand-title">{SITE.brandName}</span>
-            <span class="brand-sub">{SITE.motto}</span>
+            <span class="brand-sub">{isWinterPage ? `❄️ ${winterShort}` : SITE.motto}</span>
           </span>
         </a>
 
@@ -92,6 +113,29 @@ const navLinks = [
         </nav>
 
         <div class="header-actions">
+          <div class="season-switcher" role="navigation" aria-label={seasonSwitchLabel}>
+            <a
+              href={summerHref}
+              class="season-opt season-summer"
+              aria-current={!isWinterPage ? 'page' : undefined}
+              aria-label={summerShort}
+              title={summerShort}
+            >
+              <span aria-hidden="true">☀️</span>
+              <span class="season-label">{summerShort}</span>
+            </a>
+            <a
+              href={winterHref}
+              class="season-opt season-winter"
+              aria-current={isWinterPage ? 'page' : undefined}
+              aria-label={winterShort}
+              title={winterShort}
+            >
+              <span aria-hidden="true">❄️</span>
+              <span class="season-label">{winterShort}</span>
+            </a>
+          </div>
+
           <div class="lang-switcher" role="navigation" aria-label={isPl ? 'Wybierz język' : isUk ? 'Оберіть мову' : isHe ? 'בחירת שפה' : 'Language selector'}>
             <a
               href={enSwitchHref}
@@ -189,184 +233,246 @@ const navLinks = [
 
     <footer class="site-footer">
       <div class="container">
-        <div class="footer-brand-bar">
-          <div class="footer-brand-copy">
-            <a class="brand-link" href={lp('/')} style="margin-bottom: 0.85rem; color: #ffffff;">
-              <span class="brand-logo-wrap">
-                <img
-                  src={withBase(SITE.logoPath)}
-                  alt={`${SITE.brandName} emblem`}
-                  loading="lazy"
-                  width="42"
-                  height="42"
-                />
-              </span>
-              <span class="brand-text">
-                <span class="brand-title" style="color: #ffffff;">{SITE.brandName}</span>
-                <span class="brand-sub" style="color: #f4b69f;">{SITE.campaignTagline}</span>
-              </span>
-            </a>
-            <p>
-              {isPl
-                ? 'Kameralne i prywatne wycieczki przyrodnicze, trekkingowe i kulturowe z Batumi po Adżarii oraz Wysokim Kaukazie.'
-                : isUk
-                ? 'Камерні та приватні природні, трекінгові й культурні тури з Батумі по Аджарії та Великому Кавказу.'
-                : isHe
-                ? 'סיורי טבע, טיולים רגליים וסיורי תרבות בקבוצות קטנות ובאופן פרטי מבטומי ברחבי אג׳רה והקווקז הגדול.'
-                : 'Small-group and private nature, hiking, and cultural tours from Batumi across Adjara and the Greater Caucasus.'}
-            </p>
-            <p style="margin-bottom: 0;">
-              <strong>{isPl ? 'Operacje i bezpieczeństwo:' : isUk ? 'Операції та безпека:' : isHe ? 'תפעול ובטיחות:' : 'Operations & Safety:'}</strong>{' '}
-              {isPl
-                ? 'Zespół z certyfikatami GMGA/FMGA, UNESCO Heritage i Pierwszej Pomocy Czerwonego Krzyża'
-                : isUk
-                ? 'Команда з сертифікатами GMGA/FMGA, UNESCO Heritage та Першої допомоги Червоного Хреста'
-                : isHe
-                ? 'צוות מוסמך GMGA/FMGA, מורשת אונסק״ו ועזרה ראשונה של הצלב האדום'
-                : 'GMGA/FMGA, UNESCO Heritage & Red Cross First Aid Certified Team'}
-            </p>
-          </div>
+        {
+          isWinterPage ? (
+            <>
+              <div class="footer-brand-bar" style="margin-bottom: 1.5rem; padding-bottom: 1.5rem;">
+                <div class="footer-brand-copy">
+                  <a class="brand-link" href={winterHref} style="margin-bottom: 0.75rem; color: #ffffff;">
+                    <span class="brand-logo-wrap">
+                      <img
+                        src={withBase(SITE.logoPath)}
+                        alt={`${SITE.brandName} emblem`}
+                        loading="lazy"
+                        width="42"
+                        height="42"
+                      />
+                    </span>
+                    <span class="brand-text">
+                      <span class="brand-title" style="color: #ffffff;">{SITE.brandName}</span>
+                      <span class="brand-sub" style="color: #bfdbfe;">❄️ {winterShort}</span>
+                    </span>
+                  </a>
+                  <p style="margin-bottom: 0;">
+                    {isKa
+                      ? 'ზამთრის სეზონური განყოფილება — ზამთრის ტურები და ტრანსფერები.'
+                      : isPl
+                      ? 'Edycja zimowa — zimowe wycieczki i transfery w Gruzji.'
+                      : isUk
+                      ? 'Зимова версія — зимові тури та трансфери в Грузії.'
+                      : isHe
+                      ? 'מהדורת החורף — סיורי חורף והסעות בגאורגיה.'
+                      : 'Winter Edition — Winter Tours & Winter Transfers in Georgia.'}
+                  </p>
+                </div>
 
-          <nav class="footer-socials" aria-label="Minimalism Tours Georgia social media">
-            {
-              SOCIAL_LINKS.map((social) => (
-                <a
-                  class="footer-social-link"
-                  href={social.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`Minimalism Tours Georgia on ${social.name}`}
-                >
-                  <SocialIcon id={social.id} size={15} />
-                  <span>{social.name}</span>
-                </a>
-              ))
-            }
-          </nav>
-        </div>
+                <div style="display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center;">
+                  <a class="btn btn-outline-light btn-sm" href="#winter-tours">{navLinks[0]?.label}</a>
+                  <a class="btn btn-outline-light btn-sm" href="#winter-transfers">{navLinks[1]?.label}</a>
+                  <a class="btn btn-coral btn-sm" href={summerHref}>☀️ {summerShort}</a>
+                </div>
+              </div>
 
-        <nav class="footer-directory-grid" aria-label={isPl ? 'Mapa strony w stopce' : isUk ? 'Мапа сайту у футері' : isHe ? 'מפת האתר בתחתית העמוד' : 'Footer site directory'}>
-          <div>
-            <h3>{isPl ? 'Atrakcje Gruzji' : isUk ? 'Локації Грузії' : isHe ? 'אתרים בגאורגיה' : 'Georgia Attractions'}</h3>
-            <ul class="footer-links">
-              <li><a href={lp('/destinations/#mtirala')}>{isPl ? 'Park Narodowy Mtirala (UNESCO)' : isUk ? 'Національний парк Мтірала (UNESCO)' : isHe ? 'הפארק הלאומי מטירלה (UNESCO)' : 'Mtirala National Park (UNESCO)'}</a></li>
-              <li><a href={lp('/destinations/#batumi')}>{isPl ? 'Batumi i Ogród Botaniczny' : isUk ? 'Батумі та Ботанічний сад' : isHe ? 'בטומי והגן הבוטני' : 'Batumi & Botanical Garden'}</a></li>
-              <li><a href={lp('/destinations/#machakhela')}>{isPl ? 'Park Narodowy Machakhela' : isUk ? 'Національний парк Мачахела' : isHe ? 'הפארק הלאומי מצ׳אחלה' : 'Machakhela National Park'}</a></li>
-              <li><a href={lp('/destinations/#green-lake')}>{isPl ? 'Zielone Jezioro (Przełęcz Goderdzi)' : isUk ? 'Зелене озеро (Перевал Годердзі)' : isHe ? 'האגם הירוק (מעבר גודרדזי)' : 'Green Lake (Goderdzi Pass)'}</a></li>
-              <li><a href={lp('/destinations/#kolkheti')}>{isPl ? 'Mokradła Kolchidy (UNESCO)' : isUk ? 'Водно-болотні угіддя Колхіди (UNESCO)' : isHe ? 'ביצות קולחתי (UNESCO)' : 'Kolkheti Wetlands (UNESCO)'}</a></li>
-              <li><a href={lp('/destinations/#kazbegi-svaneti')}>{isPl ? 'Kazbegi i Górna Swanetia' : isUk ? 'Казбегі та Верхня Сванетія' : isHe ? 'קזבגי וסוואנתי העליונה' : 'Kazbegi & Upper Svaneti'}</a></li>
-            </ul>
-          </div>
+              <div class="footer-bottom" style="margin-top: 0; padding-top: 1.25rem; border-top: 0;">
+                <span>© 2026 {SITE.brandName}</span>
+                <div class="footer-bottom-meta">
+                  <a href={SITE.whatsappUrl} target="_blank" rel="noopener noreferrer">WhatsApp: {SITE.phoneDisplay}</a>
+                  <span aria-hidden="true">·</span>
+                  <a href={enSwitchHref} hreflang="en">🇬🇧 EN</a>
+                  <span aria-hidden="true">/</span>
+                  <a href={plSwitchHref} hreflang="pl">🇵🇱 PL</a>
+                  <span aria-hidden="true">/</span>
+                  <a href={ukSwitchHref} hreflang="uk">🇺🇦 UA</a>
+                  <span aria-hidden="true">/</span>
+                  <a href={heSwitchHref} hreflang="he">🇮🇱 HE</a>
+                  <span aria-hidden="true">/</span>
+                  <a href={kaSwitchHref} hreflang="ka">🇬🇪 ქარ</a>
+                </div>
+              </div>
+            </>
+          ) : (
+            <>
+              <div class="footer-brand-bar">
+                <div class="footer-brand-copy">
+                  <a class="brand-link" href={lp('/')} style="margin-bottom: 0.85rem; color: #ffffff;">
+                    <span class="brand-logo-wrap">
+                      <img
+                        src={withBase(SITE.logoPath)}
+                        alt={`${SITE.brandName} emblem`}
+                        loading="lazy"
+                        width="42"
+                        height="42"
+                      />
+                    </span>
+                    <span class="brand-text">
+                      <span class="brand-title" style="color: #ffffff;">{SITE.brandName}</span>
+                      <span class="brand-sub" style="color: #f4b69f;">{SITE.campaignTagline}</span>
+                    </span>
+                  </a>
+                  <p>
+                    {isPl
+                      ? 'Kameralne i prywatne wycieczki przyrodnicze, trekkingowe i kulturowe z Batumi po Adżarii oraz Wysokim Kaukazie.'
+                      : isUk
+                      ? 'Камерні та приватні природні, трекінгові й культурні тури з Батумі по Аджарії та Великому Кавказу.'
+                      : isHe
+                      ? 'סיורי טבע, טיולים רגליים וסיורי תרבות בקבוצות קטנות ובאופן פרטי מבטומי ברחבי אג׳רה והקווקז הגדול.'
+                      : 'Small-group and private nature, hiking, and cultural tours from Batumi across Adjara and the Greater Caucasus.'}
+                  </p>
+                  <p style="margin-bottom: 0;">
+                    <strong>{isPl ? 'Operacje i bezpieczeństwo:' : isUk ? 'Операції та безпека:' : isHe ? 'תפעול ובטיחות:' : 'Operations & Safety:'}</strong>{' '}
+                    {isPl
+                      ? 'Zespół z certyfikatami GMGA/FMGA, UNESCO Heritage i Pierwszej Pomocy Czerwonego Krzyża'
+                      : isUk
+                      ? 'Команда з сертифікатами GMGA/FMGA, UNESCO Heritage та Першої допомоги Червоного Хреста'
+                      : isHe
+                      ? 'צוות מוסמך GMGA/FMGA, מורשת אונסק״ו ועזרה ראשונה של הצלב האדום'
+                      : 'GMGA/FMGA, UNESCO Heritage & Red Cross First Aid Certified Team'}
+                  </p>
+                </div>
 
-          <div>
-            <h3>{isPl ? 'Przydatne linki' : isUk ? 'Корисні посилання' : isHe ? 'קישורים שימושיים' : 'Useful Links'}</h3>
-            <ul class="footer-links">
-              <li>
-                <a href={lp('/batumi-news/')}>
-                  {isKa ? 'ბათუმის სიახლეები (2026–2027)' : isPl ? 'Batumi News i wydarzenia (2026–2027)' : isUk ? 'Новини та події Батумі (2026–2027)' : isHe ? 'חדשות ואירועים בבטומי (2026–2027)' : 'Batumi News & Events (2026–2027)'}
-                </a>
-              </li>
-              <li>
-                <a href={lp('/guest-registration/')}>
-                  {isKa ? 'სტუმრის რეგისტრაცია და სამედიცინო ფორმა' : isPl ? 'Rejestracja gościa i formularz medyczny' : isUk ? 'Реєстрація гостя та медична форма' : isHe ? 'רישום אורחים וטופס רפואי' : 'Guest Registration & Medical Form'}
-                </a>
-              </li>
-              <li><a href={lp('/contact/')}>{isPl ? 'Zapytaj o wycieczkę' : isUk ? 'Замовити тур' : isHe ? 'הזמנת סיור' : 'Request a Tour'}</a></li>
-              <li><a href={lp('/tours/')}>{isPl ? 'Zobacz wszystkie wycieczki' : isUk ? 'Переглянути всі тури' : isHe ? `כל ${TOURS.length} הסיורים` : `View All ${TOURS.length} Tours`}</a></li>
-              <li><a href={lp('/#price-estimator')}>{isPl ? 'Kalkulator ceny grupowej' : isUk ? 'Калькулятор вартості групи' : isHe ? 'מחשבון מחיר לקבוצה' : 'Group Price Estimator'}</a></li>
-              <li><a href={lp('/#seasons')}>{isPl ? 'Kalendarz sezonowy (Sty–Gru)' : isUk ? 'Сезонний календар (Січ–Гру)' : isHe ? 'לוח עונות (ינואר–דצמבר)' : 'Seasonal Calendar (Jan–Dec)'}</a></li>
-              <li><a href={lp('/#pickups')}>{isPl ? 'Miejsca zbiórki w Batumi' : isUk ? 'Точки збору в Батумі' : isHe ? 'נקודות איסוף בבטומי' : 'Batumi Pickup Points'}</a></li>
-              <li><a href={lp('/#home-faq')}>{isPl ? 'FAQ podróży i wycieczek' : isUk ? 'Поширені запитання (FAQ)' : isHe ? 'שאלות נפוצות (FAQ)' : 'Travel & Tour FAQs'}</a></li>
-            </ul>
-          </div>
+                <nav class="footer-socials" aria-label="Minimalism Tours Georgia social media">
+                  {
+                    SOCIAL_LINKS.map((social) => (
+                      <a
+                        class="footer-social-link"
+                        href={social.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Minimalism Tours Georgia on ${social.name}`}
+                      >
+                        <SocialIcon id={social.id} size={15} />
+                        <span>{social.name}</span>
+                      </a>
+                    ))
+                  }
+                </nav>
+              </div>
 
-          <div>
-            <h3>{isPl ? 'Flagowe wycieczki' : isUk ? 'Популярні тури' : isHe ? 'סיורים מובילים' : 'Signature Tours'}</h3>
-            <ul class="footer-links">
-              {
-                TOURS.map((tour) => (
-                  <li>
-                    <a href={lp(`/tours/${tour.slug}/`)}>{tour.shortTitle}</a>
-                  </li>
-                ))
-              }
-            </ul>
-          </div>
+              <nav class="footer-directory-grid" aria-label={isPl ? 'Mapa strony w stopce' : isUk ? 'Мапа сайту у футері' : isHe ? 'מפת האתר בתחתית העמוד' : 'Footer site directory'}>
+                <div>
+                  <h3>{isPl ? 'Atrakcje Gruzji' : isUk ? 'Локації Грузії' : isHe ? 'אתרים בגאורגיה' : 'Georgia Attractions'}</h3>
+                  <ul class="footer-links">
+                    <li><a href={lp('/destinations/#mtirala')}>{isPl ? 'Park Narodowy Mtirala (UNESCO)' : isUk ? 'Національний парк Мтірала (UNESCO)' : isHe ? 'הפארק הלאומי מטירלה (UNESCO)' : 'Mtirala National Park (UNESCO)'}</a></li>
+                    <li><a href={lp('/destinations/#batumi')}>{isPl ? 'Batumi i Ogród Botaniczny' : isUk ? 'Батумі та Ботанічний сад' : isHe ? 'בטומי והגן הבוטני' : 'Batumi & Botanical Garden'}</a></li>
+                    <li><a href={lp('/destinations/#machakhela')}>{isPl ? 'Park Narodowy Machakhela' : isUk ? 'Національний парк Мачахела' : isHe ? 'הפארק הלאומי מצ׳אחלה' : 'Machakhela National Park'}</a></li>
+                    <li><a href={lp('/destinations/#green-lake')}>{isPl ? 'Zielone Jezioro (Przełęcz Goderdzi)' : isUk ? 'Зелене озеро (Перевал Годердзі)' : isHe ? 'האגם הירוק (מעבר גודרדזי)' : 'Green Lake (Goderdzi Pass)'}</a></li>
+                    <li><a href={lp('/destinations/#kolkheti')}>{isPl ? 'Mokradła Kolchidy (UNESCO)' : isUk ? 'Водно-болотні угіддя Колхіди (UNESCO)' : isHe ? 'ביצות קולחתי (UNESCO)' : 'Kolkheti Wetlands (UNESCO)'}</a></li>
+                    <li><a href={lp('/destinations/#kazbegi-svaneti')}>{isPl ? 'Kazbegi i Górna Swanetia' : isUk ? 'Казбегі та Верхня Сванетія' : isHe ? 'קזבגי וסוואנתי העליונה' : 'Kazbegi & Upper Svaneti'}</a></li>
+                  </ul>
+                </div>
 
-          <div>
-            <h3>{isKa ? 'სერვისები და B2B' : isPl ? 'Usługi i B2B' : isUk ? 'Послуги та B2B' : isHe ? 'שירותים ו-B2B' : 'Services & B2B'}</h3>
-            <ul class="footer-links">
-              <li>
-                <a href={lp('/transfers/')}>
-                  {isKa ? 'სვანეთის 4x4 ტრანსფერები (მესტია)' : isPl ? 'Transfery 4x4 Swanetia (Mestia)' : isUk ? 'Трансфери 4x4 Сванетія (Местія)' : isHe ? 'הסעות 4x4 בסוואנתי (מסטיה)' : 'Svaneti 4x4 Transfers (Mestia)'}
-                </a>
-              </li>
-              <li><a href={lp('/partners/')}>{isPl ? 'B2B i obsługa DMC w Adżarii' : isUk ? 'B2B та DMC обслуговування в Аджарії' : isHe ? 'שירותי B2B ו-DMC באג׳רה' : 'B2B & Adjara DMC Handling'}</a></li>
-              <li><a href={lp('/partners/#partner-types')}>{isPl ? 'Wycieczki dla hoteli i rejsów' : isUk ? 'Екскурсії для готелів і круїзів' : isHe ? 'סיורים למלונות ולקרוזים' : 'Hotel & Cruise Excursions'}</a></li>
-              <li><a href={lp('/partners/#b2b-inquiry')}>{isPl ? 'Wyjazdy firmowe i integracyjne' : isUk ? 'Корпоративні та командні виїзди' : isHe ? 'ימי גיבוש וטיולי חברות' : 'Corporate & Team Retreats'}</a></li>
-              <li><a href={lp('/about/#fleet')}>{isPl ? 'Flota turystyczna i auta 4x4' : isUk ? 'Туристичний транспорт та авто 4x4' : isHe ? 'רכבי תיור וצי 4x4' : 'Tour Vehicles & 4x4 Fleet'}</a></li>
-              <li>
-                <a href={SITE.whatsappUrl} target="_blank" rel="noopener noreferrer">
-                  WhatsApp: {SITE.phoneDisplay}
-                </a>
-              </li>
-              <li>
-                <a href={SITE.telegramUrl} target="_blank" rel="noopener noreferrer">
-                  Telegram: @MinimalismToursGeorgia
-                </a>
-              </li>
-            </ul>
-          </div>
+                <div>
+                  <h3>{isPl ? 'Przydatne linki' : isUk ? 'Корисні посилання' : isHe ? 'קישורים שימושיים' : 'Useful Links'}</h3>
+                  <ul class="footer-links">
+                    <li>
+                      <a href={lp('/batumi-news/')}>
+                        {isKa ? 'ბათუმის სიახლეები (2026–2027)' : isPl ? 'Batumi News i wydarzenia (2026–2027)' : isUk ? 'Новини та події Батумі (2026–2027)' : isHe ? 'חדשות ואירועים בבטומי (2026–2027)' : 'Batumi News & Events (2026–2027)'}
+                      </a>
+                    </li>
+                    <li>
+                      <a href={lp('/guest-registration/')}>
+                        {isKa ? 'სტუმრის რეგისტრაცია და სამედიცინო ფორმა' : isPl ? 'Rejestracja gościa i formularz medyczny' : isUk ? 'Реєстрація гостя та медична форма' : isHe ? 'רישום אורחים וטופס רפואי' : 'Guest Registration & Medical Form'}
+                      </a>
+                    </li>
+                    <li><a href={lp('/contact/')}>{isPl ? 'Zapytaj o wycieczkę' : isUk ? 'Замовити тур' : isHe ? 'הזמנת סיור' : 'Request a Tour'}</a></li>
+                    <li><a href={lp('/tours/')}>{isPl ? 'Zobacz wszystkie wycieczki' : isUk ? 'Переглянути всі тури' : isHe ? `כל ${TOURS.length} הסיורים` : `View All ${TOURS.length} Tours`}</a></li>
+                    <li><a href={lp('/#price-estimator')}>{isPl ? 'Kalkulator ceny grupowej' : isUk ? 'Калькулятор вартості групи' : isHe ? 'מחשבון מחיר לקבוצה' : 'Group Price Estimator'}</a></li>
+                    <li><a href={lp('/#seasons')}>{isPl ? 'Kalendarz sezonowy (Sty–Gru)' : isUk ? 'Сезонний календар (Січ–Гру)' : isHe ? 'לוח עונות (ינואר–דצמבר)' : 'Seasonal Calendar (Jan–Dec)'}</a></li>
+                    <li><a href={lp('/#pickups')}>{isPl ? 'Miejsca zbiórki w Batumi' : isUk ? 'Точки збору в Батумі' : isHe ? 'נקודות איסוף בבטומי' : 'Batumi Pickup Points'}</a></li>
+                    <li><a href={lp('/#home-faq')}>{isPl ? 'FAQ podróży i wycieczek' : isUk ? 'Поширені запитання (FAQ)' : isHe ? 'שאלות נפוצות (FAQ)' : 'Travel & Tour FAQs'}</a></li>
+                  </ul>
+                </div>
 
-          <div>
-            <h3>{isPl ? 'O nas' : isUk ? 'Про нас' : isHe ? 'אודותינו' : 'About Us'}</h3>
-            <ul class="footer-links">
-              <li><a href={lp('/about/')}>{isPl ? 'Profil firmy' : isUk ? 'Про компанію' : isHe ? 'פרופיל החברה' : 'Company Profile'}</a></li>
-              <li><a href={lp('/about/#certifications')}>{isPl ? 'Certyfikaty GMGA i UNESCO' : isUk ? 'Сертифікати GMGA та UNESCO' : isHe ? 'הסמכות GMGA ו-UNESCO' : 'GMGA & UNESCO Certifications'}</a></li>
-              <li><a href={lp('/partners/#guarantees')}>{isPl ? 'Bezpieczeństwo i polityka pogodowa' : isUk ? 'Безпека та погодна політика' : isHe ? 'בטיחות ומדיניות מזג אוויר' : 'Safety & Weather Policy'}</a></li>
-              <li><a href={lp('/about/#standards')}>{isPl ? 'Standardy odpowiedzialnego przewodnictwa' : isUk ? 'Стандарти відповідального гідування' : isHe ? 'סטנדרטים של הדרכה אחראית' : 'Responsible Guiding Standards'}</a></li>
-              <li>
-                <a href={SITE.getYourGuideSupplierUrl} target="_blank" rel="noopener noreferrer">
-                  {isPl ? 'Wszystkie wycieczki na GetYourGuide ↗' : isUk ? 'Усі тури на GetYourGuide ↗' : isHe ? 'כל הסיורים ב-GetYourGuide ↗' : 'All Tours on GetYourGuide ↗'}
-                </a>
-              </li>
-              <li>
-                <a href={SITE.tripadvisorReviewUrl} target="_blank" rel="noopener noreferrer">
-                  {isPl ? 'Opinie na Tripadvisor ↗' : isUk ? 'Відгуки на Tripadvisor ↗' : isHe ? 'ביקורות ב-Tripadvisor ↗' : 'Tripadvisor Reviews ↗'}
-                </a>
-              </li>
-              <li>
-                <a href={SITE.googleReviewUrl} target="_blank" rel="noopener noreferrer">
-                  {isPl ? 'Opinie Google ↗' : isUk ? 'Відгуки Google ↗' : isHe ? 'ביקורות Google ↗' : 'Google Reviews ↗'}
-                </a>
-              </li>
-              <li>
-                <a href={SITE.trustpilotUrl} target="_blank" rel="noopener noreferrer">
-                  {isPl ? 'Opinie Trustpilot ↗' : isUk ? 'Відгуки Trustpilot ↗' : isHe ? 'ביקורות Trustpilot ↗' : 'Trustpilot Reviews ↗'}
-                </a>
-              </li>
-            </ul>
-          </div>
-        </nav>
+                <div>
+                  <h3>{isPl ? 'Flagowe wycieczki' : isUk ? 'Популярні тури' : isHe ? 'סיורים מובילים' : 'Signature Tours'}</h3>
+                  <ul class="footer-links">
+                    {
+                      TOURS.map((tour) => (
+                        <li>
+                          <a href={lp(`/tours/${tour.slug}/`)}>{tour.shortTitle}</a>
+                        </li>
+                      ))
+                    }
+                  </ul>
+                </div>
 
-        <div class="footer-bottom">
-          <span>© 2026 {SITE.brandName}. {isPl ? 'Batumi, Adżaria, Gruzja.' : isUk ? 'Батумі, Аджарія, Грузія.' : isHe ? 'בטומי, אג׳רה, גאורגיה.' : 'Batumi, Adjara, Georgia.'}</span>
-          <div class="footer-bottom-meta">
-            <a href={`tel:${SITE.phoneRaw}`}>{isPl ? 'Telefon:' : isUk ? 'Телефон:' : isHe ? 'טלפון:' : 'Call:'} {SITE.phoneDisplay}</a>
-            <span aria-hidden="true">·</span>
-            <a href={enSwitchHref} hreflang="en">🇬🇧 EN</a>
-            <span aria-hidden="true">/</span>
-            <a href={plSwitchHref} hreflang="pl">🇵🇱 PL</a>
-            <span aria-hidden="true">/</span>
-            <a href={ukSwitchHref} hreflang="uk">🇺🇦 UA</a>
-            <span aria-hidden="true">/</span>
-            <a href={heSwitchHref} hreflang="he">🇮🇱 HE</a>
-            <span aria-hidden="true">/</span>
-            <a href={kaSwitchHref} hreflang="ka">🇬🇪 ქარ</a>
-            <span aria-hidden="true">·</span>
-            <span>{isPl ? 'Bezpłatne anulowanie 24h · Przejrzyste ceny' : isUk ? 'Безкоштовне скасування за 24 год · Прозорі ціни' : isHe ? 'ביטול חינם עד 24 שעות מראש · מחירים שקופים' : '24-hour free cancellation · Transparent pricing'}</span>
-          </div>
-        </div>
+                <div>
+                  <h3>{isKa ? 'სერვისები და B2B' : isPl ? 'Usługi i B2B' : isUk ? 'Послуги та B2B' : isHe ? 'שירותים ו-B2B' : 'Services & B2B'}</h3>
+                  <ul class="footer-links">
+                    <li>
+                      <a href={lp('/transfers/')}>
+                        {isKa ? 'სვანეთის 4x4 ტრანსფერები (მესტია)' : isPl ? 'Transfery 4x4 Swanetia (Mestia)' : isUk ? 'Трансфери 4x4 Сванетія (Местія)' : isHe ? 'הסעות 4x4 בסוואנתי (מסטיה)' : 'Svaneti 4x4 Transfers (Mestia)'}
+                      </a>
+                    </li>
+                    <li><a href={lp('/partners/')}>{isPl ? 'B2B i obsługa DMC w Adżarii' : isUk ? 'B2B та DMC обслуговування в Аджарії' : isHe ? 'שירותי B2B ו-DMC באג׳רה' : 'B2B & Adjara DMC Handling'}</a></li>
+                    <li><a href={lp('/partners/#partner-types')}>{isPl ? 'Wycieczki dla hoteli i rejsów' : isUk ? 'Екскурсії для готелів і круїзів' : isHe ? 'סיורים למלונות ולקרוזים' : 'Hotel & Cruise Excursions'}</a></li>
+                    <li><a href={lp('/partners/#b2b-inquiry')}>{isPl ? 'Wyjazdy firmowe i integracyjne' : isUk ? 'Корпоративні та командні виїзди' : isHe ? 'ימי גיבוש וטיולי חברות' : 'Corporate & Team Retreats'}</a></li>
+                    <li><a href={lp('/about/#fleet')}>{isPl ? 'Flota turystyczna i auta 4x4' : isUk ? 'Туристичний транспорт та авто 4x4' : isHe ? 'רכבי תיור וצי 4x4' : 'Tour Vehicles & 4x4 Fleet'}</a></li>
+                    <li>
+                      <a href={SITE.whatsappUrl} target="_blank" rel="noopener noreferrer">
+                        WhatsApp: {SITE.phoneDisplay}
+                      </a>
+                    </li>
+                    <li>
+                      <a href={SITE.telegramUrl} target="_blank" rel="noopener noreferrer">
+                        Telegram: @MinimalismToursGeorgia
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+
+                <div>
+                  <h3>{isPl ? 'O nas' : isUk ? 'Про нас' : isHe ? 'אודותינו' : 'About Us'}</h3>
+                  <ul class="footer-links">
+                    <li><a href={lp('/about/')}>{isPl ? 'Profil firmy' : isUk ? 'Про компанію' : isHe ? 'פרופיל החברה' : 'Company Profile'}</a></li>
+                    <li><a href={lp('/about/#certifications')}>{isPl ? 'Certyfikaty GMGA i UNESCO' : isUk ? 'Сертифікати GMGA та UNESCO' : isHe ? 'הסמכות GMGA ו-UNESCO' : 'GMGA & UNESCO Certifications'}</a></li>
+                    <li><a href={lp('/partners/#guarantees')}>{isPl ? 'Bezpieczeństwo i polityka pogodowa' : isUk ? 'Безпека та погодна політика' : isHe ? 'בטיחות ומדיניות מזג אוויר' : 'Safety & Weather Policy'}</a></li>
+                    <li><a href={lp('/about/#standards')}>{isPl ? 'Standardy odpowiedzialnego przewodnictwa' : isUk ? 'Стандарти відповідального гідування' : isHe ? 'סטנדרטים של הדרכה אחראית' : 'Responsible Guiding Standards'}</a></li>
+                    <li>
+                      <a href={SITE.getYourGuideSupplierUrl} target="_blank" rel="noopener noreferrer">
+                        {isPl ? 'Wszystkie wycieczki na GetYourGuide ↗' : isUk ? 'Усі тури на GetYourGuide ↗' : isHe ? 'כל הסיורים ב-GetYourGuide ↗' : 'All Tours on GetYourGuide ↗'}
+                      </a>
+                    </li>
+                    <li>
+                      <a href={SITE.tripadvisorReviewUrl} target="_blank" rel="noopener noreferrer">
+                        {isPl ? 'Opinie na Tripadvisor ↗' : isUk ? 'Відгуки на Tripadvisor ↗' : isHe ? 'ביקורות ב-Tripadvisor ↗' : 'Tripadvisor Reviews ↗'}
+                      </a>
+                    </li>
+                    <li>
+                      <a href={SITE.googleReviewUrl} target="_blank" rel="noopener noreferrer">
+                        {isPl ? 'Opinie Google ↗' : isUk ? 'Відгуки Google ↗' : isHe ? 'ביקורות Google ↗' : 'Google Reviews ↗'}
+                      </a>
+                    </li>
+                    <li>
+                      <a href={SITE.trustpilotUrl} target="_blank" rel="noopener noreferrer">
+                        {isPl ? 'Opinie Trustpilot ↗' : isUk ? 'Відгуки Trustpilot ↗' : isHe ? 'ביקורות Trustpilot ↗' : 'Trustpilot Reviews ↗'}
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </nav>
+
+              <div class="footer-bottom">
+                <span>© 2026 {SITE.brandName}. {isPl ? 'Batumi, Adżaria, Gruzja.' : isUk ? 'Батумі, Аджарія, Грузія.' : isHe ? 'בטומי, אג׳רה, גאורגיה.' : 'Batumi, Adjara, Georgia.'}</span>
+                <div class="footer-bottom-meta">
+                  <a href={`tel:${SITE.phoneRaw}`}>{isPl ? 'Telefon:' : isUk ? 'Телефон:' : isHe ? 'טלפון:' : 'Call:'} {SITE.phoneDisplay}</a>
+                  <span aria-hidden="true">·</span>
+                  <a href={enSwitchHref} hreflang="en">🇬🇧 EN</a>
+                  <span aria-hidden="true">/</span>
+                  <a href={plSwitchHref} hreflang="pl">🇵🇱 PL</a>
+                  <span aria-hidden="true">/</span>
+                  <a href={ukSwitchHref} hreflang="uk">🇺🇦 UA</a>
+                  <span aria-hidden="true">/</span>
+                  <a href={heSwitchHref} hreflang="he">🇮🇱 HE</a>
+                  <span aria-hidden="true">/</span>
+                  <a href={kaSwitchHref} hreflang="ka">🇬🇪 ქარ</a>
+                  <span aria-hidden="true">·</span>
+                  <span>{isPl ? 'Bezpłatne anulowanie 24h · Przejrzyste ceny' : isUk ? 'Безкоштовне скасування за 24 год · Прозорі ціни' : isHe ? 'ביטול חינם עד 24 שעות מראש · מחירים שקופים' : '24-hour free cancellation · Transparent pricing'}</span>
+                </div>
+              </div>
+            </>
+          )
+        }
       </div>
     </footer>
 
@@ -414,11 +520,30 @@ const navLinks = [
                 href={item.href}
                 class="btn btn-outline"
                 style="justify-content: flex-start; border-radius: var(--radius-md);"
+                onclick="if(this.getAttribute('href')?.startsWith('#')) document.getElementById('mobile-nav-dialog')?.close()"
               >
                 {item.label}
               </a>
             ))
           }
+          <div class="mobile-season-row">
+            <a
+              href={summerHref}
+              class={`btn btn-sm ${!isWinterPage ? 'btn-coral' : 'btn-outline'}`}
+              aria-current={!isWinterPage ? 'page' : undefined}
+              style="border-radius: var(--radius-md); white-space: nowrap;"
+            >
+              ☀️ {summerShort}
+            </a>
+            <a
+              href={winterHref}
+              class={`btn btn-sm ${isWinterPage ? 'btn-forest' : 'btn-outline'}`}
+              aria-current={isWinterPage ? 'page' : undefined}
+              style="border-radius: var(--radius-md); white-space: nowrap;"
+            >
+              ❄️ {winterShort}
+            </a>
+          </div>
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(4.6rem, 1fr)); gap: 0.45rem;">
             <a href={enSwitchHref} hreflang="en" class={`btn btn-sm ${lang === 'en' ? 'btn-forest' : 'btn-outline'}`} aria-current={lang === 'en' ? 'true' : undefined} style="border-radius: var(--radius-md); white-space: nowrap;">
               🇬🇧 EN

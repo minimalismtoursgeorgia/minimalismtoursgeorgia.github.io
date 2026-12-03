@@ -1,0 +1,307 @@
+---
+import { SITE } from '../data/site';
+import { withBase } from '../lib/urls';
+import { localizePath, type Lang } from '../lib/i18n';
+
+export interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'en' } = Astro.props;
+const isKa = lang === 'ka';
+const isPl = lang === 'pl';
+const isUk = lang === 'uk';
+const isHe = lang === 'he';
+
+const summerHomeHref = withBase(localizePath('/', lang));
+const winterWaHref = `${SITE.whatsappUrl}?text=${encodeURIComponent(
+  isKa
+    ? 'გამარჯობა Minimalism Tours Georgia! მაინტერესებს ზამთრის ტურები და ტრანსფერები.'
+    : isPl
+    ? 'Dzień dobry Minimalism Tours Georgia! Pytam o zimowe wycieczki i transfery.'
+    : isUk
+    ? 'Вітаю, Minimalism Tours Georgia! Цікавлять зимові тури та трансфери.'
+    : isHe
+    ? 'שלום Minimalism Tours Georgia! אשמח לפרטים על סיורי חורף והסעות.'
+    : 'Hello Minimalism Tours Georgia! I would like to ask about Winter Tours and Winter Transfers.'
+)}`;
+
+const copy = isKa
+  ? {
+      eyebrow: '❄️ ზამთრის სეზონი',
+      h1: 'ზამთრის ტურები და ტრანსფერები',
+      intro: 'სუფთა ზამთრის გვერდი ალპურ დიზაინში — მზად არის თქვენი ზამთრის ტურებისა და ტრანსფერების დასამატებლად.',
+      toursBtn: 'ზამთრის ტურები',
+      transfersBtn: 'ზამთრის ტრანსფერები',
+      backSummer: '☀️ ზაფხულის ვერსიაზე დაბრუნება',
+      toursEyebrow: 'განყოფილება 01 · ზამთარი',
+      toursHeading: 'ზამთრის ტურები',
+      toursNote: 'ცარიელი ზამთრის სექცია — მზად არის ზამთრის ტურების დასამატებლად.',
+      tourSlot1: 'ზამთრის ტური #1',
+      tourSlot2: 'ზამთრის ტური #2',
+      slotPending: 'მალე დაემატება · ზამთრის მარშრუტი, ფასები და დეტალები',
+      askWaTours: 'ზამთრის თარიღებზე მოწერა WhatsApp-ში',
+      transfersEyebrow: 'განყოფილება 02 · ზამთარი',
+      transfersHeading: 'ზამთრის ტრანსფერები',
+      transfersNote: 'ცარიელი ზამთრის სექცია — მზად არის ზამთრის 4x4 ტრანსფერების დასამატებლად.',
+      transferSlot1: 'ზამთრის ტრანსფერი #1',
+      transferSlot2: 'ზამთრის ტრანსფერი #2',
+      transferSlotPending: 'მალე დაემატება · ზამთრის მიმართულება და ფასები',
+      askWaTransfers: 'ზამთრის ტრანსფერზე მოწერა WhatsApp-ში',
+    }
+  : isPl
+  ? {
+      eyebrow: '❄️ Edycja Zimowa',
+      h1: 'Zimowe Wycieczki i Transfery',
+      intro: 'Czysta strona startowa w zimowej odsłonie alpejskiej — gotowa na dodanie zimowych wycieczek oraz transferów.',
+      toursBtn: 'Zimowe Wycieczki',
+      transfersBtn: 'Zimowe Transfery',
+      backSummer: '☀️ Wróć do wersji letniej',
+      toursEyebrow: 'Sekcja 01 · Zima',
+      toursHeading: 'Zimowe Wycieczki',
+      toursNote: 'Pusta sekcja startowa — gotowa na wpisanie oferty zimowych wycieczek.',
+      tourSlot1: 'Zimowa Wycieczka #1',
+      tourSlot2: 'Zimowa Wycieczka #2',
+      slotPending: 'Miejsce gotowe na nową zimową trasę, ceny i opis',
+      askWaTours: 'Zapytaj o terminy zimowe na WhatsApp',
+      transfersEyebrow: 'Sekcja 02 · Zima',
+      transfersHeading: 'Zimowe Transfery',
+      transfersNote: 'Pusta sekcja startowa — gotowa na wpisanie zimowych transferów 4x4.',
+      transferSlot1: 'Zimowy Transfer #1',
+      transferSlot2: 'Zimowy Transfer #2',
+      transferSlotPending: 'Miejsce gotowe na zimową trasę transferu i taryfę',
+      askWaTransfers: 'Zapytaj o transfer zimowy na WhatsApp',
+    }
+  : isUk
+  ? {
+      eyebrow: '❄️ Зимова версія',
+      h1: 'Зимові Тури та Трансфери',
+      intro: 'Чиста стартова сторінка в зимовому альпійському оформленні — готова для наповнення зимовими турами та трансферами.',
+      toursBtn: 'Зимові Тури',
+      transfersBtn: 'Зимові Трансфери',
+      backSummer: '☀️ Повернутись до літньої версії',
+      toursEyebrow: 'Розділ 01 · Зима',
+      toursHeading: 'Зимові Тури',
+      toursNote: 'Чиста зимова секція — готова для додавання ваших зимових турів.',
+      tourSlot1: 'Зимовий Тур #1',
+      tourSlot2: 'Зимовий Тур #2',
+      slotPending: 'Готовий блок для нового зимового маршруту, дат і цін',
+      askWaTours: 'Запитати про зимові дати в WhatsApp',
+      transfersEyebrow: 'Розділ 02 · Зима',
+      transfersHeading: 'Зимові Трансфери',
+      transfersNote: 'Чиста зимова секція — готова для додавання зимових 4x4 трансферів.',
+      transferSlot1: 'Зимовий Трансфер #1',
+      transferSlot2: 'Зимовий Трансфер #2',
+      transferSlotPending: 'Готовий блок для зимового маршруту й тарифів',
+      askWaTransfers: 'Запитати про зимовий трансфер у WhatsApp',
+    }
+  : isHe
+  ? {
+      eyebrow: '❄️ מהדורת חורף',
+      h1: 'סיורי חורף והסעות חורף',
+      intro: 'עמוד פתיחה נקי בעיצוב חורפי אלפיני — מוכן להוספת סיורי החורף וההסעות החורפיות שלכם.',
+      toursBtn: 'סיורי חורף',
+      transfersBtn: 'הסעות חורף',
+      backSummer: '☀️ חזרה לגרסת הקיץ',
+      toursEyebrow: 'חלק 01 · חורף',
+      toursHeading: 'סיורי חורף',
+      toursNote: 'אזור חורף נקי — מוכן להוספת סיורי החורף שלכם.',
+      tourSlot1: 'סיור חורף #1',
+      tourSlot2: 'סיור חורף #2',
+      slotPending: 'מקום שמור למסלול חורף חדש, תאריכים ומחירים',
+      askWaTours: 'בדיקת תאריכי חורף ב-WhatsApp',
+      transfersEyebrow: 'חלק 02 · חורף',
+      transfersHeading: 'הסעות חורף',
+      transfersNote: 'אזור חורף נקי — מוכן להוספת הסעות ה-4x4 של החורף.',
+      transferSlot1: 'הסעת חורף #1',
+      transferSlot2: 'הסעת חורף #2',
+      transferSlotPending: 'מקום שמור לקו הסעות חורפי ותעריפים',
+      askWaTransfers: 'בירור על הסעות חורף ב-WhatsApp',
+    }
+  : {
+      eyebrow: '❄️ Winter Edition',
+      h1: 'Winter Tours & Transfers',
+      intro: 'A clean frosted starter canvas in Winter Alpine style — ready for your dedicated winter tours and winter transfers.',
+      toursBtn: 'Winter Tours',
+      transfersBtn: 'Winter Transfers',
+      backSummer: '☀️ Back to Summer Site',
+      toursEyebrow: 'Section 01 · Winter',
+      toursHeading: 'Winter Tours',
+      toursNote: 'Blank winter section — ready for you to add your winter tours.',
+      tourSlot1: 'Winter Tour #1',
+      tourSlot2: 'Winter Tour #2',
+      slotPending: 'Ready for winter route details, dates & GEL pricing',
+      askWaTours: 'Ask about winter dates via WhatsApp',
+      transfersEyebrow: 'Section 02 · Winter',
+      transfersHeading: 'Winter Transfers',
+      transfersNote: 'Blank winter section — ready for you to add your winter 4x4 transfers.',
+      transferSlot1: 'Winter Transfer #1',
+      transferSlot2: 'Winter Transfer #2',
+      transferSlotPending: 'Ready for winter transfer routes, snow vehicles & tariffs',
+      askWaTransfers: 'Ask about winter transfers via WhatsApp',
+    };
+---
+
+<section class="winter-hero">
+  <div class="container">
+    <span class="winter-eyebrow">{copy.eyebrow}</span>
+    <h1>{copy.h1}</h1>
+    <p class="winter-intro">{copy.intro}</p>
+    <div class="winter-hero-actions">
+      <a class="btn btn-coral" href="#winter-tours">{copy.toursBtn}</a>
+      <a class="btn btn-outline-light" href="#winter-transfers">{copy.transfersBtn}</a>
+      <a class="btn btn-outline-light" href={summerHomeHref}>{copy.backSummer}</a>
+    </div>
+  </div>
+</section>
+
+<section id="winter-tours" class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">{copy.toursEyebrow}</span>
+        <h2>{copy.toursHeading}</h2>
+        <p>{copy.toursNote}</p>
+      </div>
+      <a
+        class="btn btn-outline btn-sm"
+        href={winterWaHref}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {copy.askWaTours}
+      </a>
+    </div>
+
+    <div class="winter-canvas-grid">
+      <article class="winter-slot-card">
+        <span class="badge badge-sea">❄️ {copy.toursBtn}</span>
+        <h3>{copy.tourSlot1}</h3>
+        <p>{copy.slotPending}</p>
+      </article>
+      <article class="winter-slot-card">
+        <span class="badge badge-sea">❄️ {copy.toursBtn}</span>
+        <h3>{copy.tourSlot2}</h3>
+        <p>{copy.slotPending}</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="winter-transfers" class="section section-surface">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">{copy.transfersEyebrow}</span>
+        <h2>{copy.transfersHeading}</h2>
+        <p>{copy.transfersNote}</p>
+      </div>
+      <a
+        class="btn btn-outline btn-sm"
+        href={winterWaHref}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {copy.askWaTransfers}
+      </a>
+    </div>
+
+    <div class="winter-canvas-grid">
+      <article class="winter-slot-card">
+        <span class="badge badge-forest">🚙 {copy.transfersBtn}</span>
+        <h3>{copy.transferSlot1}</h3>
+        <p>{copy.transferSlotPending}</p>
+      </article>
+      <article class="winter-slot-card">
+        <span class="badge badge-forest">🚙 {copy.transfersBtn}</span>
+        <h3>{copy.transferSlot2}</h3>
+        <p>{copy.transferSlotPending}</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .winter-hero {
+    padding-block: clamp(3rem, 6vw, 4.75rem);
+    background: radial-gradient(circle at top right, rgba(96, 165, 250, 0.28), transparent 46%),
+      linear-gradient(145deg, #0b1e36 0%, #16375e 52%, #155570 100%);
+    color: #ffffff;
+    border-bottom: 1px solid rgba(191, 219, 254, 0.25);
+  }
+
+  .winter-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.28rem 0.8rem;
+    border-radius: var(--radius-pill);
+    background-color: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(191, 219, 254, 0.42);
+    color: #e0f2fe;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .winter-hero h1 {
+    color: #ffffff;
+    margin-bottom: 0.75rem;
+  }
+
+  .winter-intro {
+    max-width: 44rem;
+    font-size: 1.05rem;
+    color: rgba(239, 246, 255, 0.88);
+    margin-bottom: 1.5rem;
+  }
+
+  .winter-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .winter-canvas-grid {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 48rem) {
+    .winter-canvas-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .winter-slot-card {
+    display: grid;
+    gap: 0.7rem;
+    align-content: start;
+    min-height: 11.5rem;
+    padding: 1.65rem;
+    border-radius: var(--radius-xl);
+    background: linear-gradient(155deg, #ffffff 0%, #f1f7fd 100%);
+    border: 2px dashed var(--border-strong);
+    box-shadow: var(--shadow-xs);
+    text-align: start;
+  }
+
+  .winter-slot-card .badge {
+    justify-self: start;
+  }
+
+  .winter-slot-card h3 {
+    margin: 0;
+    font-size: 1.25rem;
+    color: var(--ink-900);
+  }
+
+  .winter-slot-card p {
+    margin: 0;
+    font-size: 0.94rem;
+    color: var(--ink-600);
+  }
+</style>
