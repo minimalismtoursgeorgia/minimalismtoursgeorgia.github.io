@@ -1,0 +1,1648 @@
+---
+import { SITE } from '../data/site';
+import {
+  MASTERCLASSES,
+  MASTERCLASS_FAQS,
+  MASTERCLASS_STEPS,
+} from '../data/masterclasses';
+import { withBase } from '../lib/urls';
+import { localizePath, type Lang } from '../lib/i18n';
+
+export interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'en' } = Astro.props;
+const isKa = lang === 'ka';
+const isPl = lang === 'pl';
+const isUk = lang === 'uk';
+const isHe = lang === 'he';
+
+const lp = (path: string) => withBase(localizePath(path, lang));
+const homePath = lp('/');
+const toursPath = lp('/tours/');
+const transfersPath = lp('/transfers/');
+const mtiFoodTourPath = lp('/tours/mtirala-hike-homemade-food/');
+const machakhelaTourPath = lp('/tours/machakhela-guided-hiking/');
+const mestiaWinterPath = lp('/tours/mestia-svaneti-winter-adventure/');
+
+const copy = isKa
+  ? {
+      breadcrumbHome: 'მთავარი',
+      breadcrumbCurrent: 'მასტერკლასები',
+      eyebrow: 'კულინარიული გამოცდილება · ბათუმი და სვანეთი',
+      h1: 'ქართული სამზარეულოს მასტერკლასები სტუმრებისთვის',
+      intro:
+        'ხელისგულზე გამოძერწეთ აჭარული ხაჭაპური, მოახვიეთ ხინკალი, მოამზადეთ სინორი, ბორანო და სვანური კუბდარი ადგილობრივ ოჯახურ სამზარეულოებში ბათუმსა და მესტიაში.',
+      jumpCatalog: 'იხილეთ მასტერკლასები',
+      jumpRegions: 'ბათუმი და მესტია',
+      jumpInquiry: 'ფასის მოთხოვნა / დაჯავშნა',
+      pillLocLabel: 'ლოკაციები',
+      pillLocValue: 'ბათუმი / აჭარა და მესტია / სვანეთი',
+      pillFormatLabel: 'ფორმატი',
+      pillFormatValue: 'კერძო და მცირე ჯგუფები · პრაქტიკული',
+      pillDietLabel: 'მენიუს მორგება',
+      pillDietValue: 'ვეგეტარიანული, ჰალალი და ოჯახური',
+      pillQuoteLabel: 'ფასი და დაჯავშნა',
+      pillQuoteValue: 'ინდივიდუალური შეთავაზება · 0% საკომისიო',
+      catalogEyebrow: 'პრაქტიკული ვორქშოპები',
+      catalogHeading: 'აირჩიეთ ქართული კულინარიული მასტერკლასი',
+      catalogLead:
+        'ყველა მასტერკლასი მოიცავს ინგრედიენტებს, ინგლისურ/ქართულ თანამასპინძლობას და სრულ სადილს. ფასი ითვლება ინდივიდუალურად ჯგუფის ზომის მიხედვით.',
+      filterLabel: 'ლოკაციის ფილტრი',
+      filterAll: 'ყველა ლოკაცია',
+      filterBatumi: 'ბათუმი და აჭარა',
+      filterSvaneti: 'მესტია და სვანეთი',
+      filterStatusPrefix: 'ნაჩვენებია',
+      filterStatusSuffix: 'მასტერკლასი',
+      dishesLabel: 'რას მოამზადებთ:',
+      includedLabel: 'რა შედის:',
+      quoteLabel: 'ინდივიდუალური ფასი',
+      quoteSub: 'დამოკიდებულია სტუმრების რაოდენობაზე და ტრანსფერზე',
+      btnRequestQuote: 'ფასის მოთხოვნა →',
+      btnBookWa: 'WhatsApp-ით მოწერა',
+      regionsEyebrow: 'ორი კულინარიული რეგიონი',
+      regionsHeading: 'სად ტარდება მასტერკლასები',
+      regionsLead:
+        'აირჩიეთ შავი ზღვის სუბტროპიკული აჭარის სოფლის სამზარეულოები ან ზემო სვანეთის მაღალმთიანი კერა მესტიაში.',
+      batumiTag: 'აჭარა · ბათუმი · მტირალა · მაჭახელა',
+      batumiTitle: 'ბათუმი და აჭარის სოფლის სამზარეულოები',
+      batumiDesc:
+        'სტუმრობა ადგილობრივ ოჯახებში ბათუმიდან 30–50 წუთის სავალზე. მოამზადეთ აჭარული ხაჭაპური, სინორი, ბორანო, მჭადი და ხინკალი — იდეალურია ცალკე აქტივობად ან მტირალასა და მაჭახელას ტურებთან ერთად.',
+      batumiLink1: 'მტირალას ლაშქრობა + სოფლის სადილი',
+      batumiLink2: 'მაჭახელას ტური',
+      svanetiTag: 'ზემო სვანეთი · მესტია',
+      svanetiTitle: 'მესტია და სვანეთის მთის კულინარია',
+      svanetiDesc:
+        'იდეალური საღამოს პროგრამა ზაფხულის ლაშქრობის ან ზამთრის სრიალის შემდეგ მესტიაში: მოამზადეთ კუბდარი, ჭვიშტარი, თაშმიჯაბი და სვანური მარილი ადგილობრივ საოჯახო კერაზე.',
+      svanetiLink1: '8-დღიანი მესტიის ზამთრის ტური',
+      svanetiLink2: 'მესტიის 4x4 ტრანსფერები',
+      stepsEyebrow: 'როგორ მუშაობს',
+      stepsHeading: '4 მარტივი ნაბიჯი სუფრამდე',
+      inquiryEyebrow: 'უფასო შეთავაზება · 0% საკომისიო',
+      inquiryHeading: 'მოითხოვეთ მასტერკლასის ინდივიდუალური ფასი',
+      inquiryLead:
+        'შეავსეთ სასურველი ლოკაცია, კერძები და სტუმრების რაოდენობა — მოგიმზადებთ მზა შეტყობინებას ერთი კლიკით WhatsApp-ში ან Telegram-ში გასაგზავნად.',
+      locLegend: 'სად გსურთ მასტერკლასი? *',
+      locOptBatumi: 'ბათუმი / აჭარა',
+      locOptBatumiSub: 'ქალაქი ან მტირალა / მაჭახელას სოფლები',
+      locOptSvaneti: 'მესტია / სვანეთი',
+      locOptSvanetiSub: 'მესტიის საოჯახო სამზარეულოები',
+      locOptBoth: 'მოქნილი / ორივე რეგიონი',
+      locOptBothSub: 'გირჩევთ საუკეთესო ვარიანტს მარშრუტის მიხედვით',
+      classesLegend: 'სასურველი მასტერკლასები (აირჩიეთ ერთი ან მეტი)',
+      customClassOpt: 'ინდივიდუალური კომბინაცია (მინდა კერძების შერევა)',
+      dateLabel: 'სასურველი თარიღი',
+      dateHint: 'მიუთითეთ მიახლოებითი თარიღი, თუ ჯერ არ ხართ დარწმუნებული',
+      guestsLabel: 'სტუმრების რაოდენობა *',
+      guestsHint: 'მოზრდილები და ბავშვები (1–30)',
+      guestsError: 'გთხოვთ მიუთითოთ სტუმრების რაოდენობა (1–30).',
+      dietLabel: 'კვებითი მოთხოვნები და ტრანსფერი',
+      dietHint: 'ვეგეტარიანული, ჰალალი, ალერგიები ან სასტუმროდან წაყვანა',
+      dietPlaceholder: 'მაგ. 2 ვეგეტარიანელი, აიყვანეთ ბათუმის სასტუმროდან...',
+      nameLabel: 'სახელი და გვარი *',
+      nameHint: 'როგორ მოგმართოთ',
+      nameError: 'გთხოვთ შეიყვანოთ მინიმუმ 2 სიმბოლო.',
+      contactLabel: 'WhatsApp / ტელეფონი ან ელ-ფოსტა *',
+      contactHint: 'მაგ. +995 5XX XX XX XX ან email@example.com',
+      contactError: 'გთხოვთ მიუთითოთ საკონტაქტო ნომერი ან ელ-ფოსტა.',
+      notesLabel: 'დამატებითი კითხვები ან სასურველი ტური',
+      notesPlaceholder: 'მაგ. გვსურს მტირალას ლაშქრობასთან ან მესტიის 4x4 ტრანსფერთან შეთავსება...',
+      submitBtn: 'მოთხოვნის მომზადება →',
+      waDirectBtn: 'პირდაპირ WhatsApp-ში მოწერა',
+      tgDirectBtn: 'Telegram',
+      resultBadge: '✓ მოთხოვნა მზადაა გასაგზავნად',
+      resultHeading: 'თქვენი მასტერკლასის შეჯამება',
+      resultSendWa: 'გაგზავნა WhatsApp-ით →',
+      resultSendTg: 'გაგზავნა Telegram-ით →',
+      resultCopy: 'ტექსტის კოპირება',
+      resultCopied: 'ტექსტი დაკოპირდა!',
+      faqEyebrow: 'ხშირი კითხვები',
+      faqHeading: 'კულინარიული მასტერკლასების პირობები',
+      expandAll: 'ყველას გაშლა',
+      collapseAll: 'ყველას ჩაკეცვა',
+      allToursCta: 'ყველა ტურის ნახვა',
+      waIntro: 'გამარჯობა Minimalism Tours Georgia! მაინტერესებს ქართული სამზარეულოს მასტერკლასის ფასი:',
+      waGeneric:
+        'გამარჯობა Minimalism Tours Georgia! მაინტერესებს ქართული სამზარეულოს მასტერკლასი (ბათუმი / სვანეთი).',
+    }
+  : isPl
+  ? {
+      breadcrumbHome: 'Start',
+      breadcrumbCurrent: 'Warsztaty kulinarne',
+      eyebrow: 'Doświadczenie kulinarne · Batumi i Swanetia',
+      h1: 'Gruzińskie Warsztaty Kulinarne dla Gości',
+      intro:
+        'Uformuj i upiecz chaczapuri po adżarsku, naucz się zawijać chinkali oraz przygotuj górskie specjały sinor, borano i swaneckie kubdari w lokalnych kuchniach w Batumi i Mestii.',
+      jumpCatalog: 'Zobacz warsztaty',
+      jumpRegions: 'Batumi i Mestia',
+      jumpInquiry: 'Zapytaj o wycenę',
+      pillLocLabel: 'Lokalizacje',
+      pillLocValue: 'Batumi / Adżaria i Mestia / Swanetia',
+      pillFormatLabel: 'Format',
+      pillFormatValue: 'Prywatne i małe grupy · Praktyka',
+      pillDietLabel: 'Diety',
+      pillDietValue: 'Wegetariańskie, bez wieprzowiny i rodzinne',
+      pillQuoteLabel: 'Wycena',
+      pillQuoteValue: 'Oferta indywidualna · 0% prowizji',
+      catalogEyebrow: 'Warsztaty praktyczne',
+      catalogHeading: 'Wybierz gruzińskie warsztaty gotowania',
+      catalogLead:
+        'Każde warsztaty obejmują świeże składniki, tłumaczenie na żywo po angielsku/gruzińsku oraz pełny posiłek. Cenę przygotowujemy indywidualnie dla wielkości grupy.',
+      filterLabel: 'Filtruj według lokalizacji',
+      filterAll: 'Wszystkie lokalizacje',
+      filterBatumi: 'Batumi i Adżaria',
+      filterSvaneti: 'Mestia i Swanetia',
+      filterStatusPrefix: 'Wyświetlono',
+      filterStatusSuffix: 'warsztatów',
+      dishesLabel: 'Co przygotujesz:',
+      includedLabel: 'W cenie warsztatów:',
+      quoteLabel: 'Wycena indywidualna',
+      quoteSub: 'Zależy od liczby osób i ewentualnego odbioru',
+      btnRequestQuote: 'Zapytaj o wycenę →',
+      btnBookWa: 'Napisz na WhatsApp',
+      regionsEyebrow: 'Dwa regiony kulinarne',
+      regionsHeading: 'Gdzie odbywają się warsztaty',
+      regionsLead:
+        'Gotuj w zielonych dolinach Adżarii niedaleko Batumi albo w alpejskiej kuchni Górnej Swanetii w Mestii.',
+      batumiTag: 'Adżaria · Batumi · Mtirala · Machakhela',
+      batumiTitle: 'Batumi i wiejskie kuchnie Adżarii',
+      batumiDesc:
+        'Rodzinne gospodarstwa 30–50 minut od centrum Batumi. Idealne na samodzielne popołudnie kulinarne lub w połączeniu z trekkingiem w Parku Narodowym Mtirala czy dolinie Machakhela.',
+      batumiLink1: 'Mtirala + domowy obiad',
+      batumiLink2: 'Wycieczka do Machakhela',
+      svanetiTag: 'Górna Swanetia · Mestia',
+      svanetiTitle: 'Mestia i alpejska kuchnia Swanetii',
+      svanetiDesc:
+        'Rozgrzewający wieczór po górskim trekkingu lub nartach w Mestii: przygotuj kubdari ze swanecką solą, chvisztari z serem sulguni i kremowe taszmijabi.',
+      svanetiLink1: '8-dniowa zima w Mestii',
+      svanetiLink2: 'Transfery 4x4 z Mestii',
+      stepsEyebrow: 'Jak to działa',
+      stepsHeading: '4 kroki do wspólnego gruzińskiego stołu',
+      inquiryEyebrow: 'Bezpośrednia wycena · 0% prowizji',
+      inquiryHeading: 'Poproś o indywidualną wycenę warsztatów',
+      inquiryLead:
+        'Wybierz region, interesujące Cię dania i liczbę osób — przygotujemy gotową wiadomość do wysłania jednym kliknięciem na WhatsApp lub Telegram.',
+      locLegend: 'Gdzie chcesz gotować? *',
+      locOptBatumi: 'Batumi / Adżaria',
+      locOptBatumiSub: 'Okolice Batumi, Mtirala lub Machakhela',
+      locOptSvaneti: 'Mestia / Swanetia',
+      locOptSvanetiSub: 'Rodzinna kuchnia górska w Mestii',
+      locOptBoth: 'Elastycznie / Oba regiony',
+      locOptBothSub: 'Dobierzemy najlepszą opcję do Twojego planu',
+      classesLegend: 'Preferowane warsztaty (wybierz jedno lub więcej)',
+      customClassOpt: 'Własny miks dań (połączymy wybrane przepisy)',
+      dateLabel: 'Preferowana data',
+      dateHint: 'Może być przybliżona, jeśli jeszcze planujesz termin',
+      guestsLabel: 'Liczba gości *',
+      guestsHint: 'Dorośli i dzieci (1–30)',
+      guestsError: 'Podaj liczbę uczestników od 1 do 30.',
+      dietLabel: 'Diety i transport z hotelu',
+      dietHint: 'Wegetariańskie, wegańskie, alergie lub odbiór z hotelu',
+      dietPlaceholder: 'np. 2 os. wege, odbiór z hotelu w Batumi...',
+      nameLabel: 'Twoje imię i nazwisko *',
+      nameHint: 'Abyśmy wiedzieli, jak się zwrócić',
+      nameError: 'Wpisz co najmniej 2 znaki.',
+      contactLabel: 'WhatsApp / Telefon lub E-mail *',
+      contactHint: 'np. +48 600 000 000 lub email@example.com',
+      contactError: 'Podaj numer kontaktowy lub adres e-mail.',
+      notesLabel: 'Dodatkowe pytania lub łączenie z wycieczką',
+      notesPlaceholder: 'np. chcemy połączyć warsztaty z trekkingiem w Mtirala lub transferem w Mestii...',
+      submitBtn: 'Przygotuj zapytanie o cenę →',
+      waDirectBtn: 'Napisz od razu na WhatsApp',
+      tgDirectBtn: 'Telegram',
+      resultBadge: '✓ Zapytanie gotowe do wysyłki',
+      resultHeading: 'Podsumowanie zapytania o warsztaty',
+      resultSendWa: 'Wyślij przez WhatsApp →',
+      resultSendTg: 'Wyślij przez Telegram →',
+      resultCopy: 'Kopiuj tekst',
+      resultCopied: 'Skopiowano do schowka!',
+      faqEyebrow: 'Pytania i odpowiedzi',
+      faqHeading: 'Warunki warsztatów kulinarnych',
+      expandAll: 'Rozwiń wszystkie',
+      collapseAll: 'Zwiń wszystkie',
+      allToursCta: 'Zobacz wszystkie wycieczki',
+      waIntro: 'Dzień dobry Minimalism Tours Georgia! Poproszę o wycenę gruzińskich warsztatów kulinarnych:',
+      waGeneric:
+        'Dzień dobry Minimalism Tours Georgia! Chciałbym zapytać o warsztaty kulinarne (Batumi / Swanetia).',
+    }
+  : isUk
+  ? {
+      breadcrumbHome: 'Головна',
+      breadcrumbCurrent: 'Майстер-класи',
+      eyebrow: 'Кулінарний досвід · Батумі та Сванетія',
+      h1: 'Грузинські кулінарні майстер-класи для гостей',
+      intro:
+        'Спечіть аджарське хачапурі-човник, навчіться ліпити хінкалі та приготуйте гірські сінорі, борано й сванське кубдарі у справжніх сімейних кухнях Батумі та Местії.',
+      jumpCatalog: 'Обрати майстер-клас',
+      jumpRegions: 'Батумі та Местія',
+      jumpInquiry: 'Запитати вартість',
+      pillLocLabel: 'Локації',
+      pillLocValue: 'Батумі / Аджарія та Местія / Сванетія',
+      pillFormatLabel: 'Формат',
+      pillFormatValue: 'Приватні та малі групи · Практика',
+      pillDietLabel: 'Меню',
+      pillDietValue: 'Вегетаріанське, халяль і сімейне',
+      pillQuoteLabel: 'Вартість',
+      pillQuoteValue: 'Індивідуальний розрахунок · 0% комісії',
+      catalogEyebrow: 'Практичні воркшопи',
+      catalogHeading: 'Оберіть грузинський кулінарний майстер-клас',
+      catalogLead:
+        'Кожен майстер-клас включає свіжі продукти, переклад англійською/грузинською та повноцінне застілля. Вартість розраховуємо індивідуально під розмір групи.',
+      filterLabel: 'Фільтр за локацією',
+      filterAll: 'Усі локації',
+      filterBatumi: 'Батумі та Аджарія',
+      filterSvaneti: 'Местія та Сванетія',
+      filterStatusPrefix: 'Показано',
+      filterStatusSuffix: 'майстер-класів',
+      dishesLabel: 'Що готуватимете:',
+      includedLabel: 'Що включено:',
+      quoteLabel: 'Індивідуальний прорахунок',
+      quoteSub: 'Залежить від кількості гостей і трансферу',
+      btnRequestQuote: 'Запитати ціну →',
+      btnBookWa: 'Написати у WhatsApp',
+      regionsEyebrow: 'Два кулінарні регіони',
+      regionsHeading: 'Де проходять майстер-класи',
+      regionsLead:
+        'Обирайте затишні сільські кухні Аджарії поблизу Батумі або високогірну садибу у Верхній Сванетії в Местії.',
+      batumiTag: 'Аджарія · Батумі · Мтірала · Мачахела',
+      batumiTitle: 'Батумі та сільські кухні Аджарії',
+      batumiDesc:
+        'Родинні садиби за 30–50 хвилин від Батумі. Чудово підходить як окрема подія або як смачне завершення походу в парк Мтірала чи ущелину Мачахела.',
+      batumiLink1: 'Похід у Мтіралу + домашній обід',
+      batumiLink2: 'Екскурсія в Мачахелу',
+      svanetiTag: 'Верхня Сванетія · Местія',
+      svanetiTitle: 'Местія та високогірна кухня Сванетії',
+      svanetiDesc:
+        'Теплий вечір у Местії після гірського трекінгу або лиж: готуйте кубдарі зі сванською сіллю, чвіштарі з сиром сулугуні та вершковий ташміджабі.',
+      svanetiLink1: '8-денний зимовий тур у Местію',
+      svanetiLink2: '4x4 трансфери з Местії',
+      stepsEyebrow: 'Як це працює',
+      stepsHeading: '4 прості кроки до спільного застілля',
+      inquiryEyebrow: 'Прямий запит · 0% комісії',
+      inquiryHeading: 'Отримайте персональну вартість майстер-класу',
+      inquiryLead:
+        'Оберіть локацію, бажані страви та кількість гостей — ми сформуємо готове повідомлення для миттєвого надсилання у WhatsApp або Telegram.',
+      locLegend: 'Де ви хочете провести майстер-клас? *',
+      locOptBatumi: 'Батумі / Аджарія',
+      locOptBatumiSub: 'Батумі або села Мтірали / Мачахели',
+      locOptSvaneti: 'Местія / Сванетія',
+      locOptSvanetiSub: 'Гірські сімейні кухні в Местії',
+      locOptBoth: 'Гнучко / Обидва регіони',
+      locOptBothSub: 'Порадимо найкращий варіант під маршрут',
+      classesLegend: 'Бажані майстер-класи (оберіть один або кілька)',
+      customClassOpt: 'Індивідуальний мікс страв (поєднаємо рецепти)',
+      dateLabel: 'Бажана дата',
+      dateHint: 'Можна приблизну, якщо маршрут ще планується',
+      guestsLabel: 'Кількість гостей *',
+      guestsHint: 'Дорослі та діти (1–30)',
+      guestsError: 'Вкажіть кількість гостей від 1 до 30.',
+      dietLabel: 'Дієтичні побажання та трансфер',
+      dietHint: 'Вегетаріанське меню, халяль, алергії або забір із готелю',
+      dietPlaceholder: 'напр., 2 вегетаріанці, трансфер із готелю в Батумі...',
+      nameLabel: 'Ваше ім’я та прізвище *',
+      nameHint: 'Щоб ми знали, як до вас звертатися',
+      nameError: 'Введіть щонайменше 2 символи.',
+      contactLabel: 'WhatsApp / Телефон або E-mail *',
+      contactHint: 'напр., +380 67 000 00 00 або email@example.com',
+      contactError: 'Вкажіть контактний номер або електронну пошту.',
+      notesLabel: 'Додаткові побажання або поєднання з туром',
+      notesPlaceholder: 'напр., хочемо поєднати з трекінгом у Мтіралі або 4x4 у Местії...',
+      submitBtn: 'Сформувати запит →',
+      waDirectBtn: 'Написати напряму в WhatsApp',
+      tgDirectBtn: 'Telegram',
+      resultBadge: '✓ Запит готовий до надсилання',
+      resultHeading: 'Підсумок запиту на майстер-клас',
+      resultSendWa: 'Надіслати у WhatsApp →',
+      resultSendTg: 'Надіслати в Telegram →',
+      resultCopy: 'Копіювати текст',
+      resultCopied: 'Скопійовано!',
+      faqEyebrow: 'Часті запитання',
+      faqHeading: 'Умови кулінарних майстер-класів',
+      expandAll: 'Розгорнути всі',
+      collapseAll: 'Згорнути всі',
+      allToursCta: 'Усі тури Грузією',
+      waIntro: 'Вітаю, Minimalism Tours Georgia! Цікавить розрахунок вартості кулінарного майстер-класу:',
+      waGeneric:
+        'Вітаю, Minimalism Tours Georgia! Цікавить грузинський кулінарний майстер-клас (Батумі / Сванетія).',
+    }
+  : isHe
+  ? {
+      breadcrumbHome: 'ראשי',
+      breadcrumbCurrent: 'סדנאות בישול',
+      eyebrow: 'חוויה קולינרית · בטומי וסוואנתי',
+      h1: 'סדנאות בישול גאורגיות לאורחים',
+      intro:
+        'למדו לאפות חצ׳פורי אג׳רי בצורת סירה, לקפל כיסוני חינקאלי ולהכין סינור, בוראנו וקובדארי סוואני במטבחים משפחתיים אותנטיים בבטומי ובמסטיה.',
+      jumpCatalog: 'לרשימת הסדנאות',
+      jumpRegions: 'בטומי ומסטיה',
+      jumpInquiry: 'בקשת הצעת מחיר',
+      pillLocLabel: 'מיקומים',
+      pillLocValue: 'בטומי / אג׳רה ומסטיה / סוואנתי',
+      pillFormatLabel: 'פורמט',
+      pillFormatValue: 'פרטי ובקבוצות קטנות · סדנה מעשית',
+      pillDietLabel: 'התאמות תזונה',
+      pillDietValue: 'צמחוני, ללא חזיר וידידותי למשפחות',
+      pillQuoteLabel: 'תמחור',
+      pillQuoteValue: 'הצעה מותאמת אישית · 0% עמלות',
+      catalogEyebrow: 'סדנאות מעשיות',
+      catalogHeading: 'בחרו סדנת בישול גאורגית',
+      catalogLead:
+        'כל סדנה כוללת מצרכים טריים, ליווי ותרגום באנגלית/גאורגית וארוחה מלאה. המחיר נקבע בהתאמה אישית לפי גודל הקבוצה והמיקום.',
+      filterLabel: 'סינון לפי אזור',
+      filterAll: 'כל האזורים',
+      filterBatumi: 'בטומי ואג׳רה',
+      filterSvaneti: 'מסטיה וסוואנתי',
+      filterStatusPrefix: 'מוצגות',
+      filterStatusSuffix: 'סדנאות',
+      dishesLabel: 'מה מכינים:',
+      includedLabel: 'מה כלול:',
+      quoteLabel: 'הצעת מחיר מותאמת',
+      quoteSub: 'בהתאם למספר המשתתפים ולאפשרות איסוף',
+      btnRequestQuote: 'בקשת הצעת מחיר →',
+      btnBookWa: 'פנייה ב-WhatsApp',
+      regionsEyebrow: 'שני אזורים קולינריים',
+      regionsHeading: 'איפה מתקיימות הסדנאות',
+      regionsLead:
+        'בחרו בין מטבחים כפריים ירוקים באג׳רה ליד בטומי לבין אירוח הררי חמים בלב מסטיה שבסוואנתי העליונה.',
+      batumiTag: 'אג׳רה · בטומי · מטירלה · מצ׳אחלה',
+      batumiTitle: 'בטומי והמטבחים הכפריים של אג׳רה',
+      batumiDesc:
+        'משקים משפחתיים במרחק 30–50 דקות מבטומי. מושלם כפעילות בפני עצמה או בשילוב עם טיול רגלי בפארק הלאומי מטירלה ובעמק מצ׳אחלה.',
+      batumiLink1: 'טיול במטירלה + ארוחה כפרית',
+      batumiLink2: 'סיור בעמק מצ׳אחלה',
+      svanetiTag: 'סוואנתי העליונה · מסטיה',
+      svanetiTitle: 'מסטיה והמטבח ההררי של סוואנתי',
+      svanetiDesc:
+        'בילוי ערב חמים במסטיה אחרי טרק או יום סקי: הכינו קובדארי עם מלח סוואני ארומטי, צ׳ווישטארי במילוי סולוגוני וטשמיג׳אבי.',
+      svanetiLink1: 'טיול חורף 8 ימים במסטיה',
+      svanetiLink2: 'הסעות 4x4 ממסטיה',
+      stepsEyebrow: 'איך זה עובד',
+      stepsHeading: '4 צעדים פשוטים אל השולחן הגאורגי',
+      inquiryEyebrow: 'הצעה ישירה · 0% עמלות תיווך',
+      inquiryHeading: 'קבלו הצעת מחיר מותאמת לסדנת הבישול',
+      inquiryLead:
+        'בחרו מיקום, מנות מועדפות ומספר אורחים — ונכין עבורכם הודעה מסודרת לשליחה בלחיצה אחת ב-WhatsApp או ב-Telegram.',
+      locLegend: 'איפה תרצו לקיים את הסדנה? *',
+      locOptBatumi: 'בטומי / אג׳רה',
+      locOptBatumiSub: 'בטומי או כפרי מטירלה / מצ׳אחלה',
+      locOptSvaneti: 'מסטיה / סוואנתי',
+      locOptSvanetiSub: 'מטבח משפחתי במסטיה',
+      locOptBoth: 'גמיש / שני האזורים',
+      locOptBothSub: 'נתאים את האפשרות הטובה למסלול שלכם',
+      classesLegend: 'סדנאות מועדפות (ניתן לבחור יותר מאחת)',
+      customClassOpt: 'שילוב מנות מותאם אישית',
+      dateLabel: 'תאריך מועדף',
+      dateHint: 'אפשר לציין תאריך משוער אם המסלול עדיין גמיש',
+      guestsLabel: 'מספר אורחים *',
+      guestsHint: 'מבוגרים וילדים (1–30)',
+      guestsError: 'אנא הזינו מספר אורחים בין 1 ל-30.',
+      dietLabel: 'העדפות תזונה ואיסוף',
+      dietHint: 'צמחוני, טבעוני, ללא חזיר, אלרגיות או איסוף מהמלון',
+      dietPlaceholder: 'לדוגמה: 2 צמחונים, איסוף ממלון בבטומי...',
+      nameLabel: 'שם מלא *',
+      nameHint: 'כדי שנדע איך לפנות אליכם',
+      nameError: 'אנא הזינו לפחות 2 תווים.',
+      contactLabel: 'WhatsApp / טלפון או דוא״ל *',
+      contactHint: 'לדוגמה: +972 50 000 0000 או email@example.com',
+      contactError: 'אנא הזינו מספר טלפון או כתובת דוא״ל.',
+      notesLabel: 'הערות נוספות או שילוב עם סיור',
+      notesPlaceholder: 'לדוגמה: מעוניינים לשלב עם סיור במטירלה או הסעת 4x4 במסטיה...',
+      submitBtn: 'הכנת בקשת הצעת מחיר →',
+      waDirectBtn: 'שליחה ישירה ב-WhatsApp',
+      tgDirectBtn: 'Telegram',
+      resultBadge: '✓ הבקשה מוכנה לשליחה',
+      resultHeading: 'סיכום הבקשה לסדנת הבישול',
+      resultSendWa: 'שליחה ב-WhatsApp →',
+      resultSendTg: 'שליחה ב-Telegram →',
+      resultCopy: 'העתקת הטקסט',
+      resultCopied: 'הטקסט הועתק!',
+      faqEyebrow: 'שאלות נפוצות',
+      faqHeading: 'פרטים ותנאים לסדנאות הבישול',
+      expandAll: 'הרחבת הכל',
+      collapseAll: 'כיווץ הכל',
+      allToursCta: 'לכל הסיורים בגאורגיה',
+      waIntro: 'שלום Minimalism Tours Georgia! אשמח לקבל הצעת מחיר לסדנת בישול גאורגית:',
+      waGeneric: 'שלום Minimalism Tours Georgia! אשמח לפרטים על סדנאות בישול בגאורגיה (בטומי / סוואנתי).',
+    }
+  : {
+      breadcrumbHome: 'Home',
+      breadcrumbCurrent: 'Masterclasses',
+      eyebrow: 'Culinary Experiences · Batumi & Svaneti',
+      h1: 'Georgian Cooking Masterclasses for Guests',
+      intro:
+        'Shape boat-style Adjarian Khachapuri, fold hand-pleated Khinkali, and cook authentic highland Sinor, Borano, and Svanetian Kubdari in real family kitchens in Batumi and Mestia.',
+      jumpCatalog: 'Explore Masterclasses',
+      jumpRegions: 'Batumi & Mestia',
+      jumpInquiry: 'Request Custom Quote',
+      pillLocLabel: 'Locations',
+      pillLocValue: 'Batumi / Adjara & Mestia / Svaneti',
+      pillFormatLabel: 'Format',
+      pillFormatValue: 'Private & Small Groups · Hands-On',
+      pillDietLabel: 'Menus',
+      pillDietValue: 'Vegetarian, Halal & Family-Friendly',
+      pillQuoteLabel: 'Pricing',
+      pillQuoteValue: 'Custom Quote · 0% Commission',
+      catalogEyebrow: 'Hands-On Workshops',
+      catalogHeading: 'Choose Your Georgian Cooking Masterclass',
+      catalogLead:
+        'Every workshop includes fresh local ingredients, live English/Georgian hosting, and a generous sit-down meal. Quotes are tailored to your group size, menu, and pickup needs.',
+      filterLabel: 'Filter by region',
+      filterAll: 'All Locations',
+      filterBatumi: 'Batumi & Adjara',
+      filterSvaneti: 'Mestia & Svaneti',
+      filterStatusPrefix: 'Showing',
+      filterStatusSuffix: 'masterclasses',
+      dishesLabel: 'What you will cook:',
+      includedLabel: 'Included in the session:',
+      quoteLabel: 'Custom Group Quote',
+      quoteSub: 'Tailored to guest count, dishes & optional transfer',
+      btnRequestQuote: 'Request Quote →',
+      btnBookWa: 'Ask on WhatsApp',
+      regionsEyebrow: 'Two Culinary Regions',
+      regionsHeading: 'Where Our Masterclasses Take Place',
+      regionsLead:
+        'Cook in lush Adjarian village kitchens near Batumi or warm up inside a mountain family hearth in Mestia, Upper Svaneti.',
+      batumiTag: 'Adjara · Batumi · Mtirala · Machakhela',
+      batumiTitle: 'Batumi & Adjara Village Kitchens',
+      batumiDesc:
+        'Hosted in welcoming rural homesteads 30–50 minutes from Batumi. Book as a standalone food experience or combine easily with our Mtirala National Park or Machakhela valley hikes.',
+      batumiLink1: 'Mtirala Hike + Homemade Food',
+      batumiLink2: 'Machakhela Valley Tour',
+      svanetiTag: 'Upper Svaneti · Mestia',
+      svanetiTitle: 'Mestia & Upper Svaneti Mountain Hearth',
+      svanetiDesc:
+        'A warm, memorable evening after a day of hiking, 4x4 exploring, or skiing in Mestia: learn Kubdari with Svanetian spiced salt, cheesy Chvishtari, and velvety Tashmijabi.',
+      svanetiLink1: '8-Day Mestia Winter Tour',
+      svanetiLink2: 'Mestia 4x4 Transfers',
+      stepsEyebrow: 'How It Works',
+      stepsHeading: 'Four Simple Steps to Your Georgian Table',
+      inquiryEyebrow: 'Direct Custom Quote · 0% Platform Fees',
+      inquiryHeading: 'Request a Custom Masterclass Quote',
+      inquiryLead:
+        'Choose your region, preferred dishes, and guest count below. We will build a ready-to-send quote request you can send straight to WhatsApp or Telegram.',
+      locLegend: 'Preferred Location *',
+      locOptBatumi: 'Batumi / Adjara',
+      locOptBatumiSub: 'Batumi area, Mtirala, or Machakhela villages',
+      locOptSvaneti: 'Mestia / Svaneti',
+      locOptSvanetiSub: 'Mountain family kitchen in Mestia',
+      locOptBoth: 'Flexible / Both Regions',
+      locOptBothSub: 'Recommend the best fit for our itinerary',
+      classesLegend: 'Preferred Masterclasses (Select one or more)',
+      customClassOpt: 'Custom Mix (Combine dishes across workshops)',
+      dateLabel: 'Preferred Date',
+      dateHint: 'Approximate date is fine if your itinerary is still flexible',
+      guestsLabel: 'Number of Guests *',
+      guestsHint: 'Adults & children combined (1–30)',
+      guestsError: 'Please enter a guest count between 1 and 30.',
+      dietLabel: 'Dietary Needs & Pickup Preference',
+      dietHint: 'Vegetarian, vegan, halal, allergies, or hotel pickup request',
+      dietPlaceholder: 'e.g., 2 vegetarian guests, pickup from Batumi hotel...',
+      nameLabel: 'Your Name *',
+      nameHint: 'So we know how to greet you',
+      nameError: 'Please enter at least 2 characters.',
+      contactLabel: 'WhatsApp / Phone or Email *',
+      contactHint: 'Include country code (e.g. +995...) or email address',
+      contactError: 'Please provide a WhatsApp number, phone, or email.',
+      notesLabel: 'Extra Notes or Tour Pairing',
+      notesPlaceholder: 'e.g., Would love to pair this with our Mtirala hike or Mestia 4x4 transfer...',
+      submitBtn: 'Build Quote Request →',
+      waDirectBtn: 'Chat Directly on WhatsApp',
+      tgDirectBtn: 'Telegram',
+      resultBadge: '✓ Quote Request Ready',
+      resultHeading: 'Your Masterclass Inquiry Summary',
+      resultSendWa: 'Send via WhatsApp →',
+      resultSendTg: 'Send via Telegram →',
+      resultCopy: 'Copy Quote Text',
+      resultCopied: 'Copied to clipboard!',
+      faqEyebrow: 'Practical Answers',
+      faqHeading: 'Masterclasses FAQ',
+      expandAll: 'Expand all',
+      collapseAll: 'Collapse all',
+      allToursCta: 'Explore All Tours',
+      waIntro: 'Hello Minimalism Tours Georgia! I would like a custom quote for a Georgian cooking masterclass:',
+      waGeneric:
+        'Hello Minimalism Tours Georgia! I would like to ask about Georgian cooking masterclasses (Batumi / Svaneti).',
+    };
+
+const genericWaHref = `${SITE.whatsappUrl}?text=${encodeURIComponent(copy.waGeneric)}`;
+---
+
+<section class="page-banner">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href={homePath}>{copy.breadcrumbHome}</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{copy.breadcrumbCurrent}</span>
+    </nav>
+    <span class="eyebrow">{copy.eyebrow}</span>
+    <h1>{copy.h1}</h1>
+    <p style="max-width: 46rem; font-size: 1.05rem;">{copy.intro}</p>
+    <div class="mc-hero-actions">
+      <a class="btn btn-coral" href="#masterclasses-catalog">{copy.jumpCatalog}</a>
+      <a class="btn btn-outline" href="#masterclasses-regions">{copy.jumpRegions}</a>
+      <a class="btn btn-forest" href="#masterclass-inquiry">{copy.jumpInquiry}</a>
+    </div>
+  </div>
+</section>
+
+<section class="section-tight section-surface" aria-label={copy.eyebrow}>
+  <div class="container">
+    <div class="mc-terms-strip">
+      <div class="term-pill">
+        <span class="term-label">{copy.pillLocLabel}</span>
+        <strong>{copy.pillLocValue}</strong>
+      </div>
+      <div class="term-pill">
+        <span class="term-label">{copy.pillFormatLabel}</span>
+        <strong>{copy.pillFormatValue}</strong>
+      </div>
+      <div class="term-pill">
+        <span class="term-label">{copy.pillDietLabel}</span>
+        <strong>{copy.pillDietValue}</strong>
+      </div>
+      <div class="term-pill">
+        <span class="term-label">{copy.pillQuoteLabel}</span>
+        <strong>{copy.pillQuoteValue}</strong>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="masterclasses-catalog" class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">{copy.catalogEyebrow}</span>
+        <h2>{copy.catalogHeading}</h2>
+        <p>{copy.catalogLead}</p>
+      </div>
+
+      <div class="mc-filter-wrap">
+        <span class="mc-filter-caption">{copy.filterLabel}:</span>
+        <div class="mc-filter-group" role="group" aria-label={copy.filterLabel}>
+          <button
+            type="button"
+            class="mc-filter-btn active"
+            data-mc-filter="all"
+            aria-pressed="true"
+          >
+            {copy.filterAll}
+          </button>
+          <button
+            type="button"
+            class="mc-filter-btn"
+            data-mc-filter="batumi-adjara"
+            aria-pressed="false"
+          >
+            {copy.filterBatumi}
+          </button>
+          <button
+            type="button"
+            class="mc-filter-btn"
+            data-mc-filter="mestia-svaneti"
+            aria-pressed="false"
+          >
+            {copy.filterSvaneti}
+          </button>
+        </div>
+        <p id="mc-filter-status" class="mc-filter-status" aria-live="polite">
+          {copy.filterStatusPrefix} {MASTERCLASSES.length} {copy.filterStatusSuffix}
+        </p>
+      </div>
+    </div>
+
+    <div class="mc-grid">
+      {
+        MASTERCLASSES.map((item) => {
+          const waHref = `${SITE.whatsappUrl}?text=${encodeURIComponent(item.whatsappPrefill[lang])}`;
+          return (
+            <article
+              id={item.slug}
+              class="mc-card reveal-on-scroll"
+              data-mc-card
+              data-region={item.region}
+            >
+              <div class="mc-card-media">
+                <img
+                  src={withBase(item.image)}
+                  alt={item.imageAlt[lang]}
+                  loading="lazy"
+                  width="960"
+                  height="600"
+                />
+                <span class="mc-media-badge">{item.regionLabel[lang]}</span>
+              </div>
+
+              <div class="mc-card-content">
+                <div class="mc-card-badges">
+                  <span class="badge badge-sea">{item.badgeDuration[lang]}</span>
+                  <span class="badge badge-forest">{item.badgeFormat[lang]}</span>
+                  <span class="badge badge-coral">{item.badgeSeason[lang]}</span>
+                </div>
+
+                <h3>{item.title[lang]}</h3>
+                <p class="mc-subtitle">{item.subtitle[lang]}</p>
+                <p class="mc-summary">{item.summary[lang]}</p>
+
+                <div class="mc-list-block">
+                  <span class="mc-list-label">{copy.dishesLabel}</span>
+                  <ul class="mc-dishes-list">
+                    {item.dishes[lang].map((dish) => (
+                      <li>{dish}</li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div class="mc-list-block">
+                  <span class="mc-list-label">{copy.includedLabel}</span>
+                  <ul class="mc-included-list">
+                    {item.included[lang].map((inc) => (
+                      <li>{inc}</li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div class="mc-quote-strip">
+                  <div>
+                    <strong>{copy.quoteLabel}</strong>
+                    <span>{copy.quoteSub}</span>
+                  </div>
+                </div>
+
+                <div class="mc-card-footer">
+                  <button
+                    type="button"
+                    class="btn btn-coral"
+                    data-select-mc={item.slug}
+                    data-select-region={item.region}
+                  >
+                    {copy.btnRequestQuote}
+                  </button>
+                  <a
+                    class="btn btn-outline"
+                    href={waHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {copy.btnBookWa}
+                  </a>
+                </div>
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+  </div>
+</section>
+
+<section id="masterclasses-regions" class="section section-surface">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">{copy.regionsEyebrow}</span>
+        <h2>{copy.regionsHeading}</h2>
+        <p>{copy.regionsLead}</p>
+      </div>
+    </div>
+
+    <div class="mc-regions-grid">
+      <article class="mc-region-card reveal-on-scroll">
+        <span class="badge badge-forest">{copy.batumiTag}</span>
+        <h3>{copy.batumiTitle}</h3>
+        <p>{copy.batumiDesc}</p>
+        <div class="mc-region-links">
+          <a class="btn btn-outline btn-sm" href={mtiFoodTourPath}>{copy.batumiLink1}</a>
+          <a class="btn btn-outline btn-sm" href={machakhelaTourPath}>{copy.batumiLink2}</a>
+        </div>
+      </article>
+
+      <article class="mc-region-card reveal-on-scroll">
+        <span class="badge badge-sea">{copy.svanetiTag}</span>
+        <h3>{copy.svanetiTitle}</h3>
+        <p>{copy.svanetiDesc}</p>
+        <div class="mc-region-links">
+          <a class="btn btn-outline btn-sm" href={mestiaWinterPath}>{copy.svanetiLink1}</a>
+          <a class="btn btn-outline btn-sm" href={transfersPath}>{copy.svanetiLink2}</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="how-it-works" class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">{copy.stepsEyebrow}</span>
+        <h2>{copy.stepsHeading}</h2>
+      </div>
+    </div>
+
+    <ol class="mc-steps-grid">
+      {
+        MASTERCLASS_STEPS.map((step) => (
+          <li class="mc-step-card reveal-on-scroll">
+            <span class="mc-step-num" aria-hidden="true">{step.stepNumber}</span>
+            <h3>{step.title[lang]}</h3>
+            <p>{step.detail[lang]}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<section id="masterclass-inquiry" class="section section-surface" aria-labelledby="mc-inquiry-heading">
+  <div class="container">
+    <div class="mc-inquiry-card">
+      <div class="mc-inquiry-head">
+        <span class="eyebrow">{copy.inquiryEyebrow}</span>
+        <h2 id="mc-inquiry-heading">{copy.inquiryHeading}</h2>
+        <p>{copy.inquiryLead}</p>
+      </div>
+
+      <form
+        id="masterclass-inquiry-form"
+        class="form-grid"
+        data-enhanced-validation
+        novalidate
+        aria-labelledby="mc-inquiry-heading"
+      >
+        <fieldset class="mc-fieldset">
+          <legend>{copy.locLegend}</legend>
+          <div class="mc-radio-grid">
+            <label class="mc-choice-card">
+              <input
+                type="radio"
+                name="location"
+                value={copy.locOptBatumi}
+                data-region-key="batumi-adjara"
+                checked
+              />
+              <span>
+                <strong>{copy.locOptBatumi}</strong>
+                <small>{copy.locOptBatumiSub}</small>
+              </span>
+            </label>
+            <label class="mc-choice-card">
+              <input
+                type="radio"
+                name="location"
+                value={copy.locOptSvaneti}
+                data-region-key="mestia-svaneti"
+              />
+              <span>
+                <strong>{copy.locOptSvaneti}</strong>
+                <small>{copy.locOptSvanetiSub}</small>
+              </span>
+            </label>
+            <label class="mc-choice-card">
+              <input
+                type="radio"
+                name="location"
+                value={copy.locOptBoth}
+                data-region-key="both"
+              />
+              <span>
+                <strong>{copy.locOptBoth}</strong>
+                <small>{copy.locOptBothSub}</small>
+              </span>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="mc-fieldset">
+          <legend>{copy.classesLegend}</legend>
+          <div class="mc-checkbox-grid">
+            {
+              MASTERCLASSES.map((item) => (
+                <label class="mc-check-pill">
+                  <input
+                    type="checkbox"
+                    name="classes"
+                    value={item.title[lang]}
+                    data-mc-checkbox={item.slug}
+                  />
+                  <span>{item.title[lang]}</span>
+                </label>
+              ))
+            }
+            <label class="mc-check-pill">
+              <input
+                type="checkbox"
+                name="classes"
+                value={copy.customClassOpt}
+                data-mc-checkbox="custom-mix"
+              />
+              <span>{copy.customClassOpt}</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="form-grid form-grid-2">
+          <div class="field">
+            <label for="mc-date">{copy.dateLabel}</label>
+            <span id="mc-date-hint" class="field-hint">{copy.dateHint}</span>
+            <input
+              id="mc-date"
+              name="date"
+              type="date"
+              aria-describedby="mc-date-hint"
+              enterkeyhint="next"
+            />
+          </div>
+
+          <div class="field">
+            <label for="mc-guests">
+              {copy.guestsLabel}
+            </label>
+            <span id="mc-guests-hint" class="field-hint">{copy.guestsHint}</span>
+            <input
+              id="mc-guests"
+              name="guests"
+              type="number"
+              min="1"
+              max="30"
+              value="2"
+              required
+              inputmode="numeric"
+              enterkeyhint="next"
+              aria-describedby="mc-guests-hint"
+              data-error="mc-guests-error"
+            />
+            <div id="mc-guests-error" class="error-msg">
+              <span role="img" aria-label="Error">⚠</span> {copy.guestsError}
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="mc-diet">{copy.dietLabel}</label>
+          <span id="mc-diet-hint" class="field-hint">{copy.dietHint}</span>
+          <input
+            id="mc-diet"
+            name="dietary"
+            type="text"
+            enterkeyhint="next"
+            aria-describedby="mc-diet-hint"
+            placeholder={copy.dietPlaceholder}
+          />
+        </div>
+
+        <div class="form-grid form-grid-2">
+          <div class="field">
+            <label for="mc-name">{copy.nameLabel}</label>
+            <span id="mc-name-hint" class="field-hint">{copy.nameHint}</span>
+            <input
+              id="mc-name"
+              name="contactName"
+              type="text"
+              required
+              minlength="2"
+              autocomplete="name"
+              enterkeyhint="next"
+              aria-describedby="mc-name-hint"
+              data-error="mc-name-error"
+            />
+            <div id="mc-name-error" class="error-msg">
+              <span role="img" aria-label="Error">⚠</span> {copy.nameError}
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="mc-contact">{copy.contactLabel}</label>
+            <span id="mc-contact-hint" class="field-hint">{copy.contactHint}</span>
+            <input
+              id="mc-contact"
+              name="contactInfo"
+              type="text"
+              required
+              minlength="4"
+              autocomplete="tel"
+              autocorrect="off"
+              autocapitalize="none"
+              spellcheck="false"
+              enterkeyhint="next"
+              aria-describedby="mc-contact-hint"
+              data-error="mc-contact-error"
+            />
+            <div id="mc-contact-error" class="error-msg">
+              <span role="img" aria-label="Error">⚠</span> {copy.contactError}
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="mc-notes">{copy.notesLabel}</label>
+          <textarea
+            id="mc-notes"
+            name="notes"
+            rows="3"
+            placeholder={copy.notesPlaceholder}
+          ></textarea>
+        </div>
+
+        <div class="mc-form-actions">
+          <button type="submit" class="btn btn-coral">{copy.submitBtn}</button>
+          <a
+            class="btn btn-forest"
+            href={genericWaHref}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {copy.waDirectBtn}
+          </a>
+          <a
+            class="btn btn-outline"
+            href={SITE.telegramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {copy.tgDirectBtn}
+          </a>
+        </div>
+      </form>
+
+      <div id="mc-inquiry-result" class="mc-result-box" role="status" aria-live="polite" hidden>
+        <div class="mc-result-head">
+          <span class="badge badge-forest">{copy.resultBadge}</span>
+          <h3>{copy.resultHeading}</h3>
+        </div>
+        <pre id="mc-result-text" class="mc-result-pre"></pre>
+        <div class="mc-form-actions">
+          <a
+            id="mc-result-wa"
+            class="btn btn-coral"
+            href={genericWaHref}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {copy.resultSendWa}
+          </a>
+          <a
+            id="mc-result-tg"
+            class="btn btn-forest"
+            href={SITE.telegramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {copy.resultSendTg}
+          </a>
+          <button id="mc-result-copy" type="button" class="btn btn-outline">
+            {copy.resultCopy}
+          </button>
+        </div>
+        <p id="mc-copy-status" class="mc-copy-status" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="masterclasses-faq" class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">{copy.faqEyebrow}</span>
+        <h2>{copy.faqHeading}</h2>
+      </div>
+      <a class="btn btn-outline btn-sm" href={toursPath}>{copy.allToursCta}</a>
+    </div>
+
+    <div class="accordion" id="masterclasses-faq-accordion">
+      <div class="accordion-toolbar">
+        <button
+          type="button"
+          class="btn btn-outline btn-sm"
+          commandfor="masterclasses-faq-accordion"
+          command="--toggle-all"
+          aria-expanded="false"
+        >
+          <span class="expand-label">{copy.expandAll}</span>
+          <span class="collapse-label">{copy.collapseAll}</span>
+        </button>
+      </div>
+
+      {
+        MASTERCLASS_FAQS.map((faq, idx) => (
+          <details open={idx === 0}>
+            <summary>{faq.question[lang]}</summary>
+            <div class="accordion-panel">
+              <p>{faq.answer[lang]}</p>
+            </div>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<script
+  id="masterclasses-config"
+  type="application/json"
+  set:html={JSON.stringify({
+    whatsappUrl: SITE.whatsappUrl,
+    telegramUrl: SITE.telegramUrl,
+    waIntro: copy.waIntro,
+    statusPrefix: copy.filterStatusPrefix,
+    statusSuffix: copy.filterStatusSuffix,
+    copiedText: copy.resultCopied,
+  })}
+/>
+
+<script is:inline>
+  (() => {
+    const cfgNode = document.getElementById('masterclasses-config');
+    const cfg = cfgNode ? JSON.parse(cfgNode.textContent || '{}') : {};
+
+    const filterButtons = Array.from(document.querySelectorAll('[data-mc-filter]'));
+    const cards = Array.from(document.querySelectorAll('[data-mc-card]'));
+    const filterStatus = document.getElementById('mc-filter-status');
+
+    const applyFilter = (region) => {
+      let visibleCount = 0;
+      cards.forEach((card) => {
+        const cardRegion = card.getAttribute('data-region') || 'both';
+        const show = region === 'all' || cardRegion === 'both' || cardRegion === region;
+        card.hidden = !show;
+        if (show) visibleCount += 1;
+      });
+
+      filterButtons.forEach((btn) => {
+        const active = btn.getAttribute('data-mc-filter') === region;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+
+      if (filterStatus) {
+        filterStatus.textContent = `${cfg.statusPrefix || 'Showing'} ${visibleCount} ${cfg.statusSuffix || 'masterclasses'}`;
+      }
+    };
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        applyFilter(btn.getAttribute('data-mc-filter') || 'all');
+      });
+    });
+
+    const form = document.getElementById('masterclass-inquiry-form');
+    const inquirySection = document.getElementById('masterclass-inquiry');
+    const selectButtons = Array.from(document.querySelectorAll('[data-select-mc]'));
+    const resultBox = document.getElementById('mc-inquiry-result');
+    const resultText = document.getElementById('mc-result-text');
+    const resultWa = document.getElementById('mc-result-wa');
+    const resultTg = document.getElementById('mc-result-tg');
+    const copyBtn = document.getElementById('mc-result-copy');
+    const copyStatus = document.getElementById('mc-copy-status');
+
+    selectButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const slug = btn.getAttribute('data-select-mc') || '';
+        const region = btn.getAttribute('data-select-region') || 'both';
+
+        const checkbox = document.querySelector(`[data-mc-checkbox="${CSS.escape(slug)}"]`);
+        if (checkbox instanceof HTMLInputElement) {
+          checkbox.checked = true;
+        }
+
+        const radio = document.querySelector(`input[name="location"][data-region-key="${CSS.escape(region)}"]`);
+        if (radio instanceof HTMLInputElement) {
+          radio.checked = true;
+        }
+
+        if (inquirySection) {
+          inquirySection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        const dateInput = document.getElementById('mc-date');
+        if (dateInput instanceof HTMLElement) {
+          setTimeout(() => dateInput.focus({ preventScroll: true }), 260);
+        }
+      });
+    });
+
+    let lastQuoteMessage = '';
+
+    if (form instanceof HTMLFormElement) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!form.checkValidity()) {
+          const firstInvalid = form.querySelector(':invalid');
+          if (firstInvalid instanceof HTMLElement) firstInvalid.focus();
+          return;
+        }
+
+        const data = new FormData(form);
+        const location = String(data.get('location') || '').trim();
+        const selectedClasses = data.getAll('classes').map((v) => String(v).trim()).filter(Boolean);
+        const date = String(data.get('date') || '').trim() || 'Flexible';
+        const guests = String(data.get('guests') || '2').trim();
+        const dietary = String(data.get('dietary') || '').trim() || 'Standard menu';
+        const contactName = String(data.get('contactName') || '').trim();
+        const contactInfo = String(data.get('contactInfo') || '').trim();
+        const notes = String(data.get('notes') || '').trim();
+
+        const lines = [
+          cfg.waIntro || 'Hello Minimalism Tours Georgia! I would like a custom quote for a Georgian cooking masterclass:',
+          `Location: ${location}`,
+          `Masterclass(es): ${selectedClasses.length ? selectedClasses.join(', ') : 'Open to recommendation'}`,
+          `Preferred Date: ${date}`,
+          `Guests: ${guests}`,
+          `Dietary / Pickup: ${dietary}`,
+          `Name: ${contactName}`,
+          `Contact: ${contactInfo}`,
+          notes ? `Notes: ${notes}` : '',
+        ].filter(Boolean);
+
+        lastQuoteMessage = lines.join('\n');
+
+        if (resultText) resultText.textContent = lastQuoteMessage;
+        if (resultWa instanceof HTMLAnchorElement) {
+          resultWa.href = `${cfg.whatsappUrl || 'https://wa.me/995592043080'}?text=${encodeURIComponent(lastQuoteMessage)}`;
+        }
+        if (resultTg instanceof HTMLAnchorElement) {
+          resultTg.href = `${cfg.telegramUrl || 'https://t.me/MinimalismToursGeorgia'}?text=${encodeURIComponent(lastQuoteMessage)}`;
+        }
+        if (resultBox) {
+          resultBox.hidden = false;
+          resultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+        if (copyStatus) copyStatus.textContent = '';
+      });
+    }
+
+    if (copyBtn) {
+      copyBtn.addEventListener('click', async () => {
+        if (!lastQuoteMessage) return;
+        try {
+          await navigator.clipboard.writeText(lastQuoteMessage);
+          if (copyStatus) copyStatus.textContent = cfg.copiedText || 'Copied!';
+        } catch {
+          if (copyStatus) copyStatus.textContent = '';
+        }
+      });
+    }
+  })();
+</script>
+
+<style>
+  .mc-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+  }
+
+  .mc-terms-strip {
+    display: grid;
+    gap: 0.85rem;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  }
+
+  .term-pill {
+    display: grid;
+    gap: 0.25rem;
+    padding: 0.95rem 1.15rem;
+    border-radius: var(--radius-lg);
+    background-color: var(--bg-page);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .term-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--forest-700);
+  }
+
+  .term-pill strong {
+    font-size: 0.96rem;
+    color: var(--ink-900);
+  }
+
+  .mc-filter-wrap {
+    display: grid;
+    gap: 0.45rem;
+    justify-items: start;
+  }
+
+  .mc-filter-caption {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--ink-600);
+  }
+
+  .mc-filter-group {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .mc-filter-btn {
+    min-height: 2.5rem;
+    padding: 0.42rem 0.95rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-strong);
+    background: var(--bg-surface);
+    color: var(--ink-800);
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+  }
+
+  .mc-filter-btn:hover {
+    border-color: var(--forest-700);
+    background: var(--forest-100);
+  }
+
+  .mc-filter-btn.active {
+    background: var(--forest-800);
+    border-color: var(--forest-800);
+    color: #ffffff;
+  }
+
+  .mc-filter-status {
+    margin: 0;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--ink-600);
+  }
+
+  .mc-grid {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 58rem) {
+    .mc-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .mc-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-top: 4px solid var(--forest-700);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    box-shadow: var(--shadow-xs);
+  }
+
+  .mc-card[hidden] {
+    display: none;
+  }
+
+  .mc-card-media {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: var(--forest-900);
+  }
+
+  .mc-card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .mc-media-badge {
+    position: absolute;
+    inset-block-end: 0.85rem;
+    inset-inline-start: 0.85rem;
+    padding: 0.32rem 0.78rem;
+    border-radius: var(--radius-pill);
+    background: rgba(17, 30, 24, 0.84);
+    color: #ffffff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    backdrop-filter: blur(4px);
+  }
+
+  .mc-card-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    gap: 0.95rem;
+    padding: 1.35rem;
+  }
+
+  .mc-card-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .mc-card-content h3 {
+    margin-bottom: 0;
+    font-size: 1.32rem;
+  }
+
+  .mc-subtitle {
+    margin: -0.45rem 0 0;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--sea-800);
+  }
+
+  .mc-summary {
+    margin: 0;
+    font-size: 0.95rem;
+    color: var(--ink-700);
+  }
+
+  .mc-list-block {
+    display: grid;
+    gap: 0.4rem;
+  }
+
+  .mc-list-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--forest-800);
+  }
+
+  .mc-dishes-list,
+  .mc-included-list {
+    margin: 0;
+    padding-inline-start: 1.15rem;
+    display: grid;
+    gap: 0.3rem;
+    font-size: 0.9rem;
+    color: var(--ink-700);
+  }
+
+  .mc-quote-strip {
+    margin-top: auto;
+    padding: 0.75rem 0.95rem;
+    border-radius: var(--radius-md);
+    background: var(--bg-page);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .mc-quote-strip strong {
+    display: block;
+    font-size: 0.92rem;
+    color: var(--forest-900);
+  }
+
+  .mc-quote-strip span {
+    font-size: 0.82rem;
+    color: var(--ink-600);
+  }
+
+  .mc-card-footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+
+  .mc-card-footer .btn {
+    flex: 1 1 11rem;
+  }
+
+  .mc-regions-grid {
+    display: grid;
+    gap: 1.35rem;
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 48rem) {
+    .mc-regions-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .mc-region-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 1.5rem;
+    border-radius: var(--radius-xl);
+    background: var(--bg-page);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .mc-region-card h3 {
+    margin: 0;
+  }
+
+  .mc-region-card p {
+    margin: 0;
+    font-size: 0.95rem;
+  }
+
+  .mc-region-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin-top: auto;
+    padding-top: 0.35rem;
+  }
+
+  .mc-steps-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1.15rem;
+    grid-template-columns: repeat(auto-fit, minmax(14.5rem, 1fr));
+  }
+
+  .mc-step-card {
+    padding: 1.35rem;
+    border-radius: var(--radius-lg);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    display: grid;
+    gap: 0.5rem;
+    align-content: start;
+  }
+
+  .mc-step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.3rem;
+    height: 2.3rem;
+    border-radius: 50%;
+    background: var(--forest-100);
+    color: var(--forest-800);
+    font-weight: 800;
+    font-size: 0.9rem;
+  }
+
+  .mc-step-card h3 {
+    margin: 0;
+    font-size: 1.1rem;
+  }
+
+  .mc-step-card p {
+    margin: 0;
+    font-size: 0.91rem;
+  }
+
+  .mc-inquiry-card {
+    background: var(--bg-page);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-xl);
+    padding: clamp(1.35rem, 3vw, 2.35rem);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .mc-inquiry-head {
+    max-width: 44rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .mc-inquiry-head p {
+    margin-bottom: 0;
+  }
+
+  .mc-fieldset {
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 1rem 1.15rem 1.15rem;
+    margin: 0;
+    background: var(--bg-surface);
+  }
+
+  .mc-fieldset legend {
+    padding-inline: 0.45rem;
+    font-weight: 700;
+    font-size: 0.93rem;
+    color: var(--ink-900);
+  }
+
+  .mc-radio-grid {
+    display: grid;
+    gap: 0.7rem;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    margin-top: 0.35rem;
+  }
+
+  .mc-choice-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    padding: 0.85rem 0.95rem;
+    border-radius: var(--radius-md);
+    border: 1.5px solid var(--border-strong);
+    background: var(--bg-page);
+    cursor: pointer;
+    min-height: 48px;
+  }
+
+  .mc-choice-card input {
+    margin-top: 0.2rem;
+    accent-color: var(--forest-800);
+    flex-shrink: 0;
+  }
+
+  .mc-choice-card:has(input:checked) {
+    border-color: var(--forest-800);
+    background: var(--forest-100);
+  }
+
+  .mc-choice-card strong {
+    display: block;
+    font-size: 0.93rem;
+    color: var(--ink-900);
+  }
+
+  .mc-choice-card small {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--ink-600);
+  }
+
+  .mc-checkbox-grid {
+    display: grid;
+    gap: 0.55rem;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    margin-top: 0.35rem;
+  }
+
+  .mc-check-pill {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.65rem 0.85rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: var(--bg-page);
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--ink-900);
+    cursor: pointer;
+    min-height: 48px;
+  }
+
+  .mc-check-pill input {
+    accent-color: var(--forest-800);
+    flex-shrink: 0;
+  }
+
+  .mc-check-pill:has(input:checked) {
+    border-color: var(--forest-800);
+    background: var(--forest-100);
+  }
+
+  .mc-inquiry-card .field input,
+  .mc-inquiry-card .field select,
+  .mc-inquiry-card .field textarea {
+    font-size: max(1rem, 1em);
+    min-height: 48px;
+  }
+
+  .mc-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    align-items: center;
+  }
+
+  .mc-result-box {
+    margin-top: 1.5rem;
+    padding: 1.25rem 1.35rem;
+    border-radius: var(--radius-lg);
+    border: 1.5px solid var(--forest-700);
+    background: var(--bg-surface);
+    display: grid;
+    gap: 0.9rem;
+  }
+
+  .mc-result-box[hidden] {
+    display: none;
+  }
+
+  .mc-result-head h3 {
+    margin: 0.45rem 0 0;
+  }
+
+  .mc-result-pre {
+    margin: 0;
+    padding: 0.9rem 1rem;
+    border-radius: var(--radius-sm);
+    background: var(--bg-page);
+    border: 1px solid var(--border-subtle);
+    white-space: pre-wrap;
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    color: var(--ink-900);
+  }
+
+  .mc-copy-status {
+    margin: 0;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--forest-800);
+  }
+</style>

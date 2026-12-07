@@ -165,6 +165,20 @@ const sitelinkItems = [
     path: `${commercialLangPrefix}/tours/`,
   },
   {
+    name: lang === 'pl' ? 'Warsztaty' : lang === 'uk' ? 'Майстер-класи' : lang === 'he' ? 'סדנאות' : lang === 'ka' ? 'მასტერკლასები' : 'Masterclasses',
+    description:
+      lang === 'pl'
+        ? 'Gruzińskie warsztaty kulinarne w Batumi i Mestii: chaczapuri, chinkali, sinor i kubdari.'
+        : lang === 'uk'
+        ? 'Грузинські кулінарні майстер-класи в Батумі та Местії: хачапурі, хінкалі, сінорі та кубдарі.'
+        : lang === 'he'
+        ? 'סדנאות בישול גאורגיות בבטומי ובמסטיה: חצ׳פורי, חינקאלי, סינור וקובדארי.'
+        : lang === 'ka'
+        ? 'ქართული სამზარეულოს მასტერკლასები ბათუმსა და მესტიაში: ხაჭაპური, ხინკალი, სინორი და კუბდარი.'
+        : 'Hands-on Georgian cooking masterclasses in Batumi & Svaneti: Khachapuri, Khinkali, Sinor & Kubdari.',
+    path: `${langPrefix}/masterclasses/`,
+  },
+  {
     name: lang === 'pl' ? 'Kierunki' : lang === 'uk' ? 'Напрямки' : lang === 'he' ? 'יעדים' : lang === 'ka' ? 'მიმართულებები' : 'Destinations',
     description:
       lang === 'pl'

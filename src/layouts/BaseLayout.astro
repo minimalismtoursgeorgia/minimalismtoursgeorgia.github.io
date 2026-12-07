@@ -54,6 +54,7 @@ const navLinks = isWinterPage
   : [
       { label: isKa ? 'მთავარი' : isPl ? 'Start' : isUk ? 'Головна' : isHe ? 'ראשי' : 'Home', href: lp('/') },
       { label: isKa ? 'ტურები' : isPl ? 'Wycieczki' : isUk ? 'Екскурсії' : isHe ? 'סיורים' : 'Tours', href: lp('/tours/') },
+      { label: isKa ? 'მასტერკლასები' : isPl ? 'Warsztaty' : isUk ? 'Майстер-класи' : isHe ? 'סדנאות' : 'Masterclasses', href: lp('/masterclasses/') },
       { label: isKa ? 'ტრანსფერები' : isPl ? 'Transfery' : isUk ? 'Трансфери' : isHe ? 'הסעות' : 'Transfers', href: lp('/transfers/') },
       {
         label: isKa ? 'ბათუმის სიახლეები' : isPl ? 'Batumi News' : isUk ? 'Новини Батумі' : isHe ? 'חדשות בטומי' : 'Batumi News',
@@ -427,6 +428,11 @@ const analyticsPagePath = props.canonicalPath || currentPath;
                   <h3>{isKa ? 'სერვისები და B2B' : isPl ? 'Usługi i B2B' : isUk ? 'Послуги та B2B' : isHe ? 'שירותים ו-B2B' : 'Services & B2B'}</h3>
                   <ul class="footer-links">
                     <li>
+                      <a href={lp('/masterclasses/')}>
+                        {isKa ? 'ქართული სამზარეულოს მასტერკლასები' : isPl ? 'Gruzińskie warsztaty kulinarne' : isUk ? 'Грузинські кулінарні майстер-класи' : isHe ? 'סדנאות בישול גאורגיות' : 'Georgian Cooking Masterclasses'}
+                      </a>
+                    </li>
+                    <li>
                       <a href={lp('/transfers/')}>
                         {isKa ? 'სვანეთის 4x4 ტრანსფერები (მესტია)' : isPl ? 'Transfery 4x4 Swanetia (Mestia)' : isUk ? 'Трансфери 4x4 Сванетія (Местія)' : isHe ? 'הסעות 4x4 בסוואנתי (מסטיה)' : 'Svaneti 4x4 Transfers (Mestia)'}
                       </a>
@@ -651,6 +657,9 @@ const analyticsPagePath = props.canonicalPath || currentPath;
           <div class="field">
             <label for="quick-tour">{isPl ? 'Wycieczka lub kierunek' : isUk ? 'Екскурсія або напрямок' : isHe ? 'סיור או יעד' : 'Tour or Destination'}</label>
             <select id="quick-tour" name="tour">
+              <option value={isKa ? 'ქართული სამზარეულოს მასტერკლასი (ბათუმი / სვანეთი)' : isPl ? 'Gruzińskie warsztaty kulinarne (Batumi / Swanetia)' : isUk ? 'Грузинський кулінарний майстер-клас (Батумі / Сванетія)' : isHe ? 'סדנת בישול גאורגית (בטומי / סוואנתי)' : 'Georgian Cooking Masterclass (Batumi / Svaneti)'}>
+                {isKa ? 'ქართული სამზარეულოს მასტერკლასი (ბათუმი / სვანეთი)' : isPl ? 'Gruzińskie warsztaty kulinarne (Batumi / Swanetia)' : isUk ? 'Грузинський кулінарний майстер-клас (Батумі / Сванетія)' : isHe ? 'סדנת בישול גאורגית (בטומי / סוואנתי)' : 'Georgian Cooking Masterclass (Batumi / Svaneti)'}
+              </option>
               <option value={isKa ? 'სვანეთის 4x4 ტრანსფერი მესტიიდან (მაქს. 5 მგზავრი)' : isPl ? 'Transfer 4x4 z Mestii w Swanetii (maks. 5 os.)' : isUk ? '4x4 Трансфер з Местії у Сванетії (до 5 осіб)' : isHe ? 'הסעת 4x4 ממסטיה בסוואנתי (עד 5 נוסעים)' : 'Mestia / Svaneti 4x4 Transfer (Max 5 pax)'}>
                 {isKa ? 'სვანეთის 4x4 ტრანსფერი მესტიიდან (მაქს. 5 კაცი · 150–450 ₾)' : isPl ? 'Transfer 4x4 z Mestii w Swanetii (maks. 5 os. · 150–450 ₾)' : isUk ? '4x4 Трансфер з Местії у Сванетії (до 5 осіб · 150–450 ₾)' : isHe ? 'הסעת 4x4 ממסטיה בסוואנתי (עד 5 נוסעים · 150–450 ₾)' : 'Mestia / Svaneti 4x4 Transfer (Max 5 pax · 150–450 ₾)'}
               </option>

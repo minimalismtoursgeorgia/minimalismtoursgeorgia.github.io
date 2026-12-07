@@ -464,6 +464,8 @@ function initAnalyticsTracking() {
     const form = e.target as HTMLFormElement | null;
     if (form?.id === 'group-inquiry-form') {
       track('inquiry_submit', { inquiry_source: 'group_inquiry_form' });
+    } else if (form?.id === 'masterclass-inquiry-form') {
+      track('inquiry_submit', { inquiry_source: 'masterclass_inquiry_form' });
     }
   });
 

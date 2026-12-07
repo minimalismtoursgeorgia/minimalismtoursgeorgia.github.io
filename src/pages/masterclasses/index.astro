@@ -1,0 +1,76 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import MasterclassesHub from '../../components/MasterclassesHub.astro';
+import { SITE } from '../../data/site';
+import { MASTERCLASSES, MASTERCLASS_FAQS } from '../../data/masterclasses';
+import { absoluteUrl } from '../../lib/urls';
+
+const canonicalPath = '/masterclasses/';
+
+const breadcrumbJsonLd = {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: absoluteUrl('/', Astro.site) },
+    { '@type': 'ListItem', position: 2, name: 'Masterclasses', item: absoluteUrl(canonicalPath, Astro.site) },
+  ],
+};
+
+const serviceJsonLd = {
+  '@type': 'Service',
+  name: 'Georgian Cooking Masterclasses in Batumi & Svaneti',
+  serviceType: 'Georgian Culinary Masterclasses & Cooking Workshops',
+  provider: { '@id': `${absoluteUrl('/', Astro.site)}#organization` },
+  areaServed: [
+    { '@type': 'Place', name: 'Batumi, Adjara, Georgia' },
+    { '@type': 'Place', name: 'Mtirala & Machakhela Valleys, Adjara' },
+    { '@type': 'Place', name: 'Mestia, Upper Svaneti, Georgia' },
+  ],
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Georgian Cooking Masterclasses',
+    itemListElement: MASTERCLASSES.map((item) => ({
+      '@type': 'Offer',
+      itemOffered: {
+        '@type': 'Service',
+        name: item.title.en,
+        description: `${item.regionLabel.en} — ${item.badgeDuration.en}. ${item.summary.en}`,
+      },
+      url: `${absoluteUrl(canonicalPath, Astro.site)}#${item.slug}`,
+    })),
+  },
+};
+
+const faqJsonLd = {
+  '@type': 'FAQPage',
+  mainEntity: MASTERCLASS_FAQS.map((faq) => ({
+    '@type': 'Question',
+    name: faq.question.en,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: faq.answer.en,
+    },
+  })),
+};
+---
+
+<BaseLayout
+  title={`Georgian Cooking Masterclasses (Batumi & Svaneti) | ${SITE.shortBrand}`}
+  description="Hands-on Georgian cooking masterclasses in Batumi/Adjara and Mestia/Svaneti: bake Adjarian Khachapuri, fold Khinkali, and cook Sinor, Borano & Svanetian Kubdari."
+  canonicalPath={canonicalPath}
+  alternateEnPath="/masterclasses/"
+  alternateKaPath="/ka/masterclasses/"
+  alternatePlPath="/pl/masterclasses/"
+  alternateUkPath="/uk/masterclasses/"
+  alternateHePath="/he/masterclasses/"
+  ogImage="/images/mtirala-food.webp"
+  keywords={[
+    'Georgian cooking masterclass Batumi',
+    'Khachapuri Khinkali cooking class Georgia',
+    'Svaneti Kubdari cooking workshop Mestia',
+    'Adjarian Sinor Borano village kitchen',
+    SITE.brandName,
+  ]}
+  jsonLd={[breadcrumbJsonLd, serviceJsonLd, faqJsonLd]}
+>
+  <MasterclassesHub lang="en" />
+</BaseLayout>

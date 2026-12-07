@@ -2,6 +2,7 @@ export type Lang = 'en' | 'ka' | 'pl' | 'uk' | 'he';
 
 const KA_SUPPORTED_PATHS = new Set([
   '/',
+  '/masterclasses/',
   '/transfers/',
   '/winter/',
   '/batumi-news/',
