@@ -1,4 +1,5 @@
 import type { Lang } from '../lib/i18n';
+import { SITE } from './site';
 
 export type LocalizedString = Record<Lang, string>;
 export type LocalizedStringList = Record<Lang, string[]>;
@@ -7,7 +8,11 @@ export type MasterclassRegion = 'batumi-adjara' | 'mestia-svaneti' | 'both';
 
 export interface MasterclassExperience {
   slug: string;
+  category: 'art' | 'culinary';
   region: MasterclassRegion;
+  pricePerPersonGel?: number;
+  minGuests?: number;
+  maxGuests?: number;
   regionLabel: LocalizedString;
   badgeDuration: LocalizedString;
   badgeFormat: LocalizedString;
@@ -33,9 +38,152 @@ export interface MasterclassFaq {
   answer: LocalizedString;
 }
 
+export function formatMasterclassApproxCurrency(gel: number) {
+  const eur = Math.round(gel / SITE.currencyRates.GEL.rate);
+  const usd = Math.round(eur * SITE.currencyRates.USD.rate);
+  return { eur, usd };
+}
+
 export const MASTERCLASSES: MasterclassExperience[] = [
   {
+    slug: 'batumi-mosaic-masterclass',
+    category: 'art',
+    region: 'batumi-adjara',
+    pricePerPersonGel: 60,
+    minGuests: 4,
+    maxGuests: 10,
+    regionLabel: {
+      en: 'Batumi · Featured',
+      ka: 'ბათუმი · პოპულარული',
+      pl: 'Batumi · Polecane',
+      uk: 'Батумі · Хіт',
+      he: 'בטומי · מומלץ',
+    },
+    badgeDuration: {
+      en: '2–3 hours',
+      ka: '2–3 საათი',
+      pl: '2–3 godz.',
+      uk: '2–3 год',
+      he: '2–3 שעות',
+    },
+    badgeFormat: {
+      en: 'Min 4 · Max 10 guests',
+      ka: 'მინ. 4 · მაქს. 10 სტუმარი',
+      pl: 'Min. 4 · Maks. 10 osób',
+      uk: 'Мін. 4 · Макс. 10 гостей',
+      he: 'מינ׳ 4 · מקס׳ 10 אורחים',
+    },
+    badgeSeason: {
+      en: 'Take artwork home',
+      ka: 'ნამუშევარი მიგაქვთ თან',
+      pl: 'Praca na własność',
+      uk: 'Виріб забираєте з собою',
+      he: 'לוקחים את היצירה הביתה',
+    },
+    title: {
+      en: 'Batumi-Themed Mosaic Masterclass',
+      ka: 'ბათუმის თემატიკის მოზაიკის მასტერკლასი',
+      pl: 'Warsztaty Mozaiki z Motywem Batumi',
+      uk: 'Майстер-клас із мозаїки на тематику Батумі',
+      he: 'סדנת פסיפס בנושא בטומי',
+    },
+    subtitle: {
+      en: '60 ₾ GEL / person · Min 4 – Max 10 guests · 2–3 hours · You take your mosaic home',
+      ka: '60 ₾ კაცზე · მინ. 4 – მაქს. 10 ადამიანი · 2–3 საათი · ნამუშევარი მიგაქვთ თან',
+      pl: '60 ₾ GEL / os. · Min. 4 – Maks. 10 osób · 2–3 godz. · Zabierasz mozaikę ze sobą',
+      uk: '60 ₾ GEL / особа · Мін. 4 – Макс. 10 осіб · 2–3 год · Мозаїку забираєте з собою',
+      he: '60 ₾ GEL למשתתף · מינ׳ 4 – מקס׳ 10 אורחים · 2–3 שעות · לוקחים את היצירה הביתה',
+    },
+    summary: {
+      en: 'Create your own Batumi-inspired mosaic artwork in a relaxed 2–3 hour studio session. Learn classic tesserae composition, glass and ceramic cutting, and grouting—then take your finished handmade Batumi souvenir home.',
+      ka: 'შექმენით ბათუმის თემატიკის საკუთარი მოზაიკის ნამუშევარი 2–3 საათიან მყუდრო მასტერკლასზე. ისწავლეთ კომპოზიციის აწყობა, ფერადი მინისა და კერამიკის ფილების დამუშავება და წაიღეთ დასრულებული ნამუშევარი თან.',
+      pl: 'Stwórz własną mozaikę inspirowaną Batumi podczas kameralnych 2–3-godzinnych warsztatów. Poznasz tajniki kompozycji, cięcia kolorowych szkiełek i ceramiki oraz fugowania, a gotową pracę zabierzesz ze sobą do domu.',
+      uk: 'Створіть власну мозаїку в стилі Батумі під час затишного 2–3-годинного майстер-класу. Ви навчитеся підбирати кольори, складати візерунок із кераміки й скла та забираєте готову роботу з собою як унікальний сувенір.',
+      he: 'צרו יצירת פסיפס ייחודית בהשראת בטומי בסדנה יצירתית של 2–3 שעות. למדו עיצוב קומפוזיציה, חיתוך ושיבוץ אבני זכוכית וקרמיקה ורובה — וקחו את היצירה המוגמרת הביתה.',
+    },
+    dishes: {
+      en: [
+        'Batumi motifs: Black Sea waves, Lighthouse, palm silhouettes & Old Batumi patterns',
+        'Colorful glass & ceramic tesserae placement and safe tool handling',
+        'Adhesive setting, grouting & clean finishing techniques',
+        'Your completed handmade Batumi mosaic artwork to take home',
+      ],
+      ka: [
+        'ბათუმის მოტივები: შავი ზღვის ტალღები, შუქურა, პალმები და ძველი ბათუმის ორნამენტები',
+        'ფერადი მინისა და კერამიკული ნატეხების (ტესერების) აწყობა და უსაფრთხო მუშაობა',
+        'დაწებების, ფუგირებისა და საბოლოო დამუშავების ტექნიკა',
+        'დასრულებული ხელნაკეთი მოზაიკა, რომელიც სრულად მიგაქვთ თან',
+      ],
+      pl: [
+        'Motywy Batumi: fale Morza Czarnego, latarnia morska, palmy i wzory Starego Batumi',
+        'Układanie kolorowych płytek szklanych i ceramicznych oraz bezpieczna praca narzędziami',
+        'Klejenie, fugowanie i estetyczne wykończenie pracy',
+        'Gotowa, własnoręczna mozaika z Batumi na własność do zabrania do domu',
+      ],
+      uk: [
+        'Мотиви Батумі: хвилі Чорного моря, маяк, силуети пальм і візерунки Старого Батумі',
+        'Робота з кольоровим склом і керамікою та безпечне користування інструментами',
+        'Техніка наклеювання, затирки швів і фінального оформлення',
+        'Готова авторська мозаїка на згадку про Батумі, яку ви забираєте з собою',
+      ],
+      he: [
+        'מוטיבים של בטומי: גלי הים השחור, המגדלור, דקלים ודפוסי בטומי העתיקה',
+        'שיבוץ אבני זכוכית וקרמיקה צבעוניות ועבודה בטוחה בכלים',
+        'הדבקה, מילוי רובה וגימור נקי של היצירה',
+        'עבודת הפסיפס המוגמרת בעבודת יד — שלכם לקחת הביתה',
+      ],
+    },
+    included: {
+      en: [
+        'All mosaic tiles, wooden base, adhesive, grout & safety tools',
+        '2–3 hours of step-by-step artist instruction (no prior experience needed)',
+        'Your finished Batumi-themed mosaic artwork to take with you',
+        'Min 4 – max 10 guests per session · Tea & water included',
+      ],
+      ka: [
+        'ყველა მასალა: მოზაიკის ფილები, ხის ბაზა, წებო, ფუგა და სამუშაო იარაღები',
+        '2–3 საათიანი პრაქტიკული ხელმძღვანელობა (გამოცდილება არ არის საჭირო)',
+        'თქვენს მიერ შექმნილი ბათუმის თემატიკის მოზაიკა მიგაქვთ თან',
+        'ჯგუფში მინიმუმ 4 და მაქსიმუმ 10 ადამიანი · ჩაი და წყალი შედის',
+      ],
+      pl: [
+        'Wszystkie materiały: kafelki, podkład, klej, fuga i narzędzia',
+        '2–3 godziny opieki instruktora krok po kroku (dla początkujących)',
+        'Ukończona mozaika o tematyce Batumi do zabrania ze sobą',
+        'Grupa min. 4 – maks. 10 osób · Herbata i woda w cenie',
+      ],
+      uk: [
+        'Усі матеріали: смальта/плитка, основа, клей, затирка та інструменти',
+        '2–3 години супроводу майстра крок за кроком (досвід не потрібен)',
+        'Готова мозаїка на тему Батумі, яку забираєте з собою',
+        'Група від 4 до 10 осіб · Чай та вода включені',
+      ],
+      he: [
+        'כל החומרים: אריחי פסיפס, בסיס עץ, דבק, רובה וכלי עבודה',
+        '2–3 שעות הדרכה צמודה שלב-אחר-שלב (מתאים למתחילים)',
+        'יצירת הפסיפס המוגמרת בנושא בטומי נשארת אצלכם',
+        'קבוצה של 4 עד 10 משתתפים · תה ומים כלולים',
+      ],
+    },
+    image: '/images/batumi-walk.webp',
+    imageAlt: {
+      en: 'Batumi Boulevard lighthouse, palm trees, and illuminated Ferris wheel inspiring the Batumi Mosaic Masterclass',
+      ka: 'ბათუმის ბულვარის შუქურა, პალმები და ეშმაკის ბორბალი — ბათუმის მოზაიკის მასტერკლასის შთაგონება',
+      pl: 'Latarnia morska, palmy i diabelski młyn na bulwarze w Batumi — inspiracja warsztatów mozaiki',
+      uk: 'Маяк, пальми та колесо огляду на бульварі Батумі — натхнення для майстер-класу з мозаїки',
+      he: 'המגדלור, עצי הדקל והגלגל הענק בטיילת בטומי — השראה לסדנת הפסיפס',
+    },
+    whatsappPrefill: {
+      en: 'Hello Minimalism Tours Georgia! I would like to book the Batumi-Themed Mosaic Masterclass (60 GEL/person, 4–10 guests, 2–3h).',
+      ka: 'გამარჯობა Minimalism Tours Georgia! მინდა დავჯავშნო ბათუმის თემატიკის მოზაიკის მასტერკლასი (კაცზე 60 ₾, 4–10 ადამიანი, 2–3 საათი).',
+      pl: 'Dzień dobry Minimalism Tours Georgia! Chcę zarezerwować warsztaty mozaiki Batumi (60 GEL/os., 4–10 osób, 2–3 godz.).',
+      uk: 'Вітаю, Minimalism Tours Georgia! Хочу забронювати майстер-клас із мозаїки в Батумі (60 GEL/особа, 4–10 гостей, 2–3 год).',
+      he: 'שלום Minimalism Tours Georgia! אשמח להזמין את סדנת הפסיפס בנושא בטומי (60 ₾ למשתתף, 4–10 אורחים, 2–3 שעות).',
+    },
+  },
+  {
     slug: 'adjarian-khachapuri-village-kitchen',
+    category: 'culinary',
     region: 'batumi-adjara',
     regionLabel: {
       en: 'Batumi & Adjara',
@@ -168,6 +316,7 @@ export const MASTERCLASSES: MasterclassExperience[] = [
   },
   {
     slug: 'georgian-khinkali-folding-workshop',
+    category: 'culinary',
     region: 'both',
     regionLabel: {
       en: 'Batumi & Svaneti',
@@ -300,6 +449,7 @@ export const MASTERCLASSES: MasterclassExperience[] = [
   },
   {
     slug: 'adjarian-heritage-dishes-sinor-borano',
+    category: 'culinary',
     region: 'batumi-adjara',
     regionLabel: {
       en: 'Batumi & Adjara',
@@ -432,6 +582,7 @@ export const MASTERCLASSES: MasterclassExperience[] = [
   },
   {
     slug: 'svaneti-kubdari-culinary-workshop',
+    category: 'culinary',
     region: 'mestia-svaneti',
     regionLabel: {
       en: 'Mestia & Svaneti',
@@ -638,18 +789,34 @@ export const MASTERCLASS_STEPS: MasterclassStep[] = [
 export const MASTERCLASS_FAQS: MasterclassFaq[] = [
   {
     question: {
+      en: 'What are the exact terms for the Batumi Mosaic Masterclass?',
+      ka: 'რა პირობებით ტარდება ბათუმის მოზაიკის მასტერკლასი?',
+      pl: 'Jakie są dokładne zasady warsztatów mozaiki w Batumi?',
+      uk: 'Які точні умови майстер-класу з мозаїки в Батумі?',
+      he: 'מהם התנאים המדויקים של סדנת הפסיפס בבטומי?',
+    },
+    answer: {
+      en: 'The Batumi-themed mosaic workshop costs 60 GEL per person, runs for 2–3 hours, and requires a minimum of 4 and a maximum of 10 guests per session. All glass/ceramic tiles, base, grout, and tools are provided, no art experience is required, and every guest takes their finished mosaic artwork home.',
+      ka: 'ბათუმის თემატიკის მოზაიკის მასტერკლასის ღირებულებაა 60 ლარი კაცზე, ხანგრძლივობა 2–3 საათია, ხოლო ჯგუფში დაიშვება მინიმუმ 4 და მაქსიმუმ 10 ადამიანი. ყველა მასალა შედის ფასში, გამოცდილება არ არის საჭირო და თითოეულ სტუმარს საკუთარი ნამუშევარი მიაქვს თან.',
+      pl: 'Warsztaty mozaiki z motywem Batumi kosztują 60 GEL za osobę, trwają 2–3 godziny i odbywają się w grupie od minimum 4 do maksimum 10 osób. Wszystkie materiały są wliczone w cenę, nie trzeba mieć doświadczenia, a gotową pracę każdy uczestnik zabiera ze sobą.',
+      uk: 'Майстер-клас із мозаїки на тему Батумі коштує 60 GEL з особи, триває 2–3 години та проводиться для групи від 4 до 10 учасників. Усі матеріали включено, досвід не потрібен, а готову авторську роботу кожен гість забирає з собою.',
+      he: 'סדנת הפסיפס בנושא בטומי עולה 60 GEL למשתתף, נמשכת 2–3 שעות, ומיועדת לקבוצות של מינימום 4 ומקסימום 10 אורחים. כל החומרים כלולים, אין צורך בניסיון קודם, וכל משתתף לוקח את יצירת הפסיפס המוגמרת שלו הביתה.',
+    },
+  },
+  {
+    question: {
       en: 'How does pricing work for Georgian cooking masterclasses?',
-      ka: 'როგორ ითვლება მასტერკლასების ფასი?',
+      ka: 'როგორ ითვლება კულინარიული მასტერკლასების ფასი?',
       pl: 'Jak ustalana jest cena warsztatów kulinarnych?',
       uk: 'Як формується вартість кулінарних майстер-класів?',
       he: 'איך נקבע המחיר לסדנאות הבישול?',
     },
     answer: {
-      en: 'Every masterclass is quoted individually based on your group size, chosen dishes, location (Batumi/Adjara or Mestia/Svaneti), and whether you need round-trip hotel pickup or want to bundle it with a day tour. Send an inquiry below or on WhatsApp for a direct quote with zero platform fees.',
-      ka: 'ფასი ითვლება ინდივიდუალურად ჯგუფის რაოდენობის, არჩეული კერძების, ლოკაციისა (ბათუმი/აჭარა ან მესტია/სვანეთი) და ტრანსფერის საჭიროების მიხედვით. მოგვწერეთ ფორმით ან WhatsApp-ში პირდაპირი ფასისთვის.',
-      pl: 'Każde warsztaty wyceniamy indywidualnie w zależności od wielkości grupy, wybranych dań, lokalizacji (Batumi/Adżaria lub Mestia/Swanetia) oraz ewentualnego transportu z hotelu lub połączenia z wycieczką. Napisz przez formularz lub WhatsApp, aby otrzymać bezpośrednią ofertę bez prowizji.',
-      uk: 'Вартість розраховується індивідуально залежно від кількості гостей, обраних страв, локації (Батумі/Аджарія або Местія/Сванетія) та потреби у трансфері чи поєднанні з екскурсією. Надішліть запит нижче або у WhatsApp для прямої пропозиції без комісій.',
-      he: 'כל סדנה מתומחרת בהתאמה אישית לפי גודל הקבוצה, המנות שנבחרו, המיקום (בטומי/אג׳רה או מסטיה/סוואנתי), והאם נדרש איסוף מהמלון או שילוב עם סיור יום. שלחו פנייה למטה או ב-WhatsApp לקבלת הצעה ישירה ללא עמלות.',
+      en: 'While the Batumi Mosaic Masterclass has a fixed rate of 60 GEL per person (4–10 guests), Georgian cooking masterclasses are quoted individually based on your group size, chosen dishes, location (Batumi/Adjara or Mestia/Svaneti), and optional hotel pickup. Send an inquiry below or on WhatsApp for a direct quote with zero platform fees.',
+      ka: 'ბათუმის მოზაიკის მასტერკლასს აქვს ფიქსირებული ფასი — 60 ₾ კაცზე (4–10 სტუმარი), ხოლო კულინარიული მასტერკლასების ფასი ითვლება ინდივიდუალურად ჯგუფის რაოდენობის, არჩეული კერძების, ლოკაციისა და ტრანსფერის მიხედვით.',
+      pl: 'Warsztaty mozaiki mają stałą stawkę 60 GEL/os. (4–10 osób), natomiast warsztaty kulinarne wyceniamy indywidualnie w zależności od wielkości grupy, wybranych dań, lokalizacji (Batumi/Adżaria lub Mestia/Swanetia) i ewentualnego transportu.',
+      uk: 'Майстер-клас із мозаїки має фіксовану ціну 60 GEL/особа (4–10 осіб), а кулінарні майстер-класи розраховуються індивідуально залежно від кількості гостей, меню, локації та трансферу.',
+      he: 'לסדנת הפסיפס בבטומי יש מחיר קבוע של 60 GEL למשתתף (4–10 אורחים), ואילו סדנאות הבישול מתומחרות בהתאמה אישית לפי גודל הקבוצה, המנות, המיקום (בטומי/אג׳רה או מסטיה/סוואנתי) וצורך באיסוף.',
     },
   },
   {

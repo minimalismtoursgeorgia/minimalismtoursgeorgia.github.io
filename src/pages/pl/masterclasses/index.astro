@@ -11,14 +11,14 @@ const breadcrumbJsonLd = {
   '@type': 'BreadcrumbList',
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Start', item: absoluteUrl('/pl/', Astro.site) },
-    { '@type': 'ListItem', position: 2, name: 'Warsztaty kulinarne', item: absoluteUrl(canonicalPath, Astro.site) },
+    { '@type': 'ListItem', position: 2, name: 'Warsztaty', item: absoluteUrl(canonicalPath, Astro.site) },
   ],
 };
 
 const serviceJsonLd = {
   '@type': 'Service',
-  name: 'Gruzińskie Warsztaty Kulinarne w Batumi i Swanetii',
-  serviceType: 'Georgian Culinary Masterclasses & Cooking Workshops',
+  name: 'Warsztaty Mozaiki w Batumi i Kuchni Gruzińskiej',
+  serviceType: 'Batumi Mosaic Art & Georgian Culinary Workshops',
   provider: { '@id': `${absoluteUrl('/', Astro.site)}#organization` },
   areaServed: [
     { '@type': 'Place', name: 'Batumi, Adżaria, Gruzja' },
@@ -27,16 +27,24 @@ const serviceJsonLd = {
   ],
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
-    name: 'Gruzińskie Warsztaty Kulinarne',
-    itemListElement: MASTERCLASSES.map((item) => ({
-      '@type': 'Offer',
-      itemOffered: {
-        '@type': 'Service',
-        name: item.title.pl,
-        description: `${item.regionLabel.pl} — ${item.badgeDuration.pl}. ${item.summary.pl}`,
-      },
-      url: `${absoluteUrl(canonicalPath, Astro.site)}#${item.slug}`,
-    })),
+    name: 'Warsztaty Mozaiki w Batumi i Kuchni Gruzińskiej',
+    itemListElement: MASTERCLASSES.map((item) => {
+      const offer: Record<string, unknown> = {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: item.title.pl,
+          description: `${item.regionLabel.pl} — ${item.badgeDuration.pl}. ${item.summary.pl}`,
+        },
+        url: `${absoluteUrl(canonicalPath, Astro.site)}#${item.slug}`,
+      };
+      if (typeof item.pricePerPersonGel === 'number') {
+        offer.price = String(item.pricePerPersonGel);
+        offer.priceCurrency = 'GEL';
+        offer.availability = 'https://schema.org/InStock';
+      }
+      return offer;
+    }),
   },
 };
 
@@ -54,8 +62,8 @@ const faqJsonLd = {
 ---
 
 <BaseLayout
-  title={`Gruzińskie Warsztaty Kulinarne (Batumi i Swanetia) | ${SITE.shortBrand}`}
-  description="Praktyczne warsztaty kuchni gruzińskiej w Batumi/Adżarii i Mestii/Swanetii: chaczapuri po adżarsku, lepienie chinkali, sinor, borano oraz swaneckie kubdari."
+  title={`Warsztaty Mozaiki Batumi (60 GEL) i Kuchni Gruzińskiej | ${SITE.shortBrand}`}
+  description="Warsztaty mozaiki z motywem Batumi (60 GEL/os., min. 4 – maks. 10 osób, 2–3 godz., gotową pracę zabierasz ze sobą) oraz warsztaty kulinarne w Batumi i Mestii."
   canonicalPath={canonicalPath}
   alternateEnPath="/masterclasses/"
   alternateKaPath="/ka/masterclasses/"
@@ -63,11 +71,12 @@ const faqJsonLd = {
   alternateUkPath="/uk/masterclasses/"
   alternateHePath="/he/masterclasses/"
   lang="pl"
-  ogImage="/images/mtirala-food.webp"
+  ogImage="/images/batumi-walk.webp"
   keywords={[
+    'warsztaty mozaiki Batumi 60 GEL',
+    'warsztaty artystyczne Batumi pamiątka',
     'warsztaty kulinarne Batumi Gruzja',
-    'nauka robienia chaczapuri i chinkali',
-    'kuchnia adżarska sinor borano',
+    'chaczapuri chinkali warsztaty',
     'warsztaty kubdari Mestia Swanetia',
     SITE.brandName,
   ]}

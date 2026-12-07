@@ -4,6 +4,7 @@ import {
   MASTERCLASSES,
   MASTERCLASS_FAQS,
   MASTERCLASS_STEPS,
+  formatMasterclassApproxCurrency,
 } from '../data/masterclasses';
 import { withBase } from '../lib/urls';
 import { localizePath, type Lang } from '../lib/i18n';
@@ -30,33 +31,44 @@ const copy = isKa
   ? {
       breadcrumbHome: 'მთავარი',
       breadcrumbCurrent: 'მასტერკლასები',
-      eyebrow: 'კულინარიული გამოცდილება · ბათუმი და სვანეთი',
-      h1: 'ქართული სამზარეულოს მასტერკლასები სტუმრებისთვის',
+      eyebrow: 'ხელოვნება და კულინარია · ბათუმი და სვანეთი',
+      h1: 'ბათუმის მოზაიკისა და ქართული სამზარეულოს მასტერკლასები',
       intro:
-        'ხელისგულზე გამოძერწეთ აჭარული ხაჭაპური, მოახვიეთ ხინკალი, მოამზადეთ სინორი, ბორანო და სვანური კუბდარი ადგილობრივ ოჯახურ სამზარეულოებში ბათუმსა და მესტიაში.',
+        'შექმენით ბათუმის თემატიკის მოზაიკა და წაიღეთ ნამუშევარი თან (60 ₾ კაცზე · 4–10 სტუმარი · 2–3 საათი), ან ისწავლეთ აჭარული ხაჭაპურის, ხინკლის, სინორის, ბორანოსა და სვანური კუბდარის მომზადება.',
       jumpCatalog: 'იხილეთ მასტერკლასები',
       jumpRegions: 'ბათუმი და მესტია',
-      jumpInquiry: 'ფასის მოთხოვნა / დაჯავშნა',
+      jumpInquiry: 'დაჯავშნა / ფასის მოთხოვნა',
       pillLocLabel: 'ლოკაციები',
       pillLocValue: 'ბათუმი / აჭარა და მესტია / სვანეთი',
-      pillFormatLabel: 'ფორმატი',
-      pillFormatValue: 'კერძო და მცირე ჯგუფები · პრაქტიკული',
-      pillDietLabel: 'მენიუს მორგება',
-      pillDietValue: 'ვეგეტარიანული, ჰალალი და ოჯახური',
+      pillFormatLabel: 'ჯგუფი და ფორმატი',
+      pillFormatValue: 'მოზაიკა 4–10 კაცი · კულინარია 2–20',
+      pillDietLabel: 'შედეგი',
+      pillDietValue: 'მოზაიკა მიგაქვთ თან · სრული სუფრა',
       pillQuoteLabel: 'ფასი და დაჯავშნა',
-      pillQuoteValue: 'ინდივიდუალური შეთავაზება · 0% საკომისიო',
+      pillQuoteValue: 'მოზაიკა 60 ₾/კაცი · კულინარია შეთანხმებით',
       catalogEyebrow: 'პრაქტიკული ვორქშოპები',
-      catalogHeading: 'აირჩიეთ ქართული კულინარიული მასტერკლასი',
+      catalogHeading: 'აირჩიეთ მასტერკლასი ბათუმში ან სვანეთში',
       catalogLead:
-        'ყველა მასტერკლასი მოიცავს ინგრედიენტებს, ინგლისურ/ქართულ თანამასპინძლობას და სრულ სადილს. ფასი ითვლება ინდივიდუალურად ჯგუფის ზომის მიხედვით.',
+        'ბათუმის თემატიკის მოზაიკის მასტერკლასი ღირს 60 ₾ კაცზე (მინ. 4 – მაქს. 10 ადამიანი, 2–3 საათი, ნამუშევარი მიგაქვთ თან). კულინარიული მასტერკლასების ფასი ითვლება ინდივიდუალურად.',
       filterLabel: 'ლოკაციის ფილტრი',
       filterAll: 'ყველა ლოკაცია',
       filterBatumi: 'ბათუმი და აჭარა',
       filterSvaneti: 'მესტია და სვანეთი',
       filterStatusPrefix: 'ნაჩვენებია',
       filterStatusSuffix: 'მასტერკლასი',
+      createLabel: 'რას შექმნით:',
       dishesLabel: 'რას მოამზადებთ:',
       includedLabel: 'რა შედის:',
+      mosaicRateLabel: 'ფიქსირებული ფასი · ყველა მასალა შედის',
+      mosaicPerPersonSuffix: ' / კაცზე',
+      mosaicTakeHomeLabel: 'ნამუშევარი მიგაქვთ თან',
+      mosaicGuestsLabel: 'აირჩიეთ სტუმრების რაოდენობა (მინ. 4 – მაქს. 10)',
+      mosaicGuestWord: 'სტუმარი',
+      mosaicTotalLabel: 'ჯამური ფასი',
+      mosaicBookWa: 'დაჯავშნა WhatsApp-ით',
+      mosaicBookForm: 'ფორმით მოთხოვნა →',
+      mosaicEstimatePrefix: 'მოზაიკის გათვლა',
+      mosaicRangeNote: 'მოზაიკის ჯგუფში დაიშვება მინ. 4 და მაქს. 10 სტუმარი (60 ₾/კაცი)',
       quoteLabel: 'ინდივიდუალური ფასი',
       quoteSub: 'დამოკიდებულია სტუმრების რაოდენობაზე და ტრანსფერზე',
       btnRequestQuote: 'ფასის მოთხოვნა →',
@@ -130,33 +142,44 @@ const copy = isKa
   ? {
       breadcrumbHome: 'Start',
       breadcrumbCurrent: 'Warsztaty kulinarne',
-      eyebrow: 'Doświadczenie kulinarne · Batumi i Swanetia',
-      h1: 'Gruzińskie Warsztaty Kulinarne dla Gości',
+      eyebrow: 'Sztuka i Kuchnia · Batumi i Swanetia',
+      h1: 'Warsztaty Mozaiki w Batumi i Kuchni Gruzińskiej',
       intro:
-        'Uformuj i upiecz chaczapuri po adżarsku, naucz się zawijać chinkali oraz przygotuj górskie specjały sinor, borano i swaneckie kubdari w lokalnych kuchniach w Batumi i Mestii.',
+        'Stwórz własną mozaikę z motywem Batumi i zabierz ją do domu (60 ₾/os. · 4–10 osób · 2–3 godz.), albo upiecz chaczapuri po adżarsku, chinkali, sinor, borano i swaneckie kubdari.',
       jumpCatalog: 'Zobacz warsztaty',
       jumpRegions: 'Batumi i Mestia',
-      jumpInquiry: 'Zapytaj o wycenę',
+      jumpInquiry: 'Rezerwacja / Wycena',
       pillLocLabel: 'Lokalizacje',
       pillLocValue: 'Batumi / Adżaria i Mestia / Swanetia',
-      pillFormatLabel: 'Format',
-      pillFormatValue: 'Prywatne i małe grupy · Praktyka',
-      pillDietLabel: 'Diety',
-      pillDietValue: 'Wegetariańskie, bez wieprzowiny i rodzinne',
-      pillQuoteLabel: 'Wycena',
-      pillQuoteValue: 'Oferta indywidualna · 0% prowizji',
+      pillFormatLabel: 'Grupy i format',
+      pillFormatValue: 'Mozaika 4–10 os. · Gotowanie 2–20',
+      pillDietLabel: 'Rezultat',
+      pillDietValue: 'Mozaika na własność · Uczta przy stole',
+      pillQuoteLabel: 'Cennik',
+      pillQuoteValue: 'Mozaika 60 ₾/os. · Kuchnia: wycena',
       catalogEyebrow: 'Warsztaty praktyczne',
-      catalogHeading: 'Wybierz gruzińskie warsztaty gotowania',
+      catalogHeading: 'Wybierz warsztaty mozaiki lub gotowania',
       catalogLead:
-        'Każde warsztaty obejmują świeże składniki, tłumaczenie na żywo po angielsku/gruzińsku oraz pełny posiłek. Cenę przygotowujemy indywidualnie dla wielkości grupy.',
+        'Warsztaty mozaiki z motywem Batumi kosztują 60 ₾ za osobę (min. 4 – maks. 10 osób, 2–3 godz., gotową pracę zabierasz do domu). Warsztaty kulinarne wyceniamy indywidualnie.',
       filterLabel: 'Filtruj według lokalizacji',
       filterAll: 'Wszystkie lokalizacje',
       filterBatumi: 'Batumi i Adżaria',
       filterSvaneti: 'Mestia i Swanetia',
       filterStatusPrefix: 'Wyświetlono',
       filterStatusSuffix: 'warsztatów',
+      createLabel: 'Co stworzysz:',
       dishesLabel: 'Co przygotujesz:',
       includedLabel: 'W cenie warsztatów:',
+      mosaicRateLabel: 'Stała cena · Wszystkie materiały w cenie',
+      mosaicPerPersonSuffix: ' / os.',
+      mosaicTakeHomeLabel: 'Zabierasz swoją pracę do domu',
+      mosaicGuestsLabel: 'Wybierz liczbę osób (min. 4 – maks. 10)',
+      mosaicGuestWord: 'osób',
+      mosaicTotalLabel: 'Łączna cena',
+      mosaicBookWa: 'Rezerwuj na WhatsApp',
+      mosaicBookForm: 'Zarezerwuj przez formularz →',
+      mosaicEstimatePrefix: 'Szacunek za mozaikę',
+      mosaicRangeNote: 'Warsztaty mozaiki wymagają min. 4 i maks. 10 osób (60 ₾/os.)',
       quoteLabel: 'Wycena indywidualna',
       quoteSub: 'Zależy od liczby osób i ewentualnego odbioru',
       btnRequestQuote: 'Zapytaj o wycenę →',
@@ -230,33 +253,44 @@ const copy = isKa
   ? {
       breadcrumbHome: 'Головна',
       breadcrumbCurrent: 'Майстер-класи',
-      eyebrow: 'Кулінарний досвід · Батумі та Сванетія',
-      h1: 'Грузинські кулінарні майстер-класи для гостей',
+      eyebrow: 'Творчість і Кулінарія · Батумі та Сванетія',
+      h1: 'Майстер-класи з мозаїки в Батумі та грузинської кухні',
       intro:
-        'Спечіть аджарське хачапурі-човник, навчіться ліпити хінкалі та приготуйте гірські сінорі, борано й сванське кубдарі у справжніх сімейних кухнях Батумі та Местії.',
+        'Створіть авторську мозаїку на тему Батумі та заберіть її з собою (60 ₾/особа · 4–10 гостей · 2–3 год), або спечіть аджарське хачапурі, хінкалі, сінорі, борано та сванське кубдарі.',
       jumpCatalog: 'Обрати майстер-клас',
       jumpRegions: 'Батумі та Местія',
-      jumpInquiry: 'Запитати вартість',
+      jumpInquiry: 'Забронювати / Дізнатися ціну',
       pillLocLabel: 'Локації',
       pillLocValue: 'Батумі / Аджарія та Местія / Сванетія',
-      pillFormatLabel: 'Формат',
-      pillFormatValue: 'Приватні та малі групи · Практика',
-      pillDietLabel: 'Меню',
-      pillDietValue: 'Вегетаріанське, халяль і сімейне',
+      pillFormatLabel: 'Групи та формат',
+      pillFormatValue: 'Мозаїка 4–10 осіб · Кулінарія 2–20',
+      pillDietLabel: 'Результат',
+      pillDietValue: 'Мозаїка з собою · Щедре застілля',
       pillQuoteLabel: 'Вартість',
-      pillQuoteValue: 'Індивідуальний розрахунок · 0% комісії',
+      pillQuoteValue: 'Мозаїка 60 ₾/ос. · Кухня: під запит',
       catalogEyebrow: 'Практичні воркшопи',
-      catalogHeading: 'Оберіть грузинський кулінарний майстер-клас',
+      catalogHeading: 'Оберіть майстер-клас у Батумі чи Сванетії',
       catalogLead:
-        'Кожен майстер-клас включає свіжі продукти, переклад англійською/грузинською та повноцінне застілля. Вартість розраховуємо індивідуально під розмір групи.',
+        'Майстер-клас із мозаїки в Батумі коштує 60 ₾ з особи (мін. 4 – макс. 10 осіб, 2–3 год, готову роботу забираєте з собою). Кулінарні майстер-класи прораховуються індивідуально.',
       filterLabel: 'Фільтр за локацією',
       filterAll: 'Усі локації',
       filterBatumi: 'Батумі та Аджарія',
       filterSvaneti: 'Местія та Сванетія',
       filterStatusPrefix: 'Показано',
       filterStatusSuffix: 'майстер-класів',
+      createLabel: 'Що створите:',
       dishesLabel: 'Що готуватимете:',
       includedLabel: 'Що включено:',
+      mosaicRateLabel: 'Фіксована ціна · Усі матеріали включено',
+      mosaicPerPersonSuffix: ' / особа',
+      mosaicTakeHomeLabel: 'Забираєте виріб із собою',
+      mosaicGuestsLabel: 'Оберіть кількість гостей (мін. 4 – макс. 10)',
+      mosaicGuestWord: 'гостей',
+      mosaicTotalLabel: 'Загальна вартість',
+      mosaicBookWa: 'Забронювати у WhatsApp',
+      mosaicBookForm: 'Замовити через форму →',
+      mosaicEstimatePrefix: 'Розрахунок мозаїки',
+      mosaicRangeNote: 'Для мозаїки потрібно від 4 до 10 гостей (60 ₾/особа)',
       quoteLabel: 'Індивідуальний прорахунок',
       quoteSub: 'Залежить від кількості гостей і трансферу',
       btnRequestQuote: 'Запитати ціну →',
@@ -330,33 +364,44 @@ const copy = isKa
   ? {
       breadcrumbHome: 'ראשי',
       breadcrumbCurrent: 'סדנאות בישול',
-      eyebrow: 'חוויה קולינרית · בטומי וסוואנתי',
-      h1: 'סדנאות בישול גאורגיות לאורחים',
+      eyebrow: 'אמנות וקולינריה · בטומי וסוואנתי',
+      h1: 'סדנאות פסיפס בבטומי וסדנאות בישול גאורגיות',
       intro:
-        'למדו לאפות חצ׳פורי אג׳רי בצורת סירה, לקפל כיסוני חינקאלי ולהכין סינור, בוראנו וקובדארי סוואני במטבחים משפחתיים אותנטיים בבטומי ובמסטיה.',
+        'צרו יצירת פסיפס בנושא בטומי וקחו אותה הביתה (60 ₾ למשתתף · 4–10 אורחים · 2–3 שעות), או הצטרפו לסדנאות חצ׳פורי אג׳רי, חינקאלי, סינור, בוראנו וקובדארי.',
       jumpCatalog: 'לרשימת הסדנאות',
       jumpRegions: 'בטומי ומסטיה',
-      jumpInquiry: 'בקשת הצעת מחיר',
+      jumpInquiry: 'הזמנה / הצעת מחיר',
       pillLocLabel: 'מיקומים',
       pillLocValue: 'בטומי / אג׳רה ומסטיה / סוואנתי',
-      pillFormatLabel: 'פורמט',
-      pillFormatValue: 'פרטי ובקבוצות קטנות · סדנה מעשית',
-      pillDietLabel: 'התאמות תזונה',
-      pillDietValue: 'צמחוני, ללא חזיר וידידותי למשפחות',
+      pillFormatLabel: 'קבוצה ופורמט',
+      pillFormatValue: 'פסיפס 4–10 אורחים · בישול 2–20',
+      pillDietLabel: 'תוצאה',
+      pillDietValue: 'לוקחים את הפסיפס הביתה · ארוחה מלאה',
       pillQuoteLabel: 'תמחור',
-      pillQuoteValue: 'הצעה מותאמת אישית · 0% עמלות',
+      pillQuoteValue: 'פסיפס 60 ₾/אורח · בישול בהתאמה אישית',
       catalogEyebrow: 'סדנאות מעשיות',
-      catalogHeading: 'בחרו סדנת בישול גאורגית',
+      catalogHeading: 'בחרו סדנת פסיפס או בישול גאורגית',
       catalogLead:
-        'כל סדנה כוללת מצרכים טריים, ליווי ותרגום באנגלית/גאורגית וארוחה מלאה. המחיר נקבע בהתאמה אישית לפי גודל הקבוצה והמיקום.',
+        'סדנת הפסיפס בנושא בטומי עולה 60 ₾ למשתתף (מינימום 4 – מקסימום 10 אורחים, 2–3 שעות, היצירה שלכם לקחת הביתה). סדנאות הבישול מתומחרות בהתאמה אישית.',
       filterLabel: 'סינון לפי אזור',
       filterAll: 'כל האזורים',
       filterBatumi: 'בטומי ואג׳רה',
       filterSvaneti: 'מסטיה וסוואנתי',
       filterStatusPrefix: 'מוצגות',
       filterStatusSuffix: 'סדנאות',
+      createLabel: 'מה תיצרו:',
       dishesLabel: 'מה מכינים:',
       includedLabel: 'מה כלול:',
+      mosaicRateLabel: 'מחיר קבוע · כל החומרים כלולים',
+      mosaicPerPersonSuffix: ' / לאורח',
+      mosaicTakeHomeLabel: 'לוקחים את היצירה הביתה',
+      mosaicGuestsLabel: 'בחרו מספר משתתפים (מינ׳ 4 – מקס׳ 10)',
+      mosaicGuestWord: 'משתתפים',
+      mosaicTotalLabel: 'מחיר כולל',
+      mosaicBookWa: 'הזמנה ב-WhatsApp',
+      mosaicBookForm: 'הזמנה דרך הטופס →',
+      mosaicEstimatePrefix: 'חישוב לסדנת פסיפס',
+      mosaicRangeNote: 'בסדנת הפסיפס נדרשים מינ׳ 4 ומקס׳ 10 משתתפים (60 ₾/אורח)',
       quoteLabel: 'הצעת מחיר מותאמת',
       quoteSub: 'בהתאם למספר המשתתפים ולאפשרות איסוף',
       btnRequestQuote: 'בקשת הצעת מחיר →',
@@ -428,33 +473,44 @@ const copy = isKa
   : {
       breadcrumbHome: 'Home',
       breadcrumbCurrent: 'Masterclasses',
-      eyebrow: 'Culinary Experiences · Batumi & Svaneti',
-      h1: 'Georgian Cooking Masterclasses for Guests',
+      eyebrow: 'Art & Culinary Experiences · Batumi & Svaneti',
+      h1: 'Batumi Mosaic & Georgian Cooking Masterclasses',
       intro:
-        'Shape boat-style Adjarian Khachapuri, fold hand-pleated Khinkali, and cook authentic highland Sinor, Borano, and Svanetian Kubdari in real family kitchens in Batumi and Mestia.',
+        'Create your own Batumi-themed mosaic artwork and take it home (60 ₾ / person · min 4 – max 10 guests · 2–3h), or cook Adjarian Khachapuri, Khinkali, Sinor, Borano & Svanetian Kubdari.',
       jumpCatalog: 'Explore Masterclasses',
       jumpRegions: 'Batumi & Mestia',
-      jumpInquiry: 'Request Custom Quote',
+      jumpInquiry: 'Book / Request Quote',
       pillLocLabel: 'Locations',
       pillLocValue: 'Batumi / Adjara & Mestia / Svaneti',
-      pillFormatLabel: 'Format',
-      pillFormatValue: 'Private & Small Groups · Hands-On',
-      pillDietLabel: 'Menus',
-      pillDietValue: 'Vegetarian, Halal & Family-Friendly',
+      pillFormatLabel: 'Group & Format',
+      pillFormatValue: 'Mosaic 4–10 guests · Cooking 2–20',
+      pillDietLabel: 'Takeaway & Feast',
+      pillDietValue: 'Take Mosaic Home · Full Georgian Meal',
       pillQuoteLabel: 'Pricing',
-      pillQuoteValue: 'Custom Quote · 0% Commission',
+      pillQuoteValue: '60 ₾/person (Mosaic) · Custom Quote (Cooking)',
       catalogEyebrow: 'Hands-On Workshops',
-      catalogHeading: 'Choose Your Georgian Cooking Masterclass',
+      catalogHeading: 'Choose a Batumi Mosaic or Georgian Cooking Masterclass',
       catalogLead:
-        'Every workshop includes fresh local ingredients, live English/Georgian hosting, and a generous sit-down meal. Quotes are tailored to your group size, menu, and pickup needs.',
+        'Our Batumi Mosaic Masterclass is 60 ₾ GEL per person (min 4 – max 10 guests, 2–3 hours, you take your finished artwork home). Cooking workshops are custom-quoted by group size and menu.',
       filterLabel: 'Filter by region',
       filterAll: 'All Locations',
       filterBatumi: 'Batumi & Adjara',
       filterSvaneti: 'Mestia & Svaneti',
       filterStatusPrefix: 'Showing',
       filterStatusSuffix: 'masterclasses',
+      createLabel: 'What you will create:',
       dishesLabel: 'What you will cook:',
       includedLabel: 'Included in the session:',
+      mosaicRateLabel: 'Fixed Rate · All Materials Included',
+      mosaicPerPersonSuffix: ' / person',
+      mosaicTakeHomeLabel: 'Take your finished mosaic home',
+      mosaicGuestsLabel: 'Select group size (min 4 – max 10 guests)',
+      mosaicGuestWord: 'guests',
+      mosaicTotalLabel: 'Total session price',
+      mosaicBookWa: 'Book Mosaic on WhatsApp',
+      mosaicBookForm: 'Book via Form →',
+      mosaicEstimatePrefix: 'Mosaic estimate',
+      mosaicRangeNote: 'Mosaic sessions require min 4 and max 10 guests (60 ₾/person)',
       quoteLabel: 'Custom Group Quote',
       quoteSub: 'Tailored to guest count, dishes & optional transfer',
       btnRequestQuote: 'Request Quote →',
@@ -616,10 +672,21 @@ const genericWaHref = `${SITE.whatsappUrl}?text=${encodeURIComponent(copy.waGene
       {
         MASTERCLASSES.map((item) => {
           const waHref = `${SITE.whatsappUrl}?text=${encodeURIComponent(item.whatsappPrefill[lang])}`;
+          const isFeaturedFixed = typeof item.pricePerPersonGel === 'number';
+          const fixedRate = item.pricePerPersonGel ?? 0;
+          const minG = item.minGuests ?? 4;
+          const maxG = item.maxGuests ?? 10;
+          const guestOptions = isFeaturedFixed
+            ? Array.from({ length: maxG - minG + 1 }, (_, idx) => minG + idx)
+            : [];
+          const approxUnit = isFeaturedFixed ? formatMasterclassApproxCurrency(fixedRate) : null;
+          const defaultTotalGel = fixedRate * minG;
+          const approxDefaultTotal = isFeaturedFixed ? formatMasterclassApproxCurrency(defaultTotalGel) : null;
+
           return (
             <article
               id={item.slug}
-              class="mc-card reveal-on-scroll"
+              class={`mc-card reveal-on-scroll ${isFeaturedFixed ? 'mc-card-featured' : ''}`}
               data-mc-card
               data-region={item.region}
             >
@@ -646,7 +713,7 @@ const genericWaHref = `${SITE.whatsappUrl}?text=${encodeURIComponent(copy.waGene
                 <p class="mc-summary">{item.summary[lang]}</p>
 
                 <div class="mc-list-block">
-                  <span class="mc-list-label">{copy.dishesLabel}</span>
+                  <span class="mc-list-label">{item.category === 'art' ? copy.createLabel : copy.dishesLabel}</span>
                   <ul class="mc-dishes-list">
                     {item.dishes[lang].map((dish) => (
                       <li>{dish}</li>
@@ -663,30 +730,105 @@ const genericWaHref = `${SITE.whatsappUrl}?text=${encodeURIComponent(copy.waGene
                   </ul>
                 </div>
 
-                <div class="mc-quote-strip">
-                  <div>
-                    <strong>{copy.quoteLabel}</strong>
-                    <span>{copy.quoteSub}</span>
-                  </div>
-                </div>
+                {
+                  isFeaturedFixed ? (
+                    <div class="mc-fixed-price-panel">
+                      <div class="mc-fixed-price-head">
+                        <div>
+                          <span class="mc-fixed-caption">{copy.mosaicRateLabel}</span>
+                          <div class="mc-fixed-rate">
+                            {fixedRate} ₾ GEL<span>{copy.mosaicPerPersonSuffix}</span>
+                          </div>
+                          {approxUnit && (
+                            <small class="mc-fixed-approx">
+                              ~€{approxUnit.eur} / ~${approxUnit.usd} {copy.mosaicPerPersonSuffix.replace('/', '').trim()} · {copy.mosaicTakeHomeLabel}
+                            </small>
+                          )}
+                        </div>
+                      </div>
+
+                      <div class="mc-mosaic-calc">
+                        <div class="field">
+                          <label for="mosaic-guest-select">{copy.mosaicGuestsLabel}</label>
+                          <select
+                            id="mosaic-guest-select"
+                            data-mosaic-rate={fixedRate}
+                            data-eur-rate={SITE.currencyRates.GEL.rate}
+                            data-usd-rate={SITE.currencyRates.USD.rate}
+                          >
+                            {guestOptions.map((count) => (
+                              <option value={count} selected={count === minG}>
+                                {count} {copy.mosaicGuestWord} — {count * fixedRate} ₾ GEL
+                              </option>
+                            ))}
+                          </select>
+                        </div>
+
+                        <div class="mc-mosaic-total">
+                          <span>{copy.mosaicTotalLabel}</span>
+                          <strong id="mosaic-total-price">
+                            {defaultTotalGel} ₾ GEL{approxDefaultTotal ? ` (~€${approxDefaultTotal.eur} / ~$${approxDefaultTotal.usd})` : ''}
+                          </strong>
+                        </div>
+                      </div>
+                    </div>
+                  ) : (
+                    <div class="mc-quote-strip">
+                      <div>
+                        <strong>{copy.quoteLabel}</strong>
+                        <span>{copy.quoteSub}</span>
+                      </div>
+                    </div>
+                  )
+                }
 
                 <div class="mc-card-footer">
-                  <button
-                    type="button"
-                    class="btn btn-coral"
-                    data-select-mc={item.slug}
-                    data-select-region={item.region}
-                  >
-                    {copy.btnRequestQuote}
-                  </button>
-                  <a
-                    class="btn btn-outline"
-                    href={waHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {copy.btnBookWa}
-                  </a>
+                  {
+                    isFeaturedFixed ? (
+                      <>
+                        <a
+                          id="mosaic-wa-btn"
+                          class="btn btn-coral"
+                          href={waHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          data-wa-base={SITE.whatsappUrl}
+                          data-wa-prefix={item.whatsappPrefill[lang]}
+                          data-guest-word={copy.mosaicGuestWord}
+                        >
+                          {copy.mosaicBookWa}
+                        </a>
+                        <button
+                          type="button"
+                          class="btn btn-outline"
+                          data-select-mc={item.slug}
+                          data-select-region={item.region}
+                          data-use-mosaic-guests="true"
+                        >
+                          {copy.mosaicBookForm}
+                        </button>
+                      </>
+                    ) : (
+                      <>
+                        <button
+                          type="button"
+                          class="btn btn-coral"
+                          data-select-mc={item.slug}
+                          data-select-region={item.region}
+                        >
+                          {copy.btnRequestQuote}
+                        </button>
+                        <a
+                          class="btn btn-outline"
+                          href={waHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {copy.btnBookWa}
+                        </a>
+                      </>
+                    )
+                  }
                 </div>
               </div>
             </article>
@@ -1048,6 +1190,13 @@ const genericWaHref = `${SITE.whatsappUrl}?text=${encodeURIComponent(copy.waGene
     statusPrefix: copy.filterStatusPrefix,
     statusSuffix: copy.filterStatusSuffix,
     copiedText: copy.resultCopied,
+    mosaicSlug: 'batumi-mosaic-masterclass',
+    mosaicRateGel: 60,
+    mosaicMin: 4,
+    mosaicMax: 10,
+    mosaicEstimatePrefix: copy.mosaicEstimatePrefix,
+    mosaicGuestWord: copy.mosaicGuestWord,
+    mosaicRangeNote: copy.mosaicRangeNote,
   })}
 />
 
@@ -1055,6 +1204,39 @@ const genericWaHref = `${SITE.whatsappUrl}?text=${encodeURIComponent(copy.waGene
   (() => {
     const cfgNode = document.getElementById('masterclasses-config');
     const cfg = cfgNode ? JSON.parse(cfgNode.textContent || '{}') : {};
+
+    const mosaicSelect = document.getElementById('mosaic-guest-select');
+    const mosaicTotalEl = document.getElementById('mosaic-total-price');
+    const mosaicWaBtn = document.getElementById('mosaic-wa-btn');
+
+    const updateMosaicTotal = () => {
+      if (!(mosaicSelect instanceof HTMLSelectElement) || !mosaicTotalEl) return;
+      const minG = Number(cfg.mosaicMin || 4);
+      const maxG = Number(cfg.mosaicMax || 10);
+      const guests = Math.max(minG, Math.min(maxG, Number(mosaicSelect.value || String(minG))));
+      const rate = Number(mosaicSelect.getAttribute('data-mosaic-rate') || '60');
+      const gelPerEur = Number(mosaicSelect.getAttribute('data-eur-rate') || '2.85');
+      const usdPerEur = Number(mosaicSelect.getAttribute('data-usd-rate') || '1.06');
+
+      const totalGel = guests * rate;
+      const totalEur = Math.round(totalGel / gelPerEur);
+      const totalUsd = Math.round(totalEur * usdPerEur);
+
+      mosaicTotalEl.textContent = `${totalGel} ₾ GEL (~€${totalEur} / ~$${totalUsd})`;
+
+      if (mosaicWaBtn instanceof HTMLAnchorElement) {
+        const waBase = mosaicWaBtn.getAttribute('data-wa-base') || '';
+        const prefix = mosaicWaBtn.getAttribute('data-wa-prefix') || '';
+        const guestWord = mosaicWaBtn.getAttribute('data-guest-word') || 'guests';
+        const message = `${prefix} — ${guests} ${guestWord} (${totalGel} GEL)`;
+        mosaicWaBtn.href = `${waBase}?text=${encodeURIComponent(message)}`;
+      }
+    };
+
+    if (mosaicSelect) {
+      mosaicSelect.addEventListener('change', updateMosaicTotal);
+      updateMosaicTotal();
+    }
 
     const filterButtons = Array.from(document.querySelectorAll('[data-mc-filter]'));
     const cards = Array.from(document.querySelectorAll('[data-mc-card]'));
@@ -1100,6 +1282,7 @@ const genericWaHref = `${SITE.whatsappUrl}?text=${encodeURIComponent(copy.waGene
       btn.addEventListener('click', () => {
         const slug = btn.getAttribute('data-select-mc') || '';
         const region = btn.getAttribute('data-select-region') || 'both';
+        const useMosaicGuests = btn.getAttribute('data-use-mosaic-guests') === 'true';
 
         const checkbox = document.querySelector(`[data-mc-checkbox="${CSS.escape(slug)}"]`);
         if (checkbox instanceof HTMLInputElement) {
@@ -1109,6 +1292,13 @@ const genericWaHref = `${SITE.whatsappUrl}?text=${encodeURIComponent(copy.waGene
         const radio = document.querySelector(`input[name="location"][data-region-key="${CSS.escape(region)}"]`);
         if (radio instanceof HTMLInputElement) {
           radio.checked = true;
+        }
+
+        if (useMosaicGuests && mosaicSelect instanceof HTMLSelectElement) {
+          const guestsInput = document.getElementById('mc-guests');
+          if (guestsInput instanceof HTMLInputElement) {
+            guestsInput.value = mosaicSelect.value || '4';
+          }
         }
 
         if (inquirySection) {
@@ -1136,18 +1326,33 @@ const genericWaHref = `${SITE.whatsappUrl}?text=${encodeURIComponent(copy.waGene
         const location = String(data.get('location') || '').trim();
         const selectedClasses = data.getAll('classes').map((v) => String(v).trim()).filter(Boolean);
         const date = String(data.get('date') || '').trim() || 'Flexible';
-        const guests = String(data.get('guests') || '2').trim();
+        const guestsRaw = String(data.get('guests') || '2').trim();
+        const guestsNum = Number(guestsRaw);
         const dietary = String(data.get('dietary') || '').trim() || 'Standard menu';
         const contactName = String(data.get('contactName') || '').trim();
         const contactInfo = String(data.get('contactInfo') || '').trim();
         const notes = String(data.get('notes') || '').trim();
 
+        const mosaicChecked = document.querySelector(`[data-mc-checkbox="${CSS.escape(cfg.mosaicSlug || 'batumi-mosaic-masterclass')}"]`);
+        let mosaicLine = '';
+        if (mosaicChecked instanceof HTMLInputElement && mosaicChecked.checked) {
+          const minG = Number(cfg.mosaicMin || 4);
+          const maxG = Number(cfg.mosaicMax || 10);
+          const rate = Number(cfg.mosaicRateGel || 60);
+          if (guestsNum >= minG && guestsNum <= maxG) {
+            mosaicLine = `${cfg.mosaicEstimatePrefix || 'Mosaic estimate'}: ${guestsNum} ${cfg.mosaicGuestWord || 'guests'} × ${rate} GEL = ${guestsNum * rate} GEL`;
+          } else {
+            mosaicLine = `${cfg.mosaicEstimatePrefix || 'Mosaic'}: ${cfg.mosaicRangeNote || 'Min 4 – max 10 guests (60 GEL/person)'}`;
+          }
+        }
+
         const lines = [
-          cfg.waIntro || 'Hello Minimalism Tours Georgia! I would like a custom quote for a Georgian cooking masterclass:',
+          cfg.waIntro || 'Hello Minimalism Tours Georgia! I would like a custom quote for a masterclass:',
           `Location: ${location}`,
           `Masterclass(es): ${selectedClasses.length ? selectedClasses.join(', ') : 'Open to recommendation'}`,
           `Preferred Date: ${date}`,
-          `Guests: ${guests}`,
+          `Guests: ${guestsRaw}`,
+          mosaicLine,
           `Dietary / Pickup: ${dietary}`,
           `Name: ${contactName}`,
           `Contact: ${contactInfo}`,
@@ -1280,6 +1485,103 @@ const genericWaHref = `${SITE.whatsappUrl}?text=${encodeURIComponent(copy.waGene
     .mc-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+
+    .mc-card-featured {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: minmax(20rem, 42%) 1fr;
+    }
+
+    .mc-card-featured .mc-card-media {
+      aspect-ratio: auto;
+      height: 100%;
+    }
+  }
+
+  .mc-card-featured {
+    border-top: 4px solid var(--coral-600);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .mc-fixed-price-panel {
+    margin-top: auto;
+    padding: 0.95rem 1.05rem;
+    border-radius: var(--radius-md);
+    background: var(--bg-page);
+    border: 1px solid var(--border-subtle);
+    display: grid;
+    gap: 0.85rem;
+  }
+
+  .mc-fixed-caption {
+    display: block;
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--forest-800);
+  }
+
+  .mc-fixed-rate {
+    font-family: var(--font-display);
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: var(--forest-900);
+    line-height: 1.15;
+  }
+
+  .mc-fixed-rate span {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--ink-700);
+  }
+
+  .mc-fixed-approx {
+    display: block;
+    margin-top: 0.15rem;
+    font-size: 0.82rem;
+    color: var(--ink-600);
+    font-weight: 600;
+  }
+
+  .mc-mosaic-calc {
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: 1fr;
+    align-items: end;
+  }
+
+  @media (min-width: 40rem) {
+    .mc-mosaic-calc {
+      grid-template-columns: 1.25fr 1fr;
+    }
+  }
+
+  .mc-mosaic-calc .field select {
+    min-height: 48px;
+    font-size: max(1rem, 1em);
+  }
+
+  .mc-mosaic-total {
+    padding: 0.65rem 0.9rem;
+    border-radius: var(--radius-sm);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    display: grid;
+    gap: 0.1rem;
+  }
+
+  .mc-mosaic-total span {
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-600);
+  }
+
+  .mc-mosaic-total strong {
+    font-size: 0.98rem;
+    color: var(--forest-900);
   }
 
   .mc-card {

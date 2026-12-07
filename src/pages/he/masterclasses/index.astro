@@ -11,14 +11,14 @@ const breadcrumbJsonLd = {
   '@type': 'BreadcrumbList',
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'ראשי', item: absoluteUrl('/he/', Astro.site) },
-    { '@type': 'ListItem', position: 2, name: 'סדנאות בישול', item: absoluteUrl(canonicalPath, Astro.site) },
+    { '@type': 'ListItem', position: 2, name: 'סדנאות', item: absoluteUrl(canonicalPath, Astro.site) },
   ],
 };
 
 const serviceJsonLd = {
   '@type': 'Service',
-  name: 'סדנאות בישול גאורגיות בבטומי ובסוואנתי',
-  serviceType: 'Georgian Culinary Masterclasses & Cooking Workshops',
+  name: 'סדנת פסיפס בבטומי וסדנאות בישול גאורגיות',
+  serviceType: 'Batumi Mosaic Art & Georgian Culinary Workshops',
   provider: { '@id': `${absoluteUrl('/', Astro.site)}#organization` },
   areaServed: [
     { '@type': 'Place', name: 'בטומי, אג׳רה, גאורגיה' },
@@ -27,16 +27,24 @@ const serviceJsonLd = {
   ],
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
-    name: 'סדנאות בישול גאורגיות',
-    itemListElement: MASTERCLASSES.map((item) => ({
-      '@type': 'Offer',
-      itemOffered: {
-        '@type': 'Service',
-        name: item.title.he,
-        description: `${item.regionLabel.he} — ${item.badgeDuration.he}. ${item.summary.he}`,
-      },
-      url: `${absoluteUrl(canonicalPath, Astro.site)}#${item.slug}`,
-    })),
+    name: 'סדנת פסיפס בבטומי וסדנאות בישול גאורגיות',
+    itemListElement: MASTERCLASSES.map((item) => {
+      const offer: Record<string, unknown> = {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: item.title.he,
+          description: `${item.regionLabel.he} — ${item.badgeDuration.he}. ${item.summary.he}`,
+        },
+        url: `${absoluteUrl(canonicalPath, Astro.site)}#${item.slug}`,
+      };
+      if (typeof item.pricePerPersonGel === 'number') {
+        offer.price = String(item.pricePerPersonGel);
+        offer.priceCurrency = 'GEL';
+        offer.availability = 'https://schema.org/InStock';
+      }
+      return offer;
+    }),
   },
 };
 
@@ -54,8 +62,8 @@ const faqJsonLd = {
 ---
 
 <BaseLayout
-  title={`סדנאות בישול גאורגיות (בטומי וסוואנתי) | ${SITE.shortBrand}`}
-  description="סדנאות בישול מעשיות בבטומי/אג׳רה ובמסטיה/סוואנתי: אפיית חצ׳פורי אג׳רי, קיפול חינקאלי, סינור, בוראנו וקובדארי סוואני במטבחים משפחתיים."
+  title={`סדנת פסיפס בבטומי (60 GEL) וסדנאות בישול גאורגיות | ${SITE.shortBrand}`}
+  description="סדנת פסיפס בנושא בטומי (60 GEL למשתתף, 4–10 אורחים, 2–3 שעות, לוקחים את היצירה הביתה) לצד סדנאות בישול גאורגיות בבטומי ובמסטיה."
   canonicalPath={canonicalPath}
   alternateEnPath="/masterclasses/"
   alternateKaPath="/ka/masterclasses/"
@@ -63,12 +71,13 @@ const faqJsonLd = {
   alternateUkPath="/uk/masterclasses/"
   alternateHePath="/he/masterclasses/"
   lang="he"
-  ogImage="/images/mtirala-food.webp"
+  ogImage="/images/batumi-walk.webp"
   keywords={[
+    'סדנת פסיפס בטומי 60 GEL',
+    'סדנת יצירה בטומי גאורגיה',
     'סדנת בישול גאורגית בטומי',
     'סדנת חצ׳פורי וחינקאלי גאורגיה',
     'סדנת בישול מסטיה סוואנתי',
-    'אוכל גאורגי מסורתי אג׳רה',
     SITE.brandName,
   ]}
   jsonLd={[breadcrumbJsonLd, serviceJsonLd, faqJsonLd]}

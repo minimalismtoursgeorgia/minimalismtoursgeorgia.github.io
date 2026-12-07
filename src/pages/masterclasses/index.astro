@@ -17,8 +17,8 @@ const breadcrumbJsonLd = {
 
 const serviceJsonLd = {
   '@type': 'Service',
-  name: 'Georgian Cooking Masterclasses in Batumi & Svaneti',
-  serviceType: 'Georgian Culinary Masterclasses & Cooking Workshops',
+  name: 'Batumi Mosaic & Georgian Cooking Masterclasses',
+  serviceType: 'Batumi Mosaic Art & Georgian Culinary Workshops',
   provider: { '@id': `${absoluteUrl('/', Astro.site)}#organization` },
   areaServed: [
     { '@type': 'Place', name: 'Batumi, Adjara, Georgia' },
@@ -27,16 +27,24 @@ const serviceJsonLd = {
   ],
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
-    name: 'Georgian Cooking Masterclasses',
-    itemListElement: MASTERCLASSES.map((item) => ({
-      '@type': 'Offer',
-      itemOffered: {
-        '@type': 'Service',
-        name: item.title.en,
-        description: `${item.regionLabel.en} — ${item.badgeDuration.en}. ${item.summary.en}`,
-      },
-      url: `${absoluteUrl(canonicalPath, Astro.site)}#${item.slug}`,
-    })),
+    name: 'Batumi Mosaic & Georgian Cooking Masterclasses',
+    itemListElement: MASTERCLASSES.map((item) => {
+      const offer: Record<string, unknown> = {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: item.title.en,
+          description: `${item.regionLabel.en} — ${item.badgeDuration.en}. ${item.summary.en}`,
+        },
+        url: `${absoluteUrl(canonicalPath, Astro.site)}#${item.slug}`,
+      };
+      if (typeof item.pricePerPersonGel === 'number') {
+        offer.price = String(item.pricePerPersonGel);
+        offer.priceCurrency = 'GEL';
+        offer.availability = 'https://schema.org/InStock';
+      }
+      return offer;
+    }),
   },
 };
 
@@ -54,20 +62,21 @@ const faqJsonLd = {
 ---
 
 <BaseLayout
-  title={`Georgian Cooking Masterclasses (Batumi & Svaneti) | ${SITE.shortBrand}`}
-  description="Hands-on Georgian cooking masterclasses in Batumi/Adjara and Mestia/Svaneti: bake Adjarian Khachapuri, fold Khinkali, and cook Sinor, Borano & Svanetian Kubdari."
+  title={`Batumi Mosaic (60 GEL) & Georgian Cooking Masterclasses | ${SITE.shortBrand}`}
+  description="Batumi-themed Mosaic Masterclass (60 GEL/person, min 4 – max 10 guests, 2–3h, take your artwork home) plus Georgian cooking workshops in Batumi/Adjara & Mestia/Svaneti."
   canonicalPath={canonicalPath}
   alternateEnPath="/masterclasses/"
   alternateKaPath="/ka/masterclasses/"
   alternatePlPath="/pl/masterclasses/"
   alternateUkPath="/uk/masterclasses/"
   alternateHePath="/he/masterclasses/"
-  ogImage="/images/mtirala-food.webp"
+  ogImage="/images/batumi-walk.webp"
   keywords={[
+    'Batumi mosaic masterclass 60 GEL',
+    'Batumi art workshop take artwork home',
     'Georgian cooking masterclass Batumi',
     'Khachapuri Khinkali cooking class Georgia',
-    'Svaneti Kubdari cooking workshop Mestia',
-    'Adjarian Sinor Borano village kitchen',
+    'Svaneti Kubdari workshop Mestia',
     SITE.brandName,
   ]}
   jsonLd={[breadcrumbJsonLd, serviceJsonLd, faqJsonLd]}

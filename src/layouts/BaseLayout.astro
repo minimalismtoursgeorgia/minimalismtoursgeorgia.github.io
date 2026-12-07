@@ -429,7 +429,7 @@ const analyticsPagePath = props.canonicalPath || currentPath;
                   <ul class="footer-links">
                     <li>
                       <a href={lp('/masterclasses/')}>
-                        {isKa ? 'ქართული სამზარეულოს მასტერკლასები' : isPl ? 'Gruzińskie warsztaty kulinarne' : isUk ? 'Грузинські кулінарні майстер-класи' : isHe ? 'סדנאות בישול גאורגיות' : 'Georgian Cooking Masterclasses'}
+                        {isKa ? 'მოზაიკისა და კულინარიის მასტერკლასები' : isPl ? 'Warsztaty mozaiki i kulinarne' : isUk ? 'Майстер-класи з мозаїки та кухні' : isHe ? 'סדנאות פסיפס ובישול גאורגי' : 'Mosaic & Cooking Masterclasses'}
                       </a>
                     </li>
                     <li>
@@ -657,6 +657,9 @@ const analyticsPagePath = props.canonicalPath || currentPath;
           <div class="field">
             <label for="quick-tour">{isPl ? 'Wycieczka lub kierunek' : isUk ? 'Екскурсія або напрямок' : isHe ? 'סיור או יעד' : 'Tour or Destination'}</label>
             <select id="quick-tour" name="tour">
+              <option value={isKa ? 'ბათუმის მოზაიკის მასტერკლასი (60 ₾ / კაცი · 4–10 სტუმარი)' : isPl ? 'Warsztaty mozaiki Batumi (60 ₾ / os. · 4–10 osób)' : isUk ? 'Майстер-клас мозаїки Батумі (60 ₾ / особа · 4–10 гостей)' : isHe ? 'סדנת פסיפס בבטומי (60 ₾ / אורח · 4–10 משתתפים)' : 'Batumi Mosaic Masterclass (60 ₾ / person · 4–10 guests)'}>
+                {isKa ? 'ბათუმის მოზაიკის მასტერკლასი (60 ₾ / კაცი · 4–10 სტუმარი)' : isPl ? 'Warsztaty mozaiki Batumi (60 ₾ / os. · 4–10 osób)' : isUk ? 'Майстер-клас мозаїки Батумі (60 ₾ / особа · 4–10 гостей)' : isHe ? 'סדנת פסיפס בבטומי (60 ₾ / אורח · 4–10 משתתפים)' : 'Batumi Mosaic Masterclass (60 ₾ / person · 4–10 guests)'}
+              </option>
               <option value={isKa ? 'ქართული სამზარეულოს მასტერკლასი (ბათუმი / სვანეთი)' : isPl ? 'Gruzińskie warsztaty kulinarne (Batumi / Swanetia)' : isUk ? 'Грузинський кулінарний майстер-клас (Батумі / Сванетія)' : isHe ? 'סדנת בישול גאורגית (בטומי / סוואנתי)' : 'Georgian Cooking Masterclass (Batumi / Svaneti)'}>
                 {isKa ? 'ქართული სამზარეულოს მასტერკლასი (ბათუმი / სვანეთი)' : isPl ? 'Gruzińskie warsztaty kulinarne (Batumi / Swanetia)' : isUk ? 'Грузинський кулінарний майстер-клас (Батумі / Сванетія)' : isHe ? 'סדנת בישול גאורגית (בטומי / סוואנתי)' : 'Georgian Cooking Masterclass (Batumi / Svaneti)'}
               </option>

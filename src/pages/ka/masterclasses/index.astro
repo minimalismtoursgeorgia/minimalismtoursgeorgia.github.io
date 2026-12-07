@@ -17,8 +17,8 @@ const breadcrumbJsonLd = {
 
 const serviceJsonLd = {
   '@type': 'Service',
-  name: 'ქართული სამზარეულოს მასტერკლასები ბათუმსა და სვანეთში',
-  serviceType: 'Georgian Culinary Masterclasses & Cooking Workshops',
+  name: 'ბათუმის მოზაიკისა და ქართული სამზარეულოს მასტერკლასები',
+  serviceType: 'Batumi Mosaic Art & Georgian Culinary Workshops',
   provider: { '@id': `${absoluteUrl('/', Astro.site)}#organization` },
   areaServed: [
     { '@type': 'Place', name: 'ბათუმი, აჭარა, საქართველო' },
@@ -27,16 +27,24 @@ const serviceJsonLd = {
   ],
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
-    name: 'ქართული კულინარიული მასტერკლასები',
-    itemListElement: MASTERCLASSES.map((item) => ({
-      '@type': 'Offer',
-      itemOffered: {
-        '@type': 'Service',
-        name: item.title.ka,
-        description: `${item.regionLabel.ka} — ${item.badgeDuration.ka}. ${item.summary.ka}`,
-      },
-      url: `${absoluteUrl(canonicalPath, Astro.site)}#${item.slug}`,
-    })),
+    name: 'ბათუმის მოზაიკისა და ქართული სამზარეულოს მასტერკლასები',
+    itemListElement: MASTERCLASSES.map((item) => {
+      const offer: Record<string, unknown> = {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: item.title.ka,
+          description: `${item.regionLabel.ka} — ${item.badgeDuration.ka}. ${item.summary.ka}`,
+        },
+        url: `${absoluteUrl(canonicalPath, Astro.site)}#${item.slug}`,
+      };
+      if (typeof item.pricePerPersonGel === 'number') {
+        offer.price = String(item.pricePerPersonGel);
+        offer.priceCurrency = 'GEL';
+        offer.availability = 'https://schema.org/InStock';
+      }
+      return offer;
+    }),
   },
 };
 
@@ -54,8 +62,8 @@ const faqJsonLd = {
 ---
 
 <BaseLayout
-  title={`ქართული სამზარეულოს მასტერკლასები (ბათუმი და სვანეთი) | ${SITE.shortBrand}`}
-  description="პრაქტიკული კულინარიული მასტერკლასები ბათუმში (აჭარა) და მესტიაში (სვანეთი): აჭარული ხაჭაპური, ხინკალი, სინორი, ბორანო და სვანური კუბდარი."
+  title={`ბათუმის მოზაიკა (60 ₾) და ქართული სამზარეულოს მასტერკლასები | ${SITE.shortBrand}`}
+  description="ბათუმის თემატიკის მოზაიკის მასტერკლასი (კაცზე 60 ₾, მინ. 4 – მაქს. 10 ადამიანი, 2–3 საათი, ნამუშევარი მიგაქვთ თან) და კულინარიული მასტერკლასები ბათუმსა და მესტიაში."
   canonicalPath={canonicalPath}
   alternateEnPath="/masterclasses/"
   alternateKaPath="/ka/masterclasses/"
@@ -63,11 +71,12 @@ const faqJsonLd = {
   alternateUkPath="/uk/masterclasses/"
   alternateHePath="/he/masterclasses/"
   lang="ka"
-  ogImage="/images/mtirala-food.webp"
+  ogImage="/images/batumi-walk.webp"
   keywords={[
+    'ბათუმის მოზაიკის მასტერკლასი 60 ლარი',
+    'მოზაიკა ბათუმში ნამუშევარი მიაქვთ თან',
     'ქართული სამზარეულოს მასტერკლასი ბათუმი',
     'აჭარული ხაჭაპურის მასტერკლასი',
-    'ხინკლის მოხვევის მასტერკლასი',
     'სვანური კუბდარი მესტია',
     SITE.brandName,
   ]}

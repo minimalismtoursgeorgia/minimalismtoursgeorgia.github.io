@@ -17,8 +17,8 @@ const breadcrumbJsonLd = {
 
 const serviceJsonLd = {
   '@type': 'Service',
-  name: 'Грузинські кулінарні майстер-класи в Батумі та Сванетії',
-  serviceType: 'Georgian Culinary Masterclasses & Cooking Workshops',
+  name: 'Майстер-класи з мозаїки в Батумі та грузинської кухні',
+  serviceType: 'Batumi Mosaic Art & Georgian Culinary Workshops',
   provider: { '@id': `${absoluteUrl('/', Astro.site)}#organization` },
   areaServed: [
     { '@type': 'Place', name: 'Батумі, Аджарія, Грузія' },
@@ -27,16 +27,24 @@ const serviceJsonLd = {
   ],
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
-    name: 'Грузинські кулінарні майстер-класи',
-    itemListElement: MASTERCLASSES.map((item) => ({
-      '@type': 'Offer',
-      itemOffered: {
-        '@type': 'Service',
-        name: item.title.uk,
-        description: `${item.regionLabel.uk} — ${item.badgeDuration.uk}. ${item.summary.uk}`,
-      },
-      url: `${absoluteUrl(canonicalPath, Astro.site)}#${item.slug}`,
-    })),
+    name: 'Майстер-класи з мозаїки в Батумі та грузинської кухні',
+    itemListElement: MASTERCLASSES.map((item) => {
+      const offer: Record<string, unknown> = {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: item.title.uk,
+          description: `${item.regionLabel.uk} — ${item.badgeDuration.uk}. ${item.summary.uk}`,
+        },
+        url: `${absoluteUrl(canonicalPath, Astro.site)}#${item.slug}`,
+      };
+      if (typeof item.pricePerPersonGel === 'number') {
+        offer.price = String(item.pricePerPersonGel);
+        offer.priceCurrency = 'GEL';
+        offer.availability = 'https://schema.org/InStock';
+      }
+      return offer;
+    }),
   },
 };
 
@@ -54,8 +62,8 @@ const faqJsonLd = {
 ---
 
 <BaseLayout
-  title={`Грузинські кулінарні майстер-класи (Батумі та Сванетія) | ${SITE.shortBrand}`}
-  description="Практичні майстер-класи грузинської кухні в Батумі/Аджарії та Местії/Сванетії: аджарське хачапурі, ліплення хінкалі, сінорі, борано та сванське кубдарі."
+  title={`Майстер-клас із мозаїки Батумі (60 GEL) і грузинської кухні | ${SITE.shortBrand}`}
+  description="Майстер-клас із мозаїки на тематику Батумі (60 GEL/особа, мін. 4 – макс. 10 гостей, 2–3 год, виріб забираєте з собою) та кулінарні воркшопи в Батумі й Местії."
   canonicalPath={canonicalPath}
   alternateEnPath="/masterclasses/"
   alternateKaPath="/ka/masterclasses/"
@@ -63,12 +71,13 @@ const faqJsonLd = {
   alternateUkPath="/uk/masterclasses/"
   alternateHePath="/he/masterclasses/"
   lang="uk"
-  ogImage="/images/mtirala-food.webp"
+  ogImage="/images/batumi-walk.webp"
   keywords={[
+    'майстер-клас мозаїка Батумі 60 GEL',
+    'творчий майстер-клас Батумі',
     'кулінарний майстер-клас Батумі Грузія',
-    'майстер-клас хачапурі та хінкалі',
-    'аджарська кухня сінорі борано',
-    'сванське кубдарі Местія майстер-клас',
+    'майстер-клас хачапурі хінкалі',
+    'сванське кубдарі Местія',
     SITE.brandName,
   ]}
   jsonLd={[breadcrumbJsonLd, serviceJsonLd, faqJsonLd]}
