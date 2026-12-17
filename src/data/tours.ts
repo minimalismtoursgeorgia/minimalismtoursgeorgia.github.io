@@ -80,6 +80,8 @@ export interface Tour {
   season?: string;
   seasonTheme: 'summer' | 'autumn' | 'winter' | 'all-season';
   cardTags?: string[];
+  spotsLeft?: number;
+  photoTagNote?: string;
   quoteLabel?: string;
   isGroupProgram?: boolean;
   defaultGroupSize?: string;

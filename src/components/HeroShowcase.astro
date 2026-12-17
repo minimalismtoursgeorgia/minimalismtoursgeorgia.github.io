@@ -5,6 +5,8 @@ export interface FeaturedTourSlide {
   titleLines: [string, string];
   location: string;
   badgeText: string;
+  priceTag?: string;
+  statusTag?: string;
   image: string;
   imageAlt: string;
   href: string;
@@ -109,6 +111,32 @@ const trustAvatars = avatarImages?.length
           height="1200"
           decoding="async"
         />
+        {
+          (activeTour.priceTag || activeTour.statusTag || featuredTours.some((s) => s.priceTag || s.statusTag)) && (
+            <div class="hero-card-photo-pills" data-hero-pills>
+              <span
+                class="tour-photo-pill tour-photo-pill-price"
+                data-hero-price-pill
+                hidden={!activeTour.priceTag}
+              >
+                {activeTour.priceTag ?? ''}
+              </span>
+              <span
+                class="tour-photo-pill tour-photo-pill-status"
+                data-hero-status-pill
+                hidden={!activeTour.statusTag}
+              >
+                <span class="tour-photo-pill-icon" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
+                    <path d="M8 4.2v4.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    <circle cx="8" cy="11.8" r="1.15" fill="currentColor" />
+                  </svg>
+                </span>
+                <span data-hero-status-text>{activeTour.statusTag ?? ''}</span>
+              </span>
+            </div>
+          )
+        }
         <div class="hero-card-photo-scrim" aria-hidden="true"></div>
         <div class="hero-card-photo-meta">
           <span class="hero-card-badge">
@@ -195,6 +223,8 @@ const trustAvatars = avatarImages?.length
       titleLines: [string, string];
       location: string;
       badgeText: string;
+      priceTag?: string;
+      statusTag?: string;
       image: string;
       imageAlt: string;
       href: string;
@@ -209,6 +239,9 @@ const trustAvatars = avatarImages?.length
     const imgEl = root.querySelector<HTMLImageElement>('.hero-card-img');
     const badgeEl = root.querySelector<HTMLElement>('[data-hero-badge]');
     const locationEl = root.querySelector<HTMLElement>('[data-hero-location]');
+    const pricePillEl = root.querySelector<HTMLElement>('[data-hero-price-pill]');
+    const statusPillEl = root.querySelector<HTMLElement>('[data-hero-status-pill]');
+    const statusTextEl = root.querySelector<HTMLElement>('[data-hero-status-text]');
     const linkEl = root.querySelector<HTMLAnchorElement>('[data-hero-link]');
     const announcerEl = root.querySelector<HTMLElement>('[data-hero-announcer]');
     const buttons = root.querySelectorAll<HTMLButtonElement>('[data-hero-slide-btn]');
@@ -231,6 +264,14 @@ const trustAvatars = avatarImages?.length
         imgEl.alt = slide.imageAlt;
         if (badgeEl) badgeEl.textContent = slide.badgeText;
         if (locationEl) locationEl.textContent = slide.location;
+        if (pricePillEl) {
+          pricePillEl.textContent = slide.priceTag ?? '';
+          pricePillEl.hidden = !slide.priceTag;
+        }
+        if (statusPillEl && statusTextEl) {
+          statusTextEl.textContent = slide.statusTag ?? '';
+          statusPillEl.hidden = !slide.statusTag;
+        }
         linkEl.href = slide.href;
 
         linkEl.replaceChildren();
@@ -448,11 +489,30 @@ const trustAvatars = avatarImages?.length
   .hero-feature-card > img {
     grid-column: 1;
     grid-row: 1;
+    display: block;
     width: 100%;
     aspect-ratio: 4 / 4.35;
     object-fit: cover;
     object-position: center 45%;
     border-radius: 1.25rem;
+  }
+
+  .hero-card-photo-pills {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: start;
+    justify-self: start;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+    padding-block-start: 0.72rem;
+    padding-inline: 0.72rem;
+    pointer-events: none;
+  }
+
+  .hero-card-photo-pills [hidden] {
+    display: none;
   }
 
   .hero-card-photo-scrim {

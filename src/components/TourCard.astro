@@ -42,6 +42,36 @@ const seasonTextMap: Record<string, string> = isPl
       'all-season': '🌿 Year-Round',
     };
 const seasonBadgeText = seasonTextMap[tour.seasonTheme] || (isPl ? '🌿 Cały rok' : isUk ? '🌿 Цілий рік' : isHe ? '🌿 כל השנה' : '🌿 Year-Round');
+
+const photoPriceText =
+  tour.startingPriceEur !== null
+    ? isPl
+      ? `Od €${tour.startingPriceEur}`
+      : isUk
+      ? `Від €${tour.startingPriceEur}`
+      : isHe
+      ? `החל מ-€${tour.startingPriceEur}`
+      : `From €${tour.startingPriceEur}`
+    : isPl
+    ? 'Wycena'
+    : isUk
+    ? 'За запитом'
+    : isHe
+    ? 'הצעת מחיר'
+    : 'Custom Quote';
+
+const compactGroupSize = tour.groupSize.replace(/\s*\(.*?\)\s*/g, '').trim();
+const hasUniquePhotoIndicator = typeof tour.spotsLeft === 'number' || Boolean(tour.photoTagNote);
+const photoIndicatorText =
+  typeof tour.spotsLeft === 'number'
+    ? isPl
+      ? `Zostało ${tour.spotsLeft} miejsc`
+      : isUk
+      ? `Залишилось ${tour.spotsLeft} місць`
+      : isHe
+      ? `נותרו ${tour.spotsLeft} מקומות`
+      : `${tour.spotsLeft} seats left`
+    : tour.photoTagNote || compactGroupSize;
 ---
 
 <article
@@ -75,6 +105,22 @@ const seasonBadgeText = seasonTextMap[tour.seasonTheme] || (isPl ? '🌿 Cały r
       </div>
     )
   }
+  <div class="tour-card-photo-badges" aria-hidden={hasUniquePhotoIndicator ? undefined : 'true'}>
+    <span class="tour-photo-pill tour-photo-pill-price">{photoPriceText}</span>
+    {
+      photoIndicatorText && (
+        <span class="tour-photo-pill tour-photo-pill-status">
+          <span class="tour-photo-pill-icon" aria-hidden="true">
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
+              <path d="M8 4.2v4.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              <circle cx="8" cy="11.8" r="1.15" fill="currentColor" />
+            </svg>
+          </span>
+          <span>{photoIndicatorText}</span>
+        </span>
+      )
+    }
+  </div>
   <header>
     <div class="tour-card-meta">
       <span class="badge badge-coral">{seasonBadgeText}</span>
