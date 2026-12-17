@@ -1373,6 +1373,111 @@ const PL_TOURS_MAP: Record<string, TourOverride> = {
       'Gruzja zimowa wyprawa narciarska',
     ],
   },
+  'goderdzi-green-lake-snowshoe-3-day': {
+    title: '3-dniowa wyprawa na rakietach śnieżnych: Przełęcz Goderdzi i Zamarznięte Zielone Jezioro',
+    shortTitle: 'Goderdzi — 3 Dni na Rakietach',
+    statusLabel: 'Rakiety Śnieżne · 3 Dni / 2 Noce',
+    pricingNote: '3 Dni / 2 Noce · Mała grupa (maks. 8 osób) · Gru–Mar (szczyt śniegu Sty–Lut) · Wycena indywidualna',
+    region: 'Przełęcz Goderdzi i Zielone Jezioro (Górna Adżaria)',
+    duration: '3 dni / 2 noce',
+    groupSize: '2–8 osób (mała grupa i prywatnie)',
+    minAge: 'Od 14 lat',
+    meals: 'Codzienne śniadania i ciepłe górskie kolacje adżarskie (HB)',
+    season: 'Grudzień – Marzec (szczyt śniegu: Styczeń – Luty)',
+    cardTags: ['3 dni / 2 noce', 'Rakiety śnieżne', 'Maks. 8 osób'],
+    quoteLabel: 'Wycena 3 Dni Goderdzi',
+    defaultGroupSize: '4–8 osób',
+    heroAlt: 'Wędrówka na rakietach śnieżnych grzbietem w głębokim śniegu ponad Przełęczą Goderdzi z widokiem na zimowe góry Górnej Adżarii',
+    summary:
+      'Ucieknij znad Morza Czarnego prosto w jedną z najbardziej śnieżnych górskich krain Gruzji podczas 3-dniowej (2 noce) wyprawy na rakietach śnieżnych w rejonie Przełęczy Goderdzi (~2 025 m) i Zamarzniętego Zielonego Jeziora (Mtsvane Tba, 2 058 m). Idealna dla aktywnych piechurów bez wcześniejszego doświadczenia zimowego — mała grupa do 8 osób, ciche lasy świerkowe, zasypane śniegiem drewniane wioski pasterskie, ciepła gościnność w pensjonacie i powrót do łagodnego Batumi.',
+    highlights: [
+      'Kompaktowa 3-dniowa / 2-noclegowa zimowa ucieczka z Batumi (lub z lotniska w Kutaisi / Tbilisi)',
+      'Bez wymogu wcześniejszego doświadczenia w rakietach śnieżnych — idealna na pierwszy zimowy trekking',
+      'Flagowa wędrówka 6,4 km z Przełęczy Goderdzi nad zamarznięte polodowcowe Zielone Jezioro (2 058 m)',
+      'Zasypane śniegiem drewniane letnie osady pasterskie (jajły) i stare bory jodłowo-świerkowe',
+      'Kameralna grupa do 8 uczestników z certyfikowanym lokalnym przewodnikiem górskim (Pierwsza Pomoc)',
+      'Rakiety śnieżne, regulowane kije, stuptuty oraz zimowy transport 4x4 z Batumi w cenie',
+      '2 noce w ogrzewanym górskim pensjonacie / domku przy Goderdzi z tradycyjnymi adżarskimi kolacjami',
+      'Elastyczny plan pogodowy: osłonięte szlaki leśne, gościnność w wioskach lub popołudnie w saunie',
+    ],
+    itinerary: [
+      {
+        timeOrDuration: 'Dzień 1',
+        title: 'Batumi → Chulo → Przełęcz Goderdzi (2 025 m) · Rozgrzewkowa pętla leśna',
+        detail:
+          'Poranny odbiór z Batumi (lub z lotniska w Kutaisi) zimowym autem 4x4. Przejazd wąwozem Adżarisckali przez Kedę i Chulo na zaśnieżoną Przełęcz Goderdzi (~3–3,5 godz.). Zakwaterowanie w ciepłym pensjonacie (2 noce), dopasowanie rakiet i kijów oraz spokojna 2–2,5-godzinna wycieczka wprowadzająca przez lasy świerkowe i drewniane chaty jajły. Wieczorem gorąca kolacja adżarska (borano, sinori, domowe chaczapuri).',
+        ticketNote: 'Transfer 4x4 · Rozgrzewka · Kolacja',
+      },
+      {
+        timeOrDuration: 'Dzień 2',
+        title: 'Główna wędrówka: Zamarznięte Zielone Jezioro (Mtsvane Tba, 2 058 m)',
+        detail:
+          'Poziom umiarkowany · 4–5 godz. (~12–13 km w obie strony). Po śniadaniu wyruszamy ze szlakowskazu Zielone Jezioro 6,4 km przez ciche lasy iglaste, zasypane drewniane wioski pasterskie i panoramiczne grzbiety Małego Kaukazu. Nad zamarzniętym, pokrytym puchem Zielonym Jeziorem pijemy gorącą herbatę górską z termosu, a po południu wracamy do Goderdzi na kolację i opcjonalną saunę.',
+        ticketNote: '4–5 godz. w rakietach · Śniadanie i Kolacja',
+      },
+      {
+        timeOrDuration: 'Dzień 3',
+        title: 'Grzbiet widokowy Goderdzi / Lasy Beszumi i powrót do Batumi',
+        detail:
+          'Poziom umiarkowany · 3–4 godz. Poranna wędrówka dopasowana do warunków śniegowych: opcjonalny wjazd gondolą Goderdzi na grzbiet Zanka (~2 360 m) z panoramą Adżarii lub spacer leśnymi szlakami w stronę Beszumi. Pożegnalny gorący obiad w górach i zjazd autem 4x4 do Batumi wczesnym wieczorem — niezwykły kontrast między głębokim śniegiem a palmami nad Morzem Czarnym.',
+        ticketNote: '3–4 godz. · Powrót 4x4 do Batumi',
+      },
+    ],
+    included: [
+      '2 noce w ogrzewanym górskim pensjonacie lub domku przy Przełęczy Goderdzi (pokoje 2-osobowe z łazienką)',
+      'Codzienne śniadania oraz 2 ciepłe tradycyjne kolacje adżarskie (Half Board)',
+      'Prywatny zimowy transport 4x4 na trasie Batumi ↔ Goderdzi (możliwy start z Kutaisi / Tbilisi)',
+      'Nowoczesne rakiety śnieżne, regulowane kije trekkingowe i stuptuty na wszystkie 3 dni',
+      'Certyfikowany anglo-/gruzińskojęzyczny przewodnik górski (Pierwsza Pomoc, maks. 8 gości)',
+      'Codzienna ocena pogody i warunków śniegowych oraz gorąca herbata górska na szlaku',
+    ],
+    excluded: [
+      'Bilety lotnicze, przekąski/lunche na szlaku (postój w sklepie w drodze) i dodatkowe napoje',
+      'Opcjonalny bilet na gondolę Goderdzi w Dniu 3 (ok. 20–30 GEL) oraz opcjonalna sauna',
+      'Osobiste wysokie wodoodporne buty trekkingowe, odzież zimowa i ubezpieczenie (do 2 500 m n.p.m.)',
+    ],
+    customizationNote:
+      'Możliwość łatwej modyfikacji: przedłużenie do 4 dni / 3 nocy z noclegiem w Batumi, odbiór z lotniska w Kutaisi lub Tbilisi, zmiana standardu hotelu oraz indywidualne tempo dla grup prywatnych.',
+    weatherPlan:
+      'Górna Adżaria słynie z obfitych opadów śniegu. Jeśli silny wiatr lub śnieżyca utrudnią wyjście na otwarte grzbiety, przewodnik bezpiecznie przenosi trasę w osłonięte stare bory jodłowe wokół Danisparauli/Beszumi lub organizuje relaksacyjne popołudnie w saunie i górskiej gospodzie.',
+    packingList: [
+      'Wodoodporne wysokie buty trekkingowe za kostkę (niezbędne do bezpiecznego zapięcia rakiet śnieżnych)',
+      'Wodoodporna kurtka membranowa i spodnie zimowe/trekkingowe',
+      'Bielizna termiczna, ciepły polar oraz lekka kurtka puchowa na postoje',
+      'Wodoodporne rękawice zimowe, czapka, komin oraz okulary UV lub gogle',
+      'Plecak 25–35L, termos 1L, krem z filtrem SPF i ubezpieczenie obejmujące trekking zimowy do 2 500 m',
+    ],
+    faqs: [
+      {
+        question: 'Czy potrzebuję doświadczenia w chodzeniu na rakietach śnieżnych?',
+        answer:
+          'Nie — trasa została zaprojektowana z myślą o osobach bez doświadczenia zimowego, o dobrej ogólnej kondycji marszowej (4–5 godzin dziennie). Wszystkiego uczymy spokojnie już podczas pętli wprowadzającej w Dniu 1.',
+      },
+      {
+        question: 'Jakie buty są wymagane do rakiet śnieżnych?',
+        answer:
+          'Niezbędne są wodoodporne buty górskie z usztywnieniem kostki i sztywniejszą podeszwą, aby bezpiecznie przypiąć rakiety. Zwykłe adidasy i miękkie buty miejskie nie nadają się na ten wyjazd.',
+      },
+      {
+        question: 'Czy kuchnia uwzględnia dietę wegetariańską?',
+        answer:
+          'Tak — kuchnia gruzińska i adżarska obfituje w świetne dania wegetariańskie (lobio, pchali, sery górskie, chaczapuri, warzywa). Prosimy jedynie o zgłoszenie preferencji przy rezerwacji.',
+      },
+      {
+        question: 'Czy możliwy jest odbiór z lotniska w Kutaisi lub dodatkowa noc w Batumi?',
+        answer:
+          'Oczywiście — standardowo ruszamy z Batumi, ale organizujemy także bezpośrednie transfery z lotniska w Kutaisi (KUT) oraz noclegi końcowe w centrum Batumi.',
+      },
+    ],
+    seoDescription:
+      '3-dniowa (2 noce) zimowa wyprawa na rakietach śnieżnych z Batumi: Przełęcz Goderdzi i Zamarznięte Zielone Jezioro (Mtsvane Tba). Mała grupa maks. 8 osób, sprzęt i 4x4 w cenie.',
+    keywords: [
+      'Goderdzi rakiety śnieżne 3 dni',
+      'Zielone Jezioro Mtsvane Tba zima',
+      'Adżaria zima trekking Batumi',
+      'Gruzja 3-dniowa wyprawa zimowa',
+    ],
+  },
 };
 
 export function getToursForLang(lang: Lang): Tour[] {

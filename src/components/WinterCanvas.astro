@@ -17,16 +17,31 @@ const isUk = lang === 'uk';
 const isHe = lang === 'he';
 
 const summerHomeHref = withBase(localizePath('/', lang));
+const goderdzi3DayHref = withBase(localizePath('/tours/goderdzi-green-lake-snowshoe-3-day/', lang));
 const snowshoeTourHref = withBase(localizePath('/tours/snowshoe-tour-in-georgia/', lang));
 const mestiaWinterHref = withBase(localizePath('/tours/mestia-svaneti-winter-adventure/', lang));
 const skiTouringHref = withBase(localizePath('/tours/svaneti-ski-touring-expedition/', lang));
 
+const goderdzi3DayPdfHref = withBase('/docs/goderdzi-green-lake-snowshoe-3-day-itinerary.pdf');
+const goderdzi3DaySheetHref = withBase('/itinerary/goderdzi-green-lake-snowshoe-3-day/');
 const snowshoePdfHref = withBase('/docs/snowshoe-tour-in-georgia-itinerary.pdf');
 const snowshoeSheetHref = withBase('/itinerary/snowshoe-tour-in-georgia/');
 const mestiaPdfHref = withBase('/docs/mestia-svaneti-winter-adventure-itinerary.pdf');
 const mestiaSheetHref = withBase('/itinerary/mestia-svaneti-winter-adventure/');
 const skiTouringPdfHref = withBase('/docs/svaneti-ski-touring-expedition-itinerary.pdf');
 const skiTouringSheetHref = withBase('/itinerary/svaneti-ski-touring-expedition/');
+
+const goderdzi3DayWaHref = `${SITE.whatsappUrl}?text=${encodeURIComponent(
+  isKa
+    ? 'გამარჯობა Minimalism Tours Georgia! მაინტერესებს 3-დღიანი ზამთრის ტური თოვლის ფეხსაცმელებით გოდერძიზე და გაყინულ მწვანე ტბაზე.'
+    : isPl
+    ? 'Dzień dobry Minimalism Tours Georgia! Pytam o 3-dniową wyprawę na rakietach śnieżnych na Przełęcz Goderdzi i Zamarznięte Zielone Jezioro.'
+    : isUk
+    ? 'Вітаю, Minimalism Tours Georgia! Цікавить 3-денний зимовий похід на снігоступах на перевал Годердзі та Замерзле Зелене озеро.'
+    : isHe
+    ? 'שלום Minimalism Tours Georgia! אשמח לפרטים על הרפתקת סנדלי השלג בת 3 הימים בגודרדזי ובאגם הירוק הקפוא.'
+    : 'Hello Minimalism Tours Georgia! I would like to ask about the 3-Day Goderdzi & Frozen Green Lake Snowshoe Adventure.'
+)}`;
 
 const snowshoeWaHref = `${SITE.whatsappUrl}?text=${encodeURIComponent(
   isKa
@@ -77,7 +92,20 @@ const copy = isKa
       toursEyebrow: 'განყოფილება 01 · ზამთარი',
       toursHeading: 'ზამთრის ტურები',
       toursNote:
-        'საქართველოს დათოვლილი მთების თავგადასავლები მესტიაში, უშგულში, ყაზბეგსა და გოდერძიზე — მოქნილი და რედაქტირებადი პროგრამებით.',
+        'საქართველოს დათოვლილი მთების თავგადასავლები გოდერძიზე, მწვანე ტბაზე, მესტიაში, უშგულსა და ყაზბეგში — მოქნილი და რედაქტირებადი პროგრამებით.',
+      goderdziTag1: '❄️ დეკ–მარ · პიკი იან–თებ',
+      goderdziTag2: '3 დღე / 2 ღამე',
+      goderdziTag3: 'მაქს. 8 სტუმარი',
+      goderdziTitle: '3-დღიანი ზამთრის ტური თოვლის ფეხსაცმელებით: გოდერძი და გაყინული მწვანე ტბა',
+      goderdziSub: 'ბათუმი → ხულო → გოდერძის უღელტეხილი · გაყინული მწვანე ტბა · ბეშუმი → ბათუმი',
+      goderdziSummary:
+        'კომპაქტური 3-დღიანი ზამთრის თავგადასავალი მაღალმთიან აჭარაში — იდეალურია მოლაშქრეებისთვის, ვისაც თოვლის ფეხსაცმელებით პირველად სურს გასვლა. გაიარეთ დათოვლილი იაილები, კავკასიური ნაძვნარი და მიაღწიეთ გაყინულ მწვანე ტბას (2,058 მ).',
+      goderdziBullets: [
+        '2 ღამე თბილ საოჯახო სასტუმროში გოდერძიზე + ზამთრის 4x4 ტრანსფერი ბათუმიდან (ან ქუთაისიდან)',
+        'დღე 2: 6.4 კმ-იანი მთავარი ბილიკი გაყინულ მწვანე ტბამდე (4–5 სთ) · დღე 3: ზანკას ქედი ან ბეშუმის ტყე',
+        'ფასში შედის სერტიფიცირებული გიდი, თოვლის ფეხსაცმელები, საფეხმავლო ჯოხები, გამაშები და აჭარული ვახშმები',
+      ],
+      goderdziAlt: 'მოლაშქრე თოვლის ფეხსაცმელებით გოდერძის უღელტეხილის დათოვლილ ქედზე მაღალმთიან აჭარაში',
       snowshoeTag1: '❄️ დეკ–მარ',
       snowshoeTag2: '1–6 დღე',
       snowshoeTag3: 'მარტივი–საშუალო',
@@ -137,7 +165,20 @@ const copy = isKa
       backSummer: '☀️ Wróć do wersji letniej',
       toursEyebrow: 'Sekcja 01 · Zima',
       toursHeading: 'Zimowe Wycieczki',
-      toursNote: 'Ośnieżone szlaki Swanetii, Kazbegi i Adżarii z elastycznymi programami do pobrania i modyfikacji.',
+      toursNote: 'Ośnieżone szlaki Adżarii (Goderdzi i Zielone Jezioro), Swanetii oraz Kazbegi z elastycznymi programami PDF.',
+      goderdziTag1: '❄️ Gru–Mar · Szczyt Sty–Lut',
+      goderdziTag2: '3 dni / 2 noce',
+      goderdziTag3: 'Maks. 8 osób',
+      goderdziTitle: '3-dniowa wyprawa na rakietach śnieżnych: Goderdzi i Zamarznięte Zielone Jezioro',
+      goderdziSub: 'Batumi → Chulo → Przełęcz Goderdzi · Zamarznięte Zielone Jezioro · Beszumi → Batumi',
+      goderdziSummary:
+        'Kompaktowa 3-dniowa ucieczka znad Morza Czarnego w zasypane śniegiem góry Górnej Adżarii. Bez wymogu doświadczenia w rakietach śnieżnych — bory świerkowe, drewniane pasterskie jajły i zamarznięte Zielone Jezioro (2 058 m).',
+      goderdziBullets: [
+        '2 noce w ciepłym pensjonacie przy Przełęczy Goderdzi + zimowy transfer 4x4 z Batumi (lub Kutaisi)',
+        'Dzień 2: szlak 6,4 km nad Zamarznięte Zielone Jezioro (4–5 godz.) · Dzień 3: grzbiet Zanka lub las Beszumi',
+        'W cenie certyfikowany przewodnik, rakiety śnieżne, kije, stuptuty oraz tradycyjne kolacje adżarskie',
+      ],
+      goderdziAlt: 'Wędrówka na rakietach śnieżnych ponad Przełęczą Goderdzi w zimowych górach Górnej Adżarii',
       snowshoeTag1: '❄️ Gru–Mar',
       snowshoeTag2: '1–6 dni',
       snowshoeTag3: 'Łatwy–Umiarkowany',
@@ -197,7 +238,20 @@ const copy = isKa
       backSummer: '☀️ Повернутись до літньої версії',
       toursEyebrow: 'Розділ 01 · Зима',
       toursHeading: 'Зимові Тури',
-      toursNote: 'Засніжені маршрути Сванетії, Казбегі та Аджарії з гнучкими програмами для завантаження й адаптації.',
+      toursNote: 'Засніжені маршрути Аджарії (Годердзі й Зелене озеро), Сванетії та Казбегі з гнучкими програмами PDF.',
+      goderdziTag1: '❄️ Гру–Бер · Пік Січ–Лют',
+      goderdziTag2: '3 дні / 2 ночі',
+      goderdziTag3: 'Макс. 8 гостей',
+      goderdziTitle: '3-денний похід на снігоступах: Перевал Годердзі та Замерзле Зелене озеро',
+      goderdziSub: 'Батумі → Хуло → Перевал Годердзі · Замерзле Зелене озеро · Бешумі → Батумі',
+      goderdziSummary:
+        'Компактна 3-денна зимова подорож від Чорного моря у глибокий сніг високогірної Аджарії. Без потреби в попередньому досвіді снігоступів — смерекові ліси, деревʼяні яйли й замерзле Зелене озеро (2 058 м).',
+      goderdziBullets: [
+        '2 ночі в теплому гестхаусі біля Годердзі + зимовий трансфер 4x4 із Батумі (або Кутаїсі)',
+        'День 2: фірмовий маршрут 6,4 км до Замерзлого Зеленого озера (4–5 год) · День 3: хребет Занка або Бешумі',
+        'У ціні сертифікований гід, снігоступи, трекінгові палиці, бахіли та теплі аджарські вечері',
+      ],
+      goderdziAlt: 'Похід на снігоступах засніженим хребтом над перевалом Годердзі в Аджарії',
       snowshoeTag1: '❄️ Гру–Бер',
       snowshoeTag2: '1–6 днів',
       snowshoeTag3: 'Легкий–Помірний',
@@ -257,7 +311,20 @@ const copy = isKa
       backSummer: '☀️ חזרה לגרסת הקיץ',
       toursEyebrow: 'חלק 01 · חורף',
       toursHeading: 'סיורי חורף',
-      toursNote: 'הרפתקאות חורף מושלגות בסוואנתי, קזבגי ואג׳רה עם תוכניות גמישות להורדה ולהתאמה אישית.',
+      toursNote: 'הרפתקאות חורף מושלגות בגודרדזי, סוואנתי וקזבגי עם תוכניות PDF גמישות להורדה ולעריכה.',
+      goderdziTag1: '❄️ דצמ–מרץ · שיא ינו–פבר',
+      goderdziTag2: '3 ימים / 2 לילות',
+      goderdziTag3: 'עד 8 מטיילים',
+      goderdziTitle: 'הרפתקת סנדלי שלג בת 3 ימים: מעבר גודרדזי והאגם הירוק הקפוא',
+      goderdziSub: 'בטומי → חולו → מעבר גודרדזי · האגם הירוק הקפוא · בשומי → בטומי',
+      goderdziSummary:
+        'חופשת חורף מרוכזת בת 3 ימים מחופי הים השחור אל השלג העמוק של אג׳רה העליונה. מתאים גם למתחילים ללא ניסיון קודם — יערות אשוח, בתי עץ מושלגים והאגם הירוק הקפוא (2,058 מ׳).',
+      goderdziBullets: [
+        '2 לילות בבית הארחה מחומם בגודרדזי + הסעת 4x4 חורפית מבטומי (או מכותאיסי)',
+        'יום 2: מסלול הדגל 6.4 ק״מ לאגם הירוק הקפוא (4–5 שע׳) · יום 3: רכס זנקה או יערות בשומי',
+        'כולל מדריך מוסמך, סנדלי שלג, מקלות, גייטרס וארוחות ערב אג׳ריות חמות',
+      ],
+      goderdziAlt: 'מטייל בסנדלי שלג על רכס מושלג מעל מעבר גודרדזי בהרי אג׳רה',
       snowshoeTag1: '❄️ דצמ–מרץ',
       snowshoeTag2: '1–6 ימים',
       snowshoeTag3: 'קל–בינוני',
@@ -317,7 +384,20 @@ const copy = isKa
       toursEyebrow: 'Section 01 · Winter',
       toursHeading: 'Winter Tours',
       toursNote:
-        'Curated Upper Svaneti, Kazbegi & Adjara winter routes built with flexible, customizable itineraries.',
+        'Curated Upper Adjara (Goderdzi & Green Lake), Upper Svaneti & Kazbegi winter routes built with flexible, customizable itineraries.',
+      goderdziTag1: '❄️ Dec–Mar · Peak Jan–Feb',
+      goderdziTag2: '3 Days / 2 Nights',
+      goderdziTag3: 'Max 8 Guests',
+      goderdziTitle: '3-Day Goderdzi & Frozen Green Lake Snowshoe Adventure',
+      goderdziSub: 'Batumi → Khulo → Goderdzi Pass · Frozen Green Lake · Beshumi → Batumi',
+      goderdziSummary:
+        'A compact 3-day winter escape from the Black Sea into Upper Adjara’s deepest snow wilderness. No winter mountain experience required — snowshoe through frosted spruce forests, snow-buried wooden yaylas, and out to Frozen Green Lake (2,058 m).',
+      goderdziBullets: [
+        '2 cozy nights at a heated Goderdzi guesthouse + round-trip winter 4x4 transfer from Batumi (or Kutaisi)',
+        'Day 2: Iconic 6.4 km winter trail to Frozen Green Lake (4–5 hrs) · Day 3: Zanka Ridge or Beshumi evergreen forest',
+        'Includes certified local guide, snowshoes, trekking poles, gaiters & warm Adjarian mountain dinners',
+      ],
+      goderdziAlt: 'Snowshoer climbing a snow-blanketed ridge above Goderdzi Pass overlooking Upper Adjara mountains in winter',
       snowshoeTag1: '❄️ Dec–Mar',
       snowshoeTag2: '1–6 Days',
       snowshoeTag3: 'Easy–Moderate',
@@ -379,20 +459,20 @@ const heroConfig = isKa
       mapQuickBtn: '🗺️ მარშრუტის რუკა',
       slides: [
         {
+          titleLines: ['გოდერძი 3 დღე', 'გაყინული მწვანე ტბა'] as [string, string],
+          location: 'გოდერძი · მაღალმთიანი აჭარა',
+          badgeText: '3 დღე',
+          image: withBase('/images/goderdzi-snowshoe-hero.webp'),
+          imageAlt: copy.goderdziAlt,
+          href: goderdzi3DayHref,
+        },
+        {
           titleLines: ['მესტია 8 დღე', 'თხილამური და სვანეთი'] as [string, string],
           location: 'მესტია და უშგული',
           badgeText: '8 დღე',
           image: withBase('/images/mestia-svaneti.webp'),
           imageAlt: copy.mestiaAlt,
           href: mestiaWinterHref,
-        },
-        {
-          titleLines: ['თოვლის ფეხსაცმელი', 'ზამთრის ტური'] as [string, string],
-          location: 'კავკასიონი და აჭარა',
-          badgeText: 'დეკ–მარ',
-          image: withBase('/images/kazbegi-peak.webp'),
-          imageAlt: copy.snowshoeAlt,
-          href: snowshoeTourHref,
         },
         {
           titleLines: ['სვანეთი 7 დღე', 'სკი-ტურინგი'] as [string, string],
@@ -417,20 +497,20 @@ const heroConfig = isKa
       mapQuickBtn: '🗺️ Mapa tras',
       slides: [
         {
+          titleLines: ['Goderdzi 3 Dni', 'Zielone Jezioro'] as [string, string],
+          location: 'Goderdzi · Górna Adżaria',
+          badgeText: '3 Dni',
+          image: withBase('/images/goderdzi-snowshoe-hero.webp'),
+          imageAlt: copy.goderdziAlt,
+          href: goderdzi3DayHref,
+        },
+        {
           titleLines: ['Mestia 8 Dni', 'Narty i Swanetia'] as [string, string],
           location: 'Mestia i Uszguli',
           badgeText: '8 Dni',
           image: withBase('/images/mestia-svaneti.webp'),
           imageAlt: copy.mestiaAlt,
           href: mestiaWinterHref,
-        },
-        {
-          titleLines: ['Rakiety Śnieżne', 'Zima w Gruzji'] as [string, string],
-          location: 'Kaukaz i Adżaria',
-          badgeText: 'Gru–Mar',
-          image: withBase('/images/kazbegi-peak.webp'),
-          imageAlt: copy.snowshoeAlt,
-          href: snowshoeTourHref,
         },
         {
           titleLines: ['Swanetia 7 Dni', 'Ski-Touring'] as [string, string],
@@ -455,20 +535,20 @@ const heroConfig = isKa
       mapQuickBtn: '🗺️ Карта маршруту',
       slides: [
         {
+          titleLines: ['Годердзі 3 Дні', 'Зелене Озеро'] as [string, string],
+          location: 'Годердзі · Аджарія',
+          badgeText: '3 Дні',
+          image: withBase('/images/goderdzi-snowshoe-hero.webp'),
+          imageAlt: copy.goderdziAlt,
+          href: goderdzi3DayHref,
+        },
+        {
           titleLines: ['Местія 8 Днів', 'Лижі та Сванетія'] as [string, string],
           location: 'Местія й Ушгулі',
           badgeText: '8 Днів',
           image: withBase('/images/mestia-svaneti.webp'),
           imageAlt: copy.mestiaAlt,
           href: mestiaWinterHref,
-        },
-        {
-          titleLines: ['Снігоступи', 'Зимова Грузія'] as [string, string],
-          location: 'Кавказ і Аджарія',
-          badgeText: 'Гру–Бер',
-          image: withBase('/images/kazbegi-peak.webp'),
-          imageAlt: copy.snowshoeAlt,
-          href: snowshoeTourHref,
         },
         {
           titleLines: ['Сванетія 7 Днів', 'Скі-туринг'] as [string, string],
@@ -493,20 +573,20 @@ const heroConfig = isKa
       mapQuickBtn: '🗺️ מפת המסלולים',
       slides: [
         {
+          titleLines: ['גודרדזי 3 ימים', 'האגם הירוק הקפוא'] as [string, string],
+          location: 'גודרדזי · אג׳רה',
+          badgeText: '3 ימים',
+          image: withBase('/images/goderdzi-snowshoe-hero.webp'),
+          imageAlt: copy.goderdziAlt,
+          href: goderdzi3DayHref,
+        },
+        {
           titleLines: ['מסטיה 8 ימים', 'סקי וסוואנתי'] as [string, string],
           location: 'מסטיה ואושגולי',
           badgeText: '8 ימים',
           image: withBase('/images/mestia-svaneti.webp'),
           imageAlt: copy.mestiaAlt,
           href: mestiaWinterHref,
-        },
-        {
-          titleLines: ['סנדלי שלג', 'חורף בגאורגיה'] as [string, string],
-          location: 'הקווקז ואג׳רה',
-          badgeText: 'דצמ–מרץ',
-          image: withBase('/images/kazbegi-peak.webp'),
-          imageAlt: copy.snowshoeAlt,
-          href: snowshoeTourHref,
         },
         {
           titleLines: ['סוואנתי 7 ימים', 'סקי-טורינג'] as [string, string],
@@ -530,20 +610,20 @@ const heroConfig = isKa
       mapQuickBtn: '🗺️ Route Map',
       slides: [
         {
+          titleLines: ['Goderdzi 3-Day', 'Frozen Green Lake'] as [string, string],
+          location: 'Goderdzi · Upper Adjara',
+          badgeText: '3 Days',
+          image: withBase('/images/goderdzi-snowshoe-hero.webp'),
+          imageAlt: copy.goderdziAlt,
+          href: goderdzi3DayHref,
+        },
+        {
           titleLines: ['Mestia 8-Day', 'Winter & Ski'] as [string, string],
           location: 'Mestia & Ushguli',
           badgeText: '8 Days',
           image: withBase('/images/mestia-svaneti.webp'),
           imageAlt: copy.mestiaAlt,
           href: mestiaWinterHref,
-        },
-        {
-          titleLines: ['Snowshoe Tour', 'in Georgia'] as [string, string],
-          location: 'Caucasus & Adjara',
-          badgeText: 'Dec–Mar',
-          image: withBase('/images/kazbegi-peak.webp'),
-          imageAlt: copy.snowshoeAlt,
-          href: snowshoeTourHref,
         },
         {
           titleLines: ['Svaneti 7-Day', 'Ski Touring'] as [string, string],
@@ -558,9 +638,9 @@ const heroConfig = isKa
 
 const winterFeaturedSlides: FeaturedTourSlide[] = heroConfig.slides;
 const winterAvatars = [
+  withBase('/images/goderdzi-snowshoe-hero.webp'),
   withBase('/images/mestia-svaneti.webp'),
-  withBase('/images/kazbegi-peak.webp'),
-  withBase('/images/kazbegi-glacier.webp'),
+  withBase('/images/goderdzi-green-lake-sign.webp'),
 ];
 ---
 
@@ -615,6 +695,53 @@ const winterAvatars = [
     </div>
 
     <div class="winter-canvas-grid">
+      <article id="goderdzi-green-lake-snowshoe-3-day" class="winter-tour-featured winter-tour-spotlight reveal-on-scroll">
+        <div class="winter-tour-media">
+          <img
+            src={withBase('/images/goderdzi-snowshoe-hero.webp')}
+            alt={copy.goderdziAlt}
+            loading="lazy"
+            width="1440"
+            height="960"
+          />
+        </div>
+        <div class="winter-tour-body">
+          <div class="winter-badges">
+            <span class="badge badge-coral">{copy.goderdziTag1}</span>
+            <span class="badge badge-sea">{copy.goderdziTag2}</span>
+            <span class="badge badge-forest">{copy.goderdziTag3}</span>
+          </div>
+          <h3>{copy.goderdziTitle}</h3>
+          <p class="winter-tour-sub">{copy.goderdziSub}</p>
+          <p class="winter-tour-summary">{copy.goderdziSummary}</p>
+          <ul class="winter-tour-bullets">
+            {copy.goderdziBullets.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+          <div class="winter-tour-actions">
+            <a class="btn btn-coral btn-sm" href={goderdzi3DayHref}>
+              {copy.viewItinerary} <span class="sr-only">({copy.goderdziTitle})</span>
+            </a>
+            <a class="btn btn-outline btn-sm" href={goderdzi3DayPdfHref} download>
+              {copy.downloadPdf} <span class="sr-only">({copy.goderdziTitle})</span>
+            </a>
+            <a class="btn btn-outline btn-sm" href={`${goderdzi3DaySheetHref}?edit=1`}>
+              {copy.customizeSheet} <span class="sr-only">({copy.goderdziTitle})</span>
+            </a>
+            <a
+              class="btn btn-forest btn-sm"
+              href={goderdzi3DayWaHref}
+              data-cta="winter-goderdzi-3day-wa"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {copy.bookWa} <span class="sr-only">({copy.goderdziTitle})</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
       <article id="mestia-svaneti-winter-adventure" class="winter-tour-featured reveal-on-scroll">
         <div class="winter-tour-media">
           <img
@@ -719,6 +846,25 @@ const winterAvatars = [
       </div>
 
       <div class="winter-docs-grid">
+        <article class="winter-doc-item">
+          <div>
+            <span class="badge badge-coral">{copy.goderdziTag2}</span>
+            <h4>{copy.goderdziTitle}</h4>
+            <p>{copy.goderdziSub}</p>
+          </div>
+          <div class="winter-doc-links">
+            <a class="btn btn-forest btn-sm" href={goderdzi3DayPdfHref} download>
+              {copy.downloadPdf} <span class="sr-only">— {copy.goderdziTitle}</span>
+            </a>
+            <a class="btn btn-outline btn-sm" href={goderdzi3DaySheetHref}>
+              {copy.openPrintable} <span class="sr-only">— {copy.goderdziTitle}</span>
+            </a>
+            <a class="btn btn-outline btn-sm" href={`${goderdzi3DaySheetHref}?edit=1`}>
+              {copy.customizeSheet} <span class="sr-only">— {copy.goderdziTitle}</span>
+            </a>
+          </div>
+        </article>
+
         <article class="winter-doc-item">
           <div>
             <span class="badge badge-coral">{copy.mestiaTag2}</span>
@@ -850,6 +996,18 @@ const winterAvatars = [
     .winter-canvas-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+
+    .winter-tour-spotlight {
+      grid-column: 1 / -1;
+      grid-template-rows: auto;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+    }
+
+    .winter-tour-spotlight .winter-tour-media img {
+      height: 100%;
+      aspect-ratio: auto;
+      min-height: 22rem;
+    }
   }
 
   .winter-tour-featured {
@@ -955,7 +1113,7 @@ const winterAvatars = [
 
   @media (min-width: 60rem) {
     .winter-docs-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 

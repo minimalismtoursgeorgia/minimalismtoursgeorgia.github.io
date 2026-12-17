@@ -1634,6 +1634,191 @@ export const TOURS: Tour[] = [
       'Georgia winter ski and snowshoe tour',
     ],
   },
+  {
+    slug: 'goderdzi-green-lake-snowshoe-3-day',
+    title: '3-Day Goderdzi & Frozen Green Lake Snowshoe Adventure',
+    shortTitle: 'Goderdzi 3-Day Snowshoe Adventure',
+    seasonTheme: 'winter',
+    status: 'inquiry',
+    statusLabel: 'Winter Snowshoe · 3 Days / 2 Nights',
+    pricingNote: '3 Days / 2 Nights · Small Group (max 8) · Dec–Mar (Peak Snow Jan–Feb) · Custom & Group Quotes',
+    region: 'Goderdzi Pass & Green Lake (Upper Adjara)',
+    regionSlug: 'green-lake',
+    category: 'Multi-Day Trek',
+    duration: '3 Days / 2 Nights',
+    durationHours: 72,
+    durationBucket: 'multi-day',
+    difficulty: 'Moderate',
+    groupSize: '2–8 guests (Small Group & Private)',
+    minAge: 'Ages 14+',
+    meals: 'Daily Breakfasts & Warm Adjarian Mountain Dinners (Half Board)',
+    season: 'December – March (Peak Snow: January – February)',
+    cardTags: ['3 Days / 2 Nights', 'Snowshoeing', 'Max 8 Guests'],
+    quoteLabel: '3-Day Goderdzi Quote',
+    isGroupProgram: true,
+    defaultGroupSize: '4–8 guests',
+    startingPriceEur: null,
+    pricingTiers: [],
+    heroImage: '/images/goderdzi-snowshoe-hero.webp',
+    heroAlt: 'Snowshoer climbing a deep-snow alpine ridge along marker posts above Goderdzi Pass overlooking snowy Upper Adjara mountains in winter',
+    gallery: [
+      {
+        src: '/images/goderdzi-snowshoe-hero.webp',
+        alt: 'Snowshoer ascending a cable-marked snowy ridge above Goderdzi Pass overlooking Upper Adjara mountains',
+      },
+      {
+        src: '/images/goderdzi-green-lake-sign.webp',
+        alt: 'Green Lake (Mtsvane Tba) 6.4 km winter trailhead signpost overlooking snow-covered Goderdzi Resort and evergreen ridges',
+      },
+      {
+        src: '/images/goderdzi-ridge-panorama.webp',
+        alt: 'Snowshoer standing on a snowy rocky viewpoint overlooking the frosted spruce valleys of Upper Adjara',
+      },
+      {
+        src: '/images/goderdzi-winter-cabins.webp',
+        alt: 'Traditional wooden Adjarian highland summer-pasture cabins buried in deep winter snow under pale mountain sunlight',
+      },
+      {
+        src: '/images/goderdzi-guide-snowshoes.webp',
+        alt: 'Local Georgian mountain guide on snowshoes resting above snow-blanketed highland huts and evergreen forest in Goderdzi',
+      },
+      {
+        src: '/images/goderdzi-yayla-village.webp',
+        alt: 'Quiet winter yayla village of timber mountain houses nestled on deep snow slopes near Goderdzi Pass',
+      },
+      {
+        src: '/images/goderdzi-snowshoes-action.webp',
+        alt: 'Close-up of modern snowshoes stepping through crisp powder snow with trekking poles',
+      },
+      {
+        src: '/images/goderdzi-mountain-overlook.webp',
+        alt: 'Hiker with winter backpack pausing to take in panoramic views across the snow-dusted Lesser Caucasus ridges',
+      },
+      {
+        src: '/images/goderdzi-fir-huts.webp',
+        alt: 'Snow-covered wooden highland huts framed by towering Caucasian fir trees near Goderdzi Pass',
+      },
+      {
+        src: '/images/goderdzi-cabin-interior.webp',
+        alt: 'Cozy wooden highland cabin interior lined with traditional woven rugs after a winter snowshoe outing',
+      },
+      {
+        src: '/images/goderdzi-twilight-lights.webp',
+        alt: 'Evening snowdrifts outside a timber chalet overlooking the warm twilight lights of Goderdzi Resort below',
+      },
+      {
+        src: '/images/goderdzi-alpine-slope.webp',
+        alt: 'Snowshoer breaking fresh powder tracks up a serene white alpine bowl beneath rocky ridges',
+      },
+      {
+        src: '/images/goderdzi-winter-ridges.webp',
+        alt: 'Timber highland house perched above layered snow-blanketed mountain ranges of Upper Adjara',
+      },
+      {
+        src: '/images/goderdzi-pass-trail.webp',
+        alt: 'Snowshoer traversing a deeply drifted mountain pass trail lined with winter snow markers near Goderdzi',
+      },
+    ],
+    summary:
+      'Escape from the Black Sea coast straight into Georgia’s snowiest hidden highland wilderness on a 3-day / 2-night winter snowshoe adventure around Goderdzi Pass (~2,025 m) and Frozen Green Lake (Mtsvane Tba, 2,058 m). Designed for fit hikers with zero prior snowshoeing experience, this small-group getaway (max 8 guests) blends silent spruce forests, snow-buried wooden yayla shepherd villages, panoramic alpine ridges, warm Adjarian guesthouse hospitality, and a dramatic return to Batumi’s mild seaside cafes.',
+    highlights: [
+      'Compact 3-day / 2-night long-weekend winter escape from Batumi (or Kutaisi/Tbilisi by arrangement)',
+      'No winter mountain or snowshoeing experience required — ideal for fit hikers trying snowshoes for the first time',
+      'Snowshoe the iconic 6.4 km winter trail from Goderdzi Pass to the frozen glacial amphitheater of Green Lake (Mtsvane Tba, 2,058 m)',
+      'Traverse snow-buried wooden Adjarian summer-pasture villages (yaylas) and centuries-old Caucasian fir and spruce forests',
+      'Small-group adventure limited to 8 guests, led by a certified English/Georgian local mountain & First Aid guide',
+      'Snowshoes, adjustable trekking poles, and gaiters included — plus private winter 4x4 transfers from Batumi',
+      '2 cozy nights in a heated Goderdzi mountain guesthouse / chalet (twin en-suite rooms) with hearty Adjarian dinners',
+      'Flexible weather plan: sheltered lower spruce forests, Khulo cable car / local village hospitality, or warm sauna/fireside afternoon if ridge storms roll in',
+    ],
+    itinerary: [
+      {
+        timeOrDuration: 'Day 1',
+        title: 'Batumi → Khulo → Goderdzi Pass (2,025 m) · Intro Forest Snowshoe Loop',
+        detail:
+          'Morning pickup from Batumi (adjustable to Kutaisi Airport) in a winter-equipped 4x4 minibus/SUV. Ascend the dramatic Adjaristskali gorge past Keda and Khulo into deep winter snow at Goderdzi Pass (~3–3.5 hours). Check into your heated mountain guesthouse/chalet (2 nights), fit snowshoes and poles, and head out for an unhurried 2–2.5 hour introductory snowshoe walk through frosted evergreen forests and silent wooden yayla cabins to master snowshoe technique. Warm evening Adjarian mountain dinner (borano, sinori, homemade khachapuri) and rest.',
+        ticketNote: '4x4 transfer · Intro hike · Dinner',
+      },
+      {
+        timeOrDuration: 'Day 2',
+        title: 'Signature Snowshoe Hike: Frozen Green Lake (Mtsvane Tba, 2,058 m)',
+        detail:
+          'Moderate · 4–5 hours (~12–13 km round trip). After a hearty mountain breakfast, strap on snowshoes at the Goderdzi trailhead (Green Lake 6.4 km signpost) and glide across crisp snowfields, ancient Caucasian spruce forests, and winter-abandoned wooden shepherd settlements perched on sweeping Lesser Caucasus ridges. Reach Frozen Green Lake (2,058 m), sealed under winter ice and deep powder in total alpine stillness, for hot mountain tea from thermoses and scenic photography before looping back to Goderdzi for a well-earned evening dinner and optional sauna/relaxation.',
+        ticketNote: '4–5h snowshoe · Breakfast & Dinner',
+      },
+      {
+        timeOrDuration: 'Day 3',
+        title: 'Goderdzi Panorama Ridge / Beshumi Alpine Forest & Return to Batumi',
+        detail:
+          'Moderate · 3–4 hours. After breakfast, enjoy a second distinct snowshoe outing tailored to snowpack and visibility: ride the optional Goderdzi gondola up toward Zanka ridge viewpoints (~2,360 m) for wide winter panoramas across Adjara and Samtskhe-Javakheti, or explore hushed snow-covered conifer trails toward the Beshumi alpine basin and frozen mountain streams. Pause for a warm farewell mountain lunch before descending by private 4x4 back to Batumi by early evening — trading 2,000 m winter powder for Black Sea palms, Old Town cafés, and vibrant coastal nightlife.',
+        ticketNote: '3–4h snowshoe · 4x4 return to Batumi',
+      },
+    ],
+    included: [
+      '2 nights in a cozy heated mountain guesthouse or chalet near Goderdzi Pass (twin en-suite rooms)',
+      'Daily breakfasts and 2 warm traditional Adjarian mountain dinners (Half Board)',
+      'Private winter 4x4 transport round-trip from Batumi (adjustable to Kutaisi Airport or Tbilisi)',
+      'Quality snowshoes, adjustable trekking poles, and snow gaiters for all 3 days',
+      'Certified English/Georgian mountain trekking & Red Cross First Aid local guide (small group max 8)',
+      'Daily avalanche/weather assessment and hot mountain tea on the trail',
+    ],
+    excluded: [
+      'Flights, trail lunches/snacks (local grocery stop en route in Khulo/Batumi), and extra drinks',
+      'Optional Goderdzi gondola lift ticket on Day 3 (approx. 20–30 GEL if used) and optional chalet sauna',
+      'Personal waterproof ankle-support hiking boots, winter clothing layers, and mandatory winter travel insurance covering snowshoeing up to 2,500 m',
+    ],
+    travelDates: TRAVEL_DATES_2027,
+    itineraryPdfPath: '/docs/goderdzi-green-lake-snowshoe-3-day-itinerary.pdf',
+    editableSheetPath: '/itinerary/goderdzi-green-lake-snowshoe-3-day/',
+    customizationNote:
+      'Easily customizable: extend to 4 days / 3 nights with a Batumi hotel night, switch departure to Kutaisi Airport or Tbilisi, adjust accommodation tier (traditional guesthouse vs. Goderdzi resort hotel), or tailor hiking pace for private groups.',
+    weatherPlan:
+      'Upper Adjara receives some of Georgia’s deepest winter snowfall. Your guide checks live road and ridge snowpack daily: if high-ridge wind or whiteout impacts Green Lake or Zanka ridge, we pivot smoothly to sheltered old-growth fir forest trails around Danisparauli/Beshumi, lower valley viewpoints, or a cozy mountain hospitality & sauna afternoon.',
+    packingList: [
+      'Sturdy waterproof hiking boots with solid ankle support (essential — snowshoe bindings require proper hiking boots, not sneakers)',
+      'Waterproof breathable winter shell jacket and snow/waterproof hiking trousers',
+      'Thermal merino/synthetic base layers, warm fleece, and packable down jacket for lunch breaks',
+      'Waterproof winter gloves (plus thin liner gloves), warm beanie, neck buff, and UV sunglasses / ski goggles',
+      '25–35L daypack, 1L insulated thermos or water bottle, high-SPF alpine sunscreen, and lip balm',
+      'Mandatory travel insurance policy covering emergency medical care and winter snowshoeing up to 2,500 m',
+    ],
+    faqs: [
+      {
+        question: 'Do I need prior snowshoeing or winter mountaineering experience?',
+        answer:
+          'No winter mountain or snowshoeing experience is needed. This 3-day trip is designed for first-time snowshoers who have a good everyday hiking fitness level (comfortable walking 4–5 hours on mountain terrain). Your guide teaches efficient snowshoe technique on our Day 1 warm-up loop.',
+      },
+      {
+        question: 'What footwear is required to attach the snowshoes safely?',
+        answer:
+          'Waterproof hiking boots with proper ankle protection and firm soles are essential so the snowshoe bindings lock securely and keep your feet warm and dry. Running shoes, soft fashion boots, or low trainers are not suitable.',
+      },
+      {
+        question: 'Can vegetarians or guests with dietary requirements be accommodated?',
+        answer:
+          'Yes — Georgian and Adjarian mountain kitchens naturally feature rich vegetarian specialties (bean lobio, walnut-herb pkhali, fresh cheese, khachapuri, roasted vegetables, mountain honey). Please inform us at booking if you are vegetarian, vegan, or have allergies so we coordinate with our mountain hosts ahead of time.',
+      },
+      {
+        question: 'What happens if heavy winter snowstorms affect the Green Lake trail?',
+        answer:
+          'Goderdzi Pass is famous for abundant powder snow. If severe wind or fresh storm snow makes exposed ridges unsafe, our certified local guide adapts the route to sheltered spruce forest loops, nearby highland villages, or a relaxed resort/sauna afternoon while keeping the trip safe and memorable.',
+      },
+      {
+        question: 'Can we start from Kutaisi Airport or add a night in Batumi?',
+        answer:
+          'Yes! Standard pickup is from Batumi (4 central points or your hotel), and we also arrange direct private transfers from Kutaisi International Airport (KUT) or add a final night at a Batumi Old Town hotel for a full 3-night / 4-day coastal + mountain winter break.',
+      },
+    ],
+    seoDescription:
+      '3-Day / 2-Night Goderdzi Pass & Frozen Green Lake (Mtsvane Tba) Winter Snowshoe Adventure from Batumi. Small group max 8, snowshoes included, beginner-friendly 4–5h hikes, cozy mountain guesthouse.',
+    keywords: [
+      'Goderdzi snowshoe tour 3 days',
+      'Frozen Green Lake Mtsvane Tba winter hike',
+      'Adjara winter snowshoeing from Batumi',
+      'Georgia 3 day winter snowshoe adventure',
+      'Goderdzi Pass winter hiking tour',
+    ],
+  },
 ];
 
 export function getTourBySlug(slug: string): Tour | undefined {

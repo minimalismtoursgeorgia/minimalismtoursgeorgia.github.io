@@ -33,6 +33,7 @@ const CHROME_CANDIDATES = [
 ].filter(Boolean);
 
 const TARGET_SLUGS = [
+  'goderdzi-green-lake-snowshoe-3-day',
   'mestia-svaneti-winter-adventure',
   'snowshoe-tour-in-georgia',
   'svaneti-ski-touring-expedition',

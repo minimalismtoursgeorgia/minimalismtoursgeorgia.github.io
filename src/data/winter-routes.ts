@@ -35,6 +35,166 @@ export interface WinterMapRoute {
 
 export const WINTER_MAP_ROUTES: WinterMapRoute[] = [
   {
+    slug: 'goderdzi-green-lake-snowshoe-3-day',
+    tabLabel: {
+      en: 'Goderdzi & Green Lake (3d)',
+      ka: 'გოდერძი და მწვანე ტბა (3 დღე)',
+      pl: 'Goderdzi i Zielone Jezioro (3 dni)',
+      uk: 'Годердзі та Зелене озеро (3 дн.)',
+      he: 'גודרדזי והאגם הירוק (3 ימים)',
+    },
+    stats: [
+      {
+        en: '3 days / 2 nights',
+        ka: '3 დღე / 2 ღამე',
+        pl: '3 dni / 2 noce',
+        uk: '3 дні / 2 ночі',
+        he: '3 ימים / 2 לילות',
+      },
+      {
+        en: 'Batumi · Khulo · Goderdzi · Green Lake',
+        ka: 'ბათუმი · ხულო · გოდერძი · მწვანე ტბა',
+        pl: 'Batumi · Chulo · Goderdzi · Zielone Jezioro',
+        uk: 'Батумі · Хуло · Годердзі · Зелене озеро',
+        he: 'בטומי · חולו · גודרדזי · האגם הירוק',
+      },
+      {
+        en: 'Snowshoeing · Max 8 Guests',
+        ka: 'თოვლის ფეხსაცმელები · მაქს. 8 სტუმარი',
+        pl: 'Rakiety śnieżne · Maks. 8 osób',
+        uk: 'Снігоступи · Макс. 8 гостей',
+        he: 'סנדלי שלג · עד 8 מטיילים',
+      },
+      {
+        en: '4x4 & Gear Included',
+        ka: '4x4 და აღჭურვილობა შედის',
+        pl: '4x4 i sprzęt w cenie',
+        uk: '4x4 та спорядження у ціні',
+        he: '4x4 וציוד שלג כלולים',
+      },
+    ],
+    legs: [
+      {
+        city: { en: 'Batumi', ka: 'ბათუმი', pl: 'Batumi', uk: 'Батумі', he: 'בטומי' },
+        sub: { en: 'Day 1 · 4x4 Start', ka: 'დღე 1 · გასვლა 4x4', pl: 'Dzień 1 · Start 4x4', uk: 'День 1 · Виїзд 4x4', he: 'יום 1 · יציאה 4x4' },
+      },
+      {
+        city: { en: 'Goderdzi & Green Lake', ka: 'გოდერძი და მწვანე ტბა', pl: 'Goderdzi i Zielone Jezioro', uk: 'Годердзі й Зелене озеро', he: 'גודרדזי והאגם הירוק' },
+        sub: { en: 'Days 1–3 · 2 Nights', ka: 'დღე 1–3 · 2 ღამე', pl: 'Dni 1–3 · 2 noce', uk: 'Дні 1–3 · 2 ночі', he: 'ימים 1–3 · 2 לילות' },
+      },
+      {
+        city: { en: 'Batumi', ka: 'ბათუმი', pl: 'Batumi', uk: 'Батумі', he: 'בטומי' },
+        sub: { en: 'Day 3 · Coast Return', ka: 'დღე 3 · ზღვისპირეთი', pl: 'Dzień 3 · Powrót', uk: 'День 3 · Повернення', he: 'יום 3 · חזרה לחוף' },
+      },
+    ],
+    driveBadge: {
+      en: '~3.5h · 110 km',
+      ka: '~3.5 სთ · 110 კმ',
+      pl: '~3,5 godz. · 110 km',
+      uk: '~3,5 год · 110 км',
+      he: '~3.5 שע׳ · 110 ק״מ',
+    },
+    driveMidpoint: [41.64, 42.15],
+    polyline: [
+      [41.6461, 41.6405], // Batumi
+      [41.5997, 41.9389], // Keda
+      [41.6227, 42.1869], // Shuakhevi
+      [41.6442, 42.3046], // Khulo
+      [41.6336, 42.5186], // Goderdzi Pass / Resort
+      [41.6789, 42.4958], // Frozen Green Lake (Mtsvane Tba)
+      [41.6242, 42.5481], // Beshumi / Zanka Ridge
+    ],
+    stops: [
+      {
+        id: 'batumi-start',
+        order: 1,
+        lat: 41.6461,
+        lng: 41.6405,
+        showOnMiniMap: true,
+        thumb: '/images/batumi-walk.webp',
+        name: { en: 'Batumi (Black Sea)', ka: 'ბათუმი (შავი ზღვა)', pl: 'Batumi (Morze Czarne)', uk: 'Батумі (Чорне море)', he: 'בטומי (הים השחור)' },
+        dayBadge: { en: 'Day 1 & Day 3', ka: 'დღე 1 და 3', pl: 'Dzień 1 i 3', uk: 'День 1 і 3', he: 'יום 1 ו-3' },
+        detail: {
+          en: 'Mild Black Sea departure & return hub (direct pickup from Kutaisi Airport also available).',
+          ka: 'გასვლა და დაბრუნება ბათუმიდან (შესაძლებელია ტრანსფერი ქუთაისის აეროპორტიდანაც).',
+          pl: 'Wyjazd i powrót z nadmorskiego Batumi (możliwy również odbiór z lotniska w Kutaisi).',
+          uk: 'Виїзд і повернення до Батумі (можливий також трансфер з аеропорту Кутаїсі).',
+          he: 'נקודת יציאה וחזרה בבטומי (אפשרות לאיסוף ישיר גם מנמל התעופה כותאיסי).',
+        },
+      },
+      {
+        id: 'khulo-gorge',
+        order: 2,
+        lat: 41.6442,
+        lng: 42.3046,
+        showOnMiniMap: false,
+        name: { en: 'Khulo & Adjaristskali Gorge', ka: 'ხულო და აჭარისწყლის ხეობა', pl: 'Chulo i wąwóz Adżarisckali', uk: 'Хуло та ущелина Аджарісцкалі', he: 'חולו וערוץ אג׳ריסצקלי' },
+        dayBadge: { en: 'Day 1 · Scenic Ascent', ka: 'დღე 1 · პანორამული გზა', pl: 'Dzień 1 · Podjazd', uk: 'День 1 · Підйом', he: 'יום 1 · עלייה נופית' },
+        detail: {
+          en: '4x4 climb through misty subtropical river gorges into snow-draped Upper Adjara.',
+          ka: '4x4 ასვლა სუბტროპიკული ხეობიდან უხვთოვლიან მაღალმთიან აჭარაში.',
+          pl: 'Wjazd 4x4 z zielonych dolin w głęboko zaśnieżone góry Górnej Adżarii.',
+          uk: 'Підйом на 4x4 із субтропічної ущелини у засніжену високогірну Аджарію.',
+          he: 'עלייה ברכב 4x4 מעמק סובטרופי אל ההרים המושלגים של אג׳רה העליונה.',
+        },
+      },
+      {
+        id: 'goderdzi-pass',
+        order: 2,
+        lat: 41.6336,
+        lng: 42.5186,
+        showOnMiniMap: true,
+        thumb: '/images/goderdzi-snowshoe-hero.webp',
+        name: { en: 'Goderdzi Pass (2,025 m)', ka: 'გოდერძის უღელტეხილი (2,025 მ)', pl: 'Przełęcz Goderdzi (2 025 m)', uk: 'Перевал Годердзі (2 025 м)', he: 'מעבר גודרדזי (2,025 מ׳)' },
+        dayBadge: { en: 'Days 1–3 · 2 Nights Base', ka: 'დღე 1–3 · 2 ღამე ბაზა', pl: 'Dni 1–3 · Baza 2 noce', uk: 'Дні 1–3 · База 2 ночі', he: 'ימים 1–3 · 2 לילות' },
+        detail: {
+          en: 'Heated mountain guesthouse base, intro evergreen forest snowshoe walk, and Adjarian dinners.',
+          ka: 'თბილი მთის საოჯახო სასტუმრო, პირველი დღის ტყის მარშრუტი და აჭარული ვახშამი.',
+          pl: 'Ciepły pensjonat w górach, rozgrzewkowy marsz w lesie jodłowym i kolacje adżarskie.',
+          uk: 'Теплий гірський гестхаус, вступна прогулянка смерековим лісом та аджарські вечері.',
+          he: 'בית הארחה מחומם בהרים, הליכת היכרות ביער אשוחים וארוחות ערב מקומיות.',
+        },
+      },
+      {
+        id: 'frozen-green-lake',
+        order: 3,
+        lat: 41.6789,
+        lng: 42.4958,
+        showOnMiniMap: true,
+        thumb: '/images/goderdzi-green-lake-sign.webp',
+        name: { en: 'Frozen Green Lake (2,058 m)', ka: 'გაყინული მწვანე ტბა (2,058 მ)', pl: 'Zamarznięte Zielone Jezioro (2 058 m)', uk: 'Замерзле Зелене озеро (2 058 м)', he: 'האגם הירוק הקפוא (2,058 מ׳)' },
+        dayBadge: { en: 'Day 2 · 4–5h Snowshoe', ka: 'დღე 2 · 4–5 სთ ლაშქრობა', pl: 'Dzień 2 · 4–5 godz.', uk: 'День 2 · 4–5 год', he: 'יום 2 · 4–5 שע׳ שלג' },
+        detail: {
+          en: 'Signature 6.4 km winter trail past snow-buried wooden yayla huts to the frozen subalpine lake.',
+          ka: 'მთავარი ზამთრის მარშრუტი (6.4 კმ ცალმხრივად) დათოვლილი იაილების გავლით გაყინულ მწვანე ტბამდე.',
+          pl: 'Flagowy szlak 6,4 km przez zasypane śniegiem drewniane pasterskie wioski nad zamarznięte jezioro.',
+          uk: 'Головний 6,4-км маршрут крізь засніжені деревʼяні яйли до замерзлого альпійського озера.',
+          he: 'מסלול הדגל (6.4 ק״מ לכיוון) דרך בתי עץ מושלגים אל האגם האלפיני הקפוא.',
+        },
+      },
+      {
+        id: 'beshumi-ridge',
+        order: 4,
+        lat: 41.6242,
+        lng: 42.5481,
+        showOnMiniMap: false,
+        thumb: '/images/goderdzi-ridge-panorama.webp',
+        name: { en: 'Zanka Ridge & Beshumi Forest', ka: 'ზანკას ქედი და ბეშუმის ტყე', pl: 'Grzbiet Zanka i las Beszumi', uk: 'Хребет Занка та ліс Бешумі', he: 'רכס זנקה ויער בשומי' },
+        dayBadge: { en: 'Day 3 · 3–4h Panorama', ka: 'დღე 3 · 3–4 სთ პანორამა', pl: 'Dzień 3 · 3–4 godz.', uk: 'День 3 · 3–4 год', he: 'יום 3 · 3–4 שע׳ פנורמה' },
+        detail: {
+          en: 'Morning snowshoe ridge panoramas (up to ~2,360 m) or quiet Beshumi fir trails before descending to Batumi.',
+          ka: 'დილის პანორამული გასვლა ზანკას ქედზე (~2,360 მ) ან ბეშუმის წიწვოვან ტყეში ბათუმში დაბრუნებამდე.',
+          pl: 'Poranna panorama z grzbietu Zanka (~2 360 m) lub ciche lasy Beszumi przed zjazdem do Batumi.',
+          uk: 'Ранковий панорамний маршрут на хребті Занка (~2 360 м) або ліси Бешумі перед поверненням.',
+          he: 'הליכת שלג פנורמית בבוקר ברכס זנקה (~2,360 מ׳) או ביערות בשומי לפני הירידה לבטומי.',
+        },
+      },
+    ],
+    googleMapsUrl:
+      'https://www.google.com/maps/dir/Batumi,+Georgia/Khulo,+Georgia/Goderdzi+Ski+Resort/Green+Lake,+Adjara,+Georgia/',
+    tourHref: '/tours/goderdzi-green-lake-snowshoe-3-day/',
+  },
+  {
     slug: 'mestia-svaneti-winter-adventure',
     tabLabel: {
       en: '8-Day Mestia & Svaneti',
