@@ -61,7 +61,6 @@ const photoPriceText =
     : 'Custom Quote';
 
 const compactGroupSize = tour.groupSize.replace(/\s*\(.*?\)\s*/g, '').trim();
-const hasUniquePhotoIndicator = typeof tour.spotsLeft === 'number' || Boolean(tour.photoTagNote);
 const photoIndicatorText =
   typeof tour.spotsLeft === 'number'
     ? isPl
@@ -105,7 +104,7 @@ const photoIndicatorText =
       </div>
     )
   }
-  <div class="tour-card-photo-badges" aria-hidden={hasUniquePhotoIndicator ? undefined : 'true'}>
+  <div class="tour-card-photo-badges">
     <span class="tour-photo-pill tour-photo-pill-price">{photoPriceText}</span>
     {
       photoIndicatorText && (
@@ -153,19 +152,4 @@ const photoIndicatorText =
       <li>👥 {tour.groupSize}</li>
     </ul>
   </div>
-  <footer>
-    <div class="tour-price-block">
-      <span class="tour-price-kicker">
-        {tour.startingPriceEur !== null
-          ? (isPl ? 'Cena grupowa już od' : isUk ? 'Групова ціна від' : isHe ? 'מחיר קבוצתי החל מ-' : 'Direct Group Rate From')
-          : (tour.quoteLabel || (isPl ? 'Wyprawa sezonowa' : isUk ? 'Сезонна експедиція' : isHe ? 'משלחת עונתית' : 'Seasonal Expedition'))}
-      </span>
-      <span class="tour-price-value">
-        {tour.startingPriceEur !== null
-          ? `€${tour.startingPriceEur} / ${isPl ? 'os.' : isUk ? 'ос.' : isHe ? 'אדם' : 'guest'}`
-          : (isPl ? 'Wycena indywidualna' : isUk ? 'Індивідуальний розрахунок' : isHe ? 'הצעת מחיר מותאמת' : 'Custom Quote')}
-      </span>
-    </div>
-    <span class="btn btn-outline btn-sm" aria-hidden="true">{isPl ? 'Zobacz →' : isUk ? 'Детальніше →' : isHe ? 'לפרטים →' : 'Explore →'}</span>
-  </footer>
 </article>

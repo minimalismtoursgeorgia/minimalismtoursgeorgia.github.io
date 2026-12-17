@@ -956,7 +956,7 @@ a:hover {
   overflow: clip;
   box-shadow: var(--shadow-xs);
   display: grid;
-  grid-template-rows: auto auto 1fr auto;
+  grid-template-rows: auto auto 1fr;
   transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
 }
 
@@ -1087,7 +1087,7 @@ a:hover {
 .tour-card-body {
   grid-column: 1;
   grid-row: 3;
-  padding: 0 1.25rem 1rem;
+  padding: 0 1.25rem 1.25rem;
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
@@ -1111,44 +1111,11 @@ a:hover {
   color: var(--ink-700);
 }
 
-.tour-card > footer {
-  grid-column: 1;
-  grid-row: 4;
-  padding: 0.95rem 1.25rem 1.2rem;
-  border-top: 1px solid var(--border-subtle);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  background-color: #fcfbfa;
-}
-
-.tour-price-block {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.2;
-}
-
-.tour-price-kicker {
-  font-size: 0.72rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--ink-600);
-}
-
-.tour-price-value {
-  font-family: var(--font-display);
-  font-size: 1.28rem;
-  font-weight: 600;
-  color: var(--forest-800);
-}
-
 @container (min-width: 35rem) {
   .tour-card:has(> img),
   .tour-card:has(> .tour-card-placeholder) {
     grid-template-columns: minmax(14rem, 42%) 1fr;
-    grid-template-rows: auto 1fr auto;
+    grid-template-rows: auto 1fr;
   }
 
   .tour-card:has(> img) > img,
@@ -1175,12 +1142,6 @@ a:hover {
   .tour-card:has(> .tour-card-placeholder) > .tour-card-body {
     grid-column: 2;
     grid-row: 2;
-  }
-
-  .tour-card:has(> img) > footer,
-  .tour-card:has(> .tour-card-placeholder) > footer {
-    grid-column: 2;
-    grid-row: 3;
   }
 }
 
