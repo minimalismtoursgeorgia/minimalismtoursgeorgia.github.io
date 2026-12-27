@@ -104,6 +104,9 @@ export interface Tour {
   travelDates?: TravelDateWindow[];
   itineraryPdfPath?: string;
   editableSheetPath?: string;
+  itineraryDocUrl?: string;
+  guestRegistrationFormUrl?: string;
+  guestRegistrationEmbedUrl?: string;
   customizationNote?: string;
   weatherPlan: string;
   packingList: string[];
@@ -190,6 +193,30 @@ export const TOURS: Tour[] = [
         src: '/images/mtirala-canopy.webp',
         alt: 'Hikers walking through sunlit Colchic beech and chestnut canopy in Mtirala National Park',
       },
+      {
+        src: '/images/mtirala-winter-waterfall.webp',
+        alt: 'Tsablnari Waterfall in Mtirala National Park cascading into fresh winter snow framed by frosted Colchic evergreens',
+      },
+      {
+        src: '/images/mtirala-winter-river.webp',
+        alt: 'Winter snowfall over the emerald Chakvistskali mountain river and snow-blanketed boulders in Mtirala National Park',
+      },
+      {
+        src: '/images/mtirala-winter-snowfall-stream.webp',
+        alt: 'Falling snow above the clear turquoise Chakvistskali stream and evergreen rhododendron bank in Mtirala',
+      },
+      {
+        src: '/images/mtirala-winter-cable-car.webp',
+        alt: 'View from Mtirala’s iconic hand-cranked river cable car crossing over the snowy Chakvistskali river in winter',
+      },
+      {
+        src: '/images/mtirala-winter-moss-snow.webp',
+        alt: 'Vivid green Colchic rainforest moss dusted with fresh winter snow along the Mtirala trail',
+      },
+      {
+        src: '/images/mtirala-winter-forest-stream.webp',
+        alt: 'Clear mountain stream flowing over mossy boulders beneath winter beech trees in Mtirala National Park',
+      },
     ],
     videos: [
       {
@@ -262,6 +289,12 @@ export const TOURS: Tour[] = [
       MTIRALA_OPTIONAL_EXTRAS.propolis,
       MTIRALA_OPTIONAL_EXTRAS.lunch,
     ],
+    itineraryPdfPath: '/docs/mtirala-lake-waterfall-hike-itinerary.pdf',
+    editableSheetPath: '/itinerary/mtirala-lake-waterfall-hike/',
+    itineraryDocUrl: 'https://docs.google.com/document/d/1D7p7O9PlwTaLNtgVCGctE6wTYxG4yTcgq8RBOYv9Sno/view',
+    guestRegistrationFormUrl: 'https://forms.gle/ifLWE7U7fwaMdC7P9',
+    guestRegistrationEmbedUrl:
+      'https://docs.google.com/forms/d/e/1FAIpQLScFPKD2g47lr9QFX9FRtXPBouYlTsk2WLTPEB_UtB-GPhMOHQ/viewform?embedded=true',
     weatherPlan:
       'Light rainforest drizzle enhances the forest atmosphere; we carry spare dry layers, adjust trail pace over wet roots, and shift to lower canopy viewpoints during heavy storms.',
     packingList: [
@@ -396,6 +429,12 @@ export const TOURS: Tour[] = [
       MTIRALA_OPTIONAL_EXTRAS.propolis,
       MTIRALA_OPTIONAL_EXTRAS.lunch,
     ],
+    itineraryPdfPath: '/docs/mtirala-lake-waterfall-hike-itinerary.pdf',
+    editableSheetPath: '/itinerary/mtirala-lake-waterfall-hike/',
+    itineraryDocUrl: 'https://docs.google.com/document/d/1D7p7O9PlwTaLNtgVCGctE6wTYxG4yTcgq8RBOYv9Sno/view',
+    guestRegistrationFormUrl: 'https://forms.gle/ifLWE7U7fwaMdC7P9',
+    guestRegistrationEmbedUrl:
+      'https://docs.google.com/forms/d/e/1FAIpQLScFPKD2g47lr9QFX9FRtXPBouYlTsk2WLTPEB_UtB-GPhMOHQ/viewform?embedded=true',
     weatherPlan:
       'Paved pathways in the Botanical Garden ensure comfortable walking even after rain; umbrellas or poncho guidance provided on damp days.',
     packingList: [
@@ -791,6 +830,12 @@ export const TOURS: Tour[] = [
       MTIRALA_OPTIONAL_EXTRAS.propolis,
       MTIRALA_OPTIONAL_EXTRAS.lunch,
     ],
+    itineraryPdfPath: '/docs/mtirala-lake-waterfall-hike-itinerary.pdf',
+    editableSheetPath: '/itinerary/mtirala-lake-waterfall-hike/',
+    itineraryDocUrl: 'https://docs.google.com/document/d/1D7p7O9PlwTaLNtgVCGctE6wTYxG4yTcgq8RBOYv9Sno/view',
+    guestRegistrationFormUrl: 'https://forms.gle/ifLWE7U7fwaMdC7P9',
+    guestRegistrationEmbedUrl:
+      'https://docs.google.com/forms/d/e/1FAIpQLScFPKD2g47lr9QFX9FRtXPBouYlTsk2WLTPEB_UtB-GPhMOHQ/viewform?embedded=true',
     weatherPlan:
       'Confirmed 48 hours ahead based on ridge forecast; lower forest loop or safe postponement offered during severe thunderstorms.',
     packingList: [
