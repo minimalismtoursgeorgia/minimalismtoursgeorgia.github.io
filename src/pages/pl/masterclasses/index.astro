@@ -2,7 +2,7 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import MasterclassesHub from '../../../components/MasterclassesHub.astro';
 import { SITE } from '../../../data/site';
-import { MASTERCLASSES, MASTERCLASS_FAQS } from '../../../data/masterclasses';
+import { BATUMI_MOSAIC_MASTERCLASS, MASTERCLASS_FAQS } from '../../../data/masterclasses';
 import { absoluteUrl } from '../../../lib/urls';
 
 const canonicalPath = '/pl/masterclasses/';
@@ -11,40 +11,24 @@ const breadcrumbJsonLd = {
   '@type': 'BreadcrumbList',
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Start', item: absoluteUrl('/pl/', Astro.site) },
-    { '@type': 'ListItem', position: 2, name: 'Warsztaty', item: absoluteUrl(canonicalPath, Astro.site) },
+    { '@type': 'ListItem', position: 2, name: 'Warsztaty Mozaiki Batumi', item: absoluteUrl(canonicalPath, Astro.site) },
   ],
 };
 
 const serviceJsonLd = {
   '@type': 'Service',
-  name: 'Warsztaty Mozaiki w Batumi i Kuchni Gruzińskiej',
-  serviceType: 'Batumi Mosaic Art & Georgian Culinary Workshops',
+  name: BATUMI_MOSAIC_MASTERCLASS.title.pl,
+  serviceType: 'Batumi Mosaic Art Workshop',
   provider: { '@id': `${absoluteUrl('/', Astro.site)}#organization` },
-  areaServed: [
-    { '@type': 'Place', name: 'Batumi, Adżaria, Gruzja' },
-    { '@type': 'Place', name: 'Doliny Mtirala i Machakhela, Adżaria' },
-    { '@type': 'Place', name: 'Mestia, Górna Swanetia, Gruzja' },
-  ],
-  hasOfferCatalog: {
-    '@type': 'OfferCatalog',
-    name: 'Warsztaty Mozaiki w Batumi i Kuchni Gruzińskiej',
-    itemListElement: MASTERCLASSES.map((item) => {
-      const offer: Record<string, unknown> = {
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'Service',
-          name: item.title.pl,
-          description: `${item.regionLabel.pl} — ${item.badgeDuration.pl}. ${item.summary.pl}`,
-        },
-        url: `${absoluteUrl(canonicalPath, Astro.site)}#${item.slug}`,
-      };
-      if (typeof item.pricePerPersonGel === 'number') {
-        offer.price = String(item.pricePerPersonGel);
-        offer.priceCurrency = 'GEL';
-        offer.availability = 'https://schema.org/InStock';
-      }
-      return offer;
-    }),
+  areaServed: [{ '@type': 'Place', name: 'Batumi, Adżaria, Gruzja' }],
+  offers: {
+    '@type': 'Offer',
+    name: BATUMI_MOSAIC_MASTERCLASS.title.pl,
+    description: `${BATUMI_MOSAIC_MASTERCLASS.regionLabel.pl} — ${BATUMI_MOSAIC_MASTERCLASS.badgeDuration.pl}, ${BATUMI_MOSAIC_MASTERCLASS.badgeFormat.pl}. ${BATUMI_MOSAIC_MASTERCLASS.summary.pl}`,
+    price: String(BATUMI_MOSAIC_MASTERCLASS.pricePerPersonGel),
+    priceCurrency: 'GEL',
+    url: `${absoluteUrl(canonicalPath, Astro.site)}#${BATUMI_MOSAIC_MASTERCLASS.slug}`,
+    availability: 'https://schema.org/InStock',
   },
 };
 
@@ -62,22 +46,22 @@ const faqJsonLd = {
 ---
 
 <BaseLayout
-  title={`Warsztaty Mozaiki Batumi (60 GEL) i Kuchni Gruzińskiej | ${SITE.shortBrand}`}
-  description="Warsztaty mozaiki z motywem Batumi (60 GEL/os., min. 4 – maks. 10 osób, 2–3 godz., gotową pracę zabierasz ze sobą) oraz warsztaty kulinarne w Batumi i Mestii."
+  title={`Warsztaty Mozaiki Batumi (80 GEL · 4–10 Osób · 2–3h) | ${SITE.shortBrand}`}
+  description="Warsztaty mozaiki z motywem Batumi wyłącznie w Batumi: 80 GEL za osobę, min. 4 – maks. 10 osób, 2–3 godziny, wszystkie materiały w cenie, zabierasz mozaikę ze sobą."
   canonicalPath={canonicalPath}
   alternateEnPath="/masterclasses/"
   alternateKaPath="/ka/masterclasses/"
   alternatePlPath="/pl/masterclasses/"
   alternateUkPath="/uk/masterclasses/"
   alternateHePath="/he/masterclasses/"
+  alternateArPath="/ar/masterclasses/"
   lang="pl"
   ogImage="/images/batumi-walk.webp"
   keywords={[
-    'warsztaty mozaiki Batumi 60 GEL',
-    'warsztaty artystyczne Batumi pamiątka',
-    'warsztaty kulinarne Batumi Gruzja',
-    'chaczapuri chinkali warsztaty',
-    'warsztaty kubdari Mestia Swanetia',
+    'warsztaty mozaiki Batumi 80 GEL',
+    'warsztaty artystyczne tylko w Batumi',
+    'mozaika Batumi pamiątka do domu',
+    'atrakcje kreatywne Batumi Gruzja',
     SITE.brandName,
   ]}
   jsonLd={[breadcrumbJsonLd, serviceJsonLd, faqJsonLd]}

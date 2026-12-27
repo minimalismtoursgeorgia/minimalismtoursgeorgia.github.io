@@ -9,12 +9,13 @@ export interface Props {
   canonicalPath?: string;
   ogImage?: string;
   ogType?: 'website' | 'article';
-  lang?: 'en' | 'ka' | 'pl' | 'uk' | 'he';
+  lang?: 'en' | 'ka' | 'pl' | 'uk' | 'he' | 'ar';
   alternateEnPath?: string;
   alternateKaPath?: string;
   alternatePlPath?: string;
   alternateUkPath?: string;
   alternateHePath?: string;
+  alternateArPath?: string;
   keywords?: string[];
   jsonLd?: Record<string, unknown>[];
 }
@@ -31,6 +32,7 @@ const {
   alternatePlPath,
   alternateUkPath,
   alternateHePath,
+  alternateArPath,
   keywords = lang === 'pl'
     ? [
         'Minimalism Tours Georgia',
@@ -57,6 +59,17 @@ const {
         'ערוץ מצ׳אחלה טיול ג׳יפים',
         'מדריך טיולים באטומי אג׳ריה גאורגיה',
         'טיולי טבע בגאורגיה',
+      ]
+    : lang === 'ar'
+    ? [
+        'Minimalism Tours Georgia',
+        'رحلات سياحية في جورجيا',
+        'جولات من باتومي',
+        'حديقة متيرالا الوطنية',
+        'وادي ماتشاخيلا',
+        'جولات شتوية في جورجيا',
+        'سائق وتوصيل في جورجيا',
+        'منظم رحلات باتومي أجاريا',
       ]
     : [
         'Minimalism Tours Georgia',
@@ -126,6 +139,7 @@ const defaultOrgSchema = {
     SITE.trustpilotUrl,
   ],
   priceRange: '€€',
+  knowsLanguage: ['en', 'ka', 'pl', 'uk', 'he', 'ar'],
   review: verifiedTourReviewsSchema,
 };
 
@@ -138,7 +152,7 @@ const defaultWebSiteSchema = {
   name: SITE.brandName,
   alternateName: ['Minimalism Tours', 'Minimalism Tours Batumi'],
   url: absoluteUrl('/', Astro.site),
-  inLanguage: ['en', 'ka', 'pl', 'uk', 'he'],
+  inLanguage: ['en', 'ka', 'pl', 'uk', 'he', 'ar'],
   publisher: {
     '@id': `${absoluteUrl('/', Astro.site)}#organization`,
   },
@@ -151,7 +165,7 @@ const defaultWebSiteSchema = {
 
 const sitelinkItems = [
   {
-    name: lang === 'pl' ? 'Wycieczki' : lang === 'uk' ? 'Екскурсії' : lang === 'he' ? 'סיורים' : lang === 'ka' ? 'ტურები' : 'Tours',
+    name: lang === 'pl' ? 'Wycieczki' : lang === 'uk' ? 'Екскурсії' : lang === 'he' ? 'סיורים' : lang === 'ar' ? 'الرحلات' : lang === 'ka' ? 'ტურები' : 'Tours',
     description:
       lang === 'pl'
         ? 'Kameralne i prywatne wycieczki z Batumi: Park Mtirala, Machakhela, Stary Batumi i Kaukaz.'
@@ -159,27 +173,31 @@ const sitelinkItems = [
         ? 'Камерні та приватні тури з Батумі: Мтірала, Мачахела, Старий Батумі та Кавказ.'
         : lang === 'he'
         ? 'סיורים פרטיים ובקבוצות קטנות מבטומי: פארק מטירלה, מצ׳אחלה, בטומי העתיקה והקווקז.'
+        : lang === 'ar'
+        ? 'جولات خاصة ومجموعات صغيرة من باتومي عبر حديقة متيرالا الوطنية ووادي ماتشاخيلا وباتومي القديمة وجبال القوقاز.'
         : lang === 'ka'
         ? 'ბათუმიდან მცირე ჯგუფისა და კერძო ტურები მტირალაში, მაჭახელასა და კავკასიონზე.'
         : 'Browse small-group and private guided tours from Batumi across Mtirala, Machakhela, and the Caucasus.',
     path: `${commercialLangPrefix}/tours/`,
   },
   {
-    name: lang === 'pl' ? 'Warsztaty' : lang === 'uk' ? 'Майстер-класи' : lang === 'he' ? 'סדנאות' : lang === 'ka' ? 'მასტერკლასები' : 'Masterclasses',
+    name: lang === 'pl' ? 'Warsztaty' : lang === 'uk' ? 'Майстер-класи' : lang === 'he' ? 'סדנאות' : lang === 'ar' ? 'ورش العمل' : lang === 'ka' ? 'მასტერკლასები' : 'Masterclasses',
     description:
       lang === 'pl'
-        ? 'Warsztaty mozaiki Batumi (60 GEL/os., 4–10 osób) oraz warsztaty kuchni gruzińskiej.'
+        ? 'Warsztaty Mozaiki Batumi (tylko w Batumi · 80 GEL/os., 4–10 osób, 2–3 godz.).'
         : lang === 'uk'
-        ? 'Майстер-клас із мозаїки в Батумі (60 GEL/ос., 4–10 гостей) та грузинська кухня.'
+        ? 'Майстер-клас із мозаїки в Батумі (лише в Батумі · 80 GEL/ос., 4–10 гостей, 2–3 год).'
         : lang === 'he'
-        ? 'סדנת פסיפס בבטומי (60 GEL למשתתף, 4–10 אורחים) וסדנאות בישול גאורגיות.'
+        ? 'סדנת פסיפס בבטומי (בבטומי בלבד · 80 GEL למשתתף, 4–10 אורחים, 2–3 שעות).'
+        : lang === 'ar'
+        ? 'ورشة عمل الفسيفساء في باتومي (في باتومي فقط · 80 لاري للفرد، 4–10 ضيوف، 2–3 ساعات).'
         : lang === 'ka'
-        ? 'ბათუმის მოზაიკის მასტერკლასი (60 ₾ კაცზე, 4–10 სტუმარი) და ქართული კულინარია.'
-        : 'Batumi Mosaic Masterclass (60 GEL/person, 4–10 guests) and Georgian cooking workshops.',
+        ? 'ბათუმის მოზაიკის მასტერკლასი (მხოლოდ ბათუმში · 80 ₾ კაცზე, 4–10 სტუმარი, 2–3 სთ).'
+        : 'Batumi Mosaic Masterclass (Batumi only · 80 GEL/person, 4–10 guests, 2–3 hours).',
     path: `${langPrefix}/masterclasses/`,
   },
   {
-    name: lang === 'pl' ? 'Kierunki' : lang === 'uk' ? 'Напрямки' : lang === 'he' ? 'יעדים' : lang === 'ka' ? 'მიმართულებები' : 'Destinations',
+    name: lang === 'pl' ? 'Kierunki' : lang === 'uk' ? 'Напрямки' : lang === 'he' ? 'יעדים' : lang === 'ar' ? 'الوجهات' : lang === 'ka' ? 'მიმართულებები' : 'Destinations',
     description:
       lang === 'pl'
         ? 'Park Narodowy Mtirala UNESCO, Batumi, Machakhela, Zielone Jezioro, Kolchida i Kazbegi.'
@@ -187,13 +205,15 @@ const sitelinkItems = [
         ? 'Парк Мтірала UNESCO, Батумі, Мачахела, Зелене озеро, Колхіда та Казбегі.'
         : lang === 'he'
         ? 'הפארק הלאומי מטירלה, בטומי, מצ׳אחלה, האגם הירוק, ביצות קולחתי וקזבגי.'
+        : lang === 'ar'
+        ? 'استكشف حديقة متيرالا الوطنية (يونسكو)، وباتومي القديمة، ووادي ماتشاخيلا، والبحيرة الخضراء، وكولخيتي، وكازبيجي وسفانيتي.'
         : lang === 'ka'
         ? 'მტირალას ეროვნული პარკი, ბათუმი, მაჭახელა, მწვანე ტბა, კოლხეთი და ყაზბეგი.'
         : 'Explore Mtirala National Park, Old Batumi, Machakhela, Green Lake, Kolkheti, and Kazbegi.',
     path: `${commercialLangPrefix}/destinations/`,
   },
   {
-    name: lang === 'pl' ? 'Batumi News' : lang === 'uk' ? 'Новини Батумі' : lang === 'he' ? 'חדשות בטומי' : lang === 'ka' ? 'ბათუმის სიახლეები' : 'Batumi News',
+    name: lang === 'pl' ? 'Batumi News' : lang === 'uk' ? 'Новини Батумі' : lang === 'he' ? 'חדשות בטומי' : lang === 'ar' ? 'أخبار باتومي' : lang === 'ka' ? 'ბათუმის სიახლეები' : 'Batumi News',
     description:
       lang === 'pl'
         ? 'Kalendarz wydarzeń w Batumi 2026–2027, zasady wjazdu, ubezpieczenie i ceny biletów.'
@@ -201,13 +221,15 @@ const sitelinkItems = [
         ? 'Календар подій Батумі 2026–2027, правила в’їзду, страхування та ціни квитків.'
         : lang === 'he'
         ? 'חדשות בטומי 2026–2027, לוח פסטיבלים, נהלי ביטוח חובה ומחירי אטרקציות.'
+        : lang === 'ar'
+        ? 'أخبار ومهرجانات باتومي 2026–2027، وقواعد التأمين الصحي الإلزامي عند الدخول، وأسعار التذاكر.'
         : lang === 'ka'
         ? 'ბათუმის სიახლეები 2026–2027, ფესტივალები, სავალდებულო დაზღვევა და ბილეთების ფასები.'
         : 'Batumi festivals, seasonal calendar, mandatory 2026 travel insurance rules, and attraction prices.',
     path: `${langPrefix}/batumi-news/`,
   },
   {
-    name: lang === 'pl' ? 'B2B i Partnerzy' : lang === 'uk' ? 'B2B та Партнери' : lang === 'he' ? 'B2B ושותפים' : lang === 'ka' ? 'პარტნიორები' : 'B2B & Partners',
+    name: lang === 'pl' ? 'B2B i Partnerzy' : lang === 'uk' ? 'B2B та Партнери' : lang === 'he' ? 'B2B ושותפים' : lang === 'ar' ? 'شركاء B2B' : lang === 'ka' ? 'პარტნიორები' : 'B2B & Partners',
     description:
       lang === 'pl'
         ? 'Obsługa DMC w Batumi i Adżarii dla biur podróży, hoteli oraz grup firmowych.'
@@ -215,13 +237,15 @@ const sitelinkItems = [
         ? 'Наземне DMC-обслуговування в Батумі та Аджарії для турагентств, готелів і компаній.'
         : lang === 'he'
         ? 'שירותי קרקע B2B ו-DMC בבטומי ובאג׳רה לסוכנויות נסיעות, מלונות וחברות.'
+        : lang === 'ar'
+        ? 'خدمات الاستقبال والسياحة الأرضية DMC في باتومي وأجاريا لوكالات السفر والفنادق والمجموعات والشركات.'
         : lang === 'ka'
         ? 'B2B და DMC მომსახურება ბათუმსა და აჭარაში ტურისტული სააგენტოებისა და სასტუმროებისთვის.'
         : 'Local DMC ground handling in Batumi and Adjara for travel agencies, hotels, and corporate groups.',
     path: `${commercialLangPrefix}/partners/`,
   },
   {
-    name: lang === 'pl' ? 'Kontakt' : lang === 'uk' ? 'Контакти' : lang === 'he' ? 'צור קשר' : lang === 'ka' ? 'კონტაქტი' : 'Contact',
+    name: lang === 'pl' ? 'Kontakt' : lang === 'uk' ? 'Контакти' : lang === 'he' ? 'צור קשר' : lang === 'ar' ? 'اتصل بنا' : lang === 'ka' ? 'კონტაქტი' : 'Contact',
     description:
       lang === 'pl'
         ? 'Rezerwuj bezpośrednio bez prowizji przez WhatsApp, Telegram lub formularz kontaktowy.'
@@ -229,12 +253,32 @@ const sitelinkItems = [
         ? 'Бронюйте напряму без комісій через WhatsApp, Telegram або форму зв’язку.'
         : lang === 'he'
         ? 'הזמינו סיור ישירות ללא עמלות תיווך דרך WhatsApp, Telegram או טופס הפנייה.'
+        : lang === 'ar'
+        ? 'احجز رحلاتك مباشرة دون عمولات وسطاء عبر واتساب أو تيليغرام أو نموذج التواصل.'
         : lang === 'ka'
         ? 'დაჯავშნეთ ტურები პირდაპირ საკომისიოს გარეშე WhatsApp-ით, Telegram-ით ან კონტაქტის ფორმით.'
         : 'Book tours directly with zero middleman fees via WhatsApp, Telegram, or our booking form.',
     path: `${commercialLangPrefix}/contact/`,
   },
 ];
+
+const ogLocaleMap = {
+  en: 'en_US',
+  ka: 'ka_GE',
+  pl: 'pl_PL',
+  uk: 'uk_UA',
+  he: 'he_IL',
+  ar: 'ar_AE',
+} as const;
+const activeOgLocale = ogLocaleMap[lang];
+const alternateOgLocales = [
+  alternateEnPath ? 'en_US' : null,
+  alternateKaPath ? 'ka_GE' : null,
+  alternatePlPath ? 'pl_PL' : null,
+  alternateUkPath ? 'uk_UA' : null,
+  alternateHePath ? 'he_IL' : null,
+  alternateArPath ? 'ar_AE' : null,
+].filter((loc): loc is NonNullable<typeof loc> => Boolean(loc && loc !== activeOgLocale));
 
 const defaultNavSchema = {
   '@type': 'ItemList',
@@ -293,7 +337,12 @@ const schemaGraph = {
   )
 }
 {
-  (alternateEnPath || alternateKaPath || alternatePlPath || alternateUkPath || alternateHePath) && (
+  alternateArPath && (
+    <link rel="alternate" hreflang="ar" href={absoluteUrl(alternateArPath, Astro.site)} />
+  )
+}
+{
+  (alternateEnPath || alternateKaPath || alternatePlPath || alternateUkPath || alternateHePath || alternateArPath) && (
     <link
       rel="alternate"
       hreflang="x-default"
@@ -302,7 +351,12 @@ const schemaGraph = {
   )
 }
 
-<meta property="og:locale" content={lang === 'ka' ? 'ka_GE' : lang === 'pl' ? 'pl_PL' : lang === 'uk' ? 'uk_UA' : lang === 'he' ? 'he_IL' : 'en_US'} />
+<meta property="og:locale" content={activeOgLocale} />
+{
+  alternateOgLocales.map((altLoc) => (
+    <meta property="og:locale:alternate" content={altLoc} />
+  ))
+}
 <meta property="og:type" content={ogType} />
 <meta property="og:site_name" content={SITE.brandName} />
 <meta property="og:title" content={title} />
@@ -327,7 +381,7 @@ const schemaGraph = {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link
   rel="stylesheet"
-  href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700&family=Noto+Sans+Hebrew:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+  href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700&family=Noto+Sans+Georgian:wght@400;500;600;700&family=Noto+Sans+Hebrew:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
 />
 
 <script type="application/ld+json" set:html={JSON.stringify(schemaGraph)} />

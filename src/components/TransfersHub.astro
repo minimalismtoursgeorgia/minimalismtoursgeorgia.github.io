@@ -19,6 +19,7 @@ const isKa = lang === 'ka';
 const isPl = lang === 'pl';
 const isUk = lang === 'uk';
 const isHe = lang === 'he';
+const isAr = lang === 'ar';
 const homePath = withBase(localizePath('/', lang));
 const toursPath = withBase(localizePath('/tours/', lang));
 const svanetiTourPath = withBase(localizePath('/tours/svaneti-ski-touring-expedition/', lang));
@@ -308,6 +309,76 @@ const copy = isKa
       customWaPrefill:
         'שלום Minimalism Tours Georgia! נשמח לפרטים על הסעה מותאמת בסוואנתי או ל-6+ נוסעים.',
     }
+  : isAr
+  ? {
+      breadcrumbHome: 'الرئيسية',
+      breadcrumbCurrent: 'النقل، الخيول ودليل PDF',
+      eyebrow: 'سفانيتي العليا · نقل 4x4، ركوب الخيل وكتاب PDF لميستيا',
+      h1: 'نقل الدفع الرباعي 4x4 في سفانيتي، ركوب الخيل ودليل ميستيا PDF',
+      intro:
+        'خدمات نقل خاصة بسيارات الدفع الرباعي 4x4 من ميستيا (حتى 5 ركاب، ذهاباً وإياباً مع انتظار السائق)، ركوب الخيل الجبلي (200 GEL لكل حصان، حتى 10 خيول) وكتاب دليل رقمي PDF عن ميستيا (25 GEL).',
+      jumpRates: 'نقل 4x4',
+      jumpHorses: 'ركوب الخيل · 200 ₾',
+      jumpPdf: 'كتاب PDF عن ميستيا · 25 ₾',
+      jumpCustom: 'مجموعات 6+ ومدن أخرى',
+      pillMaxLabel: 'السعة',
+      pillMaxValue: '4x4 حتى 5 ركاب · الخيول حتى 10',
+      pillTripLabel: 'الخدمة المشمولة',
+      pillTripValue: 'ذهاب وعودة مع الانتظار · مرافق خيل',
+      pillBookLabel: 'الحجز وتوصيل PDF',
+      pillBookValue: 'تنسيق مباشر · بدون عمولة 0%',
+      ratesEyebrow: 'مسارات ثابتة من ميستيا',
+      ratesHeading: 'أسعار نقل الدفع الرباعي 4x4 (حتى 5 ركاب)',
+      ratesLead:
+        'السعر لسيارة دفع رباعي 4x4 خاصة كاملة ويشمل الاستلام من مكان الإقامة في ميستيا وانتظار السائق أثناء الجولة والعودة إلى ميستيا.',
+      currencyNote: 'عرض العملة التقريبي (السعر الرسمي باللاري الجورجي GEL):',
+      maxBadge: 'حتى 5 ركاب',
+      roundTripBadge: 'ذهاب وعودة + انتظار',
+      perVehicleLabel: 'للسيارة 4x4 بالكامل',
+      splitLabel: 'عند التقسيم على 5 ركاب:',
+      perPersonWord: 'للشخص',
+      officialGelWord: 'السعر الرسمي:',
+      bookWa: 'احجز عبر واتساب',
+      bookTg: 'تيليغرام',
+      horseEyebrow: 'ركوب الخيل الجبلي في سفانيتي',
+      horseHeading: 'ركوب الخيل — 200 GEL لكل حصان (حتى 10 خيول)',
+      horseLead:
+        'خيول جبلية محلية مع مرافق خبير من سفانيتي عبر مسارات ميستيا وكورولدي وأوشغولي ووادي بيتشو.',
+      horseCountLabel: 'اختر عدد الخيول (1–10)',
+      horseUnitWord: 'خيول',
+      horseUnitRateLabel: 'السعر لكل حصان',
+      perHorseSuffix: ' / حصان',
+      horseTotalLabel: 'الإجمالي',
+      horseBookWa: 'احجز الخيول عبر واتساب',
+      pdfEyebrow: 'كتاب دليل سفر رقمي',
+      pdfHeading: 'دليل PDF عن ميستيا وسفانيتي (25 GEL)',
+      pdfCoverTag: 'كتاب دليل PDF · سفانيتي العليا',
+      pdfInsideTitle: 'ما يتضمنه الدليل:',
+      pdfPriceLabel: 'شراء لمرة واحدة · توصيل فوري لملف PDF',
+      pdfOrderWa: 'اطلب كتاب PDF عبر واتساب (25 ₾)',
+      pdfOrderTg: 'اطلب عبر تيليغرام',
+      tableEyebrow: 'مرجع سريع',
+      tableHeading: 'جدول الأسعار: نقل 4x4، الخيول ودليل PDF',
+      tableCaption: 'نقل 4x4 من ميستيا (حتى 5 ركاب)، ركوب الخيل (200 GEL/حصان، حتى 10) ودليل PDF عن ميستيا (25 GEL)',
+      colRoute: 'الخدمة / المسار',
+      colVehicle: 'الصيغة والسعة',
+      colType: 'الشروط',
+      colPrice: 'السعر (GEL)',
+      colAction: 'الحجز',
+      orderShort: 'احجز عبر واتساب',
+      customEyebrow: 'لوجستيات مخصصة',
+      customHeading: 'مجموعات 6+ مسافرين أو نقل من باتومي وكوتايسي وتبليسي إلى ميستيا',
+      customDesc:
+        'للمجموعات المكونة من 6 مسافرين فأكثر نوفر سيارتي دفع رباعي 4x4 أو حافلة جبلية صغيرة، بالإضافة إلى النقل الخاص من مطار كوتايسي وباتومي وتبليسي إلى سفانيتي العليا.',
+      customInquiryBtn: 'طلب عرض مخصص',
+      customWaBtn: 'تواصل عبر واتساب',
+      svanetiTourLink: 'عرض جولة سفانيتي',
+      allToursLink: 'جميع الجولات في جورجيا',
+      faqEyebrow: 'الأسئلة الشائعة',
+      faqHeading: 'النقل وركوب الخيل ودليل PDF',
+      customWaPrefill:
+        'مرحباً Minimalism Tours Georgia! أود الاستفسار عن نقل مخصص في سفانيتي أو لـ 6+ ركاب.',
+    }
   : {
       breadcrumbHome: 'Home',
       breadcrumbCurrent: 'Transfers',
@@ -465,6 +536,8 @@ const pdfOrderHref =
               ? `Вітаю! Хочу замовити трансфер: ${route.whatsappLabel.uk}`
               : isHe
               ? `שלום! אשמח להזמין הסעת 4x4: ${route.whatsappLabel.he}`
+              : isAr
+              ? `مرحباً! أود حجز خدمة نقل 4x4: ${route.whatsappLabel.ar}`
               : `Hello! I would like to book a transfer: ${route.whatsappLabel.en}`
           )}`;
           return (
@@ -477,7 +550,7 @@ const pdfOrderHref =
                   </div>
                   <h3>{route.routeTitle[lang]}</h3>
                   <p class="transfer-route-endpoints">
-                    {route.fromLabel[lang]} {isHe ? '–' : '→'} {route.toLabel[lang]}
+                    {route.fromLabel[lang]} {isHe || isAr ? '–' : '→'} {route.toLabel[lang]}
                   </p>
                 </header>
 

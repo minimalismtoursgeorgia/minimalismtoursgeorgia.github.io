@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import MasterclassesHub from '../../../components/MasterclassesHub.astro';
+import { SITE } from '../../../data/site';
+import { BATUMI_MOSAIC_MASTERCLASS, MASTERCLASS_FAQS } from '../../../data/masterclasses';
+import { absoluteUrl } from '../../../lib/urls';
+
+const canonicalPath = '/ar/masterclasses/';
+
+const breadcrumbJsonLd = {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'الرئيسية', item: absoluteUrl('/ar/', Astro.site) },
+    { '@type': 'ListItem', position: 2, name: 'ورشة فسيفساء باتومي', item: absoluteUrl(canonicalPath, Astro.site) },
+  ],
+};
+
+const serviceJsonLd = {
+  '@type': 'Service',
+  name: BATUMI_MOSAIC_MASTERCLASS.title.ar,
+  serviceType: 'Batumi Mosaic Art Workshop',
+  provider: { '@id': `${absoluteUrl('/', Astro.site)}#organization` },
+  areaServed: [{ '@type': 'Place', name: 'باتومي، أدجارا، جورجيا' }],
+  inLanguage: 'ar',
+  offers: {
+    '@type': 'Offer',
+    name: BATUMI_MOSAIC_MASTERCLASS.title.ar,
+    description: `${BATUMI_MOSAIC_MASTERCLASS.regionLabel.ar} — ${BATUMI_MOSAIC_MASTERCLASS.badgeDuration.ar}، ${BATUMI_MOSAIC_MASTERCLASS.badgeFormat.ar}. ${BATUMI_MOSAIC_MASTERCLASS.summary.ar}`,
+    price: String(BATUMI_MOSAIC_MASTERCLASS.pricePerPersonGel),
+    priceCurrency: 'GEL',
+    url: `${absoluteUrl(canonicalPath, Astro.site)}#${BATUMI_MOSAIC_MASTERCLASS.slug}`,
+    availability: 'https://schema.org/InStock',
+  },
+};
+
+const faqJsonLd = {
+  '@type': 'FAQPage',
+  inLanguage: 'ar',
+  mainEntity: MASTERCLASS_FAQS.map((faq) => ({
+    '@type': 'Question',
+    name: faq.question.ar,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: faq.answer.ar,
+    },
+  })),
+};
+---
+
+<BaseLayout
+  title={`ورشة فسيفساء باتومي (80 GEL · 4–10 ضيوف · 2–3 ساعات) | ${SITE.shortBrand}`}
+  description="ورشة الفسيفساء المستوحاة من باتومي في باتومي فقط: 80 GEL للشخص، الحد الأدنى 4 – الحد الأقصى 10 ضيوف، 2–3 ساعات، جميع المواد مشمولة وتأخذ عملك الفني معك."
+  canonicalPath={canonicalPath}
+  alternateEnPath="/masterclasses/"
+  alternateKaPath="/ka/masterclasses/"
+  alternatePlPath="/pl/masterclasses/"
+  alternateUkPath="/uk/masterclasses/"
+  alternateHePath="/he/masterclasses/"
+  alternateArPath="/ar/masterclasses/"
+  lang="ar"
+  ogImage="/images/batumi-walk.webp"
+  keywords={[
+    'ورشة فسيفساء باتومي 80 GEL',
+    'ورشة فنية في باتومي فقط',
+    'أنشطة فنية في باتومي جورجيا',
+    'ماذا تفعل في باتومي',
+    SITE.brandName,
+  ]}
+  jsonLd={[breadcrumbJsonLd, serviceJsonLd, faqJsonLd]}
+>
+  <MasterclassesHub lang="ar" />
+</BaseLayout>

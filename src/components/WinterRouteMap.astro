@@ -74,6 +74,20 @@ const ui =
         openTour: 'לעמוד הסיור ←',
         stopsHint: 'לחצו על תחנה כדי להתמקד בה במפה:',
       }
+    : lang === 'ar'
+    ? {
+        eyebrow: 'مسار تفاعلي · معاينة الخريطة',
+        heading: isLockedToTour ? 'مخطط المسار والخريطة' : 'خريطة مسارات الشتاء',
+        lead: isLockedToTour
+          ? 'استعرض محطات الانتقال الجبلية والتوقفات الرئيسية أدناه — اضغط على «عرض الخريطة الكاملة» للتكبير واستكشاف التفاصيل.'
+          : 'بدّل بين برامج الشتاء على الخريطة المدمجة أو افتح الخريطة التفاعلية الكاملة.',
+        switcherLabel: 'اختر مسار الشتاء على الخريطة',
+        viewFullMap: 'عرض الخريطة الكاملة',
+        modalClose: 'إغلاق',
+        openGmaps: 'فتح في خرائط Google ↗',
+        openTour: 'تفاصيل الجولة ←',
+        stopsHint: 'اضغط على أي محطة للتركيز عليها في الخريطة:',
+      }
     : {
         eyebrow: 'Interactive Route · Map Preview',
         heading: isLockedToTour ? 'Route Flow & Compact Map' : 'Winter Route Map Preview',

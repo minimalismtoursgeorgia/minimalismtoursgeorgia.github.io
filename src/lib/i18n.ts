@@ -1,4 +1,4 @@
-export type Lang = 'en' | 'ka' | 'pl' | 'uk' | 'he';
+export type Lang = 'en' | 'ka' | 'pl' | 'uk' | 'he' | 'ar';
 
 const KA_SUPPORTED_PATHS = new Set([
   '/',
@@ -19,10 +19,10 @@ export function localizePath(path: string, lang: Lang): string {
   const [baseAndQuery, hash] = path.split('#');
   const [pathname, query] = baseAndQuery.split('?');
   const normalized = pathname.startsWith('/') ? pathname : `/${pathname}`;
-  const cleanPath = normalized.replace(/^\/(pl|ka|uk|he)(?=\/|$)/, '') || '/';
+  const cleanPath = normalized.replace(/^\/(pl|ka|uk|he|ar)(?=\/|$)/, '') || '/';
 
   let target = cleanPath;
-  if (lang === 'pl' || lang === 'uk' || lang === 'he') {
+  if (lang === 'pl' || lang === 'uk' || lang === 'he' || lang === 'ar') {
     target = cleanPath === '/' ? `/${lang}/` : `/${lang}${cleanPath}`;
   } else if (lang === 'ka') {
     target = KA_SUPPORTED_PATHS.has(cleanPath)

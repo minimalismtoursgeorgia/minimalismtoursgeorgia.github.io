@@ -1,0 +1,491 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ReviewsSection from '../../../components/ReviewsSection.astro';
+import { SITE } from '../../../data/site';
+import {
+  AR_B2B_PARTNER_TYPES,
+  AR_B2B_GUARANTEES,
+  AR_VEHICLES,
+  AR_CERTIFICATIONS,
+  getReviewsForLangAr,
+} from '../../../data/i18n-ar';
+import { withBase, absoluteUrl } from '../../../lib/urls';
+
+const arPartnerProofReviews = getReviewsForLangAr('ar').filter(
+  (review) => review.category === 'b2b' || review.category === 'safety-cancellation',
+);
+
+const breadcrumbJsonLd = {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'الرئيسية', item: absoluteUrl('/ar/', Astro.site) },
+    { '@type': 'ListItem', position: 2, name: 'B2B والشركاء', item: absoluteUrl('/ar/partners/', Astro.site) },
+  ],
+};
+---
+
+<BaseLayout
+  title={`شراكات B2B وخدمات DMC في أدجارا | ${SITE.brandName}`}
+  description="خدمات استقبال أرضية DMC في باتومي وأدجارا، برامج جولات للفنادق، رحلات الشركات، ولوجستيات معتمدة في جميع أنحاء جورجيا لشركاء B2B."
+  canonicalPath="/ar/partners/"
+  alternateEnPath="/partners/"
+  alternatePlPath="/pl/partners/"
+  alternateUkPath="/uk/partners/"
+  alternateHePath="/he/partners/"
+  alternateArPath="/ar/partners/"
+  lang="ar"
+  keywords={[
+    'شراكات سياحية B2B جورجيا',
+    'DMC باتومي أدجارا',
+    'خدمات أرضية للوكالات السياحية جورجيا',
+    'Minimalism Tours Georgia B2B',
+  ]}
+  jsonLd={[breadcrumbJsonLd]}
+>
+  <section class="page-banner">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href={withBase('/ar/')}>الرئيسية</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">B2B والشركاء</span>
+      </nav>
+      <span class="eyebrow">DMC باتومي وأدجارا · خدمات قطاع السياحة</span>
+      <h1>خدمات B2B الأرضية والشراكات مع الوكالات السياحية</h1>
+      <p style="max-width: 48rem; font-size: 1.05rem;">
+        توفّر {SITE.brandName} تشغيلاً ميدانياً موثوقاً من باتومي في كافة أنحاء أدجارا وكولخيس وسفانيتي وكازبيجي لصالح منظمي الرحلات الدوليين والفنادق والشركات ومجموعات الرحلات البحرية والبعثات الأكاديمية.
+      </p>
+      <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.35rem;">
+        <a
+          class="btn btn-coral"
+          href={`${SITE.whatsappUrl}?text=${encodeURIComponent('مرحباً Minimalism Tours Georgia B2B! نود الحصول على قائمة الأسعار الصافية لـ B2B وتفاصيل التشغيل في باتومي / جورجيا.')}`}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          اطلب قائمة أسعار B2B عبر واتساب ←
+        </a>
+        <a
+          class="btn btn-forest"
+          href={`${SITE.telegramUrl}?text=${encodeURIComponent('مرحباً Minimalism Tours Georgia B2B! نود مناقشة شراكة مع وكالة سفر أو فندق.')}`}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          تواصل مع قسم B2B عبر تيليغرام
+        </a>
+        <a class="btn btn-outline" href="#b2b-inquiry">املأ نموذج طلب الشراكة</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Who We Partner With -->
+  <section id="partner-types" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">نماذج تعاون مرنة</span>
+          <h2>مع مَن نتعاون</h2>
+        </div>
+        <p>حلول مصممة لوكالات السفر، الفنادق، فرق الشركات، والمجموعات المتخصصة.</p>
+      </div>
+
+      <div class="partner-grid">
+        {
+          AR_B2B_PARTNER_TYPES.map((partner) => (
+            <article class="partner-card reveal-on-scroll">
+              <span class="badge badge-forest">{partner.tag}</span>
+              <h3>{partner.title}</h3>
+              <p>{partner.summary}</p>
+              <ul class="partner-points">
+                {partner.points.map((pt) => <li>{pt}</li>)}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Operational Guarantees & Fleet -->
+  <section id="guarantees" class="section section-surface">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">معايير التشغيل واللوجستيات</span>
+          <h2>ضمانات خدمة B2B وأسطول المركبات</h2>
+        </div>
+        <p>سلامة متسقة، تسعير شفاف، وإدارة استباقية للطقس من الساحل إلى أعالي الجبال.</p>
+      </div>
+
+      <div class="guarantees-grid">
+        {
+          AR_B2B_GUARANTEES.map((g) => (
+            <article class="guarantee-card reveal-on-scroll">
+              <h3>{g.title}</h3>
+              <p>{g.detail}</p>
+            </article>
+          ))
+        }
+      </div>
+
+      <div class="fleet-subhead">
+        <span class="eyebrow">أسطول محلي بإدارة مباشرة</span>
+        <h3>فئات المركبات حسب حجم المجموعة (1–16+ مشاركاً)</h3>
+      </div>
+
+      <div class="fleet-grid">
+        {
+          AR_VEHICLES.map((v) => (
+            <article class="fleet-card reveal-on-scroll">
+              <span class="badge badge-sea">{v.capacity}</span>
+              <h4>{v.name}</h4>
+              <p>{v.idealFor}</p>
+              <ul>
+                {v.amenities.map((a) => <li>{a}</li>)}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+
+      <div class="cert-strip" aria-label="اعتمادات المرشدين والسلامة">
+        {
+          AR_CERTIFICATIONS.map((c) => (
+            <span class="badge badge-forest">{c.title}</span>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Proven B2B & Safety Track Record -->
+  <ReviewsSection
+    sectionId="partner-proof"
+    reviews={arPartnerProofReviews}
+    variant="band"
+    surface="subtle"
+    eyebrow="سجل مثبت في B2B والسلامة"
+    heading="تقييمات الشركاء وقرارات السلامة المسؤولة"
+    intro="تقييمات حقيقية من مشغّل سياحي دولي ومن مسافرين أُلغيت رحلاتهم بصدق حرصاً على سلامتهم على المسارات الجبلية."
+    showPlatformBar={false}
+    lang="ar"
+  />
+
+  <!-- Request B2B Tariff / Partner Brief -->
+  <section id="b2b-inquiry" class="section">
+    <div class="container b2b-form-wrap">
+      <div class="b2b-form-card">
+        <span class="eyebrow">مكتب B2B متاح على مدار 24/7</span>
+        <h2>اطلب قائمة أسعار B2B أو عرضاً لمجموعة</h2>
+        <p style="font-size: 0.94rem; margin-bottom: 1.5rem;">
+          أدخل تفاصيل الشركة والمسار المطلوب أدناه لإنشاء رسالة شراكة جاهزة فوراً للإرسال عبر <strong>واتساب</strong> أو <strong>تيليغرام</strong> أو النسخ إلى الحافظة.
+        </p>
+
+        <form id="b2b-partner-form" class="form-grid" data-enhanced-validation novalidate>
+          <div class="form-grid form-grid-2">
+            <div class="field">
+              <label for="p-company">اسم الشركة / الوكالة *</label>
+              <span id="p-company-hint" class="field-hint">مطلوب لإعداد عرض الأسعار للشركاء</span>
+              <input
+                id="p-company"
+                name="company"
+                type="text"
+                required
+                minlength="2"
+                autocomplete="organization"
+                aria-describedby="p-company-hint"
+                data-error="p-company-error"
+                placeholder="مثال: Travel DMC أو فندق في باتومي"
+              />
+              <div id="p-company-error" class="error-msg">
+                <span role="img" aria-label="خطأ">⚠</span> يرجى إدخال حرفين على الأقل لاسم الشركة.
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="p-type">نوع الشريك *</label>
+              <span id="p-type-hint" class="field-hint">اختر نموذج التعاون الرئيسي</span>
+              <select
+                id="p-type"
+                name="partnerType"
+                required
+                aria-describedby="p-type-hint"
+                data-error="p-type-error"
+              >
+                <option value="">اختر نوع الشريك...</option>
+                <option value="وكالة سفر / منظم رحلات / DMC">وكالة سفر / منظم رحلات / DMC</option>
+                <option value="فندق / كونسيرج في باتومي">فندق / كونسيرج في باتومي</option>
+                <option value="رحلة شركة / بناء فريق">رحلة شركة / بناء فريق</option>
+                <option value="جولة ساحلية لسفينة سياحية / مجموعة أكاديمية">جولة ساحلية لسفينة سياحية / مجموعة أكاديمية</option>
+                <option value="خدمات DMC B2B مخصصة">خدمات DMC B2B مخصصة</option>
+              </select>
+              <div id="p-type-error" class="error-msg">
+                <span role="img" aria-label="خطأ">⚠</span> يرجى اختيار نوع الشريك.
+              </div>
+            </div>
+          </div>
+
+          <div class="form-grid form-grid-2">
+            <div class="field">
+              <label for="p-location">الدولة / المدينة</label>
+              <span id="p-location-hint" class="field-hint">من أين يأتي الضيوف أو أين تعمل الوكالة</span>
+              <input
+                id="p-location"
+                name="location"
+                type="text"
+                autocomplete="country-name"
+                aria-describedby="p-location-hint"
+                placeholder="مثال: دبي، الإمارات / الرياض، السعودية / باتومي، جورجيا"
+              />
+            </div>
+
+            <div class="field">
+              <label for="p-group">حجم المجموعة التقديري والموسم</label>
+              <span id="p-group-hint" class="field-hint">اختياري: عدد المسافرين، التكرار أو الأشهر</span>
+              <input
+                id="p-group"
+                name="groupSeason"
+                type="text"
+                aria-describedby="p-group-hint"
+                placeholder="مثال: 6–14 مسافراً · مايو–سبتمبر"
+              />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="p-notes">المسارات واللغات وملاحظات التشغيل</label>
+            <span id="p-notes-hint" class="field-hint">اختياري: أسعار صافية أو بعمولة، مرشد علامة بيضاء، برامج متيرالا/كازبيجي/سفانيتي</span>
+            <textarea
+              id="p-notes"
+              name="notes"
+              aria-describedby="p-notes-hint"
+              placeholder="صف البرامج المفضلة أو نقاط الالتقاء أو متطلبات الرحلات متعددة الأيام..."
+            ></textarea>
+          </div>
+
+          <div class="b2b-submit-row">
+            <button type="submit" class="btn btn-coral">إرسال عبر واتساب ←</button>
+            <button id="p-tg-btn" type="button" class="btn btn-forest">إرسال عبر تيليغرام ←</button>
+            <button id="p-copy-btn" type="button" class="btn btn-outline">نسخ طلب B2B</button>
+          </div>
+
+          <p id="p-feedback" class="b2b-feedback" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script
+  id="partners-config"
+  type="application/json"
+  set:html={JSON.stringify({
+    whatsappUrl: SITE.whatsappUrl,
+    telegramUrl: SITE.telegramUrl,
+  })}
+/>
+
+<script>
+  const cfgNode = document.getElementById('partners-config');
+  const cfg = cfgNode?.textContent ? JSON.parse(cfgNode.textContent) : null;
+
+  const form = document.getElementById('b2b-partner-form') as HTMLFormElement | null;
+  const tgBtn = document.getElementById('p-tg-btn');
+  const copyBtn = document.getElementById('p-copy-btn');
+  const feedbackEl = document.getElementById('p-feedback');
+
+  const getBrief = () => {
+    if (!form) return '';
+    const d = new FormData(form);
+    return [
+      'Minimalism Tours Georgia — طلب شراكة B2B (AR)',
+      `الشركة / الوكالة: ${d.get('company')}`,
+      `نوع الشريك: ${d.get('partnerType')}`,
+      d.get('location') ? `الدولة / المدينة: ${d.get('location')}` : '',
+      d.get('groupSeason') ? `حجم المجموعة والموسم: ${d.get('groupSeason')}` : '',
+      d.get('notes') ? `ملاحظات: ${d.get('notes')}` : '',
+    ]
+      .filter(Boolean)
+      .join('\n');
+  };
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!form.reportValidity() || !cfg) return;
+    const url = `${cfg.whatsappUrl}?text=${encodeURIComponent(getBrief())}`;
+    window.open(url, '_blank', 'noopener,noreferrer');
+    if (feedbackEl) {
+      feedbackEl.textContent = 'جارٍ فتح واتساب مع تفاصيل طلب B2B الكامل.';
+    }
+  });
+
+  tgBtn?.addEventListener('click', () => {
+    if (!form || !form.reportValidity() || !cfg) return;
+    const url = `${cfg.telegramUrl}?text=${encodeURIComponent(getBrief())}`;
+    window.open(url, '_blank', 'noopener,noreferrer');
+    if (feedbackEl) {
+      feedbackEl.textContent = 'جارٍ فتح تيليغرام مع تفاصيل طلب B2B الكامل.';
+    }
+  });
+
+  copyBtn?.addEventListener('click', async () => {
+    if (!form || !form.reportValidity()) return;
+    try {
+      await navigator.clipboard.writeText(getBrief());
+      if (feedbackEl) {
+        feedbackEl.textContent = 'تم نسخ طلب B2B إلى الحافظة!';
+      }
+    } catch {
+      if (feedbackEl) {
+        feedbackEl.textContent = 'يرجى استخدام زر الإرسال عبر واتساب أو تيليغرام أعلاه.';
+      }
+    }
+  });
+</script>
+
+<style>
+  .page-banner {
+    background-color: var(--bg-surface);
+    border-bottom: 1px solid var(--border-subtle);
+    padding-block: clamp(2.25rem, 4.5vw, 3.75rem);
+  }
+
+  .breadcrumbs {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.86rem;
+    color: var(--ink-600);
+    margin-bottom: 1rem;
+  }
+
+  .breadcrumbs a {
+    color: var(--ink-700);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .partner-grid {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  }
+
+  .partner-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-xl);
+    padding: clamp(1.35rem, 2.5vw, 1.85rem);
+    box-shadow: var(--shadow-xs);
+  }
+
+  .partner-card h3 {
+    margin: 0.85rem 0 0.5rem;
+    font-size: 1.25rem;
+  }
+
+  .partner-points {
+    margin: 0.85rem 0 0;
+    padding-inline-start: 1.15rem;
+    display: grid;
+    gap: 0.4rem;
+    color: var(--ink-700);
+    font-size: 0.92rem;
+  }
+
+  .guarantees-grid {
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  }
+
+  .guarantee-card {
+    background-color: var(--bg-page);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 1.35rem;
+  }
+
+  .guarantee-card h3 {
+    margin-bottom: 0.45rem;
+    font-size: 1.08rem;
+  }
+
+  .guarantee-card p {
+    margin-bottom: 0;
+    font-size: 0.92rem;
+  }
+
+  .fleet-subhead {
+    margin-top: 2.5rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .fleet-subhead h3 {
+    margin: 0.35rem 0 0;
+    font-size: 1.35rem;
+  }
+
+  .fleet-grid {
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  }
+
+  .fleet-card {
+    background-color: var(--bg-page);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 1.35rem;
+  }
+
+  .fleet-card h4 {
+    margin: 0.8rem 0 0.45rem;
+    font-size: 1.12rem;
+  }
+
+  .fleet-card ul {
+    margin: 0.75rem 0 0;
+    padding-inline-start: 1.15rem;
+    display: grid;
+    gap: 0.3rem;
+    font-size: 0.88rem;
+    color: var(--ink-700);
+  }
+
+  .cert-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1.75rem;
+  }
+
+  .b2b-form-wrap {
+    max-width: 54rem;
+  }
+
+  .b2b-form-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-xl);
+    padding: clamp(1.5rem, 3.2vw, 2.5rem);
+    box-shadow: var(--shadow-xs);
+  }
+
+  .b2b-form-card h2 {
+    margin-top: 0.4rem;
+  }
+
+  .b2b-submit-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.4rem;
+  }
+
+  .b2b-feedback {
+    margin: 0.25rem 0 0;
+    min-height: 1.4rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--forest-800);
+  }
+</style>

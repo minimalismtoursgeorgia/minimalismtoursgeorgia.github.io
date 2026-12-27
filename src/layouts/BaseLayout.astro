@@ -22,12 +22,13 @@ const isPl = lang === 'pl';
 const isKa = lang === 'ka';
 const isUk = lang === 'uk';
 const isHe = lang === 'he';
+const isAr = lang === 'ar';
 const lp = (path: string) => withBase(localizePath(path, lang));
 
 const summerHref = lp('/');
 const winterHref = lp('/winter/');
-const summerShort = isKa ? 'ზაფხული' : isPl ? 'Lato' : isUk ? 'Літо' : isHe ? 'קיץ' : 'Summer';
-const winterShort = isKa ? 'ზამთარი' : isPl ? 'Zima' : isUk ? 'Зима' : isHe ? 'חורף' : 'Winter';
+const summerShort = isKa ? 'ზაფხული' : isPl ? 'Lato' : isUk ? 'Літо' : isHe ? 'קיץ' : isAr ? 'الصيف' : 'Summer';
+const winterShort = isKa ? 'ზამთარი' : isPl ? 'Zima' : isUk ? 'Зима' : isHe ? 'חורף' : isAr ? 'الشتاء' : 'Winter';
 const seasonSwitchLabel = isKa
   ? 'სეზონური დიზაინის გადამრთველი'
   : isPl
@@ -36,41 +37,44 @@ const seasonSwitchLabel = isKa
   ? 'Перемикач сезону Літо / Зима'
   : isHe
   ? 'בחירת עיצוב קיץ / חורף'
+  : isAr
+  ? 'مبدل تصميم الصيف / الشتاء'
   : 'Season design switcher';
 
 const enSwitchHref = withBase(props.alternateEnPath || localizePath(props.canonicalPath || '/', 'en'));
 const plSwitchHref = withBase(props.alternatePlPath || localizePath(props.canonicalPath || '/', 'pl'));
 const ukSwitchHref = withBase(props.alternateUkPath || localizePath(props.canonicalPath || '/', 'uk'));
 const heSwitchHref = withBase(props.alternateHePath || localizePath(props.canonicalPath || '/', 'he'));
+const arSwitchHref = withBase(props.alternateArPath || localizePath(props.canonicalPath || '/', 'ar'));
 const kaSwitchHref = withBase(props.alternateKaPath || '/ka/');
 
 const navLinks = isWinterPage
   ? [
-      { label: isKa ? 'რუკა' : isPl ? 'Mapa trasy' : isUk ? 'Карта маршруту' : isHe ? 'מפת מסלול' : 'Route Map', href: '#winter-map' },
-      { label: isKa ? 'ზამთრის ტურები' : isPl ? 'Zimowe wycieczki' : isUk ? 'Зимові тури' : isHe ? 'סיורי חורף' : 'Tours', href: '#winter-tours' },
-      { label: isKa ? 'PDF პროგრამები' : isPl ? 'Programy PDF' : isUk ? 'Програми PDF' : isHe ? 'מסמכי PDF' : 'Documents', href: '#winter-documents' },
-      { label: isKa ? 'ზამთრის ტრანსფერები' : isPl ? 'Zimowe transfery' : isUk ? 'Зимові трансфери' : isHe ? 'הסעות חורף' : 'Transfers', href: '#winter-transfers' },
+      { label: isKa ? 'რუკა' : isPl ? 'Mapa trasy' : isUk ? 'Карта маршруту' : isHe ? 'מפת מסלול' : isAr ? 'خريطة المسار' : 'Route Map', href: '#winter-map' },
+      { label: isKa ? 'ზამთრის ტურები' : isPl ? 'Zimowe wycieczki' : isUk ? 'Зимові тури' : isHe ? 'סיורי חורף' : isAr ? 'الرحلات الشتوية' : 'Tours', href: '#winter-tours' },
+      { label: isKa ? 'PDF პროგრამები' : isPl ? 'Programy PDF' : isUk ? 'Програми PDF' : isHe ? 'מסמכי PDF' : isAr ? 'برامج PDF' : 'Documents', href: '#winter-documents' },
+      { label: isKa ? 'ზამთრის ტრანსფერები' : isPl ? 'Zimowe transfery' : isUk ? 'Зимові трансфери' : isHe ? 'הסעות חורף' : isAr ? 'تنقلات الشتاء' : 'Transfers', href: '#winter-transfers' },
     ]
   : [
-      { label: isKa ? 'მთავარი' : isPl ? 'Start' : isUk ? 'Головна' : isHe ? 'ראשי' : 'Home', href: lp('/') },
-      { label: isKa ? 'ტურები' : isPl ? 'Wycieczki' : isUk ? 'Екскурсії' : isHe ? 'סיורים' : 'Tours', href: lp('/tours/') },
-      { label: isKa ? 'მასტერკლასები' : isPl ? 'Warsztaty' : isUk ? 'Майстер-класи' : isHe ? 'סדנאות' : 'Masterclasses', href: lp('/masterclasses/') },
-      { label: isKa ? 'ტრანსფერები' : isPl ? 'Transfery' : isUk ? 'Трансфери' : isHe ? 'הסעות' : 'Transfers', href: lp('/transfers/') },
+      { label: isKa ? 'მთავარი' : isPl ? 'Start' : isUk ? 'Головна' : isHe ? 'ראשי' : isAr ? 'الرئيسية' : 'Home', href: lp('/') },
+      { label: isKa ? 'ტურები' : isPl ? 'Wycieczki' : isUk ? 'Екскурсії' : isHe ? 'סיורים' : isAr ? 'الرحلات' : 'Tours', href: lp('/tours/') },
+      { label: isKa ? 'მასტერკლასები' : isPl ? 'Warsztaty' : isUk ? 'Майстер-класи' : isHe ? 'סדנאות' : isAr ? 'ورش العمل' : 'Masterclasses', href: lp('/masterclasses/') },
+      { label: isKa ? 'ტრანსფერები' : isPl ? 'Transfery' : isUk ? 'Трансфери' : isHe ? 'הסעות' : isAr ? 'التنقلات' : 'Transfers', href: lp('/transfers/') },
       {
-        label: isKa ? 'ბათუმის სიახლეები' : isPl ? 'Batumi News' : isUk ? 'Новини Батумі' : isHe ? 'חדשות בטומי' : 'Batumi News',
+        label: isKa ? 'ბათუმის სიახლეები' : isPl ? 'Batumi News' : isUk ? 'Новини Батумі' : isHe ? 'חדשות בטומי' : isAr ? 'أخبار باتومي' : 'Batumi News',
         href: lp('/batumi-news/'),
       },
-      { label: isKa ? 'მიმართულებები' : isPl ? 'Kierunki' : isUk ? 'Напрямки' : isHe ? 'יעדים' : 'Destinations', href: lp('/destinations/') },
-      { label: isKa ? 'პარტნიორები' : isPl ? 'B2B i Partnerzy' : isUk ? 'B2B та Партнери' : isHe ? 'B2B ושותפים' : 'B2B & Partners', href: lp('/partners/') },
-      { label: isKa ? 'ჩვენ შესახებ' : isPl ? 'O nas' : isUk ? 'Про нас' : isHe ? 'אודות' : 'About', href: lp('/about/') },
-      { label: isKa ? 'კონტაქტი' : isPl ? 'Kontakt' : isUk ? 'Контакти' : isHe ? 'צור קשר' : 'Contact', href: lp('/contact/') },
+      { label: isKa ? 'მიმართულებები' : isPl ? 'Kierunki' : isUk ? 'Напрямки' : isHe ? 'יעדים' : isAr ? 'الوجهات' : 'Destinations', href: lp('/destinations/') },
+      { label: isKa ? 'პარტნიორები' : isPl ? 'B2B i Partnerzy' : isUk ? 'B2B та Партнери' : isHe ? 'B2B ושותפים' : isAr ? 'شركاء B2B' : 'B2B & Partners', href: lp('/partners/') },
+      { label: isKa ? 'ჩვენ შესახებ' : isPl ? 'O nas' : isUk ? 'Про нас' : isHe ? 'אודות' : isAr ? 'من نحن' : 'About', href: lp('/about/') },
+      { label: isKa ? 'კონტაქტი' : isPl ? 'Kontakt' : isUk ? 'Контакти' : isHe ? 'צור קשר' : isAr ? 'اتصل بنا' : 'Contact', href: lp('/contact/') },
     ];
 const analyticsPageSeason = isWinterPage ? 'winter' : seasonAttr || 'summer';
 const analyticsPagePath = props.canonicalPath || currentPath;
 ---
 
 <!doctype html>
-<html lang={lang} dir={isHe ? 'rtl' : 'ltr'}>
+<html lang={lang} dir={isHe || isAr ? 'rtl' : 'ltr'}>
   <head>
     <!-- Google Tag Manager + GA4 DataLayer Context -->
     <script is:inline define:vars={{ gtmId: SITE.gtmId, pageLanguage: lang, pageSeason: analyticsPageSeason, pagePath: analyticsPagePath }}>
@@ -107,7 +111,7 @@ const analyticsPagePath = props.canonicalPath || currentPath;
       </noscript>
     )}
     <a class="skip-link" href="#main-content">
-      {isKa ? 'გადასვლა მთავარ შინაარსზე' : isPl ? 'Przejdź do treści głównej' : isUk ? 'Перейти до основного вмісту' : isHe ? 'דלג לתוכן הראשי' : 'Skip to main content'}
+      {isKa ? 'გადასვლა მთავარ შინაარსზე' : isPl ? 'Przejdź do treści głównej' : isUk ? 'Перейти до основного вмісту' : isHe ? 'דלג לתוכן הראשי' : isAr ? 'انتقل إلى المحتوى الرئيسي' : 'Skip to main content'}
     </a>
 
     <header class="site-header">
@@ -127,7 +131,7 @@ const analyticsPagePath = props.canonicalPath || currentPath;
           </span>
         </a>
 
-        <nav class="primary-nav" aria-label={isPl ? 'Nawigacja główna' : isUk ? 'Головна навігація' : isHe ? 'ניווט ראשי' : 'Main navigation'}>
+        <nav class="primary-nav" aria-label={isPl ? 'Nawigacja główna' : isUk ? 'Головна навігація' : isHe ? 'ניווט ראשי' : isAr ? 'التنقل الرئيسي' : 'Main navigation'}>
           {
             navLinks.map((item) => (
               <a
@@ -164,7 +168,7 @@ const analyticsPagePath = props.canonicalPath || currentPath;
             </a>
           </div>
 
-          <div class="lang-switcher" role="navigation" aria-label={isPl ? 'Wybierz język' : isUk ? 'Оберіть мову' : isHe ? 'בחירת שפה' : 'Language selector'}>
+          <div class="lang-switcher" role="navigation" aria-label={isPl ? 'Wybierz język' : isUk ? 'Оберіть мову' : isHe ? 'בחירת שפה' : isAr ? 'اختر اللغة' : 'Language selector'}>
             <a
               href={enSwitchHref}
               hreflang="en"
@@ -198,6 +202,14 @@ const analyticsPagePath = props.canonicalPath || currentPath;
               🇮🇱 HE
             </a>
             <a
+              href={arSwitchHref}
+              hreflang="ar"
+              aria-current={lang === 'ar' ? 'true' : undefined}
+              aria-label="العربية"
+            >
+              🇸🇦 AR
+            </a>
+            <a
               href={kaSwitchHref}
               hreflang="ka"
               aria-current={lang === 'ka' ? 'true' : undefined}
@@ -210,20 +222,21 @@ const analyticsPagePath = props.canonicalPath || currentPath;
           <details class="mobile-lang-menu">
             <summary
               class="mobile-lang-trigger"
-              aria-label={isPl ? 'Zmień język' : isUk ? 'Змінити мову' : isHe ? 'שנה שפה' : isKa ? 'ენის შეცვლა' : 'Change language'}
+              aria-label={isPl ? 'Zmień język' : isUk ? 'Змінити мову' : isHe ? 'שנה שפה' : isAr ? 'تغيير اللغة' : isKa ? 'ენის შეცვლა' : 'Change language'}
             >
-              <span>{isPl ? '🇵🇱 PL' : isUk ? '🇺🇦 UA' : isHe ? '🇮🇱 HE' : isKa ? '🇬🇪 ქარ' : '🇬🇧 EN'}</span>
+              <span>{isPl ? '🇵🇱 PL' : isUk ? '🇺🇦 UA' : isHe ? '🇮🇱 HE' : isAr ? '🇸🇦 AR' : isKa ? '🇬🇪 ქარ' : '🇬🇧 EN'}</span>
               <span class="mobile-lang-caret" aria-hidden="true">▾</span>
             </summary>
             <div
               class="mobile-lang-dropdown"
               role="navigation"
-              aria-label={isPl ? 'Wybierz język' : isUk ? 'Оберіть мову' : isHe ? 'בחירת שפה' : 'Language selector'}
+              aria-label={isPl ? 'Wybierz język' : isUk ? 'Оберіть мову' : isHe ? 'בחירת שפה' : isAr ? 'اختر اللغة' : 'Language selector'}
             >
               <a href={enSwitchHref} hreflang="en" aria-current={lang === 'en' ? 'true' : undefined}>🇬🇧 English</a>
               <a href={plSwitchHref} hreflang="pl" aria-current={lang === 'pl' ? 'true' : undefined}>🇵🇱 Polski</a>
               <a href={ukSwitchHref} hreflang="uk" aria-current={lang === 'uk' ? 'true' : undefined}>🇺🇦 Українська</a>
               <a href={heSwitchHref} hreflang="he" aria-current={lang === 'he' ? 'true' : undefined}>🇮🇱 עברית</a>
+              <a href={arSwitchHref} hreflang="ar" aria-current={lang === 'ar' ? 'true' : undefined}>🇸🇦 العربية</a>
               <a href={kaSwitchHref} hreflang="ka" aria-current={lang === 'ka' ? 'true' : undefined}>🇬🇪 ქართული</a>
             </div>
           </details>
@@ -234,7 +247,7 @@ const analyticsPagePath = props.canonicalPath || currentPath;
             command="show-modal"
             commandfor="quick-inquiry-dialog"
           >
-            {isKa ? 'დაგეგმე ტური' : isPl ? 'Zaplanuj wycieczkę' : isUk ? 'Запланувати тур' : isHe ? 'תכננו סיור' : 'Plan a Tour'}
+            {isKa ? 'დაგეგმე ტური' : isPl ? 'Zaplanuj wycieczkę' : isUk ? 'Запланувати тур' : isHe ? 'תכננו סיור' : isAr ? 'خطط لرحلتك' : 'Plan a Tour'}
           </button>
 
           <button
@@ -242,14 +255,14 @@ const analyticsPagePath = props.canonicalPath || currentPath;
             class="mobile-menu-btn"
             command="show-modal"
             commandfor="mobile-nav-dialog"
-            aria-label={isKa ? 'მენიუს გახსნა' : isPl ? 'Otwórz menu' : isUk ? 'Відкрити меню' : isHe ? 'פתח תפריט ניווט' : 'Open navigation menu'}
+            aria-label={isKa ? 'მენიუს გახსნა' : isPl ? 'Otwórz menu' : isUk ? 'Відкрити меню' : isHe ? 'פתח תפריט ניווט' : isAr ? 'افتح قائمة التنقل' : 'Open navigation menu'}
           >
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
               <line x1="3" y1="6" x2="21" y2="6" />
               <line x1="3" y1="12" x2="21" y2="12" />
               <line x1="3" y1="18" x2="21" y2="18" />
             </svg>
-            <span>{isKa ? 'მენიუ' : isPl ? 'Menu' : isUk ? 'Меню' : isHe ? 'תפריט' : 'Menu'}</span>
+            <span>{isKa ? 'მენიუ' : isPl ? 'Menu' : isUk ? 'Меню' : isHe ? 'תפריט' : isAr ? 'القائمة' : 'Menu'}</span>
           </button>
         </div>
       </div>
@@ -290,6 +303,8 @@ const analyticsPagePath = props.canonicalPath || currentPath;
                       ? 'Зимова версія — зимові тури та трансфери в Грузії.'
                       : isHe
                       ? 'מהדורת החורף — סיורי חורף והסעות בגאורגיה.'
+                      : isAr
+                      ? 'إصدار الشتاء — جولات شتوية وتنقلات 4x4 في جورجيا.'
                       : 'Winter Edition — Winter Tours & Winter Transfers in Georgia.'}
                   </p>
                 </div>
@@ -313,6 +328,8 @@ const analyticsPagePath = props.canonicalPath || currentPath;
                   <a href={ukSwitchHref} hreflang="uk">🇺🇦 UA</a>
                   <span aria-hidden="true">/</span>
                   <a href={heSwitchHref} hreflang="he">🇮🇱 HE</a>
+                  <span aria-hidden="true">/</span>
+                  <a href={arSwitchHref} hreflang="ar">🇸🇦 AR</a>
                   <span aria-hidden="true">/</span>
                   <a href={kaSwitchHref} hreflang="ka">🇬🇪 ქარ</a>
                 </div>
@@ -344,16 +361,20 @@ const analyticsPagePath = props.canonicalPath || currentPath;
                       ? 'Камерні та приватні природні, трекінгові й культурні тури з Батумі по Аджарії та Великому Кавказу.'
                       : isHe
                       ? 'סיורי טבע, טיולים רגליים וסיורי תרבות בקבוצות קטנות ובאופן פרטי מבטומי ברחבי אג׳רה והקווקז הגדול.'
+                      : isAr
+                      ? 'جولات طبيعية وثقافية ومشي جبلية خاصة ولمجموعات صغيرة انطلاقاً من باتومي عبر أجاريا وجبال القوقاز الكبرى.'
                       : 'Small-group and private nature, hiking, and cultural tours from Batumi across Adjara and the Greater Caucasus.'}
                   </p>
                   <p style="margin-bottom: 0;">
-                    <strong>{isPl ? 'Operacje i bezpieczeństwo:' : isUk ? 'Операції та безпека:' : isHe ? 'תפעול ובטיחות:' : 'Operations & Safety:'}</strong>{' '}
+                    <strong>{isPl ? 'Operacje i bezpieczeństwo:' : isUk ? 'Операції та безпека:' : isHe ? 'תפעול ובטיחות:' : isAr ? 'التشغيل والسلامة:' : 'Operations & Safety:'}</strong>{' '}
                     {isPl
                       ? 'Zespół z certyfikatami GMGA/FMGA, UNESCO Heritage i Pierwszej Pomocy Czerwonego Krzyża'
                       : isUk
                       ? 'Команда з сертифікатами GMGA/FMGA, UNESCO Heritage та Першої допомоги Червоного Хреста'
                       : isHe
                       ? 'צוות מוסמך GMGA/FMGA, מורשת אונסק״ו ועזרה ראשונה של הצלב האדום'
+                      : isAr
+                      ? 'فريق معتمد من GMGA/FMGA وتراث اليونسكو والإسعافات الأولية للصليب الأحمر'
                       : 'GMGA/FMGA, UNESCO Heritage & Red Cross First Aid Certified Team'}
                   </p>
                 </div>
@@ -376,43 +397,43 @@ const analyticsPagePath = props.canonicalPath || currentPath;
                 </nav>
               </div>
 
-              <nav class="footer-directory-grid" aria-label={isPl ? 'Mapa strony w stopce' : isUk ? 'Мапа сайту у футері' : isHe ? 'מפת האתר בתחתית העמוד' : 'Footer site directory'}>
+              <nav class="footer-directory-grid" aria-label={isPl ? 'Mapa strony w stopce' : isUk ? 'Мапа сайту у футері' : isHe ? 'מפת האתר בתחתית העמוד' : isAr ? 'خريطة الموقع في التذييل' : 'Footer site directory'}>
                 <div>
-                  <h3>{isPl ? 'Atrakcje Gruzji' : isUk ? 'Локації Грузії' : isHe ? 'אתרים בגאורגיה' : 'Georgia Attractions'}</h3>
+                  <h3>{isPl ? 'Atrakcje Gruzji' : isUk ? 'Локації Грузії' : isHe ? 'אתרים בגאורגיה' : isAr ? 'معالم جورجيا' : 'Georgia Attractions'}</h3>
                   <ul class="footer-links">
-                    <li><a href={lp('/destinations/#mtirala')}>{isPl ? 'Park Narodowy Mtirala (UNESCO)' : isUk ? 'Національний парк Мтірала (UNESCO)' : isHe ? 'הפארק הלאומי מטירלה (UNESCO)' : 'Mtirala National Park (UNESCO)'}</a></li>
-                    <li><a href={lp('/destinations/#batumi')}>{isPl ? 'Batumi i Ogród Botaniczny' : isUk ? 'Батумі та Ботанічний сад' : isHe ? 'בטומי והגן הבוטני' : 'Batumi & Botanical Garden'}</a></li>
-                    <li><a href={lp('/destinations/#machakhela')}>{isPl ? 'Park Narodowy Machakhela' : isUk ? 'Національний парк Мачахела' : isHe ? 'הפארק הלאומי מצ׳אחלה' : 'Machakhela National Park'}</a></li>
-                    <li><a href={lp('/destinations/#green-lake')}>{isPl ? 'Zielone Jezioro (Przełęcz Goderdzi)' : isUk ? 'Зелене озеро (Перевал Годердзі)' : isHe ? 'האגם הירוק (מעבר גודרדזי)' : 'Green Lake (Goderdzi Pass)'}</a></li>
-                    <li><a href={lp('/destinations/#kolkheti')}>{isPl ? 'Mokradła Kolchidy (UNESCO)' : isUk ? 'Водно-болотні угіддя Колхіди (UNESCO)' : isHe ? 'ביצות קולחתי (UNESCO)' : 'Kolkheti Wetlands (UNESCO)'}</a></li>
-                    <li><a href={lp('/destinations/#kazbegi-svaneti')}>{isPl ? 'Kazbegi i Górna Swanetia' : isUk ? 'Казбегі та Верхня Сванетія' : isHe ? 'קזבגי וסוואנתי העליונה' : 'Kazbegi & Upper Svaneti'}</a></li>
+                    <li><a href={lp('/destinations/#mtirala')}>{isPl ? 'Park Narodowy Mtirala (UNESCO)' : isUk ? 'Національний парк Мтірала (UNESCO)' : isHe ? 'הפארק הלאומי מטירלה (UNESCO)' : isAr ? 'حديقة متيرالا الوطنية (يونسكو)' : 'Mtirala National Park (UNESCO)'}</a></li>
+                    <li><a href={lp('/destinations/#batumi')}>{isPl ? 'Batumi i Ogród Botaniczny' : isUk ? 'Батумі та Ботанічний сад' : isHe ? 'בטומי והגן הבוטני' : isAr ? 'باتومي والحديقة النباتية' : 'Batumi & Botanical Garden'}</a></li>
+                    <li><a href={lp('/destinations/#machakhela')}>{isPl ? 'Park Narodowy Machakhela' : isUk ? 'Національний парк Мачахела' : isHe ? 'הפארק הלאומי מצ׳אחלה' : isAr ? 'حديقة ماتشاخيلا الوطنية' : 'Machakhela National Park'}</a></li>
+                    <li><a href={lp('/destinations/#green-lake')}>{isPl ? 'Zielone Jezioro (Przełęcz Goderdzi)' : isUk ? 'Зелене озеро (Перевал Годердзі)' : isHe ? 'האגם הירוק (מעבר גודרדזי)' : isAr ? 'البحيرة الخضراء (ممر غوديردزي)' : 'Green Lake (Goderdzi Pass)'}</a></li>
+                    <li><a href={lp('/destinations/#kolkheti')}>{isPl ? 'Mokradła Kolchidy (UNESCO)' : isUk ? 'Водно-болотні угіддя Колхіди (UNESCO)' : isHe ? 'ביצות קולחתי (UNESCO)' : isAr ? 'أهوار كولخيتي (يونسكو)' : 'Kolkheti Wetlands (UNESCO)'}</a></li>
+                    <li><a href={lp('/destinations/#kazbegi-svaneti')}>{isPl ? 'Kazbegi i Górna Swanetia' : isUk ? 'Казбегі та Верхня Сванетія' : isHe ? 'קזבגי וסוואנתי העליונה' : isAr ? 'كازبيجي وسفانيتي العليا' : 'Kazbegi & Upper Svaneti'}</a></li>
                   </ul>
                 </div>
 
                 <div>
-                  <h3>{isPl ? 'Przydatne linki' : isUk ? 'Корисні посилання' : isHe ? 'קישורים שימושיים' : 'Useful Links'}</h3>
+                  <h3>{isPl ? 'Przydatne linki' : isUk ? 'Корисні посилання' : isHe ? 'קישורים שימושיים' : isAr ? 'روابط مفيدة' : 'Useful Links'}</h3>
                   <ul class="footer-links">
                     <li>
                       <a href={lp('/batumi-news/')}>
-                        {isKa ? 'ბათუმის სიახლეები (2026–2027)' : isPl ? 'Batumi News i wydarzenia (2026–2027)' : isUk ? 'Новини та події Батумі (2026–2027)' : isHe ? 'חדשות ואירועים בבטומי (2026–2027)' : 'Batumi News & Events (2026–2027)'}
+                        {isKa ? 'ბათუმის სიახლეები (2026–2027)' : isPl ? 'Batumi News i wydarzenia (2026–2027)' : isUk ? 'Новини та події Батумі (2026–2027)' : isHe ? 'חדשות ואירועים בבטומי (2026–2027)' : isAr ? 'أخبار وفعاليات باتومي (2026–2027)' : 'Batumi News & Events (2026–2027)'}
                       </a>
                     </li>
                     <li>
                       <a href={lp('/guest-registration/')}>
-                        {isKa ? 'სტუმრის რეგისტრაცია და სამედიცინო ფორმა' : isPl ? 'Rejestracja gościa i formularz medyczny' : isUk ? 'Реєстрація гостя та медична форма' : isHe ? 'רישום אורחים וטופס רפואי' : 'Guest Registration & Medical Form'}
+                        {isKa ? 'სტუმრის რეგისტრაცია და სამედიცინო ფორმა' : isPl ? 'Rejestracja gościa i formularz medyczny' : isUk ? 'Реєстрація гостя та медична форма' : isHe ? 'רישום אורחים וטופס רפואי' : isAr ? 'تسجيل الضيوف والنموذج الطبي' : 'Guest Registration & Medical Form'}
                       </a>
                     </li>
-                    <li><a href={lp('/contact/')}>{isPl ? 'Zapytaj o wycieczkę' : isUk ? 'Замовити тур' : isHe ? 'הזמנת סיור' : 'Request a Tour'}</a></li>
-                    <li><a href={lp('/tours/')}>{isPl ? 'Zobacz wszystkie wycieczki' : isUk ? 'Переглянути всі тури' : isHe ? `כל ${TOURS.length} הסיורים` : `View All ${TOURS.length} Tours`}</a></li>
-                    <li><a href={lp('/#price-estimator')}>{isPl ? 'Kalkulator ceny grupowej' : isUk ? 'Калькулятор вартості групи' : isHe ? 'מחשבון מחיר לקבוצה' : 'Group Price Estimator'}</a></li>
-                    <li><a href={lp('/#seasons')}>{isPl ? 'Kalendarz sezonowy (Sty–Gru)' : isUk ? 'Сезонний календар (Січ–Гру)' : isHe ? 'לוח עונות (ינואר–דצמבר)' : 'Seasonal Calendar (Jan–Dec)'}</a></li>
-                    <li><a href={lp('/#pickups')}>{isPl ? 'Miejsca zbiórki w Batumi' : isUk ? 'Точки збору в Батумі' : isHe ? 'נקודות איסוף בבטומי' : 'Batumi Pickup Points'}</a></li>
-                    <li><a href={lp('/#home-faq')}>{isPl ? 'FAQ podróży i wycieczek' : isUk ? 'Поширені запитання (FAQ)' : isHe ? 'שאלות נפוצות (FAQ)' : 'Travel & Tour FAQs'}</a></li>
+                    <li><a href={lp('/contact/')}>{isPl ? 'Zapytaj o wycieczkę' : isUk ? 'Замовити тур' : isHe ? 'הזמנת סיור' : isAr ? 'اطلب رحلة' : 'Request a Tour'}</a></li>
+                    <li><a href={lp('/tours/')}>{isPl ? 'Zobacz wszystkie wycieczki' : isUk ? 'Переглянути всі тури' : isHe ? `כל ${TOURS.length} הסיורים` : isAr ? `عرض كل الـ ${TOURS.length} رحلات` : `View All ${TOURS.length} Tours`}</a></li>
+                    <li><a href={lp('/#price-estimator')}>{isPl ? 'Kalkulator ceny grupowej' : isUk ? 'Калькулятор вартості групи' : isHe ? 'מחשבון מחיר לקבוצה' : isAr ? 'حاسبة أسعار المجموعات' : 'Group Price Estimator'}</a></li>
+                    <li><a href={lp('/#seasons')}>{isPl ? 'Kalendarz sezonowy (Sty–Gru)' : isUk ? 'Сезонний календар (Січ–Гру)' : isHe ? 'לוח עונות (ינואר–דצמבר)' : isAr ? 'التقويم الموسمي (يناير–ديسمبر)' : 'Seasonal Calendar (Jan–Dec)'}</a></li>
+                    <li><a href={lp('/#pickups')}>{isPl ? 'Miejsca zbiórki w Batumi' : isUk ? 'Точки збору в Батумі' : isHe ? 'נקודות איסוף בבטומי' : isAr ? 'نقاط التجمع في باتومي' : 'Batumi Pickup Points'}</a></li>
+                    <li><a href={lp('/#home-faq')}>{isPl ? 'FAQ podróży i wycieczek' : isUk ? 'Поширені запитання (FAQ)' : isHe ? 'שאלות נפוצות (FAQ)' : isAr ? 'الأسئلة الشائعة (FAQ)' : 'Travel & Tour FAQs'}</a></li>
                   </ul>
                 </div>
 
                 <div>
-                  <h3>{isPl ? 'Flagowe wycieczki' : isUk ? 'Популярні тури' : isHe ? 'סיורים מובילים' : 'Signature Tours'}</h3>
+                  <h3>{isPl ? 'Flagowe wycieczki' : isUk ? 'Популярні тури' : isHe ? 'סיורים מובילים' : isAr ? 'أبرز الرحلات' : 'Signature Tours'}</h3>
                   <ul class="footer-links">
                     {
                       TOURS.map((tour) => (
@@ -425,22 +446,22 @@ const analyticsPagePath = props.canonicalPath || currentPath;
                 </div>
 
                 <div>
-                  <h3>{isKa ? 'სერვისები და B2B' : isPl ? 'Usługi i B2B' : isUk ? 'Послуги та B2B' : isHe ? 'שירותים ו-B2B' : 'Services & B2B'}</h3>
+                  <h3>{isKa ? 'სერვისები და B2B' : isPl ? 'Usługi i B2B' : isUk ? 'Послуги та B2B' : isHe ? 'שירותים ו-B2B' : isAr ? 'الخدمات وشركاء B2B' : 'Services & B2B'}</h3>
                   <ul class="footer-links">
                     <li>
                       <a href={lp('/masterclasses/')}>
-                        {isKa ? 'მოზაიკისა და კულინარიის მასტერკლასები' : isPl ? 'Warsztaty mozaiki i kulinarne' : isUk ? 'Майстер-класи з мозаїки та кухні' : isHe ? 'סדנאות פסיפס ובישול גאורגי' : 'Mosaic & Cooking Masterclasses'}
+                        {isKa ? 'ბათუმის მოზაიკის მასტერკლასი (80 ₾)' : isPl ? 'Warsztaty Mozaiki Batumi (80 ₾)' : isUk ? 'Мозаїка в Батумі (80 ₾)' : isHe ? 'סדנת פסיפס בבטומי (80 ₾)' : isAr ? 'ورشة عمل الفسيفساء في باتومي (80 ₾)' : 'Batumi Mosaic Masterclass (80 ₾)'}
                       </a>
                     </li>
                     <li>
                       <a href={lp('/transfers/')}>
-                        {isKa ? 'სვანეთის 4x4 ტრანსფერები (მესტია)' : isPl ? 'Transfery 4x4 Swanetia (Mestia)' : isUk ? 'Трансфери 4x4 Сванетія (Местія)' : isHe ? 'הסעות 4x4 בסוואנתי (מסטיה)' : 'Svaneti 4x4 Transfers (Mestia)'}
+                        {isKa ? 'სვანეთის 4x4 ტრანსფერები (მესტია)' : isPl ? 'Transfery 4x4 Swanetia (Mestia)' : isUk ? 'Трансфери 4x4 Сванетія (Местія)' : isHe ? 'הסעות 4x4 בסוואנתי (מסטיה)' : isAr ? 'تنقلات 4x4 سفانيتي (ميستيا)' : 'Svaneti 4x4 Transfers (Mestia)'}
                       </a>
                     </li>
-                    <li><a href={lp('/partners/')}>{isPl ? 'B2B i obsługa DMC w Adżarii' : isUk ? 'B2B та DMC обслуговування в Аджарії' : isHe ? 'שירותי B2B ו-DMC באג׳רה' : 'B2B & Adjara DMC Handling'}</a></li>
-                    <li><a href={lp('/partners/#partner-types')}>{isPl ? 'Wycieczki dla hoteli i rejsów' : isUk ? 'Екскурсії для готелів і круїзів' : isHe ? 'סיורים למלונות ולקרוזים' : 'Hotel & Cruise Excursions'}</a></li>
-                    <li><a href={lp('/partners/#b2b-inquiry')}>{isPl ? 'Wyjazdy firmowe i integracyjne' : isUk ? 'Корпоративні та командні виїзди' : isHe ? 'ימי גיבוש וטיולי חברות' : 'Corporate & Team Retreats'}</a></li>
-                    <li><a href={lp('/about/#fleet')}>{isPl ? 'Flota turystyczna i auta 4x4' : isUk ? 'Туристичний транспорт та авто 4x4' : isHe ? 'רכבי תיור וצי 4x4' : 'Tour Vehicles & 4x4 Fleet'}</a></li>
+                    <li><a href={lp('/partners/')}>{isPl ? 'B2B i obsługa DMC w Adżarii' : isUk ? 'B2B та DMC обслуговування в Аджарії' : isHe ? 'שירותי B2B ו-DMC באג׳רה' : isAr ? 'خدمات B2B و DMC في أجاريا' : 'B2B & Adjara DMC Handling'}</a></li>
+                    <li><a href={lp('/partners/#partner-types')}>{isPl ? 'Wycieczki dla hoteli i rejsów' : isUk ? 'Екскурсії для готелів і круїзів' : isHe ? 'סיורים למלונות ולקרוזים' : isAr ? 'رحلات للفنادق والرحلات البحرية' : 'Hotel & Cruise Excursions'}</a></li>
+                    <li><a href={lp('/partners/#b2b-inquiry')}>{isPl ? 'Wyjazdy firmowe i integracyjne' : isUk ? 'Корпоративні та командні виїзди' : isHe ? 'ימי גיבוש וטיולי חברות' : isAr ? 'رحلات الشركات وبناء الفرق' : 'Corporate & Team Retreats'}</a></li>
+                    <li><a href={lp('/about/#fleet')}>{isPl ? 'Flota turystyczna i auta 4x4' : isUk ? 'Туристичний транспорт та авто 4x4' : isHe ? 'רכבי תיור וצי 4x4' : isAr ? 'مركبات السياحة وأسطول 4x4' : 'Tour Vehicles & 4x4 Fleet'}</a></li>
                     <li>
                       <a href={SITE.whatsappUrl} target="_blank" rel="noopener noreferrer">
                         WhatsApp: {SITE.phoneDisplay}
@@ -455,30 +476,30 @@ const analyticsPagePath = props.canonicalPath || currentPath;
                 </div>
 
                 <div>
-                  <h3>{isPl ? 'O nas' : isUk ? 'Про нас' : isHe ? 'אודותינו' : 'About Us'}</h3>
+                  <h3>{isPl ? 'O nas' : isUk ? 'Про нас' : isHe ? 'אודותינו' : isAr ? 'عن الشركة' : 'About Us'}</h3>
                   <ul class="footer-links">
-                    <li><a href={lp('/about/')}>{isPl ? 'Profil firmy' : isUk ? 'Про компанію' : isHe ? 'פרופיל החברה' : 'Company Profile'}</a></li>
-                    <li><a href={lp('/about/#certifications')}>{isPl ? 'Certyfikaty GMGA i UNESCO' : isUk ? 'Сертифікати GMGA та UNESCO' : isHe ? 'הסמכות GMGA ו-UNESCO' : 'GMGA & UNESCO Certifications'}</a></li>
-                    <li><a href={lp('/partners/#guarantees')}>{isPl ? 'Bezpieczeństwo i polityka pogodowa' : isUk ? 'Безпека та погодна політика' : isHe ? 'בטיחות ומדיניות מזג אוויר' : 'Safety & Weather Policy'}</a></li>
-                    <li><a href={lp('/about/#standards')}>{isPl ? 'Standardy odpowiedzialnego przewodnictwa' : isUk ? 'Стандарти відповідального гідування' : isHe ? 'סטנדרטים של הדרכה אחראית' : 'Responsible Guiding Standards'}</a></li>
+                    <li><a href={lp('/about/')}>{isPl ? 'Profil firmy' : isUk ? 'Про компанію' : isHe ? 'פרופיל החברה' : isAr ? 'ملف الشركة' : 'Company Profile'}</a></li>
+                    <li><a href={lp('/about/#certifications')}>{isPl ? 'Certyfikaty GMGA i UNESCO' : isUk ? 'Сертифікати GMGA та UNESCO' : isHe ? 'הסמכות GMGA ו-UNESCO' : isAr ? 'شهادات GMGA واليونسكو' : 'GMGA & UNESCO Certifications'}</a></li>
+                    <li><a href={lp('/partners/#guarantees')}>{isPl ? 'Bezpieczeństwo i polityka pogodowa' : isUk ? 'Безпека та погодна політика' : isHe ? 'בטיחות ומדיניות מזג אוויר' : isAr ? 'السلامة وسياسة الطقس' : 'Safety & Weather Policy'}</a></li>
+                    <li><a href={lp('/about/#standards')}>{isPl ? 'Standardy odpowiedzialnego przewodnictwa' : isUk ? 'Стандарти відповідального гідування' : isHe ? 'סטנדרטים של הדרכה אחראית' : isAr ? 'معايير الإرشاد السياحي المسؤول' : 'Responsible Guiding Standards'}</a></li>
                     <li>
                       <a href={SITE.getYourGuideSupplierUrl} target="_blank" rel="noopener noreferrer">
-                        {isPl ? 'Wszystkie wycieczki na GetYourGuide ↗' : isUk ? 'Усі тури на GetYourGuide ↗' : isHe ? 'כל הסיורים ב-GetYourGuide ↗' : 'All Tours on GetYourGuide ↗'}
+                        {isPl ? 'Wszystkie wycieczki na GetYourGuide ↗' : isUk ? 'Усі тури на GetYourGuide ↗' : isHe ? 'כל הסיורים ב-GetYourGuide ↗' : isAr ? 'جميع الرحلات على GetYourGuide ↗' : 'All Tours on GetYourGuide ↗'}
                       </a>
                     </li>
                     <li>
                       <a href={SITE.tripadvisorReviewUrl} target="_blank" rel="noopener noreferrer">
-                        {isPl ? 'Opinie na Tripadvisor ↗' : isUk ? 'Відгуки на Tripadvisor ↗' : isHe ? 'ביקורות ב-Tripadvisor ↗' : 'Tripadvisor Reviews ↗'}
+                        {isPl ? 'Opinie na Tripadvisor ↗' : isUk ? 'Відгуки на Tripadvisor ↗' : isHe ? 'ביקורות ב-Tripadvisor ↗' : isAr ? 'تقييمات Tripadvisor ↗' : 'Tripadvisor Reviews ↗'}
                       </a>
                     </li>
                     <li>
                       <a href={SITE.googleReviewUrl} target="_blank" rel="noopener noreferrer">
-                        {isPl ? 'Opinie Google ↗' : isUk ? 'Відгуки Google ↗' : isHe ? 'ביקורות Google ↗' : 'Google Reviews ↗'}
+                        {isPl ? 'Opinie Google ↗' : isUk ? 'Відгуки Google ↗' : isHe ? 'ביקורות Google ↗' : isAr ? 'تقييمات Google ↗' : 'Google Reviews ↗'}
                       </a>
                     </li>
                     <li>
                       <a href={SITE.trustpilotUrl} target="_blank" rel="noopener noreferrer">
-                        {isPl ? 'Opinie Trustpilot ↗' : isUk ? 'Відгуки Trustpilot ↗' : isHe ? 'ביקורות Trustpilot ↗' : 'Trustpilot Reviews ↗'}
+                        {isPl ? 'Opinie Trustpilot ↗' : isUk ? 'Відгуки Trustpilot ↗' : isHe ? 'ביקורות Trustpilot ↗' : isAr ? 'تقييمات Trustpilot ↗' : 'Trustpilot Reviews ↗'}
                       </a>
                     </li>
                   </ul>
@@ -486,9 +507,9 @@ const analyticsPagePath = props.canonicalPath || currentPath;
               </nav>
 
               <div class="footer-bottom">
-                <span>© 2026 {SITE.brandName}. {isPl ? 'Batumi, Adżaria, Gruzja.' : isUk ? 'Батумі, Аджарія, Грузія.' : isHe ? 'בטומי, אג׳רה, גאורגיה.' : 'Batumi, Adjara, Georgia.'}</span>
+                <span>© 2026 {SITE.brandName}. {isPl ? 'Batumi, Adżaria, Gruzja.' : isUk ? 'Батумі, Аджарія, Грузія.' : isHe ? 'בטומי, אג׳רה, גאורגיה.' : isAr ? 'باتومي، أجاريا، جورجيا.' : 'Batumi, Adjara, Georgia.'}</span>
                 <div class="footer-bottom-meta">
-                  <a href={`tel:${SITE.phoneRaw}`}>{isPl ? 'Telefon:' : isUk ? 'Телефон:' : isHe ? 'טלפון:' : 'Call:'} {SITE.phoneDisplay}</a>
+                  <a href={`tel:${SITE.phoneRaw}`}>{isPl ? 'Telefon:' : isUk ? 'Телефон:' : isHe ? 'טלפון:' : isAr ? 'الهاتف:' : 'Call:'} {SITE.phoneDisplay}</a>
                   <span aria-hidden="true">·</span>
                   <a href={enSwitchHref} hreflang="en">🇬🇧 EN</a>
                   <span aria-hidden="true">/</span>
@@ -498,9 +519,11 @@ const analyticsPagePath = props.canonicalPath || currentPath;
                   <span aria-hidden="true">/</span>
                   <a href={heSwitchHref} hreflang="he">🇮🇱 HE</a>
                   <span aria-hidden="true">/</span>
+                  <a href={arSwitchHref} hreflang="ar">🇸🇦 AR</a>
+                  <span aria-hidden="true">/</span>
                   <a href={kaSwitchHref} hreflang="ka">🇬🇪 ქარ</a>
                   <span aria-hidden="true">·</span>
-                  <span>{isPl ? 'Bezpłatne anulowanie 24h · Przejrzyste ceny' : isUk ? 'Безкоштовне скасування за 24 год · Прозорі ціни' : isHe ? 'ביטול חינם עד 24 שעות מראש · מחירים שקופים' : '24-hour free cancellation · Transparent pricing'}</span>
+                  <span>{isPl ? 'Bezpłatne anulowanie 24h · Przejrzyste ceny' : isUk ? 'Безкоштовне скасування за 24 год · Прозорі ціни' : isHe ? 'ביטול חינם עד 24 שעות מראש · מחירים שקופים' : isAr ? 'إلغاء مجاني قبل 24 ساعة · أسعار شفافة' : '24-hour free cancellation · Transparent pricing'}</span>
                 </div>
               </div>
             </>
@@ -519,16 +542,18 @@ const analyticsPagePath = props.canonicalPath || currentPath;
           ? 'Вітаю, Minimalism Tours Georgia! Хотів би дізнатися про екскурсії з Батумі.'
           : isHe
           ? 'שלום Minimalism Tours Georgia! אשמח לקבל פרטים על סיורים מבטומי.'
+          : isAr
+          ? 'مرحباً Minimalism Tours Georgia! أود الاستفسار عن الرحلات السياحية من باتومي.'
           : 'Hello Minimalism Tours Georgia! I would like to ask about tours from Batumi.'
       )}`}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label={isPl ? 'Napisz bezpośrednio na WhatsApp do Minimalism Tours Georgia' : isUk ? 'Написати у WhatsApp команді Minimalism Tours Georgia' : isHe ? 'כתבו לנו ישירות ב-WhatsApp ל-Minimalism Tours Georgia' : 'Chat directly on WhatsApp with Minimalism Tours Georgia'}
+      aria-label={isPl ? 'Napisz bezpośrednio na WhatsApp do Minimalism Tours Georgia' : isUk ? 'Написати у WhatsApp команді Minimalism Tours Georgia' : isHe ? 'כתבו לנו ישירות ב-WhatsApp ל-Minimalism Tours Georgia' : isAr ? 'راسل Minimalism Tours Georgia مباشرة على واتساب' : 'Chat directly on WhatsApp with Minimalism Tours Georgia'}
     >
       <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <path d="M12.03 2a9.94 9.94 0 0 0-8.48 15.16L2 22l4.98-1.48A9.95 9.95 0 1 0 12.03 2Zm5.82 14.12c-.25.7-1.43 1.34-1.99 1.41-.51.07-1.15.1-1.85-.12-.43-.14-.98-.32-1.69-.63-2.97-1.29-4.91-4.32-5.06-4.52-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.59.84 2.05.91 2.2.07.15.12.33.02.53-.1.2-.15.32-.3.5-.15.18-.32.4-.45.54-.15.15-.3.32-.13.62.18.3.78 1.29 1.68 2.09 1.15 1.02 2.13 1.34 2.43 1.49.3.15.48.13.66-.08.18-.2.75-.88.95-1.18.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.34.08.12.08.7-.17 1.4Z" />
       </svg>
-      <span>{isPl ? 'WhatsApp Kontakt' : isUk ? 'WhatsApp Чат' : isHe ? 'WhatsApp צ׳אט' : 'WhatsApp Desk'}</span>
+      <span>{isPl ? 'WhatsApp Kontakt' : isUk ? 'WhatsApp Чат' : isHe ? 'WhatsApp צ׳אט' : isAr ? 'واتساب مباشر' : 'WhatsApp Desk'}</span>
     </a>
 
     <!-- Mobile Navigation Drawer (<dialog closedby="any">) -->
@@ -540,13 +565,13 @@ const analyticsPagePath = props.canonicalPath || currentPath;
           class="dialog-close"
           command="close"
           commandfor="mobile-nav-dialog"
-          aria-label={isPl ? 'Zamknij menu nawigacji' : isUk ? 'Закрити меню навігації' : isHe ? 'סגור תפריט ניווט' : 'Close navigation menu'}
+          aria-label={isPl ? 'Zamknij menu nawigacji' : isUk ? 'Закрити меню навігації' : isHe ? 'סגור תפריט ניווט' : isAr ? 'إغلاق قائمة التنقل' : 'Close navigation menu'}
         >
           ✕
         </button>
       </div>
       <div class="dialog-body">
-        <nav aria-label={isPl ? 'Nawigacja mobilna' : isUk ? 'Мобільна навігація' : isHe ? 'ניווט בנייד' : 'Mobile navigation'} style="display: grid; gap: 0.6rem; margin-bottom: 1.5rem;">
+        <nav aria-label={isPl ? 'Nawigacja mobilna' : isUk ? 'Мобільна навігація' : isHe ? 'ניווט בנייד' : isAr ? 'التنقل عبر الجوال' : 'Mobile navigation'} style="display: grid; gap: 0.6rem; margin-bottom: 1.5rem;">
           {
             navLinks.map((item) => (
               <a
@@ -590,6 +615,9 @@ const analyticsPagePath = props.canonicalPath || currentPath;
             <a href={heSwitchHref} hreflang="he" class={`btn btn-sm ${lang === 'he' ? 'btn-forest' : 'btn-outline'}`} aria-current={lang === 'he' ? 'true' : undefined} style="border-radius: var(--radius-md); white-space: nowrap;">
               🇮🇱 HE
             </a>
+            <a href={arSwitchHref} hreflang="ar" class={`btn btn-sm ${lang === 'ar' ? 'btn-forest' : 'btn-outline'}`} aria-current={lang === 'ar' ? 'true' : undefined} style="border-radius: var(--radius-md); white-space: nowrap;">
+              🇸🇦 AR
+            </a>
             <a href={kaSwitchHref} hreflang="ka" class={`btn btn-sm ${lang === 'ka' ? 'btn-forest' : 'btn-outline'}`} aria-current={lang === 'ka' ? 'true' : undefined} style="border-radius: var(--radius-md); white-space: nowrap;">
               🇬🇪 ქარ
             </a>
@@ -603,7 +631,7 @@ const analyticsPagePath = props.canonicalPath || currentPath;
           commandfor="quick-inquiry-dialog"
           onclick="document.getElementById('mobile-nav-dialog')?.close()"
         >
-          {isPl ? 'Zaplanuj prywatną wycieczkę' : isUk ? 'Запланувати індивідуальний тур' : isHe ? 'תכננו סיור פרטי' : 'Plan a Custom Tour'}
+          {isPl ? 'Zaplanuj prywatną wycieczkę' : isUk ? 'Запланувати індивідуальний тур' : isHe ? 'תכננו סיור פרטי' : isAr ? 'خطط لرحلة خاصة' : 'Plan a Custom Tour'}
         </button>
       </div>
     </dialog>
@@ -611,13 +639,13 @@ const analyticsPagePath = props.canonicalPath || currentPath;
     <!-- Quick Inquiry Modal (<dialog closedby="any">) -->
     <dialog id="quick-inquiry-dialog" closedby="any" aria-labelledby="quick-inquiry-title">
       <div class="dialog-head">
-        <h2 id="quick-inquiry-title">{isPl ? 'Zaplanuj wycieczkę lub zapytanie B2B' : isUk ? 'Запланувати тур або B2B запит' : isHe ? 'תכנון סיור או פניית B2B' : 'Plan a Tour or B2B Inquiry'}</h2>
+        <h2 id="quick-inquiry-title">{isPl ? 'Zaplanuj wycieczkę lub zapytanie B2B' : isUk ? 'Запланувати тур або B2B запит' : isHe ? 'תכנון סיור או פניית B2B' : isAr ? 'خطط لرحلة أو استفسار B2B' : 'Plan a Tour or B2B Inquiry'}</h2>
         <button
           type="button"
           class="dialog-close"
           command="close"
           commandfor="quick-inquiry-dialog"
-          aria-label={isPl ? 'Zamknij okno zapytania' : isUk ? 'Закрити вікно запиту' : isHe ? 'סגור חלון פנייה' : 'Close inquiry modal'}
+          aria-label={isPl ? 'Zamknij okno zapytania' : isUk ? 'Закрити вікно запиту' : isHe ? 'סגור חלון פנייה' : isAr ? 'إغلاق نافذة الاستفسار' : 'Close inquiry modal'}
         >
           ✕
         </button>
@@ -630,12 +658,14 @@ const analyticsPagePath = props.canonicalPath || currentPath;
             ? 'Пишіть напряму без комісій посередників. Безкоштовне скасування за 24 години до виїзду.'
             : isHe
             ? 'פנו אלינו ישירות ללא עמלות תיווך. ביטול חינם עד 24 שעות לפני היציאה.'
+            : isAr
+            ? 'تواصل معنا مباشرة دون أي عمولات وسطاء. إلغاء مجاني حتى 24 ساعة قبل موعد الرحلة.'
             : 'Message directly with zero booking middleman fees. Free cancellation up to 24 hours before departure.'}
         </p>
         <form id="quick-inquiry-form" class="form-grid" data-enhanced-validation novalidate>
           <div class="field">
-            <label for="quick-name">{isPl ? 'Twoje imię' : isUk ? 'Ваше ім’я' : isHe ? 'השם שלכם' : 'Your Name'}</label>
-            <span id="quick-name-hint" class="field-hint">{isPl ? 'Abyśmy wiedzieli, jak się do Ciebie zwrócić' : isUk ? 'Щоб ми знали, як до вас звертатися' : isHe ? 'כדי שנדע איך לפנות אליכם' : 'So we know how to greet you'}</span>
+            <label for="quick-name">{isPl ? 'Twoje imię' : isUk ? 'Ваше ім’я' : isHe ? 'השם שלכם' : isAr ? 'الاسم' : 'Your Name'}</label>
+            <span id="quick-name-hint" class="field-hint">{isPl ? 'Abyśmy wiedzieli, jak się do Ciebie zwrócić' : isUk ? 'Щоб ми знали, як до вас звертатися' : isHe ? 'כדי שנדע איך לפנות אליכם' : isAr ? 'حتى نتمكن من الترحيب بك بالاسم' : 'So we know how to greet you'}</span>
             <input
               id="quick-name"
               name="name"
@@ -646,56 +676,53 @@ const analyticsPagePath = props.canonicalPath || currentPath;
               autofocus
               aria-describedby="quick-name-hint"
               data-error="quick-name-error"
-              placeholder={isPl ? 'np. Anna i Marek' : isUk ? 'напр., Олена та Андрій' : isHe ? 'לדוגמה: נועה ודניאל' : 'e.g. Elena & Lukas'}
+              placeholder={isPl ? 'np. Anna i Marek' : isUk ? 'напр., Олена та Андрій' : isHe ? 'לדוגמה: נועה ודניאל' : isAr ? 'مثال: سارة وعمر' : 'e.g. Elena & Lukas'}
             />
             <div id="quick-name-error" class="error-msg">
-              <span role="img" aria-label={isPl ? 'Błąd' : isUk ? 'Помилка' : isHe ? 'שגיאה' : 'Error'}>⚠</span>{' '}
-              {isPl ? 'Wpisz co najmniej 2 znaki dla imienia.' : isUk ? 'Введіть щонайменше 2 символи для імені.' : isHe ? 'אנא הזינו לפחות 2 תווים לשם.' : 'Please enter at least 2 characters for your name.'}
+              <span role="img" aria-label={isPl ? 'Błąd' : isUk ? 'Помилка' : isHe ? 'שגיאה' : isAr ? 'خطأ' : 'Error'}>⚠</span>{' '}
+              {isPl ? 'Wpisz co najmniej 2 znaki dla imienia.' : isUk ? 'Введіть щонайменше 2 символи для імені.' : isHe ? 'אנא הזינו לפחות 2 תווים לשם.' : isAr ? 'يرجى إدخال حرفين على الأقل للاسم.' : 'Please enter at least 2 characters for your name.'}
             </div>
           </div>
 
           <div class="field">
-            <label for="quick-tour">{isPl ? 'Wycieczka lub kierunek' : isUk ? 'Екскурсія або напрямок' : isHe ? 'סיור או יעד' : 'Tour or Destination'}</label>
+            <label for="quick-tour">{isPl ? 'Wycieczka lub kierunek' : isUk ? 'Екскурсія або напрямок' : isHe ? 'סיור או יעד' : isAr ? 'الرحلة أو الوجهة' : 'Tour or Destination'}</label>
             <select id="quick-tour" name="tour">
-              <option value={isKa ? 'ბათუმის მოზაიკის მასტერკლასი (60 ₾ / კაცი · 4–10 სტუმარი)' : isPl ? 'Warsztaty mozaiki Batumi (60 ₾ / os. · 4–10 osób)' : isUk ? 'Майстер-клас мозаїки Батумі (60 ₾ / особа · 4–10 гостей)' : isHe ? 'סדנת פסיפס בבטומי (60 ₾ / אורח · 4–10 משתתפים)' : 'Batumi Mosaic Masterclass (60 ₾ / person · 4–10 guests)'}>
-                {isKa ? 'ბათუმის მოზაიკის მასტერკლასი (60 ₾ / კაცი · 4–10 სტუმარი)' : isPl ? 'Warsztaty mozaiki Batumi (60 ₾ / os. · 4–10 osób)' : isUk ? 'Майстер-клас мозаїки Батумі (60 ₾ / особа · 4–10 гостей)' : isHe ? 'סדנת פסיפס בבטומי (60 ₾ / אורח · 4–10 משתתפים)' : 'Batumi Mosaic Masterclass (60 ₾ / person · 4–10 guests)'}
+              <option value={isKa ? 'ბათუმის მოზაიკის მასტერკლასი (მხოლოდ ბათუმი · 80 ₾ / კაცი · 4–10 სტუმარი · 2–3 სთ)' : isPl ? 'Warsztaty Mozaiki Batumi (tylko Batumi · 80 ₾ / os. · 4–10 osób · 2–3h)' : isUk ? 'Майстер-клас мозаїки Батумі (лише Батумі · 80 ₾ / особа · 4–10 гостей · 2–3 год)' : isHe ? 'סדנת פסיפס בבטומי (בטומי בלבד · 80 ₾ / אורח · 4–10 משתתפים · 2–3 שעות)' : isAr ? 'ورشة الفسيفساء في باتومي (باتومي فقط · 80 ₾ للفرد · 4–10 ضيوف · 2–3 ساعات)' : 'Batumi Mosaic Masterclass (Batumi only · 80 ₾ / person · 4–10 guests · 2–3h)'}>
+                {isKa ? 'ბათუმის მოზაიკის მასტერკლასი (მხოლოდ ბათუმი · 80 ₾ / კაცი · 4–10 სტუმარი)' : isPl ? 'Warsztaty Mozaiki Batumi (tylko Batumi · 80 ₾ / os. · 4–10 osób)' : isUk ? 'Майстер-клас мозаїки Батумі (лише Батумі · 80 ₾ / особа · 4–10 гостей)' : isHe ? 'סדנת פסיפס בבטומי (בטומי בלבד · 80 ₾ / אורח · 4–10 משתתפים)' : isAr ? 'ورشة الفسيفساء في باتومي (باتومي فقط · 80 ₾ للفرد · 4–10 ضيوف)' : 'Batumi Mosaic Masterclass (Batumi only · 80 ₾ / person · 4–10 guests)'}
               </option>
-              <option value={isKa ? 'ქართული სამზარეულოს მასტერკლასი (ბათუმი / სვანეთი)' : isPl ? 'Gruzińskie warsztaty kulinarne (Batumi / Swanetia)' : isUk ? 'Грузинський кулінарний майстер-клас (Батумі / Сванетія)' : isHe ? 'סדנת בישול גאורגית (בטומי / סוואנתי)' : 'Georgian Cooking Masterclass (Batumi / Svaneti)'}>
-                {isKa ? 'ქართული სამზარეულოს მასტერკლასი (ბათუმი / სვანეთი)' : isPl ? 'Gruzińskie warsztaty kulinarne (Batumi / Swanetia)' : isUk ? 'Грузинський кулінарний майстер-клас (Батумі / Сванетія)' : isHe ? 'סדנת בישול גאורגית (בטומי / סוואנתי)' : 'Georgian Cooking Masterclass (Batumi / Svaneti)'}
+              <option value={isKa ? 'სვანეთის 4x4 ტრანსფერი მესტიიდან (მაქს. 5 მგზავრი)' : isPl ? 'Transfer 4x4 z Mestii w Swanetii (maks. 5 os.)' : isUk ? '4x4 Трансфер з Местії у Сванетії (до 5 осіб)' : isHe ? 'הסעת 4x4 ממסטיה בסוואנתי (עד 5 נוסעים)' : isAr ? 'نقل 4x4 من ميستيا في سفانيتي (حتى 5 ركاب)' : 'Mestia / Svaneti 4x4 Transfer (Max 5 pax)'}>
+                {isKa ? 'სვანეთის 4x4 ტრანსფერი მესტიიდან (მაქს. 5 კაცი · 150–450 ₾)' : isPl ? 'Transfer 4x4 z Mestii w Swanetii (maks. 5 os. · 150–450 ₾)' : isUk ? '4x4 Трансфер з Местії у Сванетії (до 5 осіб · 150–450 ₾)' : isHe ? 'הסעת 4x4 ממסטיה בסוואנתי (עד 5 נוסעים · 150–450 ₾)' : isAr ? 'نقل 4x4 من ميستيا في سفانيتي (حتى 5 ركاب · 150–450 ₾)' : 'Mestia / Svaneti 4x4 Transfer (Max 5 pax · 150–450 ₾)'}
               </option>
-              <option value={isKa ? 'სვანეთის 4x4 ტრანსფერი მესტიიდან (მაქს. 5 მგზავრი)' : isPl ? 'Transfer 4x4 z Mestii w Swanetii (maks. 5 os.)' : isUk ? '4x4 Трансфер з Местії у Сванетії (до 5 осіб)' : isHe ? 'הסעת 4x4 ממסטיה בסוואנתי (עד 5 נוסעים)' : 'Mestia / Svaneti 4x4 Transfer (Max 5 pax)'}>
-                {isKa ? 'სვანეთის 4x4 ტრანსფერი მესტიიდან (მაქს. 5 კაცი · 150–450 ₾)' : isPl ? 'Transfer 4x4 z Mestii w Swanetii (maks. 5 os. · 150–450 ₾)' : isUk ? '4x4 Трансфер з Местії у Сванетії (до 5 осіб · 150–450 ₾)' : isHe ? 'הסעת 4x4 ממסטיה בסוואנתי (עד 5 נוסעים · 150–450 ₾)' : 'Mestia / Svaneti 4x4 Transfer (Max 5 pax · 150–450 ₾)'}
+              <option value={isKa ? 'სვანეთის საცხენოსნო ტური (200 ₾ / ცხენი · 1–10 ცხენი)' : isPl ? 'Jazda konna w Swanetii (200 ₾ / koń · 1–10 koni)' : isUk ? 'Кінна прогулянка у Сванетії (200 ₾ / кінь · 1–10 коней)' : isHe ? 'רכיבה על סוסים בסוואנתי (200 ₾ / סוס · עד 10 סוסים)' : isAr ? 'ركوب الخيل في سفانيتي (200 ₾ للحصان · 1–10 خيول)' : 'Svaneti Horse Riding (200 ₾ / horse · 1–10 horses)'}>
+                {isKa ? 'სვანეთის საცხენოსნო ტური (200 ₾ / ცხენი · მაქს. 10 ცხენი)' : isPl ? 'Jazda konna w Swanetii (200 ₾ / koń · maks. 10 koni)' : isUk ? 'Кінна прогулянка у Сванетії (200 ₾ / кінь · до 10 коней)' : isHe ? 'רכיבה על סוסים בסוואנתי (200 ₾ / סוס · עד 10 סוסים)' : isAr ? 'ركوب الخيل في سفانيتي (200 ₾ للحصان · حتى 10 خيول)' : 'Svaneti Horse Riding (200 ₾ / horse · 1–10 horses)'}
               </option>
-              <option value={isKa ? 'სვანეთის საცხენოსნო ტური (200 ₾ / ცხენი · 1–10 ცხენი)' : isPl ? 'Jazda konna w Swanetii (200 ₾ / koń · 1–10 koni)' : isUk ? 'Кінна прогулянка у Сванетії (200 ₾ / кінь · 1–10 коней)' : isHe ? 'רכיבה על סוסים בסוואנתי (200 ₾ / סוס · עד 10 סוסים)' : 'Svaneti Horse Riding (200 ₾ / horse · 1–10 horses)'}>
-                {isKa ? 'სვანეთის საცხენოსნო ტური (200 ₾ / ცხენი · მაქს. 10 ცხენი)' : isPl ? 'Jazda konna w Swanetii (200 ₾ / koń · maks. 10 koni)' : isUk ? 'Кінна прогулянка у Сванетії (200 ₾ / кінь · до 10 коней)' : isHe ? 'רכיבה על סוסים בסוואנתי (200 ₾ / סוס · עד 10 סוסים)' : 'Svaneti Horse Riding (200 ₾ / horse · 1–10 horses)'}
-              </option>
-              <option value={isKa ? 'მესტიის PDF გზამკვლევი წიგნი (25 ₾)' : isPl ? 'Przewodnik PDF po Mestii (25 ₾)' : isUk ? 'PDF-путівник по Местії (25 ₾)' : isHe ? 'ספר PDF על מסטיה (25 ₾)' : 'Mestia Digital PDF Guidebook (25 ₾)'}>
-                {isKa ? 'მესტიის PDF გზამკვლევი წიგნი (25 ₾)' : isPl ? 'Przewodnik PDF po Mestii (25 ₾)' : isUk ? 'PDF-путівник по Местії (25 ₾)' : isHe ? 'ספר PDF על מסטיה (25 ₾)' : 'Mestia Digital PDF Guidebook (25 ₾)'}
+              <option value={isKa ? 'მესტიის PDF გზამკვლევი წიგნი (25 ₾)' : isPl ? 'Przewodnik PDF po Mestii (25 ₾)' : isUk ? 'PDF-путівник по Местії (25 ₾)' : isHe ? 'ספר PDF על מסטיה (25 ₾)' : isAr ? 'كتاب دليل ميستيا الرقمي PDF (25 ₾)' : 'Mestia Digital PDF Guidebook (25 ₾)'}>
+                {isKa ? 'მესტიის PDF გზამკვლევი წიგნი (25 ₾)' : isPl ? 'Przewodnik PDF po Mestii (25 ₾)' : isUk ? 'PDF-путівник по Местії (25 ₾)' : isHe ? 'ספר PDF על מסטיה (25 ₾)' : isAr ? 'كتاب دليل ميستيا الرقمي PDF (25 ₾)' : 'Mestia Digital PDF Guidebook (25 ₾)'}
               </option>
               {
                 TOURS.map((t) => (
                   <option value={t.shortTitle}>{t.shortTitle} ({t.duration})</option>
                 ))
               }
-              <option value={isPl ? 'Indywidualna trasa po Adżarii / Gruzji' : isUk ? 'Індивідуальний маршрут по Аджарії / Грузії' : isHe ? 'מסלול פרטי מותאם באג׳רה / גאורגיה' : 'Custom Adjara / Georgia Private Route'}>
-                {isPl ? 'Indywidualna trasa po Adżarii / Gruzji' : isUk ? 'Індивідуальний маршрут по Аджарії / Грузії' : isHe ? 'מסלול פרטי מותאם באג׳רה / גאורגיה' : 'Custom Adjara / Georgia Private Route'}
+              <option value={isPl ? 'Indywidualna trasa po Adżarii / Gruzji' : isUk ? 'Індивідуальний маршрут по Аджарії / Грузії' : isHe ? 'מסלול פרטי מותאם באג׳רה / גאורגיה' : isAr ? 'مسار خاص مخصص في أجاريا / جورجيا' : 'Custom Adjara / Georgia Private Route'}>
+                {isPl ? 'Indywidualna trasa po Adżarii / Gruzji' : isUk ? 'Індивідуальний маршрут по Аджарії / Грузії' : isHe ? 'מסלול פרטי מותאם באג׳רה / גאורגיה' : isAr ? 'مسار خاص مخصص في أجاريا / جورجيا' : 'Custom Adjara / Georgia Private Route'}
               </option>
             </select>
           </div>
 
           <div class="form-grid form-grid-2">
             <div class="field">
-              <label for="quick-date">{isPl ? 'Preferowana data' : isUk ? 'Бажана дата' : isHe ? 'תאריך מועדף' : 'Preferred Date'}</label>
+              <label for="quick-date">{isPl ? 'Preferowana data' : isUk ? 'Бажана дата' : isHe ? 'תאריך מועדף' : isAr ? 'التاريخ المفضل' : 'Preferred Date'}</label>
               <input id="quick-date" name="date" type="date" />
             </div>
             <div class="field">
-              <label for="quick-guests">{isPl ? 'Liczba osób (1–16)' : isUk ? 'Кількість гостей (1–16)' : isHe ? 'מספר מטיילים (1–16)' : 'Travelers (1–16)'}</label>
+              <label for="quick-guests">{isPl ? 'Liczba osób (1–16)' : isUk ? 'Кількість гостей (1–16)' : isHe ? 'מספר מטיילים (1–16)' : isAr ? 'عدد المسافرين (1–16)' : 'Travelers (1–16)'}</label>
               <input id="quick-guests" name="guests" type="number" min="1" max="16" value="2" />
             </div>
           </div>
 
           <div class="field">
-            <label for="quick-notes">{isPl ? 'Miejsce odbioru lub pytania' : isUk ? 'Місце збору або запитання' : isHe ? 'נקודת איסוף או שאלות' : 'Pickup Location or Questions'}</label>
+            <label for="quick-notes">{isPl ? 'Miejsce odbioru lub pytania' : isUk ? 'Місце збору або запитання' : isHe ? 'נקודת איסוף או שאלות' : isAr ? 'نقطة الانطلاق أو الاستفسارات' : 'Pickup Location or Questions'}</label>
             <textarea
               id="quick-notes"
               name="notes"
@@ -705,6 +732,8 @@ const analyticsPagePath = props.canonicalPath || currentPath;
                 ? 'Збір на Площі Європи, вегетаріанський обід або запитання щодо спорядження на Казбек...'
                 : isHe
                 ? 'איסוף מכיכר אירופה, ארוחת צהריים צמחונית או שאלות על ציוד לקזבק...'
+                : isAr
+                ? 'الانطلاق من ساحة أوروبا، وجبة خاصة أو استفسار عن معدات كازبيجي...'
                 : 'Europe Square pickup, vegetarian lunch, or Kazbek gear questions...'}
             ></textarea>
           </div>
@@ -718,7 +747,7 @@ const analyticsPagePath = props.canonicalPath || currentPath;
               target="_blank"
               rel="noopener noreferrer"
             >
-              {isPl ? 'Wyślij przez WhatsApp' : isUk ? 'Надіслати у WhatsApp' : isHe ? 'שליחה ב-WhatsApp' : 'Send via WhatsApp'}
+              {isPl ? 'Wyślij przez WhatsApp' : isUk ? 'Надіслати у WhatsApp' : isHe ? 'שליחה ב-WhatsApp' : isAr ? 'إرسال عبر واتساب' : 'Send via WhatsApp'}
             </a>
             <a
               id="quick-tg-send"
@@ -728,7 +757,7 @@ const analyticsPagePath = props.canonicalPath || currentPath;
               target="_blank"
               rel="noopener noreferrer"
             >
-              {isPl ? 'Wyślij przez Telegram' : isUk ? 'Надіслати у Telegram' : isHe ? 'שליחה ב-Telegram' : 'Send via Telegram'}
+              {isPl ? 'Wyślij przez Telegram' : isUk ? 'Надіслати у Telegram' : isHe ? 'שליחה ב-Telegram' : isAr ? 'إرسال عبر تيليغرام' : 'Send via Telegram'}
             </a>
           </div>
         </form>

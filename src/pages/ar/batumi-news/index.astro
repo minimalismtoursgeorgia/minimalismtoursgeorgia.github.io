@@ -1,0 +1,69 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import BatumiNewsHub from '../../../components/BatumiNewsHub.astro';
+import { BATUMI_NEWS_FAQS, BATUMI_NEWS_ITEMS } from '../../../data/batumi-news';
+import { AR_BATUMI_FAQS, AR_BATUMI_NEWS_ITEMS } from '../../../data/batumi-news-ar';
+import { absoluteUrl } from '../../../lib/urls';
+
+const breadcrumbJsonLd = {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'الرئيسية', item: absoluteUrl('/ar/', Astro.site) },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: 'أخبار وفعاليات باتومي',
+      item: absoluteUrl('/ar/batumi-news/', Astro.site),
+    },
+  ],
+};
+
+const itemListJsonLd = {
+  '@type': 'ItemList',
+  name: 'أخبار باتومي، الفعاليات المجدولة وقواعد الدخول (2026–2027)',
+  inLanguage: 'ar',
+  numberOfItems: BATUMI_NEWS_ITEMS.length,
+  itemListElement: BATUMI_NEWS_ITEMS.map((item, idx) => ({
+    '@type': 'ListItem',
+    position: idx + 1,
+    name: AR_BATUMI_NEWS_ITEMS[item.slug]?.title || item.title.en,
+    url: `${absoluteUrl('/ar/batumi-news/', Astro.site)}#${item.slug}`,
+  })),
+};
+
+const faqJsonLd = {
+  '@type': 'FAQPage',
+  inLanguage: 'ar',
+  mainEntity: BATUMI_NEWS_FAQS.map((faq, idx) => ({
+    '@type': 'Question',
+    name: AR_BATUMI_FAQS[idx]?.question || faq.question.en,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: AR_BATUMI_FAQS[idx]?.answer || faq.answer.en,
+    },
+  })),
+};
+---
+
+<BaseLayout
+  title="أخبار باتومي، الفعاليات ودليل الزوار 2026–2027 | Minimalism Tours"
+  description="الدليل الشامل لباتومي 2026–2027: قرية رأس السنة، موسم التزلج في غوديردزي، تأمين السفر الإلزامي 30,000 GEL، المهرجانات وأسعار التذاكر."
+  canonicalPath="/ar/batumi-news/"
+  alternateEnPath="/batumi-news/"
+  alternateKaPath="/ka/batumi-news/"
+  alternatePlPath="/pl/batumi-news/"
+  alternateUkPath="/uk/batumi-news/"
+  alternateHePath="/he/batumi-news/"
+  alternateArPath="/ar/batumi-news/"
+  lang="ar"
+  keywords={[
+    'أخبار باتومي 2026 2027',
+    'فعاليات باتومي',
+    'تأمين السفر الإلزامي جورجيا 2026',
+    'منتجع غوديردزي للتزلج 2026',
+    'Minimalism Tours Georgia',
+  ]}
+  jsonLd={[breadcrumbJsonLd, itemListJsonLd, faqJsonLd]}
+>
+  <BatumiNewsHub lang="ar" />
+</BaseLayout>

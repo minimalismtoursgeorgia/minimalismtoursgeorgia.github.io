@@ -28,6 +28,13 @@ export interface BatumiFaqPl {
   answer: string;
 }
 
+export interface BatumiHistoryPl {
+  dateLabel: string;
+  title: string;
+  summary: string;
+  nextEdition?: string;
+}
+
 export const PL_BATUMI_FACTS: Record<string, BatumiFactPl> = {
   'fact-insurance': {
     kicker: 'Przepis graniczny · Od 1 stycznia 2026',
@@ -35,9 +42,9 @@ export const PL_BATUMI_FACTS: Record<string, BatumiFactPl> = {
     detail: 'Wymagane od wszystkich zagranicznych gości (również w ruchu bezwizowym i dzieci) w języku angielskim lub gruzińskim.',
   },
   'fact-dec20': {
-    kicker: 'Zima w Batumi i górach · Od 20 grudnia',
-    headline: 'Wioska Noworoczna i otwarcie stoków w Goderdzi',
-    detail: 'Rozświetlenie choinki na Placu Europy (20 grudnia) oraz uruchomienie ośrodka narciarskiego Goderdzi (ok. 3 godz. od morza).',
+    kicker: 'Trwa teraz · 25 gru – 31 sty 2027',
+    headline: 'Wioska Noworoczna, koncerty w styczniu i otwarte Goderdzi',
+    detail: 'Wioska na Placu Europy działa do 7 stycznia, STAR Circus do 17 stycznia, a wyciągi w Goderdzi są czynne codziennie.',
   },
   'fact-airport': {
     kicker: 'Infrastruktura · Lotnisko Batumi',
@@ -53,37 +60,38 @@ export const PL_BATUMI_FACTS: Record<string, BatumiFactPl> = {
 
 export const PL_BATUMI_NEWS_ITEMS: Record<string, BatumiNewsItemPl> = {
   'new-years-village-europe-square': {
-    dateRange: '20 grudnia 2026 – 7 stycznia 2027',
-    title: 'Wioska Noworoczna w Batumi na Placu Europy i Gala Sylwestrowa',
+    dateRange: 'Otwarte teraz · Do 7 stycznia 2027',
+    title: 'Wioska Noworoczna na Placu Europy i program koncertów do 7 stycznia',
     summary:
-      'Główne obchody świąteczne i noworoczne na świeżym powietrzu w sercu Starego Batumi: rozświetlenie choinki, jarmark rzemieślniczy, strefa dla dzieci i koncerty sylwestrowe.',
+      'Plac Europy i aleja Memeda Abaszydze działają codziennie do prawosławnego Bożego Narodzenia (7 stycznia): bezpłatny jarmark, animacje dla dzieci, Gala Sylwestrowa 31 grudnia oraz koncerty 2, 4 i 7 stycznia.',
     keyDetails: [
-      '20 grudnia: oficjalne rozświetlenie choinki miejskiej i otwarcie Wioski Noworocznej na Placu Europy',
-      'Codzienne dzienne animacje dla dzieci, domki z lokalnym rękodziełem, grzanym winem i słodyczami',
-      '31 grudnia: duży koncert sylwestrowy pod gołym niebem z udziałem gruzińskich artystów i pokazem fajerwerków',
-      '7 stycznia: prawosławne Boże Narodzenie i finałowy program świąteczny',
+      'Codziennie 25 grudnia – 7 stycznia: stoiska gastronomiczne i z rękodziełem na Placu Europy oraz al. Abaszydze, dzienne animacje dla dzieci i wieczorne koncerty',
+      '31 grudnia – 1 stycznia: oficjalny Koncert Sylwestrowy na Placu Europy z pokazem fajerwerków; biletowane kolacje i imprezy m.in. w Teatro Batumi (Ilkay Sencan + show-balet), Rooms Hotel, Sheraton 360 Sky Bar, Le Méridien i Lumi',
+      '2 stycznia: koncert na Placu Europy — Niuvani',
+      '4 stycznia: koncert na Placu Europy — Lazare Adamia',
+      '7 stycznia (Boże Narodzenie): wielki finałowy koncert na Placu Europy (Liza Bagrationi, Nato Metonidze, Kote Kipiani)',
     ],
-    venue: 'Plac Europy (Europe Square), Stare Batumi',
-    admission: 'Wstęp wolny (bezpłatny na wszystkie wydarzenia na Placu Europy)',
-    localTip: 'Przyjdź na Plac Europy ok. 19:00 przed głównymi koncertami lub połącz wieczór ze spacerem po Starym Batumi.',
+    venue: 'Plac Europy (Europe Square) i al. M. Abaszydze, Stare Batumi',
+    admission: 'Wstęp wolny (imprezy klubowe i kolacje hotelowe biletowane osobno)',
+    localTip: 'Przyjdź na Plac Europy ok. 19:00 przed wieczornymi koncertami lub połącz wizytę ze spacerem po Starym Batumi.',
     whatsappTopic: 'Program Wioski Noworocznej na Placu Europy',
     imageAlt: 'Świątecznie udekorowany Plac Europy w Batumi podczas Wioski Noworocznej',
   },
   'goderdzi-winter-season-2026-2027': {
-    dateRange: 'Koniec grudnia 2026 – Marzec 2027',
-    title: 'Ośrodek Narciarski Goderdzi: sezon 2026–2027 i rozbudowa całoroczna',
+    dateRange: 'Otwarte (od 20 gru) · Szczyt śniegu w styczniu 2027',
+    title: 'Ośrodek Narciarski Goderdzi otwarty na sezon 2026–2027 · Przewodnik na styczeń',
     summary:
-      'Najbardziej śnieżny kurort w Adżarii (Przełęcz Goderdzi, 2 027 m n.p.m.) otwiera nowy sezon narciarski i freeride’owy zaledwie 3–4 godziny jazdy od wybrzeża Batumi.',
+      'Najbardziej śnieżny kurort Adżarii oficjalnie działa od 20 grudnia 2026 r. Styczeń przynosi tu najgłębszy naturalny puch znad Morza Czarnego — dojazd zimą wyłącznie przez Khulo autem 4x4.',
     keyDetails: [
-      'Głęboki naturalny śnieg i długie, szerokie trasy powyżej górnej granicy lasu',
-      'Zimą dojazd możliwy WYŁĄCZNIE od strony Batumi / Khulo (droga wschodnia przez Achalciche jest zamknięta)',
-      'Wymagane opony zimowe, łańcuchy śniegowe i najlepiej napęd 4x4 z prześwitem',
-      'Karnety narciarskie sprawdzisz i kupisz online na oficjalnym portalu mta.ski',
+      'Wyciągi i godziny: otwarte od 20 grudnia, zwykle 10:00–17:00 (zależnie od pogody); 8-osobowa gondola Zanka i taśma dla początkujących działają na start, a krzesło Chanchakhi i górne trasy wraz ze wzrostem pokrywy śnieżnej',
+      'Warunki w styczniu: styczeń i luty tradycyjnie gwarantują w Goderdzi najgrubszą pokrywę świeżego śniegu i najlepsze warunki freeride',
+      'Karnety i status: karnety dzienne, wielodniowe i MultiSki (Goderdzi, Gudauri, Bakuriani, Mestia) w taryfach 2026–27; aktualny status wyciągów sprawdzisz codziennie na mta.ski',
+      'Zimowa zasada dojazdu: wyłącznie od strony Batumi / Khulo (~110 km, 3–4 godz.) autem 4x4 z oponami zimowymi i łańcuchami (droga od strony Achalciche jest zamknięta)',
     ],
     venue: 'Ośrodek Narciarski Goderdzi, Górna Adżaria',
-    admission: 'Karnety narciarskie przez mta.ski · Transfer 4x4 z Batumi na zapytanie',
-    localTip: 'Nie ryzykuj zimą zwykłym autem osobowym z wypożyczalni — oferujemy sprawdzone transfery 4x4 z Batumi prosto pod wyciąg.',
-    whatsappTopic: 'Transfer 4x4 do Goderdzi i warunki śniegowe',
+    admission: 'Karnety dzienne i MultiSki przez mta.ski · Transfer 4x4 z Batumi',
+    localTip: 'Chcesz zobaczyć zimowe Goderdzi i zamarznięte Zielone Jezioro bez ryzyka na górskich serpentynach? Dołącz do naszej 3-dniowej wyprawy na rakietach śnieżnych lub zamów transfer 4x4.',
+    whatsappTopic: 'Transfer 4x4 do Goderdzi i wyprawa na rakietach śnieżnych',
     imageAlt: 'Ośrodek narciarski Goderdzi w Górnej Adżarii zimą',
   },
   'mandatory-travel-insurance-2026': {
@@ -119,20 +127,21 @@ export const PL_BATUMI_NEWS_ITEMS: Record<string, BatumiNewsItemPl> = {
     whatsappTopic: 'Nowe projekty i spacery po nabrzeżu w Batumi',
   },
   'batumi-winter-circus-theatre-concerts': {
-    dateRange: 'Jesień 2026 – Wiosna 2027',
-    title: 'Cyrk w Batumi, Teatr Dramatyczny, Opera i koncerty halowe',
+    dateRange: '25 grudnia 2026 – 31 stycznia 2027',
+    title: 'Styczeń 2027: koncerty, STAR Circus, Stary Nowy Rok i teatr',
     summary:
-      'Gdy nad Morzem Czarnym pada zimowy deszcz, życie kulturalne przenosi się do zabytkowego Teatru Dramatycznego im. Ilji Czawczawadze, Centrum Muzycznego, STAR Circus i klubów.',
+      'Pełny kalendarz wydarzeń halowych w Batumi do końca stycznia: STAR Circus (do 17 sty), Tamara Gwerdciteli (6 sty), koncerty w Rooms i Kultura (1–10 sty), Stary Nowy Rok (13–14 sty) i Teatro (23 sty).',
     keyDetails: [
-      'Teatr Dramatyczny w Batumi i Państwowe Centrum Muzyczne: spektakle, balet, koncerty symfoniczne',
-      'STAR Circus Batumi: programy rodzinne w sezonie jesienno-zimowym i świątecznym',
-      'Teatro Batumi i sale koncertowe: występy gościnne, stand-up i kolacje sylwestrowe',
-      'Bilety na większość wydarzeń halowych dostępne są oficjalnie online na TKT.ge oraz Biletebi.ge',
+      'Do 17 stycznia — STAR Circus Georgia (Batumi Circus Arena): międzynarodowe show bez zwierząt z udziałem artystów z Brazylii, Afryki, Ukrainy, Turcji i Węgier (bilety: TKT.ge / Biletebi.ge)',
+      '1–2 stycznia (22:00) — Mamaflex & Salio w Rooms Hotel Batumi; 2 stycznia — Paweł Fachtdinow na żywo w Kultura (ul. N. Żordanii 22)',
+      '6 stycznia (19:00) — solowy koncert Tamary Gwerdciteli z zespołem w Centrum Muzycznym w Batumi; 10 stycznia (20:00) — Zero People („Zerozhdestvo”) w Kultura Batumi',
+      '13–14 stycznia (Stary Nowy Rok / Bedoba): tradycyjne kolacje noworoczne, wieczory z muzyką akustyczną i folklorem w hotelach i lokalach Batumi (Rooms, Le Méridien, Radisson Umami, Teatro)',
+      '23 stycznia i druga połowa miesiąca: zimowe show-balety i sety DJ w Teatro Batumi (Lizwi na początku stycznia, Linda 23 stycznia) oraz regularny repertuar Teatru Dramatycznego i Teatru Lalek (m.in. „Mary Poppins Returns”)',
     ],
-    venue: 'Centrum Batumi (Teatr, Centrum Muzyczne, Cyrk)',
+    venue: 'Cyrk Batumi, Centrum Muzyczne, Rooms, Kultura, Teatro i Teatr Dramatyczny',
     admission: 'Bilety od ok. 20–120 GEL na TKT.ge / Biletebi.ge',
-    localTip: 'W deszczowy dzień połącz poranny spacer po Starym Batumi z wieczornym koncertem w Centrum Muzycznym nad morzem.',
-    whatsappTopic: 'Koncerty, teatr i bilety w Batumi',
+    localTip: 'Bilety na pokazy cyrkowe (do 17 stycznia) oraz koncerty 6 i 10 stycznia szybko znikają — napisz do nas na WhatsApp, jeśli chcesz dopasować godzinę do porannej wycieczki.',
+    whatsappTopic: 'Koncerty w styczniu 2027, cyrk i teatr w Batumi',
   },
   'batumi-airport-and-sarpi-bypass': {
     dateRange: '2026 – 2027',
@@ -156,11 +165,11 @@ export const PL_BATUMI_NEWS_ITEMS: Record<string, BatumiNewsItemPl> = {
       'Aktualny informator praktyczny o godzinach otwarcia i cenach biletów w trzech najpopularniejszych atrakcjach przyrodniczych w okolicach Batumi.',
     keyDetails: [
       'Ogród Botaniczny w Batumi: czynny codziennie (ok. 09:00–19:00 latem, krócej zimą); bilet dla gości zagranicznych: 25 GEL (na naszej wycieczce łączonej bilet jest w cenie!)',
-      'Kolejka linowa Argo: kursuje codziennie z portu na wzgórze Anuria (ok. 30 GEL w dwie strony; przy silnym wietrze może być czasowo wstrzymana)',
+      'Kolejka linowa Argo: kursuje codziennie z portu na wzgórze Anuria (39 GEL w dwie strony dla osób 12+, 9 GEL dzieci 5–11 lat, poniżej 5 lat bezpłatnie; przy silnym wietrze może być czasowo wstrzymana)',
       'Park Narodowy Mtirala: wstęp na główne szlaki piesze bezpłatny; płatna jedynie ręczna kolejka nad rzeką lub opcjonalne atrakcje',
     ],
     venue: 'Zielony Przylądek, Wzgórze Anuria i Park Mtirala',
-    admission: 'Ogród: 25 GEL · Kolejka Argo: ~30 GEL · Mtirala: wstęp wolny',
+    admission: 'Ogród: 25 GEL · Kolejka Argo: 39 GEL · Mtirala: wstęp wolny',
     localTip: 'Przed wyjściem na kolejkę Argo w wietrzny dzień napisz do nas na WhatsApp — sprawdzimy na bieżąco, czy gondole kursują.',
     whatsappTopic: 'Godziny otwarcia Ogrodu Botanicznego i kolejki Argo',
     imageAlt: 'Panorama Batumi i wybrzeża Morza Czarnego z Ogrodu Botanicznego',
@@ -216,14 +225,14 @@ export const PL_BATUMI_NEWS_ITEMS: Record<string, BatumiNewsItemPl> = {
 export const PL_BATUMI_CALENDAR: Record<string, BatumiCalendarPl> = {
   'cal-winter': {
     months: 'Gru – Lut · Zima',
-    title: 'Święta, kultura miejska i narty w Goderdzi',
+    title: 'Wioska Noworoczna, koncerty w styczniu i śnieg w Goderdzi',
     highlights: [
-      'Wioska Noworoczna na Placu Europy i Gala Sylwestrowa (20 gru – 7 sty)',
-      'Ośrodek Narciarski Goderdzi otwarty w Górnej Adżarii (~3–4 godz. z Batumi)',
-      'Zimowe spektakle w Teatrze Dramatycznym, Centrum Muzycznym i Cyrku',
-      'Spokojne spacery po Starym Batumi i zielonym Ogrodzie Botanicznym',
+      'Wioska Noworoczna na Placu Europy do 7 stycznia (Niuvani 2 sty, Lazare Adamia 4 sty, Finał Świąteczny 7 sty)',
+      'Styczeń na scenach: Tamara Gwerdciteli (6 sty), Zero People (10 sty), Stary Nowy Rok (13–14 sty), STAR Circus (do 17 sty), Linda w Teatro (23 sty)',
+      'Ośrodek Narciarski Goderdzi otwarty od 20 grudnia — szczyt puchu w styczniu (dojazd 4x4 przez Khulo)',
+      'Spokojne spacery po Starym Batumi i zielonym Ogrodzie Botanicznym (09:00–18:30)',
     ],
-    pairWithTourLabel: 'Spacer Architektoniczny po Starym Batumi',
+    pairWithTourLabel: 'Goderdzi i Zamarznięte Zielone Jezioro (3 dni)',
   },
   'cal-spring': {
     months: 'Mar – Maj · Wiosna',
@@ -264,12 +273,12 @@ export const PL_BATUMI_FAQS: BatumiFaqPl[] = [
   {
     question: 'Czy na Wioskę Noworoczną na Placu Europy w Batumi potrzebne są bilety?',
     answer:
-      'Nie. Wioska Noworoczna na Placu Europy (20 grudnia – 7 stycznia), w tym rozświetlenie choinki, dzienne animacje dla dzieci, wieczorne koncerty, Gala Sylwestrowa 31 grudnia oraz finał 7 stycznia są całkowicie bezpłatne i otwarte dla wszystkich. Bilety obowiązują jedynie na zamknięte imprezy klubowe (np. Teatro), kolacje hotelowe, spektakle w teatrze i cyrk.',
+      'Nie. Wioska Noworoczna na Placu Europy działa codziennie do 7 stycznia 2027 r. — animacje dla dzieci, jarmark, Gala Sylwestrowa 31 grudnia, koncerty 2 stycznia (Niuvani) i 4 stycznia (Lazare Adamia) oraz finał 7 stycznia są całkowicie bezpłatne. Bilety obowiązują jedynie na wydarzenia w klubach i hotelach (Teatro, Rooms, Sheraton, Le Méridien), koncert Tamary Gwerdciteli (6 sty), Kultura, teatr i STAR Circus (do 17 sty).',
   },
   {
-    question: 'Gdzie kupić oficjalne bilety na koncerty, cyrk i teatr w Batumi?',
+    question: 'Gdzie kupić oficjalne bilety na koncerty w styczniu 2027, cyrk i karnety narciarskie?',
     answer:
-      'Większość biletów na koncerty, stand-up, spektakle teatralne, imprezy sylwestrowe oraz STAR Circus w Batumi sprzedawana jest oficjalnie online w serwisach TKT.ge i Biletebi.ge. Bilety do Ogrodu Botanicznego (25 GEL dla gości zagranicznych / 10 GEL dla mieszkańców) kupuje się w kasie przy wejściu, a karnety narciarskie do Goderdzi przez mta.ski.',
+      'Bilety na styczniowe koncerty (Tamara Gwerdciteli 6 sty, Zero People 10 sty, Rooms i Teatro), STAR Circus Georgia (do 17 sty) oraz spektakle teatralne w Batumi kupisz online na TKT.ge i Biletebi.ge. Bilety do Ogrodu Botanicznego (25 GEL dla gości zagranicznych / 10 GEL dla mieszkańców) sprzedawane są w kasach przy wejściu, a karnety dzienne i MultiSki do Goderdzi oraz status wyciągów dostępne są na mta.ski.',
   },
   {
     question: 'Czy obowiązkowe ubezpieczenie turystyczne jest naprawdę sprawdzane na granicy w 2026 roku?',
@@ -292,3 +301,64 @@ export const PL_BATUMI_FAQS: BatumiFaqPl[] = [
       'Napisz bezpośrednio do naszego zespołu w Batumi na WhatsApp (+995 592 04 30 80) lub Telegram (@MinimalismToursGeorgia). Sprawdzimy dla Ciebie pogodę w Mtirali, pracę kolejki Argo oraz aktualne wydarzenia w mieście.',
   },
 ];
+
+export const PL_BATUMI_HISTORY: Record<string, BatumiHistoryPl> = {
+  'hist-2026-12-25-jan-update': {
+    dateLabel: '25 grudnia 2026',
+    title: 'Aktualizacja programu na 25 grudnia – styczeń 2027',
+    summary:
+      'Dodano harmonogram koncertów na Placu Europy (2 sty Niuvani, 4 sty Lazare Adamia, 7 sty Finał Bożonarodzeniowy), koncerty styczniowe (Tamara Gwerdciteli 6 sty, Zero People 10 sty, Stary Nowy Rok 13–14 sty, Linda w Teatro 23 sty) oraz status wyciągów w Goderdzi.',
+  },
+  'hist-2026-12-20-openings': {
+    dateLabel: '20 grudnia 2026',
+    title: 'Rozświetlenie choinki w Batumi, Wioska Noworoczna i start sezonu w Goderdzi',
+    summary:
+      'Na Placu Europy rozbłysła główna choinka miasta rozpoczynając jarmark noworoczny, a ośrodek narciarski Goderdzi oficjalnie otworzył sezon 2026–2027 gondolą Zanka.',
+  },
+  'hist-2026-12-19-circus-launch': {
+    dateLabel: '19 grudnia 2026',
+    title: 'Premiera zimowa STAR Circus Georgia w Batumi',
+    summary:
+      'Międzynarodowe show cyrkowe bez zwierząt zadebiutowało na arenie Cyrku w Batumi (pokazy codziennie do 17 stycznia 2027).',
+  },
+  'hist-2026-11-24-hub-launch': {
+    dateLabel: '24 listopada 2026',
+    title: 'Pierwsze wydanie przewodnika Batumi News 2026–2027',
+    summary:
+      'Zweryfikowano taryfy atrakcji na lata 2026–2027 (Ogród Botaniczny 25 GEL, kolejka Argo 39 GEL, Park Mtirala bezpłatny), rozbudowę lotniska do 1,7 mln pasażerów i postępy obwodnicy Batumi–Sarpi.',
+  },
+  'hist-2026-11-21-mandarinoba': {
+    dateLabel: '21 listopada 2026',
+    title: 'Mandarinoba 2026 — Święto Zbiorów Mandarynek (Tsikhisdziri)',
+    summary:
+      'Coroczne święto cytrusów w Castello Mare i gminie Kobuleti z porannymi zbiorami w sadach, warsztatami konfitury mandarynkowej oraz muzyką ludową Adżarii.',
+    nextEdition: 'Kolejna edycja: koniec listopada 2027',
+  },
+  'hist-2026-10-gandagana-tofuzi': {
+    dateLabel: 'Październik 2026',
+    title: 'Festiwal Wsi Adżarskiej Gandagana i Festiwal Animacji Tofuzi',
+    summary:
+      'Górskie wioski Adżarii zaprezentowały na Placu Europy tradycyjną kuchnię (sinori, borano, czurczchela), wina i tańce ludowe, a w kinach odbyły się pokazy animacji Tofuzi.',
+    nextEdition: 'Kolejna edycja: październik 2027',
+  },
+  'hist-2026-09-birdwatching-biaff': {
+    dateLabel: 'Wrzesień 2026',
+    title: 'Festiwal Obserwacji Ptaków, Kino BIAFF i Święto Machakhloba',
+    summary:
+      'Jesienne przeloty ptaków drapieżnych nad Sakhalvasho, Międzynarodowy Festiwal Kina Autorskiego BIAFF oraz ludowe święto doliny w wąwozie Machakhela.',
+    nextEdition: 'Kolejna edycja: wrzesień 2027',
+  },
+  'hist-2026-07-jazz-shuamtoba': {
+    dateLabel: 'Lipiec – Sierpień 2026',
+    title: 'Lato 2026: Black Sea Jazz Festival, Nocne Serenady i Shuamtoba',
+    summary:
+      'Letnie koncerty Black Sea Jazz, sierpniowe wieczory muzyki klasycznej oraz tradycyjne górskie wyścigi konne mardan podczas święta Shuamtoba w Beshumi.',
+    nextEdition: 'Kolejna edycja: lipiec – sierpień 2027',
+  },
+  'hist-2026-01-insurance-airport': {
+    dateLabel: '1 stycznia 2026',
+    title: 'Wejście w życie obowiązkowego ubezpieczenia 30 000 GEL',
+    summary:
+      'Gruzińska Ustawa o Turystyce wprowadziła obowiązkową polisę dla zagranicznych gości na wszystkich przejściach granicznych równolegle z rozbudową lotniska Batumi do 1,7 mln pasażerów.',
+  },
+};

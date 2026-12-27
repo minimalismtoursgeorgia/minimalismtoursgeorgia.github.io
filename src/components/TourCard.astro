@@ -13,6 +13,7 @@ const { tour, priority = false, lang = 'en' } = Astro.props;
 const isPl = lang === 'pl';
 const isUk = lang === 'uk';
 const isHe = lang === 'he';
+const isAr = lang === 'ar';
 
 const seasonTextMap: Record<string, string> = isPl
   ? {
@@ -35,13 +36,20 @@ const seasonTextMap: Record<string, string> = isPl
       autumn: '🍂 סתיו',
       'all-season': '🌿 כל השנה',
     }
+  : isAr
+  ? {
+      winter: '❄️ الشتاء',
+      summer: '☀️ الصيف',
+      autumn: '🍂 الخريف',
+      'all-season': '🌿 طوال العام',
+    }
   : {
       winter: '❄️ Winter',
       summer: '☀️ Summer',
       autumn: '🍂 Autumn',
       'all-season': '🌿 Year-Round',
     };
-const seasonBadgeText = seasonTextMap[tour.seasonTheme] || (isPl ? '🌿 Cały rok' : isUk ? '🌿 Цілий рік' : isHe ? '🌿 כל השנה' : '🌿 Year-Round');
+const seasonBadgeText = seasonTextMap[tour.seasonTheme] || (isPl ? '🌿 Cały rok' : isUk ? '🌿 Цілий рік' : isHe ? '🌿 כל השנה' : isAr ? '🌿 طوال العام' : '🌿 Year-Round');
 
 const photoPriceText =
   tour.startingPriceEur !== null
@@ -51,6 +59,8 @@ const photoPriceText =
       ? `Від €${tour.startingPriceEur}`
       : isHe
       ? `החל מ-€${tour.startingPriceEur}`
+      : isAr
+      ? `ابتداءً من €${tour.startingPriceEur}`
       : `From €${tour.startingPriceEur}`
     : isPl
     ? 'Wycena'
@@ -58,6 +68,8 @@ const photoPriceText =
     ? 'За запитом'
     : isHe
     ? 'הצעת מחיר'
+    : isAr
+    ? 'عرض سعر'
     : 'Custom Quote';
 
 const compactGroupSize = tour.groupSize.replace(/\s*\(.*?\)\s*/g, '').trim();
@@ -69,6 +81,8 @@ const photoIndicatorText =
       ? `Залишилось ${tour.spotsLeft} місць`
       : isHe
       ? `נותרו ${tour.spotsLeft} מקומות`
+      : isAr
+      ? `متبقي ${tour.spotsLeft} مقاعد`
       : `${tour.spotsLeft} seats left`
     : tour.photoTagNote || compactGroupSize;
 ---

@@ -1,6 +1,11 @@
 export type BatumiNewsCategory = 'events' | 'projects' | 'travel-rules' | 'seasonal';
 
-export type BatumiNewsStatus = 'happening-soon' | 'active-2026' | 'planned-2027' | 'annual-highlight';
+export type BatumiNewsStatus =
+  | 'happening-now'
+  | 'happening-soon'
+  | 'active-2026'
+  | 'planned-2027'
+  | 'annual-highlight';
 
 export interface LocalizedText {
   en: string;
@@ -8,6 +13,7 @@ export interface LocalizedText {
   pl?: string;
   uk?: string;
   he?: string;
+  ar?: string;
 }
 
 export interface BatumiNewsItem {
@@ -26,6 +32,7 @@ export interface BatumiNewsItem {
     pl?: string[];
     uk?: string[];
     he?: string[];
+    ar?: string[];
   };
   venue: LocalizedText;
   mapsUrl?: string;
@@ -56,9 +63,12 @@ export interface BatumiSeasonCalendarBlock {
     pl?: string[];
     uk?: string[];
     he?: string[];
+    ar?: string[];
   };
   pairWithTourSlug: string;
   pairWithTourLabel: LocalizedText;
+  image: string;
+  imageAlt: LocalizedText;
 }
 
 export interface BatumiNewsFaq {
@@ -66,18 +76,32 @@ export interface BatumiNewsFaq {
   answer: LocalizedText;
 }
 
+export type BatumiHistoryKind = 'update' | 'event-archive' | 'milestone';
+
+export interface BatumiHistoryEntry {
+  id: string;
+  isoDate: string;
+  dateLabel: LocalizedText;
+  kind: BatumiHistoryKind;
+  title: LocalizedText;
+  summary: LocalizedText;
+  nextEdition?: LocalizedText;
+  relatedSlug?: string;
+}
+
 export const BATUMI_NEWS_META = {
-  lastVerifiedIso: '2026-11-24',
-  lastVerifiedEn: 'November 24, 2026',
-  lastVerifiedKa: '24 ნოემბერი, 2026',
-  lastVerifiedPl: '24 listopada 2026',
-  lastVerifiedUk: '24 листопада 2026',
-  lastVerifiedHe: '24 בנובמבר 2026',
+  lastVerifiedIso: '2026-12-25',
+  lastVerifiedEn: 'December 25, 2026',
+  lastVerifiedKa: '25 დეკემბერი, 2026',
+  lastVerifiedPl: '25 grudnia 2026',
+  lastVerifiedUk: '25 грудня 2026',
+  lastVerifiedHe: '25 בדצמבר 2026',
+  lastVerifiedAr: '25 ديسمبر 2026',
 } as const;
 
 export const BATUMI_CATEGORY_LABELS: Record<
   BatumiNewsCategory,
-  { en: string; ka: string; pl: string; uk: string; he: string; badgeClass: string }
+  { en: string; ka: string; pl: string; uk: string; he: string; ar: string; badgeClass: string }
 > = {
   events: {
     en: 'Events & Festivals',
@@ -85,6 +109,7 @@ export const BATUMI_CATEGORY_LABELS: Record<
     pl: 'Wydarzenia i festiwale',
     uk: 'Події та фестивалі',
     he: 'אירועים ופסטיבלים',
+    ar: 'الفعاليات والمهرجانات',
     badgeClass: 'badge-coral',
   },
   projects: {
@@ -93,6 +118,7 @@ export const BATUMI_CATEGORY_LABELS: Record<
     pl: 'Projekty miejskie i wybrzeże',
     uk: 'Міські та прибережні проєкти',
     he: 'פרויקטים בעיר ובחוף',
+    ar: 'مشاريع المدينة والساحل',
     badgeClass: 'badge-sea',
   },
   'travel-rules': {
@@ -101,6 +127,7 @@ export const BATUMI_CATEGORY_LABELS: Record<
     pl: 'Zasady wjazdu i transport',
     uk: 'Правила в’їзду та транспорт',
     he: 'חוקי כניסה ותחבורה',
+    ar: 'قواعد السفر والنقل',
     badgeClass: 'badge-forest',
   },
   seasonal: {
@@ -109,24 +136,35 @@ export const BATUMI_CATEGORY_LABELS: Record<
     pl: 'Atrakcje i sezony',
     uk: 'Локації та сезони',
     he: 'אטרקציות ועונות',
+    ar: 'المعالم والمواسم',
     badgeClass: 'badge-sea',
   },
 };
 
 export const BATUMI_STATUS_LABELS: Record<BatumiNewsStatus, LocalizedText> = {
+  'happening-now': {
+    en: 'Live Now (Dec–Jan)',
+    ka: 'მიმდინარეობს (დეკ–იან)',
+    pl: 'Trwa teraz (gru–sty)',
+    uk: 'Триває зараз (груд–січ)',
+    he: 'פעיל עכשיו (דצמ׳–ינו׳)',
+    ar: 'مباشر الآن (ديسمبر–يناير)',
+  },
   'happening-soon': {
     en: 'Happening Soon',
     ka: 'უახლოესი',
     pl: 'Wkrótce',
     uk: 'Незабаром',
     he: 'בקרוב',
+    ar: 'قريباً',
   },
   'active-2026': {
-    en: 'Active in 2026',
-    ka: 'მოქმედი 2026',
-    pl: 'Aktywne 2026',
-    uk: 'Діє у 2026',
-    he: 'פעיל ב-2026',
+    en: 'Active 2026–2027',
+    ka: 'მოქმედი 2026–2027',
+    pl: 'Aktywne 2026–2027',
+    uk: 'Діє 2026–2027',
+    he: 'פעיל 2026–2027',
+    ar: 'سارٍ 2026–2027',
   },
   'planned-2027': {
     en: 'Planned 2027',
@@ -134,6 +172,7 @@ export const BATUMI_STATUS_LABELS: Record<BatumiNewsStatus, LocalizedText> = {
     pl: 'Planowane 2027',
     uk: 'Заплановано 2027',
     he: 'מתוכנן ל-2027',
+    ar: 'مخطط لعام 2027',
   },
   'annual-highlight': {
     en: 'Annual Highlight',
@@ -141,6 +180,7 @@ export const BATUMI_STATUS_LABELS: Record<BatumiNewsStatus, LocalizedText> = {
     pl: 'Coroczne',
     uk: 'Щорічна подія',
     he: 'אירוע שנתי',
+    ar: 'حدث سنوي بارز',
   },
 };
 
@@ -165,16 +205,16 @@ export const BATUMI_ESSENTIAL_FACTS: BatumiEssentialFact[] = [
   {
     id: 'fact-dec20',
     kicker: {
-      en: 'Next Major Openings · Dec 20, 2026',
-      ka: 'უახლოესი გახსნები · 20 დეკემბერი, 2026',
+      en: 'Live Now · Dec 25 – Jan 31, 2027',
+      ka: 'მიმდინარეობს · 25 დეკ. – 31 იანვარი',
     },
     headline: {
-      en: 'New Year’s Village & Goderdzi Ski Opening',
-      ka: 'საახალწლო სოფელი და გოდერძის სეზონის გახსნა',
+      en: 'New Year’s Village, Jan Concerts & Goderdzi Open',
+      ka: 'საახალწლო სოფელი, იანვრის კონცერტები და გოდერძი გახსნილია',
     },
     detail: {
-      en: 'Europe Square festive village opens Dec 20–Jan 7 alongside Adjara’s Goderdzi alpine season.',
-      ka: 'ევროპის მოედანზე საახალწლო სოფელი (20 დეკ.–7 იან.) და გოდერძის სათხილამურო სეზონი ერთ დღეს იწყება.',
+      en: 'Europe Square Village runs through Jan 7, STAR Circus through Jan 17, and Goderdzi ski lifts are open daily.',
+      ka: 'ევროპის მოედნის სოფელი 7 იანვრამდეა, STAR Circus — 17 იანვრამდე, გოდერძის საბაგიროები კი გახსნილია.',
     },
     targetSlug: 'new-years-village-europe-square',
     tone: 'coral',
@@ -219,41 +259,41 @@ export const BATUMI_NEWS_ITEMS: BatumiNewsItem[] = [
   {
     slug: 'new-years-village-europe-square',
     category: 'events',
-    status: 'happening-soon',
+    status: 'happening-now',
     featuredOnHome: true,
     dateRange: {
-      en: 'Dec 20, 2026 – Jan 7, 2027',
-      ka: '20 დეკემბერი, 2026 – 7 იანვარი, 2027',
+      en: 'Open Now · Through Jan 7, 2027',
+      ka: 'მიმდინარეობს · 7 იანვრის ჩათვლით',
     },
-    isoStartDate: '2026-12-20',
+    isoStartDate: '2026-12-25',
     isoEndDate: '2027-01-07',
     title: {
-      en: 'Batumi New Year’s Village at Europe Square & NYE Gala',
-      ka: 'ბათუმის „საახალწლო სოფელი“ ევროპის მოედანზე და გალა-კონცერტი',
+      en: 'Batumi New Year’s Village at Europe Square & NYE–Jan 7 Concerts',
+      ka: 'ბათუმის „საახალწლო სოფელი“ ევროპის მოედანზე და 7 იანვრამდე პროგრამა',
     },
     summary: {
-      en: 'Europe Square transforms into Batumi’s open-air winter hub from Dec 20 through Orthodox Christmas on Jan 7—with free concerts, artisan & culinary markets, kids’ zones, and midnight fireworks.',
-      ka: '20 დეკემბრიდან 7 იანვრის ჩათვლით ევროპის მოედანი საახალწლო სოფლად იქცევა: ყოველდღიური უფასო კონცერტები, გასტრონომიული და ხელნაკეთი ბაზრობა, საბავშვო პროგრამა და საახალწლო ფეიერვერკი.',
+      en: 'Europe Square and Memed Abashidze Ave are open daily through Orthodox Christmas on Jan 7 with free holiday markets, kids’ shows, the Dec 31 NYE Gala & fireworks, and Jan 2, 4 & 7 concerts.',
+      ka: '25 დეკემბრიდან 7 იანვრის ჩათვლით ევროპის მოედანსა და მ. აბაშიძის გამზირზე ყოველდღე მუშაობს საახალწლო სოფელი: უფასო კონცერტები, ბაზრობა, 31 დეკემბრის გალა-კონცერტი და 2, 4 და 7 იანვრის საღამოები.',
     },
     keyDetails: {
       en: [
-        'Dec 20: Official opening of the New Year’s Village, children’s activities, and ceremonial lighting of Batumi’s main tree at Europe Square.',
-        'Daily Dec 20 – Jan 7: Local food & warm wine stalls, handmade craft stands, Santa’s Corner, daytime kids’ animators/illusionists, and evening live bands plus DJ sets.',
-        'Dec 31 – Jan 1: City Hall’s open-air New Year’s Eve Gala Concert at Europe Square with midnight Black Sea fireworks.',
-        'Jan 7: Georgian Orthodox Christmas closing celebration featuring a grand Christmas concert and fire show.',
-        'Ticketed indoor NYE 2027 parties: Teatro Batumi hosts a headline electronic night with Ilkay Sencan & show-ballet, alongside gala dinners at Sheraton, Hilton, and Radisson (tickets via TKT.ge).',
+        'Open daily Dec 25 – Jan 7: Local food & warm wine huts, handmade craft market, daytime children’s animators & fairy-tale characters, and evening live bands.',
+        'Dec 31 – Jan 1: Official open-air New Year’s Eve Gala Concert at Europe Square with midnight Black Sea fireworks; indoor NYE dinners & shows at Teatro Batumi (Ilkay Sencan live + show-ballet), Rooms Hotel Batumi, Sheraton 360 Sky Bar, Le Méridien, and Lumi.',
+        'Jan 2: Europe Square live concert featuring Niuvani.',
+        'Jan 4: Europe Square live concert featuring Lazare Adamia.',
+        'Jan 7 (Orthodox Christmas Finale): Grand closing concert at Europe Square with Liza Bagrationi, Nato Metonidze, and Kote Kipiani.',
       ],
       ka: [
-        '20 დეკემბერი: საახალწლო სოფლის ოფიციალური გახსნა, საბავშვო პროგრამა და ბათუმის მთავარი ნაძვის ხის საზეიმო ანთება ევროპის მოედანზე.',
-        'ყოველდღე 20 დეკემბრიდან 7 იანვრამდე: სამეწარმეო და გასტრონომიული ფუდ-კორტები, ხელნაკეთი ნივთების გამოფენა-გაყიდვა, სანტას კუთხე, ანიმატორები და საღამოს ბენდებისა და DJ-ების სეტები.',
-        '31 დეკემბერი – 1 იანვარი: ტრადიციული საახალწლო გალა-კონცერტი ევროპის მოედანზე და შუაღამის ფეიერვერკი ზღვისპირეთში.',
-        '7 იანვარი: სადღესასწაულო სეზონის საზეიმო დახურვა, დიდი საშობაო კონცერტი და ცეცხლოვანი შოუ.',
-        'დახურული საახალწლო ივენთები: Teatro Batumi-ში იგეგმება 2027 წლის საახალწლო გრანდ-პრემიერა Ilkay Sencan-თან და შოუ-ბალეტთან ერთად, ასევე გალა-ვახშმები წამყვან სასტუმროებში (ბილეთები TKT.ge-ზე).',
+        'ყოველდღე 25 დეკემბრიდან 7 იანვრის ჩათვლით: გასტრონომიული და ხელნაკეთი ჯიხურები ევროპის მოედანსა და მემედ აბაშიძის გამზირზე, საბავშვო პროგრამები (ანიმატორები, ზღაპრის გმირები) და საღამოს კონცერტები.',
+        '31 დეკემბერი – 1 იანვარი: მთავარი საახალწლო გალა-კონცერტი ევროპის მოედანზე და შუაღამის ფოიერვერკი; დახურულ სივრცეებში საახალწლო პროგრამები — Teatro Batumi (Ilkay Sencan + შოუ-ბალეტი), Rooms Hotel Batumi, Sheraton 360 Sky Bar, Le Méridien და Lumi.',
+        '2 იანვარი: კონცერტი ევროპის მოედანზე — Niuvani.',
+        '4 იანვარი: კონცერტი ევროპის მოედანზე — ლაზარე ადამია.',
+        '7 იანვარი (შობის ფინალი): სეზონის დახურვის დიდი საშობაო კონცერტი ევროპის მოედანზე ლიზა ბაგრატიონის, ნატო მეტონიძის და კოტე ყიფიანის მონაწილეობით.',
       ],
     },
     venue: {
-      en: 'Europe Square, Old Batumi (29 Memed Abashidze Ave)',
-      ka: 'ევროპის მოედანი, ძველი ბათუმი (მ. აბაშიძის 29)',
+      en: 'Europe Square & Memed Abashidze Ave, Old Batumi',
+      ka: 'ევროპის მოედანი და მემედ აბაშიძის გამზირი, ძველი ბათუმი',
     },
     mapsUrl: 'https://maps.google.com/?q=Europe+Square,+Batumi,+Georgia',
     admission: {
@@ -269,43 +309,101 @@ export const BATUMI_NEWS_ITEMS: BatumiNewsItem[] = [
       en: 'New Year in Batumi & Old Town Walk',
       ka: 'ბათუმის საახალწლო პროგრამა და ძველი ბათუმის ტური',
     },
-    image: '/images/batumi-walk.webp',
+    image: '/images/batumi-news/new-years-village.webp',
     imageAlt: {
-      en: 'Historic Old Batumi streets and architecture around Europe Square',
-      ka: 'ძველი ბათუმის არქიტექტურული უბნები ევროპის მოედნის მიმდებარედ',
+      en: 'Illuminated Batumi central Christmas tree on Europe Square for the New Year Village and concert week',
+      ka: 'ბათუმის ცენტრალური ნაძვის ხე ევროპის მოედანზე საახალწლო სოფლისა და კონცერტების დროს',
+    },
+  },
+  {
+    slug: 'batumi-winter-circus-theatre-concerts',
+    category: 'events',
+    status: 'happening-now',
+    featuredOnHome: true,
+    dateRange: {
+      en: 'Dec 25, 2026 – Jan 31, 2027',
+      ka: '25 დეკემბერი, 2026 – 31 იანვარი, 2027',
+    },
+    isoStartDate: '2026-12-25',
+    isoEndDate: '2027-01-31',
+    title: {
+      en: 'January 2027 Concerts, STAR Circus, Old New Year & Winter Stage',
+      ka: 'იანვარი 2027: კონცერტები, STAR Circus, ძველით ახალი წელი და თეატრი',
+    },
+    summary: {
+      en: 'Full Batumi stage calendar through late January: STAR Circus (through Jan 17), Tamara Gverdtsiteli (Jan 6), Rooms & Kultura live shows (Jan 1–10), Old New Year / Bedoba (Jan 13–14), Teatro (Jan 23), and winter theatre.',
+      ka: 'ბათუმის საკონცერტო და თეატრალური კალენდარი იანვრის ბოლომდე: STAR Circus (17 იანვრამდე), თამარ გვერდწითელი (6 იანვარი), Rooms და Kultura (1–10 იანვარი), ძველით ახალი წელი (13–14 იანვარი) და Teatro (23 იანვარი).',
+    },
+    keyDetails: {
+      en: [
+        'Through Jan 17 — STAR Circus Georgia (Batumi Circus Arena): Animal-free international New Year show with acrobats, illusionists & clowns from Brazil, Africa, Ukraine, Turkey & Hungary (TKT.ge / Biletebi.ge).',
+        'Jan 1–2 (22:00) — Mamaflex & Salio New Year’s Live at Rooms Hotel Batumi; Jan 2 — Pavel Fakhrtdinov live at Kultura (22 Noe Zhordania St).',
+        'Jan 6 (19:00) — Tamara Gverdtsiteli Solo Concert with live band at Batumi State Music Center; Jan 10 (20:00) — Zero People (“Zerozhdestvo”) at Kultura Batumi.',
+        'Jan 13–14 (Old New Year / Bedoba): Traditional Georgian Old New Year dinners, folk & acoustic nights across Batumi hotels, wine bars, and lounges (Rooms, Le Méridien, Radisson Umami, Teatro).',
+        'Jan 23 & Mid–Late Jan: Teatro Batumi hosts winter show-ballets and guest DJ sets (Lizwi in early Jan; Linda on Jan 23), while Batumi Ilia Chavchavadze Drama Theatre and Puppet & Youth Theatre (Mary Poppins Returns in early Jan) run winter repertory.',
+      ],
+      ka: [
+        '17 იანვრის ჩათვლით — STAR Circus Georgia (ბათუმის ცირკის არენა): ცხოველების გარეშე საერთაშორისო შოუ ბრაზილიელი, აფრიკელი, უკრაინელი, თურქი და უნგრელი არტისტების მონაწილეობით (ბილეთები TKT.ge / Biletebi.ge).',
+        '1–2 იანვარი (22:00) — Mamaflex & Salio New Year’s Live სასტუმრო Rooms Hotel Batumi-ში; 2 იანვარი — პაველ ფახრტდინოვის კონცერტი სივრცე Kultura-ში (ჟორდანიას ქ. 22).',
+        '6 იანვარი (19:00) — თამარ გვერდწითელის სოლო კონცერტი ბენდთან ერთად ბათუმის სახელმწიფო მუსიკალურ ცენტრში; 10 იანვარი (20:00) — Zero People („Zerozhdestvo“) Kultura Batumi-ში.',
+        '13–14 იანვარი (ძველით ახალი წელი / ბედობა): სადღესასწაულო ვახშმები, ფოლკლორული და ცოცხალი მუსიკის საღამოები ბათუმის რესტორნებსა და სასტუმროებში (Rooms, Le Méridien, Radisson Umami, Teatro).',
+        '23 იანვარი და იანვრის მეორე ნახევარი: Teatro Batumi-ში ზამთრის შოუ-ბალეტები და დიჯეების სეტები (Lizwi იანვრის დასაწყისში, Linda — 23 იანვარს); დრამატულ და თოჯინების თეატრებში („მერი პოპინსი ბრუნდება“ და სხვ.) ზამთრის სპექტაკლები.',
+      ],
+    },
+    venue: {
+      en: 'Batumi Circus, State Music Center, Rooms, Kultura, Teatro & Drama Theatre',
+      ka: 'ბათუმის ცირკი, მუსიკალური ცენტრი, Rooms, Kultura, Teatro და დრამატული თეატრი',
+    },
+    admission: {
+      en: 'Paid tickets via TKT.ge & Biletebi.ge (check exact showtimes daily)',
+      ka: 'ბილეთები იყიდება TKT.ge-სა და Biletebi.ge-ზე (ყოველდღიური აფიშით)',
+    },
+    localTip: {
+      en: 'Holiday circus matinees (through Jan 17) and Jan 6 / Jan 10 concerts sell out early—ask our WhatsApp desk if you want help finding official tickets or pairing a show with a morning tour.',
+      ka: '17 იანვრამდე საცირკო წარმოდგენებისა და 6 / 10 იანვრის კონცერტების ბილეთები წინასწარ იყიდება — მოგვწერეთ WhatsApp-ში, თუ გსურთ შოუს დღის ტურთან შეთავსება.',
+    },
+    relatedTourSlug: 'batumi-architecture-walking-tour',
+    whatsappTopic: {
+      en: 'January 2027 Batumi Concerts, Circus & Theatre Schedule',
+      ka: 'იანვარი 2027 ბათუმის კონცერტები, ცირკი და თეატრის აფიშა',
+    },
+    image: '/images/batumi-news/star-circus-winter.webp',
+    imageAlt: {
+      en: 'STAR Circus Batumi New Year program poster featuring acrobats, festive acts, and December 19 to January 17 dates',
+      ka: 'ბათუმის ცირკისა და STAR Circus-ის საახალწლო პროგრამის აფიშა 19 დეკემბრიდან 17 იანვრამდე',
     },
   },
   {
     slug: 'goderdzi-winter-season-2026-2027',
     category: 'seasonal',
-    status: 'happening-soon',
+    status: 'happening-now',
     featuredOnHome: true,
     dateRange: {
-      en: 'Opens Dec 20, 2026 · Winter 2026–2027',
-      ka: 'იხსნება 20 დეკემბერს · ზამთარი 2026–2027',
+      en: 'Open Now (Since Dec 20) · Peak Powder in Jan 2027',
+      ka: 'გახსნილია (20 დეკ.-დან) · პიკის თოვლი იანვარში',
     },
     isoStartDate: '2026-12-20',
     isoEndDate: '2027-04-01',
     title: {
-      en: 'Goderdzi Ski Resort 2026–2027 Opening & 4-Season Expansion',
-      ka: 'გოდერძის სამთო-სათხილამურო კურორტის 2026–2027 სეზონი და გაფართოება',
+      en: 'Goderdzi Ski Resort Open for 2026–2027 · January Snow & Access Guide',
+      ka: 'გოდერძის სათხილამურო კურორტი გახსნილია · 2026–2027 იანვრის გზამკვლევი',
     },
     summary: {
-      en: 'Adjara’s alpine resort near Batumi targets a Dec 20 synchronized opening with Mountain Trails Agency resorts, alongside major hotel expansion and strict winter road rules.',
-      ka: 'აჭარის მთიანეთში მდებარე კურორტი გოდერძი 20 დეკემბერს იხსნება. 4-სეზონიან კურორტად განვითარებასთან ერთად მოქმედებს ზამთრის გზის მნიშვნელოვანი წესები.',
+      en: 'Adjara’s alpine ski resort officially opened on Dec 20, 2026. January traditionally delivers the deepest Black Sea powder—with strict 4x4 winter access via Khulo only.',
+      ka: 'აჭარის სამთო კურორტი გოდერძი 20 დეკემბერს ოფიციალურად გაიხსნა. იანვარში კურორტზე ყველაზე ღრმა თოვლი ფიქსირდება — ასვლა შესაძლებელია მხოლოდ ბათუმი–ხულოს მხრიდან 4x4-ით.',
     },
     keyDetails: {
       en: [
-        'Official opening target: Dec 20, 2026 (Mountain Trails Agency synchronized schedule). The Zanka gondola typically opens first, while the Chanchakhi chairlift depends on natural snow depth.',
-        '2026–2027 pass update: State ski resorts introduced tiered pass pricing distinguishing international visitors from Georgian citizens/residents; verify live lift status on mta.ski before departing.',
-        '4-season resort growth: Alongside 9 existing hotel complexes, up to 20 additional hotels and villa developments plus expanded slopes and public spaces are in the Adjara highlands pipeline.',
+        'Lifts & hours: Officially open since Dec 20, operating generally 10:00–17:00 (weather-dependent). The 8-seat Zanka gondola and base magic carpet lead early-season runs while the Chanchakhi chairlift & upper terrain operate as snow depth builds.',
+        'January snow outlook: January and February bring Goderdzi’s deepest, most reliable powder snowpacks thanks to Black Sea moisture.',
+        'Ski passes & live status: Day passes, multi-day tickets, and the MultiSki pass (covering Goderdzi, Gudauri, Bakuriani & Mestia) follow 2026–27 tiered tariffs; verify live lift status every morning on mta.ski.',
         'Critical winter road rule: Goderdzi is ~110–112 km (3–4 hours) from Batumi via Khulo. In winter, the eastern pass toward Akhaltsikhe is closed by snow—approach ONLY from the Batumi/Khulo side with 4x4, winter tires, and snow chains.',
         'Travel insurance reminder: Foreign visitors must hold valid accident/health insurance (min. 30,000 GEL), and winter-sports coverage is advised for off-piste skiing.',
       ],
       ka: [
-        'სეზონის გახსნა: მთის ტრასების სააგენტოს (MTA) გრაფიკით გახსნა დაგეგმილია 20 დეკემბერს. პირველ ეტაპზე ჩაირთვება ზანკას გონდოლა, ხოლო ჭანჭახის საბაგიროს მუშაობა თოვლის საფარზეა დამოკიდებული.',
-        'საბაგიროს ტარიფები და სტატუსი: 2026–2027 სეზონზე სახელმწიფო კურორტებზე ამოქმედდა დიფერენცირებული აბონემენტები (უცხოელი სტუმრები / მოქალაქეები). გასვლამდე შეამოწმეთ mta.ski.',
-        'ოთხსეზონიანი განვითარება: აჭარის მაღალმთიანეთში არსებულ 9 კომპლექსთან ერთად 20-მდე ახალი სასტუმრო და ვილა პროექტი, ასევე გაფართოებული ტრასები და სარეკრეაციო სივრცეები იგეგმება.',
+        'საბაგიროები და გრაფიკი: კურორტი ოფიციალურად გაიხსნა 20 დეკემბერს და მუშაობს ძირითადად 10:00–17:00 (ამინდის მიხედვით). ადრეულ სეზონზე წამყვანია 8-ადგილიანი ზანკას გონდოლა და საბაზისო საბავშვო ხალიჩა, ხოლო ჭანჭახის სავარძელი და ზედა ტრასები თოვლის საფარის მატებასთან ერთად მუშაობს.',
+        'იანვრის თოვლი: იანვარი და თებერვალი გოდერძიზე ტრადიციულად ყველაზე უხვთოვლიანი და ფრაირაიდისთვის საუკეთესო თვეებია.',
+        'აბონემენტები და სტატუსი: მოქმედებს დღის, მრავალდღიანი და MultiSki აბონემენტები (გოდერძი, გუდაური, ბაკურიანი, მესტია) 2026–27 დიფერენცირებული ტარიფებით; საბაგიროების ყოველდღიური სტატუსი შეამოწმეთ mta.ski-ზე.',
         'გზის აუცილებელი წესი ზამთარში: გოდერძი ბათუმიდან ~110–112 კმ-შია (3–4 სთ ხულოს გავლით). ზამთარში ახალციხის მხრიდან უღელტეხილი იკეტება — მგზავრობა შესაძლებელია მხოლოდ ბათუმი–ხულოს მხრიდან 4x4 ავტომობილით, ზამთრის საბურავებით და ჯაჭვებით.',
         'უსაფრთხოება: გაითვალისწინეთ სავალდებულო დაზღვევა (მინ. 30,000 ₾); სათხილამუროდ სასურველია ზამთრის სპორტის დაფარვაც.',
       ],
@@ -316,22 +414,22 @@ export const BATUMI_NEWS_ITEMS: BatumiNewsItem[] = [
     },
     mapsUrl: 'https://maps.google.com/?q=Goderdzi+Ski+Resort,+Adjara,+Georgia',
     admission: {
-      en: 'MTA Ski Passes via mta.ski (2026–27 tiered tariffs)',
-      ka: 'MTA სკი-პასები საიტზე mta.ski (2026–27 ტარიფებით)',
+      en: 'Day & MultiSki passes via mta.ski (2026–27 tiered tariffs)',
+      ka: 'დღის და MultiSki პასები საიტზე mta.ski (2026–27 ტარიფებით)',
     },
     localTip: {
-      en: 'Planning Green Lake or Goderdzi without risking winter mountain roads? Book a 4x4 transfer with our local mountain drivers—summer alpine trips are also open Jul–Sep.',
-      ka: 'თუ ზამთრის მთის გზებზე რისკის გარეშე გსურთ ასვლა ან ზაფხულში მწვანე ტბის ნახვა, ჩვენი 4x4 ჯიპებით და ადგილობრივი მძღოლით უსაფრთხო ტრანსფერს დაგიგეგმავთ.',
+      en: 'Want deep alpine snow around Goderdzi and Frozen Green Lake without driving mountain passes yourself? Join our guided 3-Day Goderdzi & Frozen Green Lake Snowshoe Adventure or book a 4x4 transfer.',
+      ka: 'თუ გსურთ გოდერძისა და გაყინული მწვანე ტბის ნახვა მთის გზებზე დამოუკიდებლად მგზავრობის რისკის გარეშე, შემოგვიერთდით 3-დღიან სათხილამურო/თოვლფეხების ტურზე ან დაჯავშნეთ 4x4 ტრანსფერი.',
     },
-    relatedTourSlug: 'mtirala-2-day-shelter-hike',
+    relatedTourSlug: 'goderdzi-green-lake-snowshoe-3-day',
     whatsappTopic: {
-      en: 'Goderdzi 4x4 Transfer / Adjara Mountain Trip',
-      ka: 'გოდერძის 4x4 ტრანსფერი და აჭარის მთიანეთის ტური',
+      en: 'Goderdzi 4x4 Transfer / 3-Day Snowshoe Tour',
+      ka: 'გოდერძის 4x4 ტრანსფერი და 3-დღიანი თოვლფეხების ტური',
     },
-    image: '/images/green-lake.webp',
+    image: '/images/batumi-news/goderdzi-resort.webp',
     imageAlt: {
-      en: 'Emerald alpine Green Lake near Goderdzi Pass in highlands Adjara',
-      ka: 'მწვანე ტბა გოდერძის უღელტეხილთან აჭარის მაღალმთიანეთში',
+      en: 'Goderdzi Ski Resort alpine slopes, pine forest, and winter lodge panorama in high-mountain Adjara',
+      ka: 'კურორტ გოდერძის დათოვლილი ფერდობები, წიწვოვანი ტყე და სათხილამურო ზონა აჭარაში',
     },
   },
   {
@@ -386,6 +484,11 @@ export const BATUMI_NEWS_ITEMS: BatumiNewsItem[] = [
       en: 'Batumi Arrival & 2026 Travel Rules Question',
       ka: '2026 წლის საქართველოში შემოსვლის წესები და ტრანსფერი',
     },
+    image: '/images/batumi-news/batumi-city-welcome.webp',
+    imageAlt: {
+      en: 'Batumi illuminated cityscape and modern coastal high-rises welcoming visitors arriving under Georgia 2026 entry rules',
+      ka: 'ბათუმის განათებული სანაპირო პანორამა საქართველოში 2026 წლის შემოსვლის ახალი წესების ფონზე',
+    },
   },
   {
     slug: 'batumi-coastal-mega-projects-2026-2027',
@@ -435,56 +538,10 @@ export const BATUMI_NEWS_ITEMS: BatumiNewsItem[] = [
       en: 'Batumi Architecture & Urban History Tour',
       ka: 'ბათუმის არქიტექტურული და თანამედროვე პროექტების ტური',
     },
-  },
-  {
-    slug: 'batumi-winter-circus-theatre-concerts',
-    category: 'events',
-    status: 'happening-soon',
-    featuredOnHome: false,
-    dateRange: {
-      en: 'Dec 2026 – Jan 17, 2027 & 2027 Tours',
-      ka: 'დეკემბერი 2026 – 17 იანვარი 2027 და 2027 აფიშა',
-    },
-    isoStartDate: '2026-12-19',
-    isoEndDate: '2027-01-17',
-    title: {
-      en: 'Batumi Circus, Theatre, Opera & Touring Stand-Up / Music Shows',
-      ka: 'ბათუმის ცირკი, თეატრი, მუსიკალური ცენტრი და 2027 წლის გასტროლები',
-    },
-    summary: {
-      en: 'Indoor winter and spring highlights include STAR Circus Georgia’s animal-free New Year show, Batumi Music Center orchestral & opera evenings, holiday theatre plays, and 2027 touring acts.',
-      ka: 'ზამთარ–გაზაფხულის დახურული სცენების აფიშა: STAR Circus Georgia-ს საერთაშორისო საახალწლო შოუ, ბათუმის მუსიკალური ცენტრის კონცერტები და ოპერა, დრამატული თეატრის სპექტაკლები და 2027 წლის ტურები.',
-    },
-    keyDetails: {
-      en: [
-        'New Year at Batumi Circus (Dec 19, 2026 – Jan 17, 2027): STAR Circus Georgia presents an international animal-free circus production featuring Guinness-record acrobats from Africa and Brazil, aerialists, stunt artists, Clown May, and Santa.',
-        'Batumi Music Center: Late-season symphonic & jazz evenings (such as Vitali Imereli showcases), ensemble milestones (e.g., Arsiani), and Georgian opera productions including Revaz Laghidze’s “Lela.”',
-        'Batumi Drama Theatre & Puppet Theatre: Festive stage plays and children’s matinees including “The Nutcracker” and “Kato and the Christmas Star.”',
-        '2027 Touring Calendar: Stand-up comedy tours (including shows hosted at Sheraton Batumi Hotel) and regional band concerts publish rolling dates on TKT.ge and Biletebi.ge.',
-      ],
-      ka: [
-        'საახალწლო შოუ ბათუმის ცირკში (19 დეკემბერი – 17 იანვარი): STAR Circus Georgia წარმოგიდგენთ ცხოველების გარეშე გამართულ საერთაშორისო შოუს — გინესის რეკორდსმენი აკრობატები აფრიკიდან და ბრაზილიიდან, საჰაერო გიმნასტები, კლოუნი მეი და სანტა.',
-        'ბათუმის მუსიკალური ცენტრი: სიმფონიური ორკესტრისა და ჯაზის საღამოები (მათ შორის ვიტალი იმერელის პროგრამა), ანსამბლ „არსიანის“ საიუბილეო კონცერტები და რევაზ ლაღიძის ოპერა „ლელა“.',
-        'ბათუმის დრამატული და თოჯინების თეატრები: საახალწლო რეპერტუარი, მათ შორის საბავშვო სპექტაკლები („მაკნატუნა“, „კატო და საშობაო ვარსკვლავი“) და სეზონური პრემიერები.',
-        '2027 წლის გასტროლები: სტენდ-აპ კომიკოსების (მათ შორის Sheraton Batumi Hotel-ის სცენაზე) და მოწვეული მუსიკალური ბენდების კონცერტების განახლებადი აფიშა ქვეყნდება TKT.ge-სა და Biletebi.ge-ზე.',
-      ],
-    },
-    venue: {
-      en: 'Batumi Circus Arena, Music Center, Ilia Chavchavadze Drama Theatre & Sheraton',
-      ka: 'ბათუმის ცირკი, მუსიკალური ცენტრი, ი. ჭავჭავაძის დრამატული თეატრი და შერატონი',
-    },
-    admission: {
-      en: 'Paid tickets via TKT.ge & Biletebi.ge (varies by show & seating)',
-      ka: 'ბილეთები იყიდება TKT.ge-სა და Biletebi.ge-ზე',
-    },
-    localTip: {
-      en: 'Popular holiday circus matinees and Sheraton/Teatro shows sell out days in advance—ask our WhatsApp desk if you need help locating the official ticket page or matching showtimes with a half-day tour.',
-      ka: 'საახალწლო ცირკისა და თეატრის ბილეთები ხშირად წინასწარ იყიდება. თუ გსურთ საღამოს წარმოდგენა დღის ტურს შეუთავსოთ, მოგვწერეთ ზუსტი გრაფიკის დასაგეგმად.',
-    },
-    relatedTourSlug: 'batumi-architecture-walking-tour',
-    whatsappTopic: {
-      en: 'Batumi Shows, Tickets & Half-Day Tour Timing',
-      ka: 'ბათუმის აფიშა, ბილეთები და ნახევარდღიანი ტურის შეთავსება',
+    image: '/images/batumi-news/coastal-mega-projects.webp',
+    imageAlt: {
+      en: 'Aerial twilight panorama of Batumi coastline and expanding peninsula waterfront investment corridor',
+      ka: 'ბათუმის სანაპირო ზოლისა და ნახევარკუნძულის საინვესტიციო პანორამის ხედი ზემოდან',
     },
   },
   {
@@ -534,6 +591,11 @@ export const BATUMI_NEWS_ITEMS: BatumiNewsItem[] = [
       en: 'Batumi Airport / Sarpi Transfer & Adjara Tours',
       ka: 'ბათუმის აეროპორტის / სარფის ტრანსფერი და აჭარის ტურები',
     },
+    image: '/images/batumi-news/batumi-gateway-stadium.webp',
+    imageAlt: {
+      en: 'Modern Adjara Stadium and Heroes Alley boulevard gateway connecting Batumi Airport corridor with the coast',
+      ka: 'აჭარაბეთ არენა და გმირთა ხეივანი — ბათუმის აეროპორტისა და სარფის მიმართულების ურბანული დერეფანი',
+    },
   },
   {
     slug: 'attractions-hours-tickets-2026-2027',
@@ -582,10 +644,10 @@ export const BATUMI_NEWS_ITEMS: BatumiNewsItem[] = [
       en: 'Mtirala & Botanical Garden Combo (Ticket Included)',
       ka: 'მტირალა და ბოტანიკური ბაღი (ბილეთი შედის)',
     },
-    image: '/images/botanical-tour.webp',
+    image: '/images/batumi-news/batumi-boulevard-attractions.webp',
     imageAlt: {
-      en: 'Coastal Black Sea overlook from Batumi Botanical Garden slopes',
-      ka: 'შავი ზღვის პანორამა ბათუმის ბოტანიკური ბაღის ფერდობებიდან',
+      en: 'Ali and Nino kinetic sculpture on Batumi Seaside Boulevard at Miracle Park',
+      ka: 'ალი და ნინოს სკულპტურა ბათუმის ზღვისპირა ბულვარსა და საოცრებათა პარკში',
     },
   },
   {
@@ -634,10 +696,10 @@ export const BATUMI_NEWS_ITEMS: BatumiNewsItem[] = [
       en: 'May–June 2027 Batumi Events & Mtirala Day Hike',
       ka: 'მაისი–ივნისი 2027 ბათუმის ფესტივალები და მტირალას ლაშქრობა',
     },
-    image: '/images/mtirala-hero.webp',
+    image: '/images/batumi-news/batumi-summer-sea.webp',
     imageAlt: {
-      en: 'Lush green Colchic forest trail in Mtirala National Park near Batumi',
-      ka: 'მტირალას ეროვნული პარკის კოლხური ტყის ბილიკი ბათუმთან ახლოს',
+      en: 'Boat trip and warm summer sea horizon off the Batumi Black Sea coastline',
+      ka: 'ზაფხულის საზღვაო გასეირნება ბათუმის შავი ზღვის აკვატორიაში',
     },
   },
   {
@@ -687,6 +749,11 @@ export const BATUMI_NEWS_ITEMS: BatumiNewsItem[] = [
     whatsappTopic: {
       en: 'Summer 2027 Batumi Festivals & Mountain Escapes',
       ka: 'ზაფხული 2027 ბათუმის ფესტივალები და მთის ტურები',
+    },
+    image: '/images/batumi-news/batumi-drama-theatre.webp',
+    imageAlt: {
+      en: 'Batumi State Drama Theatre cultural stage hosting classical, jazz, and international concert seasons',
+      ka: 'ბათუმის დრამატული თეატრის სცენა კლასიკური, ჯაზისა და საერთაშორისო კონცერტების სეზონზე',
     },
   },
   {
@@ -739,10 +806,10 @@ export const BATUMI_NEWS_ITEMS: BatumiNewsItem[] = [
       en: 'Autumn Festivals & Machakhela / Mtirala Culinary Hike',
       ka: 'შემოდგომის ფესტივალები და მაჭახელას / მტირალას კულინარიული ტური',
     },
-    image: '/images/machakhela-tour.webp',
+    image: '/images/batumi-news/gandagana-festival.webp',
     imageAlt: {
-      en: 'Scenic forested valley and mountain river in Machakhela National Park near Batumi',
-      ka: 'მაჭახელას ეროვნული პარკის მწვანე ხეობა და ჩანჩქერები ბათუმთან ახლოს',
+      en: 'Gandagana Rural Tourism Festival showcases and traditional Adjarian harvest hospitality in Europe Square',
+      ka: 'სოფლის ტურიზმის ფესტივალი განდაგანა და აჭარული მოსავლის გამოფენა ევროპის მოედანზე',
     },
   },
 ];
@@ -755,27 +822,32 @@ export const BATUMI_ANNUAL_CALENDAR: BatumiSeasonCalendarBlock[] = [
       ka: 'დეკემბერი – თებერვალი · ზამთარი',
     },
     title: {
-      en: 'Festive Lights, Circus & Adjara Ski Season',
-      ka: 'საახალწლო ქალაქი, ცირკი და გოდერძის ზამთარი',
+      en: 'New Year’s Village, Jan Concerts & Goderdzi Peak Snow',
+      ka: 'საახალწლო ქალაქი, იანვრის კონცერტები და გოდერძის ზამთარი',
     },
     highlights: {
       en: [
-        'Europe Square New Year’s Village (Dec 20 – Jan 7), NYE Gala & Jan 7 Christmas Finale',
-        'STAR Circus Georgia winter run (Dec 19 – Jan 17) & Batumi Music Center concerts',
-        'Goderdzi Ski Resort season opening (Dec 20) — 4x4 + chains via Khulo only',
+        'Europe Square New Year’s Village (through Jan 7: Niuvani Jan 2, Lazare Adamia Jan 4, Christmas Finale Jan 7)',
+        'January headliners: Tamara Gverdtsiteli (Jan 6), Zero People (Jan 10), Old New Year (Jan 13–14), STAR Circus (through Jan 17), Linda at Teatro (Jan 23)',
+        'Goderdzi Ski Resort open since Dec 20 with peak January powder — 4x4 + chains via Khulo only',
         'Mild coastal walks in Old Batumi & Botanical Garden winter evergreens (09:00–18:30)',
       ],
       ka: [
-        'ევროპის მოედნის „საახალწლო სოფელი“ (20 დეკ.–7 იან.), 31 დეკ. გალა და 7 იანვრის საშობაო შოუ',
-        'STAR Circus Georgia-ს საერთაშორისო პროგრამა (19 დეკ.–17 იან.) და მუსიკალური ცენტრის კონცერტები',
-        'გოდერძის სათხილამურო სეზონი (იხსნება 20 დეკემბერს) — ასვლა მხოლოდ ხულოს მხრიდან 4x4-ით',
+        'ევროპის მოედნის „საახალწლო სოფელი“ (7 იანვრამდე: 2 იან. Niuvani, 4 იან. ლაზარე ადამია, 7 იან. შობის ფინალი)',
+        'იანვრის აფიშა: თამარ გვერდწითელი (6 იან.), Zero People (10 იან.), ძველით ახალი წელი (13–14 იან.), STAR Circus (17 იან.-მდე), Linda Teatro-ში (23 იან.)',
+        'გოდერძის სათხილამურო კურორტი გახსნილია 20 დეკ.-დან, პიკის თოვლი იანვარში — ასვლა მხოლოდ ხულოს მხრიდან 4x4-ით',
         'თბილი სანაპირო სეირნობები ძველ ბათუმსა და ბოტანიკურ ბაღში (09:00–18:30)',
       ],
     },
-    pairWithTourSlug: 'batumi-architecture-walking-tour',
+    pairWithTourSlug: 'goderdzi-green-lake-snowshoe-3-day',
     pairWithTourLabel: {
-      en: 'Batumi Architecture Walk',
-      ka: 'ძველი ბათუმის სეირნობა',
+      en: 'Goderdzi & Frozen Green Lake (3 Days)',
+      ka: 'გოდერძი და გაყინული მწვანე ტბა (3 დღე)',
+    },
+    image: '/images/batumi-news/season-winter.webp',
+    imageAlt: {
+      en: 'Winter alpine view in Adjara around Batumi and the snowy highlands',
+      ka: 'ზამთრის აჭარა — ბათუმი და დათოვლილი მაღალმთიანეთი',
     },
   },
   {
@@ -807,6 +879,11 @@ export const BATUMI_ANNUAL_CALENDAR: BatumiSeasonCalendarBlock[] = [
       en: 'Mtirala & Botanical Garden',
       ka: 'მტირალა და ბოტანიკური ბაღი',
     },
+    image: '/images/batumi-news/season-spring.webp',
+    imageAlt: {
+      en: 'Spring greenery and blooming coastal nature across Batumi and Adjara foothills',
+      ka: 'გაზაფხულის სიმწვანე და აყვავებული ბუნება ბათუმსა და აჭარის მთისწინეთში',
+    },
   },
   {
     id: 'cal-summer',
@@ -836,6 +913,11 @@ export const BATUMI_ANNUAL_CALENDAR: BatumiSeasonCalendarBlock[] = [
     pairWithTourLabel: {
       en: 'Mtirala Lake & Waterfall Hike',
       ka: 'მტირალას ტბა და ჩანჩქერი',
+    },
+    image: '/images/batumi-news/season-summer.webp',
+    imageAlt: {
+      en: 'Golden summer sea and sunny beach horizon in Batumi, Georgia',
+      ka: 'მზიანი ზაფხული და შავი ზღვის სანაპირო ბათუმში',
     },
   },
   {
@@ -867,6 +949,11 @@ export const BATUMI_ANNUAL_CALENDAR: BatumiSeasonCalendarBlock[] = [
       en: 'Machakhela Guided Hiking',
       ka: 'მაჭახელას საფეხმავლო ტური',
     },
+    image: '/images/batumi-news/season-autumn.webp',
+    imageAlt: {
+      en: 'Warm autumn foliage, vineyards, and misty mountains in rural Adjara near Batumi',
+      ka: 'შემოდგომის ფერები და მთიანი აჭარის ხედები ბათუმთან ახლოს',
+    },
   },
 ];
 
@@ -877,18 +964,18 @@ export const BATUMI_NEWS_FAQS: BatumiNewsFaq[] = [
       ka: 'საჭიროა თუ არა ბილეთი ევროპის მოედნის საახალწლო სოფელში შესასვლელად?',
     },
     answer: {
-      en: 'No. Europe Square’s New Year’s Village (Dec 20 – Jan 7), including the tree lighting, daytime children’s shows, evening bands, the Dec 31 Gala Concert, and the Jan 7 Christmas finale, is completely free and open to the public. Only indoor club parties (such as Teatro Batumi), hotel gala dinners, theater plays, and STAR Circus require paid tickets.',
-      ka: 'არა. ევროპის მოედნის საახალწლო სოფელი (20 დეკემბრი – 7 იანვარი), ნაძვის ხის ანთება, საბავშვო პროგრამები, საღამოს კონცერტები, 31 დეკემბრის გალა და 7 იანვრის საშობაო კონცერტი სრულიად უფასოა. ბილეთი საჭიროა მხოლოდ დახურულ კლუბურ ივენთებზე (მაგ. Teatro), სასტუმროს გალა-ვახშმებზე, თეატრსა და ცირკში.',
+      en: 'No. Europe Square’s New Year’s Village is open daily through Jan 7, 2027—including kids’ programs, markets, the Dec 31 NYE Gala, Jan 2 (Niuvani) & Jan 4 (Lazare Adamia) concerts, and the Jan 7 Orthodox Christmas Finale—all completely free. Only indoor club/hotel parties (Teatro, Rooms, Sheraton, Le Méridien), Music Center concerts (Tamara Gverdtsiteli Jan 6), Kultura shows, theatre, and STAR Circus (through Jan 17) require tickets.',
+      ka: 'არა. ევროპის მოედნის საახალწლო სოფელი ღიაა 7 იანვრის ჩათვლით — საბავშვო პროგრამები, ბაზრობა, 31 დეკემბრის გალა, 2 იანვრის (Niuvani), 4 იანვრის (ლაზარე ადამია) და 7 იანვრის საშობაო კონცერტი სრულიად უფასოა. ბილეთი საჭიროა მხოლოდ დახურულ კლუბურ/სასტუმრო ივენთებზე (Teatro, Rooms, Sheraton, Le Méridien), თამარ გვერდწითელის კონცერტზე (6 იან.), Kultura-ში, თეატრსა და STAR Circus-ში (17 იანვრამდე).',
     },
   },
   {
     question: {
-      en: 'Where do visitors buy official tickets for Batumi concerts, circus, and theatre?',
-      ka: 'სად შევიძინო ბათუმის კონცერტების, ცირკისა და თეატრის ოფიციალური ბილეთები?',
+      en: 'Where do visitors buy official tickets for January 2027 concerts, circus, and ski passes?',
+      ka: 'სად შევიძინო 2027 წლის იანვრის კონცერტების, ცირკისა და სკი-პასების ბილეთები?',
     },
     answer: {
-      en: 'Most ticketed concerts, stand-up shows, theatre plays, club NYE events, and STAR Circus performances in Batumi sell tickets online through TKT.ge and Biletebi.ge. Batumi Botanical Garden tickets (25 GEL foreign / 10 GEL local) are purchased at the garden’s entrance cash desks, and Goderdzi ski passes are checked/sold via mta.ski.',
-      ka: 'ბათუმში კონცერტების, სტენდ-აპ შოუების, თეატრის, კლუბური საახალწლო საღამოებისა და ცირკის ბილეთები იყიდება TKT.ge-სა და Biletebi.ge-ზე. ბათუმის ბოტანიკური ბაღის ბილეთი (25 ₾ უცხოელი / 10 ₾ მოქალაქე) იყიდება ადგილზე სალაროში, ხოლო გოდერძის სკი-პასები — mta.ski-ზე.',
+      en: 'Tickets for January concerts (Tamara Gverdtsiteli on Jan 6, Zero People on Jan 10, Rooms & Teatro sets), STAR Circus Georgia (through Jan 17), and Batumi Drama/Puppet Theatre sell online via TKT.ge and Biletebi.ge. Batumi Botanical Garden tickets (25 GEL foreign / 10 GEL local) are sold at the garden gates, and Goderdzi day or MultiSki passes plus live lift status are on mta.ski.',
+      ka: 'იანვრის კონცერტების (თამარ გვერდწითელი 6 იან., Zero People 10 იან., Rooms და Teatro ივენთები), STAR Circus-ის (17 იან.-მდე) და თეატრების ბილეთები იყიდება TKT.ge-სა და Biletebi.ge-ზე. ბოტანიკური ბაღის ბილეთი (25 ₾ უცხოელი / 10 ₾ მოქალაქე) იყიდება ადგილზე სალაროში, გოდერძის დღის და MultiSki პასები და საბაგიროების სტატუსი კი — mta.ski-ზე.',
     },
   },
   {
@@ -930,5 +1017,213 @@ export const BATUMI_NEWS_FAQS: BatumiNewsFaq[] = [
       en: 'Our tours depart from 4 central Batumi hubs (including Europe Square and Argo Cable Car) at 10:00 AM and return by late afternoon, leaving your evenings free for festivals, theatre, and coastal dining. We also provide custom 4x4 transfers, private B2B handling, and live WhatsApp advice for your exact travel week.',
       ka: 'ჩვენი ერთდღიანი ტურები 10:00-ზე გადის ბათუმის 4 ცენტრალური წერტილიდან (მათ შორის ევროპის მოედნიდან და არგოს საბაგიროდან) და დღის ბოლომდე ბრუნდება ქალაქში, ასე რომ საღამოს თავისუფლად დაესწრებით ფესტივალებსა და კონცერტებს. ასევე გთავაზობთ ინდივიდუალურ 4x4 ტრანსფერებსა და B2B მომსახურებას.',
     },
+  },
+];
+
+export const BATUMI_HISTORY_KIND_LABELS: Record<BatumiHistoryKind, LocalizedText> = {
+  update: {
+    en: 'Guide Update',
+    ka: 'განახლება',
+    pl: 'Aktualizacja',
+    uk: 'Оновлення',
+    he: 'עדכון מדריך',
+    ar: 'تحديث الدليل',
+  },
+  'event-archive': {
+    en: 'Past Event',
+    ka: 'ჩატარებული ღონისძიება',
+    pl: 'Minione wydarzenie',
+    uk: 'Минула подія',
+    he: 'אירוע שהתקיים',
+    ar: 'فعالية سابقة',
+  },
+  milestone: {
+    en: 'City Milestone',
+    ka: 'მნიშვნელოვანი ეტაპი',
+    pl: 'Kamień milowy',
+    uk: 'Важлива подія',
+    he: 'אבן דרך',
+    ar: 'محطة بارزة في المدينة',
+  },
+};
+
+export const BATUMI_EVENT_HISTORY: BatumiHistoryEntry[] = [
+  {
+    id: 'hist-2026-12-25-jan-update',
+    isoDate: '2026-12-25',
+    dateLabel: {
+      en: 'December 25, 2026',
+      ka: '25 დეკემბერი, 2026',
+    },
+    kind: 'update',
+    title: {
+      en: 'December 25 – January 2027 Schedule Update',
+      ka: '25 დეკემბერი – 2027 წლის იანვრის აფიშის განახლება',
+    },
+    summary: {
+      en: 'Added live Europe Square concert lineup (Jan 2 Niuvani, Jan 4 Lazare Adamia, Jan 7 Orthodox Christmas Finale), January indoor concerts (Tamara Gverdtsiteli Jan 6, Zero People Jan 10, Old New Year Jan 13–14, Linda at Teatro Jan 23), and live Goderdzi ski & snowshoe status.',
+      ka: 'დაემატა ევროპის მოედნის კონცერტები (2 იან. Niuvani, 4 იან. ლაზარე ადამია, 7 იან. შობის ფინალი), იანვრის დარბაზის შოუები (თამარ გვერდწითელი 6 იან., Zero People 10 იან., ძველით ახალი წელი 13–14 იან., Linda Teatro-ში 23 იან.) და გოდერძის ზამთრის სტატუსი.',
+    },
+    relatedSlug: 'batumi-winter-circus-theatre-concerts',
+  },
+  {
+    id: 'hist-2026-12-20-openings',
+    isoDate: '2026-12-20',
+    dateLabel: {
+      en: 'December 20, 2026',
+      ka: '20 დეკემბერი, 2026',
+    },
+    kind: 'milestone',
+    title: {
+      en: 'Batumi Tree Lighting, New Year’s Village & Goderdzi 2026–2027 Ski Season Opened',
+      ka: 'ბათუმის ნაძვის ხის ანთება, საახალწლო სოფელი და გოდერძის 2026–2027 სეზონის გახსნა',
+    },
+    summary: {
+      en: 'Europe Square illuminated Batumi’s main Christmas tree for the festive village season while Goderdzi Ski Resort officially launched its 2026–2027 alpine season with the Zanka gondola.',
+      ka: 'ევროპის მოედანზე ბათუმის მთავარი ნაძვის ხე აინთო და საახალწლო სოფელი გაიხსნა, ხოლო კურორტ გოდერძიზე ზანკას გონდოლით 2026–2027 სათხილამურო სეზონი ოფიციალურად დაიწყო.',
+    },
+    relatedSlug: 'goderdzi-winter-season-2026-2027',
+  },
+  {
+    id: 'hist-2026-12-19-circus-launch',
+    isoDate: '2026-12-19',
+    dateLabel: {
+      en: 'December 19, 2026',
+      ka: '19 დეკემბერი, 2026',
+    },
+    kind: 'event-archive',
+    title: {
+      en: 'STAR Circus Georgia Winter Premiere Opened',
+      ka: 'STAR Circus Georgia-ს ზამთრის საპრემიერო სეზონის გახსნა',
+    },
+    summary: {
+      en: 'International animal-free circus season premiered at Batumi Circus Arena (running daily through Jan 17, 2027).',
+      ka: 'ბათუმის ცირკის არენაზე ცხოველების გარეშე საერთაშორისო საახალწლო პროგრამის პრემიერა გაიმართა (გრძელდება 2027 წლის 17 იანვრამდე).',
+    },
+    relatedSlug: 'batumi-winter-circus-theatre-concerts',
+  },
+  {
+    id: 'hist-2026-11-24-hub-launch',
+    isoDate: '2026-11-24',
+    dateLabel: {
+      en: 'November 24, 2026',
+      ka: '24 ნოემბერი, 2026',
+    },
+    kind: 'update',
+    title: {
+      en: 'Initial 2026–2027 Batumi News & Visitor Briefing Published',
+      ka: '2026–2027 წლების ბათუმის სიახლეებისა და წესების პირველი გზამკვლევი გამოქვეყნდა',
+    },
+    summary: {
+      en: 'Verified 2026–2027 attraction tariffs (Botanical Garden 25 GEL, Argo Cable Car 39 GEL, Mtirala free entry), airport 1.7M expansion, coastal mega-projects, and Batumi–Sarpi bypass progress.',
+      ka: 'გადამოწმდა 2026–2027 წლების ტარიფები (ბოტანიკური ბაღი 25 ₾, არგოს საბაგირო 39 ₾, მტირალა უფასო), აეროპორტის 1.7 მლნ-მდე გაფართოება, სანაპირო პროექტები და ბათუმი–სარფის მაგისტრალი.',
+    },
+    relatedSlug: 'attractions-hours-tickets-2026-2027',
+  },
+  {
+    id: 'hist-2026-11-21-mandarinoba',
+    isoDate: '2026-11-21',
+    dateLabel: {
+      en: 'November 21, 2026',
+      ka: '21 ნოემბერი, 2026',
+    },
+    kind: 'event-archive',
+    title: {
+      en: 'Mandarinoba 2026 Tangerine Harvest Festival (Tsikhisdziri)',
+      ka: 'მანდარინობა 2026 — ციტრუსის რთველის ფესტივალი (ციხისძირი)',
+    },
+    summary: {
+      en: 'Annual citrus harvest celebration at Castello Mare & Kobuleti Municipality featuring morning orchard picking, tangerine jam workshops, and Adjarian folk music.',
+      ka: 'ქობულეთის მუნიციპალიტეტისა და Castello Mare-ს ორგანიზებით ჩატარდა ციტრუსის კრეფა ბაღებში, მანდარინის მურაბისა და ჩურჩხელის მასტერკლასები და აჭარული ფოლკლორული კონცერტები.',
+    },
+    nextEdition: {
+      en: 'Next edition: Late November 2027',
+      ka: 'შემდეგი გამოშვება: 2027 წლის ნოემბრის ბოლო',
+    },
+    relatedSlug: 'autumn-festivals-birdwatching-biaff-gandagana-mandarinoba',
+  },
+  {
+    id: 'hist-2026-10-gandagana-tofuzi',
+    isoDate: '2026-10',
+    dateLabel: {
+      en: 'October 2026',
+      ka: 'ოქტომბერი, 2026',
+    },
+    kind: 'event-archive',
+    title: {
+      en: 'Gandagana Rural Tourism Festival & Tofuzi Animation Festival',
+      ka: 'სოფლის ტურიზმის ფესტივალი „განდაგანა“ და ანიმაციის ფესტივალი „თოფუზი“',
+    },
+    summary: {
+      en: 'Mountainous Adjara villages gathered on Europe Square with sinor, borano, churchkhela, local wines, and folk dances alongside Batumi’s Tofuzi animation screenings.',
+      ka: 'ევროპის მოედანზე მთიანი აჭარის სოფლების გასტრონომია (სინორი, ბორანო, ჩურჩხელა), ადგილობრივი ღვინო და ფოლკლორი გაერთიანდა ბათუმის ანიმაციური კინოფესტივალ „თოფუზთან“ ერთად.',
+    },
+    nextEdition: {
+      en: 'Next edition: October 2027',
+      ka: 'შემდეგი გამოშვება: 2027 წლის ოქტომბერი',
+    },
+    relatedSlug: 'autumn-festivals-birdwatching-biaff-gandagana-mandarinoba',
+  },
+  {
+    id: 'hist-2026-09-birdwatching-biaff',
+    isoDate: '2026-09',
+    dateLabel: {
+      en: 'September 2026',
+      ka: 'სექტემბერი, 2026',
+    },
+    kind: 'event-archive',
+    title: {
+      en: 'International Birdwatching Festival, BIAFF Cinema & Machakhloba',
+      ka: 'ფრინველებზე დაკვირვების ფესტივალი, BIAFF კინოფესტივალი და მაჭახლობა',
+    },
+    summary: {
+      en: 'Autumn raptor migration over Sakhalvasho, Batumi International Art-House Film Festival (BIAFF), and the valley folk celebration in Machakhela Gorge.',
+      ka: 'მტაცებელი ფრინველების შემოდგომის მიგრაცია სახალვაშოში, ბათუმის საავტორო კინოს საერთაშორისო ფესტივალი BIAFF და მაჭახელას ხეობის სახალხო დღესასწაული „მაჭახლობა“.',
+    },
+    nextEdition: {
+      en: 'Next edition: September 2027',
+      ka: 'შემდეგი გამოშვება: 2027 წლის სექტემბერი',
+    },
+    relatedSlug: 'autumn-festivals-birdwatching-biaff-gandagana-mandarinoba',
+  },
+  {
+    id: 'hist-2026-07-jazz-shuamtoba',
+    isoDate: '2026-07',
+    dateLabel: {
+      en: 'July – August 2026',
+      ka: 'ივლისი – აგვისტო, 2026',
+    },
+    kind: 'event-archive',
+    title: {
+      en: 'Summer 2026 Season: Black Sea Jazz Festival, Night Serenades & Shuamtoba',
+      ka: '2026 წლის ზაფხული: შავი ზღვის ჯაზ-ფესტივალი, „ღამის სერენადები“ და შუამთობა',
+    },
+    summary: {
+      en: 'Flagship Black Sea Jazz concerts, August classical evenings, and traditional mardan horse races in Beshumi highlands.',
+      ka: 'ზღვისპირა ჯაზ-კონცერტები, აგვისტოს კლასიკური მუსიკის საღამოები და აჭარის მაღალმთიანეთის ტრადიციული დოღი და ფოლკლორი ბეშუმის „შუამთობაზე“.',
+    },
+    nextEdition: {
+      en: 'Next edition: July – August 2027',
+      ka: 'შემდეგი გამოშვება: 2027 წლის ივლისი–აგვისტო',
+    },
+    relatedSlug: 'black-sea-jazz-and-classical-summer-2027',
+  },
+  {
+    id: 'hist-2026-01-insurance-airport',
+    isoDate: '2026-01-01',
+    dateLabel: {
+      en: 'January 1, 2026',
+      ka: '1 იანვარი, 2026',
+    },
+    kind: 'milestone',
+    title: {
+      en: 'Mandatory 30,000 GEL Tourist Insurance Law Took Effect',
+      ka: 'ძალაში შევიდა სავალდებულო 30,000 ₾ სამოგზაურო დაზღვევის კანონი',
+    },
+    summary: {
+      en: 'Georgia’s Law “On Tourism” entered into force nationwide for foreign visitors, coinciding with Batumi International Airport’s ~$5M expansion toward 1.7M annual passenger capacity.',
+      ka: 'საქართველოს „ტურიზმის შესახებ“ კანონით უცხოელი ტურისტებისთვის სავალდებულო დაზღვევა ამოქმედდა, ბათუმის აეროპორტის ~$5 მლნ-იანი გაფართოებით კი გამტარუნარიანობა 1.7 მლნ მგზავრამდე გაიზარდა.',
+    },
+    relatedSlug: 'mandatory-travel-insurance-2026',
   },
 ];

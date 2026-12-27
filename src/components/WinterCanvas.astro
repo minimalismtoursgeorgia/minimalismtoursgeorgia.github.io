@@ -15,6 +15,7 @@ const isKa = lang === 'ka';
 const isPl = lang === 'pl';
 const isUk = lang === 'uk';
 const isHe = lang === 'he';
+const isAr = lang === 'ar';
 
 const summerHomeHref = withBase(localizePath('/', lang));
 const goderdzi3DayHref = withBase(localizePath('/tours/goderdzi-green-lake-snowshoe-3-day/', lang));
@@ -40,6 +41,8 @@ const goderdzi3DayWaHref = `${SITE.whatsappUrl}?text=${encodeURIComponent(
     ? 'Вітаю, Minimalism Tours Georgia! Цікавить 3-денний зимовий похід на снігоступах на перевал Годердзі та Замерзле Зелене озеро.'
     : isHe
     ? 'שלום Minimalism Tours Georgia! אשמח לפרטים על הרפתקת סנדלי השלג בת 3 הימים בגודרדזי ובאגם הירוק הקפוא.'
+    : isAr
+    ? 'مرحباً Minimalism Tours Georgia! أود الاستفسار عن مغامرة أحذية الثلج لمدة 3 أيام في غوديردزي والبحيرة الخضراء المتجمدة.'
     : 'Hello Minimalism Tours Georgia! I would like to ask about the 3-Day Goderdzi & Frozen Green Lake Snowshoe Adventure.'
 )}`;
 
@@ -52,6 +55,8 @@ const snowshoeWaHref = `${SITE.whatsappUrl}?text=${encodeURIComponent(
     ? 'Вітаю, Minimalism Tours Georgia! Цікавить тур на снігоступах у Грузії (Snowshoe Tour in Georgia).'
     : isHe
     ? 'שלום Minimalism Tours Georgia! אשמח לפרטים על טיול סנדלי השלג בגאורגיה (Snowshoe Tour in Georgia).'
+    : isAr
+    ? 'مرحباً Minimalism Tours Georgia! أود الاستفسار عن جولة المشي بأحذية الثلج في جورجيا (Snowshoe Tour in Georgia).'
     : 'Hello Minimalism Tours Georgia! I would like to ask about the Snowshoe Tour in Georgia (Winter Edition).'
 )}`;
 
@@ -64,6 +69,8 @@ const mestiaWaHref = `${SITE.whatsappUrl}?text=${encodeURIComponent(
     ? 'Вітаю, Minimalism Tours Georgia! Цікавить 8-денний зимовий тур у Местію та Сванетію (8-Day Mestia & Svaneti Winter Tour).'
     : isHe
     ? 'שלום Minimalism Tours Georgia! אשמח לפרטים על טיול החורף בן 8 הימים במסטיה ובסוואנתי (8-Day Mestia & Svaneti Winter Tour).'
+    : isAr
+    ? 'مرحباً Minimalism Tours Georgia! أود الاستفسار عن جولة الشتاء والتزلج لمدة 8 أيام في ميستيا وسفانيتي (8-Day Mestia & Svaneti Winter Tour).'
     : 'Hello Minimalism Tours Georgia! I would like to ask about the 8-Day Mestia & Svaneti Winter Ski & Adventure Tour.'
 )}`;
 
@@ -76,6 +83,8 @@ const winterWaHref = `${SITE.whatsappUrl}?text=${encodeURIComponent(
     ? 'Вітаю, Minimalism Tours Georgia! Цікавлять зимові тури та трансфери.'
     : isHe
     ? 'שלום Minimalism Tours Georgia! אשמח לפרטים על סיורי חורף והסעות.'
+    : isAr
+    ? 'مرحباً Minimalism Tours Georgia! أود الاستفسار عن الجولات الشتوية وخدمات النقل الشتوية.'
     : 'Hello Minimalism Tours Georgia! I would like to ask about Winter Tours and Winter Transfers.'
 )}`;
 
@@ -372,6 +381,79 @@ const copy = isKa
       transferSlotPending: 'מקום שמור לקו הסעות חורפי ותעריפים',
       askWaTransfers: 'בירור על הסעות חורף ב-WhatsApp',
     }
+  : isAr
+  ? {
+      eyebrow: '❄️ إصدار الشتاء',
+      h1: 'جولات الشتاء، ملفات المسار وخدمات النقل',
+      intro:
+        'استكشف جبال القوقاز المغطاة بالثلوج في جورجيا — جولة التزلج والمغامرة لمدة 8 أيام في ميستيا وسفانيتي، وجولات المشي بأحذية الثلج، وملفات PDF القابلة للتنزيل والتعديل، وخدمات النقل الشتوية 4x4.',
+      toursBtn: 'جولات الشتاء',
+      docsBtn: '📄 ملفات PDF',
+      transfersBtn: 'نقل الشتاء',
+      backSummer: '☀️ العودة إلى نسخة الصيف',
+      toursEyebrow: 'القسم 01 · الشتاء',
+      toursHeading: 'جولات الشتاء',
+      toursNote: 'مغامرات ثلجية في غوديردزي وسفانيتي وكازبيجي مع برامج PDF مرنة قابلة للتنزيل والتخصيص.',
+      goderdziTag1: '❄️ ديسمبر–مارس · الذروة يناير–فبراير',
+      goderdziTag2: '3 أيام / ليلتان',
+      goderdziTag3: 'حتى 8 مسافرين',
+      goderdziTitle: 'مغامرة أحذية الثلج لمدة 3 أيام: ممر غوديردزي والبحيرة الخضراء المتجمدة',
+      goderdziSub: 'باتومي ← خولو ← ممر غوديردزي · البحيرة الخضراء المتجمدة · بيشومي ← باتومي',
+      goderdziSummary:
+        'رحلة شتوية مركزة لمدة 3 أيام من ساحل البحر الأسود إلى ثلوج أعالي أدجارا الكثيفة. مناسبة للمبتدئين دون خبرة مسبقة — غابات التنوب، والأكواخ الخشبية المغطاة بالثلج، والبحيرة الخضراء المتجمدة (2,058 م).',
+      goderdziBullets: [
+        'ليلتان في نُزل جبلي دافئ في غوديردزي + نقل شتوي بسيارة 4x4 من باتومي (أو كوتايسي)',
+        'اليوم 2: المسار الرئيسي 6.4 كم إلى البحيرة الخضراء المتجمدة (4–5 ساعات) · اليوم 3: سلسلة زانكا أو غابات بيشومي',
+        'شامل مرشد معتمد، أحذية ثلج، عصي، أغطية ساقين، ووجبات عشاء أدجارية دافئة',
+      ],
+      goderdziAlt: 'متجول بأحذية الثلج على سلسلة جبلية ثلجية فوق ممر غوديردزي في مرتفعات أدجارا',
+      snowshoeTag1: '❄️ ديسمبر–مارس',
+      snowshoeTag2: '1–6 أيام',
+      snowshoeTag3: 'سهل–متوسط',
+      snowshoeTitle: 'جولة المشي بأحذية الثلج في جورجيا',
+      snowshoeSub: 'مغامرات جورجيا المغطاة بالثلوج',
+      snowshoeSummary:
+        'تتألق جورجيا المحاطة بالجبال بجمال استثنائي ليس فقط في الموسم السياحي الصيفي، بل في شتائها الهادئ قليل الزحام ومناظرها البيضاء الآسرة.',
+      snowshoeBullets: [
+        'مسار شتوي لمدة 1–6 أيام (غوديردزي · باكورياني · كازبيجي · ميستيا) أو رحلة يوم واحد من باتومي / ميستيا',
+        'لا حاجة لخبرة في التزلج — مشي مريح وسهل على أحذية ثلج حديثة',
+        'شامل أحذية الثلج، عصي المشي، مرشد جبلي معتمد، ونقل 4x4',
+      ],
+      snowshoeAlt: 'قمم القوقاز الثلجية خلال جولة المشي بأحذية الثلج شتاءً في جورجيا',
+      mestiaTag1: '❄️ يناير–فبراير · ديسمبر–مارس',
+      mestiaTag2: '8 أيام / 7 ليالٍ',
+      mestiaTag3: 'تزلج وسفانيتي',
+      mestiaTitle: 'جولة الشتاء والتزلج لمدة 8 أيام في ميستيا وسفانيتي',
+      mestiaSub: 'تبليسي ← ميستيا · هاتسفالي · تيتنولدي · أوشغولي ← تبليسي',
+      mestiaSummary:
+        'أسبوع شتوي متكامل بقاعدة في ميستيا: التزلج في منتجعي هاتسفالي وتيتنولدي، والمشي بالثلج بين الأبراج الحجرية التاريخية، ورحلة 4x4 إلى أوشغولي (اليونسكو)، والمطبخ السواني الدافئ.',
+      mestiaBullets: [
+        '7 ليالٍ في ميستيا + نقل شتوي من تبليسي عبر زوغديدي (قابل للتعديل من كوتايسي أو باتومي)',
+        'أيام تزلج في هاتسفالي وتيتنولدي، نزهة شتوية بأحذية الثلج، ويوم دفع رباعي 4x4 في أوشغولي',
+        'برنامج مرن بالكامل — قابل لتعديل أيام التزلج ومستوى الإقامة وحجم المجموعة',
+      ],
+      mestiaAlt: 'أبراج سفانيتي المكسوة بالثلوج في ميستيا وقمم القوقاز في الشتاء',
+      viewItinerary: 'عرض المسار الكامل ←',
+      downloadPdf: '⬇️ تنزيل PDF',
+      customizeSheet: '✏️ تخصيص البرنامج',
+      bookWa: 'احجز عبر واتساب',
+      askWaTours: 'اسأل عن مواعيد الشتاء عبر واتساب',
+      docsEyebrow: 'مستندات قابلة للتنزيل والتعديل · PDF',
+      docsHeading: 'ملفات برامج الشتاء (تنزيل PDF وتعديل مخصص)',
+      docsNote:
+        'كل رحلة شتوية مزودة بملف PDF رسمي جاهز للتنزيل بالإضافة إلى صفحة برنامج قابلة للتعديل لتغيير التواريخ والملاحظات وحفظ نسختك كـ PDF.',
+      skiTourTitle: 'رحلة التزلج الجبلي في سفانيتي (7 أيام / 6 ليالٍ)',
+      skiTourDesc: 'ميستيا · هاتسفالي · تيتنولدي · إيتسيري · بيتشو · أوشغولي — جولات تزلج جبلية بإشراف مرشدين.',
+      openPrintable: '📄 صفحة للطباعة',
+      openTourPage: 'فتح صفحة الجولة ↗',
+      transfersEyebrow: 'القسم 02 · الشتاء',
+      transfersHeading: 'نقل الشتاء',
+      transfersNote: 'مساحة شتوية نظيفة — جاهزة لخدمات النقل الشتوي 4x4.',
+      transferSlot1: 'نقل شتوي #1',
+      transferSlot2: 'نقل شتوي #2',
+      transferSlotPending: 'مساحة مخصصة لمسار النقل الشتوي والتعرفة',
+      askWaTransfers: 'استفسر عن النقل الشتوي عبر واتساب',
+    }
   : {
       eyebrow: '❄️ Winter Edition',
       h1: 'Winter Tours, Itinerary Documents & Transfers',
@@ -594,6 +676,44 @@ const heroConfig = isKa
           badgeText: 'פאודר',
           image: withBase('/images/kazbegi-glacier.webp'),
           imageAlt: 'פסגות מושלגות וקרחונים בסוואנתי העליונה',
+          href: skiTouringHref,
+        },
+      ],
+    }
+  : isAr
+  ? {
+      headlineLines: ['شتاء', 'جورجيا،', 'كما لم تره.'],
+      ctaLabel: 'استكشف جولات الشتاء',
+      subcopy:
+        'أبراج سفانيتي المكسوة بالثلج، منحدرات هاتسفالي وتيتنولدي، رحلات 4x4 إلى أوشغولي، ومسارات أحذية الثلج الهادئة في القوقاز.',
+      trustStat: `+${SITE.experienceYears} سنة`,
+      trustCopy: 'فريق جبال معتمد GMGA/FMGA، لوجستيات ثلجية بسيارات 4x4، وبرامج PDF قابلة للتخصيص.',
+      trustLinkLabel: 'معاينة خريطة المسار ↓',
+      switcherLabel: 'معاينة أبرز رحلات الشتاء',
+      mapQuickBtn: '🗺️ خريطة المسار',
+      slides: [
+        {
+          titleLines: ['غوديردزي 3 أيام', 'البحيرة الخضراء المتجمدة'] as [string, string],
+          location: 'غوديردزي · أعالي أدجارا',
+          badgeText: '3 أيام',
+          image: withBase('/images/goderdzi-snowshoe-hero.webp'),
+          imageAlt: copy.goderdziAlt,
+          href: goderdzi3DayHref,
+        },
+        {
+          titleLines: ['ميستيا 8 أيام', 'التزلج وسفانيتي'] as [string, string],
+          location: 'ميستيا وأوشغولي',
+          badgeText: '8 أيام',
+          image: withBase('/images/mestia-svaneti.webp'),
+          imageAlt: copy.mestiaAlt,
+          href: mestiaWinterHref,
+        },
+        {
+          titleLines: ['سفانيتي 7 أيام', 'التزلج الجبلي'] as [string, string],
+          location: 'تيتنولدي وأوشغولي',
+          badgeText: 'باودر',
+          image: withBase('/images/kazbegi-glacier.webp'),
+          imageAlt: 'حقول ثلجية وأنهار جليدية في مرتفعات سفانيتي العليا، جورجيا',
           href: skiTouringHref,
         },
       ],

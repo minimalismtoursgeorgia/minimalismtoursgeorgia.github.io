@@ -5,6 +5,8 @@ import {
   BATUMI_ANNUAL_CALENDAR,
   BATUMI_CATEGORY_LABELS,
   BATUMI_ESSENTIAL_FACTS,
+  BATUMI_EVENT_HISTORY,
+  BATUMI_HISTORY_KIND_LABELS,
   BATUMI_NEWS_FAQS,
   BATUMI_NEWS_ITEMS,
   BATUMI_NEWS_META,
@@ -16,20 +18,30 @@ import {
   PL_BATUMI_CALENDAR,
   PL_BATUMI_FACTS,
   PL_BATUMI_FAQS,
+  PL_BATUMI_HISTORY,
   PL_BATUMI_NEWS_ITEMS,
 } from '../data/batumi-news-pl';
 import {
   UK_BATUMI_CALENDAR,
   UK_BATUMI_FACTS,
   UK_BATUMI_FAQS,
+  UK_BATUMI_HISTORY,
   UK_BATUMI_NEWS_ITEMS,
 } from '../data/batumi-news-uk';
 import {
   HE_BATUMI_CALENDAR,
   HE_BATUMI_FACTS,
   HE_BATUMI_FAQS,
+  HE_BATUMI_HISTORY,
   HE_BATUMI_NEWS_ITEMS,
 } from '../data/batumi-news-he';
+import {
+  AR_BATUMI_CALENDAR,
+  AR_BATUMI_FACTS,
+  AR_BATUMI_FAQS,
+  AR_BATUMI_HISTORY,
+  AR_BATUMI_NEWS_ITEMS,
+} from '../data/batumi-news-ar';
 import { withBase } from '../lib/urls';
 import { localizePath, type Lang } from '../lib/i18n';
 
@@ -42,12 +54,13 @@ const isKa = lang === 'ka';
 const isPl = lang === 'pl';
 const isUk = lang === 'uk';
 const isHe = lang === 'he';
+const isAr = lang === 'ar';
 const homePath = withBase(localizePath('/', lang));
-const l = (field: { en: string; ka: string; pl?: string; uk?: string; he?: string }) => field[lang] || field.en;
-const la = (field: { en: string[]; ka: string[]; pl?: string[]; uk?: string[]; he?: string[] }) => field[lang] || field.en;
+const l = (field: Partial<Record<Lang, string>> & { en: string }): string => field[lang] || field.en;
+const la = (field: Partial<Record<Lang, string[]>> & { en: string[] }): string[] => field[lang] || field.en;
 
 const categoryFilters: { id: 'all' | BatumiNewsCategory; label: string; count: number }[] = [
-  { id: 'all', label: isKa ? 'ყველა' : isPl ? 'Wszystkie' : isUk ? 'Усі новини' : isHe ? 'כל העדכונים' : 'All Updates', count: BATUMI_NEWS_ITEMS.length },
+  { id: 'all', label: isKa ? 'ყველა' : isPl ? 'Wszystkie' : isUk ? 'Усі новини' : isHe ? 'כל העדכונים' : isAr ? 'جميع التحديثات' : 'All Updates', count: BATUMI_NEWS_ITEMS.length },
   ...(['events', 'projects', 'travel-rules', 'seasonal'] as BatumiNewsCategory[]).map((cat) => ({
     id: cat,
     label: l(BATUMI_CATEGORY_LABELS[cat]),
@@ -56,11 +69,13 @@ const categoryFilters: { id: 'all' | BatumiNewsCategory; label: string; count: n
 ];
 
 const statusOptions: { id: 'all' | BatumiNewsStatus; label: string }[] = [
-  { id: 'all', label: isKa ? 'ყველა სტატუსი' : isPl ? 'Dowolny termin' : isUk ? 'Будь-який термін' : isHe ? 'כל המועדים' : 'Any Timeline' },
-  ...(['happening-soon', 'active-2026', 'planned-2027', 'annual-highlight'] as BatumiNewsStatus[]).map((st) => ({
-    id: st,
-    label: l(BATUMI_STATUS_LABELS[st]),
-  })),
+  { id: 'all', label: isKa ? 'ყველა სტატუსი' : isPl ? 'Dowolny termin' : isUk ? 'Будь-який термін' : isHe ? 'כל המועדים' : isAr ? 'أي توقيت' : 'Any Timeline' },
+  ...(['happening-now', 'happening-soon', 'active-2026', 'planned-2027', 'annual-highlight'] as BatumiNewsStatus[])
+    .filter((st) => BATUMI_NEWS_ITEMS.some((item) => item.status === st))
+    .map((st) => ({
+      id: st,
+      label: l(BATUMI_STATUS_LABELS[st]),
+    })),
 ];
 
 const copy = isKa
@@ -74,10 +89,15 @@ const copy = isKa
       verifiedLabel: 'ბოლო გადამოწმება:',
       verifiedDate: BATUMI_NEWS_META.lastVerifiedKa,
       jumpUpdates: 'მიმდინარე და დაგეგმილი სიახლეები',
-      jumpCalendar: '12-თვიანი ფესტივალების კალენდარი',
+      jumpCalendar: 'ოთხი სეზონი',
+      jumpPlanVisit: 'დაგეგმე ვიზიტი',
+      jumpHistory: 'ისტორია და არქივი',
       jumpResources: 'ბილეთები და კონსულტაცია',
       jumpFaq: 'ხშირი კითხვები',
-      snapshotHeading: 'მთავარი ფაქტები ერთი შეხედვით',
+      snapshotHeading: 'დაგეგმე ვიზიტი · ბათუმის მთავარი გზამკვლევი',
+      searchBtnLabel: 'ძებნა',
+      readMoreLabel: 'სრულად',
+      exploreSeasonLabel: 'აღმოაჩინე',
       searchLandmarkLabel: 'ბათუმის სიახლეების ძიება და ფილტრაცია',
       searchLabel: 'ძიება საკვანძო სიტყვით',
       searchPlaceholder: 'ევროპის მოედანი, გოდერძი, დაზღვევა, ჯაზი, ბოტანიკური...',
@@ -112,6 +132,12 @@ const copy = isKa
       conciergeTg: 'მოგვწერეთ Telegram-ში',
       faqEyebrow: 'სტუმრების მთავარი კითხვები',
       faqHeading: 'ხშირად დასმული კითხვები ბათუმის სიახლეებზე',
+      historyEyebrow: 'არქივი და განახლებების ხაზი · 2026–2027',
+      historyHeading: 'ბათუმის ჩატარებული ღონისძიებები და განახლებების ისტორია',
+      historyIntro:
+        'აქ ინახება ყველა წინა ფესტივალი, ქალაქის მნიშვნელოვანი მოვლენა და გზამკვლევის განახლება ქრონოლოგიური თანმიმდევრობით, რათა ბათუმის სრული ისტორია არ დაიკარგოს.',
+      historyViewRelated: 'იხილეთ შესაბამისი ბლოკი ↑',
+      historyOlderSummary: 'ადრეული 2026 წლის არქივის ჩვენება (4 ჩანაწერი)',
       expandAll: 'ყველას გაშლა',
       collapseAll: 'ყველას ჩაკეცვა',
     }
@@ -126,10 +152,15 @@ const copy = isKa
       verifiedLabel: 'Ostatnia weryfikacja:',
       verifiedDate: BATUMI_NEWS_META.lastVerifiedPl,
       jumpUpdates: 'Aktualne i planowane',
-      jumpCalendar: 'Kalendarz 12-miesięczny',
+      jumpCalendar: 'Cztery pory roku',
+      jumpPlanVisit: 'Zaplanuj wizytę',
+      jumpHistory: 'Historia i archiwum',
       jumpResources: 'Bilety i wsparcie',
       jumpFaq: 'FAQ',
-      snapshotHeading: 'Najważniejsze fakty 2026–2027 w skrócie',
+      snapshotHeading: 'Zaplanuj wizytę w Batumi · Kluczowe fakty',
+      searchBtnLabel: 'Szukaj',
+      readMoreLabel: 'Czytaj więcej',
+      exploreSeasonLabel: 'Odkryj',
       searchLandmarkLabel: 'Szukaj i filtruj aktualności oraz wydarzenia w Batumi',
       searchLabel: 'Szukaj słowa kluczowego',
       searchPlaceholder: 'Plac Europy, Goderdzi, ubezpieczenie, jazz, Ogród Botaniczny...',
@@ -165,6 +196,12 @@ const copy = isKa
       conciergeTg: 'Napisz na Telegram',
       faqEyebrow: 'Szybkie odpowiedzi',
       faqHeading: 'FAQ: Wydarzenia w Batumi i zasady dla turystów',
+      historyEyebrow: 'Archiwum i historia aktualizacji · 2026–2027',
+      historyHeading: 'Archiwum wydarzeń w Batumi i oś czasu aktualizacji',
+      historyIntro:
+        'Zachowujemy chronologiczną historię zakończonych festiwali, kamieni milowych miasta oraz kolejnych aktualizacji przewodnika, aby goście widzieli pełny kontekst.',
+      historyViewRelated: 'Zobacz bieżące szczegóły ↑',
+      historyOlderSummary: 'Pokaż wcześniejsze archiwum z 2026 r. (4 wpisy)',
       expandAll: 'Rozwiń wszystko',
       collapseAll: 'Zwiń wszystko',
     }
@@ -179,10 +216,15 @@ const copy = isKa
       verifiedLabel: 'Останнє оновлення:',
       verifiedDate: BATUMI_NEWS_META.lastVerifiedUk,
       jumpUpdates: 'Актуальні та заплановані',
-      jumpCalendar: 'Календар на 12 місяців',
+      jumpCalendar: 'Чотири сезони',
+      jumpPlanVisit: 'Сплануйте візит',
+      jumpHistory: 'Історія та архів',
       jumpResources: 'Квитки та підтримка',
       jumpFaq: 'Часті запитання',
-      snapshotHeading: 'Головні факти 2026–2027 стисло',
+      snapshotHeading: 'Сплануйте візит до Батумі · Головні факти',
+      searchBtnLabel: 'Пошук',
+      readMoreLabel: 'Читати далі',
+      exploreSeasonLabel: 'Відкрити',
       searchLandmarkLabel: 'Пошук і фільтрація новин та подій Батумі',
       searchLabel: 'Пошук за ключовим словом',
       searchPlaceholder: 'Площа Європи, Годердзі, страхування, джаз, Ботанічний...',
@@ -218,6 +260,12 @@ const copy = isKa
       conciergeTg: 'Написати у Telegram',
       faqEyebrow: 'Швидкі відповіді',
       faqHeading: 'FAQ: Події Батумі та правила для туристів',
+      historyEyebrow: 'Архів та історія оновлень · 2026–2027',
+      historyHeading: 'Архів подій Батумі та хронологія оновлень',
+      historyIntro:
+        'Ми зберігаємо хронологічну лінію минулих фестивалів, важливих міських подій і кожного оновлення довідника, щоб історія Батумі завжди залишалася доступною.',
+      historyViewRelated: 'До актуального розділу ↑',
+      historyOlderSummary: 'Показати раніший архів 2026 року (4 записи)',
       expandAll: 'Розгорнути все',
       collapseAll: 'Згорнути все',
     }
@@ -232,10 +280,15 @@ const copy = isKa
       verifiedLabel: 'עודכן לאחרונה:',
       verifiedDate: BATUMI_NEWS_META.lastVerifiedHe,
       jumpUpdates: 'עדכונים ואירועים',
-      jumpCalendar: 'לוח אירועים שנתי',
+      jumpCalendar: 'ארבע עונות',
+      jumpPlanVisit: 'תכננו את הביקור',
+      jumpHistory: 'היסטוריה וארכיון',
       jumpResources: 'כרטיסים וסיוע מקומי',
       jumpFaq: 'שאלות נפוצות',
-      snapshotHeading: 'עובדות מפתח 2026–2027 במבט מהיר',
+      snapshotHeading: 'תכננו את הביקור בבטומי · עובדות מפתח',
+      searchBtnLabel: 'חיפוש',
+      readMoreLabel: 'קראו עוד',
+      exploreSeasonLabel: 'לגלות',
       searchLandmarkLabel: 'חיפוש וסינון חדשות ואירועים בבטומי',
       searchLabel: 'חיפוש לפי מילת מפתח',
       searchPlaceholder: 'כיכר אירופה, גודרדזי, ביטוח, ג׳אז, גן בוטני...',
@@ -271,8 +324,78 @@ const copy = isKa
       conciergeTg: 'הודעה ב-Telegram',
       faqEyebrow: 'תשובות מהירות',
       faqHeading: 'שאלות נפוצות: אירועי בטומי ונהלים למבקרים',
+      historyEyebrow: 'ארכיון ויומן עדכונים · 2026–2027',
+      historyHeading: 'ארכיון אירועי בטומי וציר הזמן של העדכונים',
+      historyIntro:
+        'אנו שומרים על ציר זמן כרונולוגי של פסטיבלים שהתקיימו, אבני דרך בעיר וכל עדכון במדריך כדי שתמיד תוכלו לראות את התמונה המלאה.',
+      historyViewRelated: 'לפרטים העדכניים ↑',
+      historyOlderSummary: 'הצג ארכיון מוקדם מ-2026 (4 רשומות)',
       expandAll: 'הרחב הכול',
       collapseAll: 'כווץ הכול',
+    }
+  : isAr
+  ? {
+      breadcrumbHome: 'الرئيسية',
+      breadcrumbCurrent: 'أخبار وفعاليات باتومي',
+      eyebrow: 'دليل محلي شامل · 2026–2027',
+      h1: 'أخبار باتومي، الفعاليات المجدولة وتحديثات الزوار',
+      heroDesc:
+        'كل ما يحدث في باتومي وأدجارا في مكان واحد: جدول قرية رأس السنة، المهرجانات، مشاريع الكورنيش، قواعد تأمين السفر الإلزامي لعام 2026، افتتاح منتجع غوديردزي للتزلج، وأسعار التذاكر المعتمدة.',
+      verifiedLabel: 'آخر تحديث ومراجعة:',
+      verifiedDate: BATUMI_NEWS_META.lastVerifiedAr || BATUMI_NEWS_META.lastVerifiedEn,
+      jumpUpdates: 'التحديثات والفعاليات',
+      jumpCalendar: 'أربعة مواسم',
+      jumpPlanVisit: 'خطط لزيارتك',
+      jumpHistory: 'الأرشيف والسجل',
+      jumpResources: 'التذاكر والمساعدة المحلية',
+      jumpFaq: 'الأسئلة الشائعة',
+      snapshotHeading: 'خطط لزيارتك إلى باتومي · حقائق سريعة',
+      searchBtnLabel: 'بحث',
+      readMoreLabel: 'اقرأ المزيد',
+      exploreSeasonLabel: 'استكشف',
+      searchLandmarkLabel: 'البحث وتصفية أخبار وفعاليات باتومي',
+      searchLabel: 'ابحث بكلمة مفتاحية',
+      searchPlaceholder: 'ساحة أوروبا، غوديردزي، التأمين، الجاز، الحديقة النباتية...',
+      statusLabel: 'الفترة / الحالة',
+      showingPrefix: 'عرض',
+      showingOf: 'من أصل',
+      clearFilters: 'مسح الفلاتر',
+      emptyTitle: 'لم يتم العور على تحديثات مطابقة',
+      emptyDesc:
+        'جرّب كلمة مفتاحية أخرى أو امسح الفلاتر — أو تواصل مع فريقنا المحلي في باتومي مباشرة عبر واتساب.',
+      emptyReset: 'عرض جميع التحديثات',
+      emptyAsk: 'اسأل مرشداً عبر واتساب',
+      venueLabel: 'الموقع',
+      mapsLinkLabel: 'الخريطة ↗',
+      admissionLabel: 'الدخول / السعر',
+      detailsSummary: 'التفاصيل الكاملة، التواريخ ونصيحة المرشد',
+      guideTipLabel: 'نصيحة المرشد المحلي',
+      askAboutTopic: 'اسأل عبر واتساب ↗',
+      relatedTourPrefix: 'ادمجها مع جولة:',
+      calendarEyebrow: 'من يناير إلى ديسمبر',
+      calendarHeading: 'تقويم باتومي وأدجارا السنوي للفعاليات والمواسم',
+      calendarIntro:
+        'في أي شهر تصل إلى باتومي، تعرّف على المهرجانات الرئيسية ومواسم الجبال وأفضل الجولات المصاحبة.',
+      pairLabel: 'الجولة المقترحة:',
+      resourcesEyebrow: 'التذاكر الرسمية والدعم الميداني',
+      resourcesHeading: 'أين تشتري التذاكر وكيف تخطط ليومك في باتومي',
+      resourcesIntro:
+        'وفّر وقتك: تعرّف على منصات التذاكر الرسمية أو تواصل مع فريقنا المحلي في باتومي للمتابعة الفورية.',
+      conciergeTitle: 'Minimalism Tours Georgia — خدمة كونسيرج محلية في باتومي',
+      conciergeDesc:
+        'هل تريد التحقق من عمل تلفريك أرغو في الأيام العاصفة، أو معرفة مواعيد عروض ساحة أوروبا، أو حجز سيارة 4x4 إلى غوديردزي أو متيرالا؟ راسلنا مباشرة.',
+      conciergeWa: 'رسالة عبر واتساب',
+      conciergeTg: 'رسالة عبر تيليغرام',
+      faqEyebrow: 'إجابات سريعة',
+      faqHeading: 'الأسئلة الشائعة: فعاليات باتومي وإرشادات الزوار',
+      historyEyebrow: 'الأرشيف وسجل التحديثات · 2026–2027',
+      historyHeading: 'أرشيف فعاليات باتومي والخط الزمني للتحديثات',
+      historyIntro:
+        'نحتفظ بسجل زمني للمهرجانات السابقة وأبرز محطات المدينة وكل تحديث في هذا الدليل حتى تبقى الصورة الكاملة متاحة لك.',
+      historyViewRelated: 'إلى القسم المحدّث ↑',
+      historyOlderSummary: 'عرض الأرشيف الأقدم لعام 2026 (4 سجلات)',
+      expandAll: 'توسيع الكل',
+      collapseAll: 'طي الكل',
     }
   : {
       breadcrumbHome: 'Home',
@@ -284,10 +407,15 @@ const copy = isKa
       verifiedLabel: 'Last verified:',
       verifiedDate: BATUMI_NEWS_META.lastVerifiedEn,
       jumpUpdates: 'Live & Planned Updates',
-      jumpCalendar: '12-Month Festival Calendar',
-      jumpResources: 'Tickets & Local Concierge',
+      jumpCalendar: 'Four Seasons',
+      jumpPlanVisit: 'Plan Your Visit',
+      jumpHistory: 'History & Archive',
+      jumpResources: 'Tickets & Concierge',
       jumpFaq: 'Visitor FAQs',
-      snapshotHeading: 'Essential 2026–2027 Facts at a Glance',
+      snapshotHeading: 'Plan Your Visit',
+      searchBtnLabel: 'Search',
+      readMoreLabel: 'Read More',
+      exploreSeasonLabel: 'Explore',
       searchLandmarkLabel: 'Search and filter Batumi news and planned events',
       searchLabel: 'Search keyword',
       searchPlaceholder: 'Europe Square, Goderdzi, insurance, jazz, Botanical...',
@@ -323,6 +451,12 @@ const copy = isKa
       conciergeTg: 'Message on Telegram',
       faqEyebrow: 'Quick Answers',
       faqHeading: 'Batumi Events & Visitor Rules FAQ',
+      historyEyebrow: 'Archive & Changelog · 2026–2027',
+      historyHeading: 'Batumi Events Archive & Update History',
+      historyIntro:
+        'Every past Batumi festival, city milestone, and guide update is preserved here in chronological order so older updates and seasonal history remain easy to trace.',
+      historyViewRelated: 'See current details ↑',
+      historyOlderSummary: 'Show earlier 2026 archive (4 entries)',
       expandAll: 'Expand all',
       collapseAll: 'Collapse all',
     };
@@ -411,6 +545,27 @@ const ticketingPlatforms = isKa
         url: 'https://mta.ski',
       },
     ]
+  : isAr
+  ? [
+      {
+        name: 'TKT.ge و Biletebi.ge',
+        role: 'الحفلات، سيرك STAR Circus، المسرح وفعاليات رأس السنة',
+        detail: 'منصات التذاكر الرسمية المعتمدة في جورجيا لمسرح باتومي الدرامي ومركز الموسيقى وSTAR Circus وTeatro والعروض الترفيهية.',
+        url: 'https://tkt.ge',
+      },
+      {
+        name: 'GoBatumi.com',
+        role: 'البوابة الرسمية لدائرة السياحة في أدجارا',
+        detail: 'إعلانات بلدية باتومي الرسمية لمهرجان باتوموبا ومهرجان الصيف وغاندغانا والاحتفالات الإقليمية.',
+        url: 'https://gobatumi.com',
+      },
+      {
+        name: 'MTA.ski',
+        role: 'حالة مصاعد التزلج والمسارات في غوديردزي مباشرة',
+        detail: 'تحديثات يومية حول تشغيل التلفريك وعمق الثلوج وتذاكر التزلج لموسم 2026–2027.',
+        url: 'https://mta.ski',
+      },
+    ]
   : [
       {
         name: 'TKT.ge & Biletebi.ge',
@@ -465,6 +620,18 @@ const factsList = isPl
             kicker: { ...f.kicker, he: ov.kicker },
             headline: { ...f.headline, he: ov.headline },
             detail: { ...f.detail, he: ov.detail },
+          }
+        : f;
+    })
+  : isAr
+  ? BATUMI_ESSENTIAL_FACTS.map((f) => {
+      const ov = AR_BATUMI_FACTS[f.id];
+      return ov
+        ? {
+            ...f,
+            kicker: { ...f.kicker, ar: ov.kicker },
+            headline: { ...f.headline, ar: ov.headline },
+            detail: { ...f.detail, ar: ov.detail },
           }
         : f;
     })
@@ -524,6 +691,24 @@ const newsList = isPl
           }
         : item;
     })
+  : isAr
+  ? BATUMI_NEWS_ITEMS.map((item) => {
+      const ov = AR_BATUMI_NEWS_ITEMS[item.slug];
+      return ov
+        ? {
+            ...item,
+            dateRange: { ...item.dateRange, ar: ov.dateRange },
+            title: { ...item.title, ar: ov.title },
+            summary: { ...item.summary, ar: ov.summary },
+            keyDetails: { ...item.keyDetails, ar: ov.keyDetails },
+            venue: { ...item.venue, ar: ov.venue },
+            admission: { ...item.admission, ar: ov.admission },
+            localTip: { ...item.localTip, ar: ov.localTip },
+            whatsappTopic: { ...item.whatsappTopic, ar: ov.whatsappTopic },
+            imageAlt: item.imageAlt && ov.imageAlt ? { ...item.imageAlt, ar: ov.imageAlt } : item.imageAlt,
+          }
+        : item;
+    })
   : BATUMI_NEWS_ITEMS;
 
 const calendarList = isPl
@@ -565,6 +750,19 @@ const calendarList = isPl
           }
         : block;
     })
+  : isAr
+  ? BATUMI_ANNUAL_CALENDAR.map((block) => {
+      const ov = AR_BATUMI_CALENDAR[block.id];
+      return ov
+        ? {
+            ...block,
+            months: { ...block.months, ar: ov.months },
+            title: { ...block.title, ar: ov.title },
+            highlights: { ...block.highlights, ar: ov.highlights },
+            pairWithTourLabel: { ...block.pairWithTourLabel, ar: ov.pairWithTourLabel },
+          }
+        : block;
+    })
   : BATUMI_ANNUAL_CALENDAR;
 
 const faqList = isPl
@@ -597,108 +795,190 @@ const faqList = isPl
           }
         : faq;
     })
+  : isAr
+  ? BATUMI_NEWS_FAQS.map((faq, idx) => {
+      const ov = AR_BATUMI_FAQS[idx];
+      return ov
+        ? {
+            question: { ...faq.question, ar: ov.question },
+            answer: { ...faq.answer, ar: ov.answer },
+          }
+        : faq;
+    })
   : BATUMI_NEWS_FAQS;
+
+const historyList = isPl
+  ? BATUMI_EVENT_HISTORY.map((entry) => {
+      const ov = PL_BATUMI_HISTORY[entry.id];
+      return ov
+        ? {
+            ...entry,
+            dateLabel: { ...entry.dateLabel, pl: ov.dateLabel },
+            title: { ...entry.title, pl: ov.title },
+            summary: { ...entry.summary, pl: ov.summary },
+            nextEdition: entry.nextEdition && ov.nextEdition ? { ...entry.nextEdition, pl: ov.nextEdition } : entry.nextEdition,
+          }
+        : entry;
+    })
+  : isUk
+  ? BATUMI_EVENT_HISTORY.map((entry) => {
+      const ov = UK_BATUMI_HISTORY[entry.id];
+      return ov
+        ? {
+            ...entry,
+            dateLabel: { ...entry.dateLabel, uk: ov.dateLabel },
+            title: { ...entry.title, uk: ov.title },
+            summary: { ...entry.summary, uk: ov.summary },
+            nextEdition: entry.nextEdition && ov.nextEdition ? { ...entry.nextEdition, uk: ov.nextEdition } : entry.nextEdition,
+          }
+        : entry;
+    })
+  : isHe
+  ? BATUMI_EVENT_HISTORY.map((entry) => {
+      const ov = HE_BATUMI_HISTORY[entry.id];
+      return ov
+        ? {
+            ...entry,
+            dateLabel: { ...entry.dateLabel, he: ov.dateLabel },
+            title: { ...entry.title, he: ov.title },
+            summary: { ...entry.summary, he: ov.summary },
+            nextEdition: entry.nextEdition && ov.nextEdition ? { ...entry.nextEdition, he: ov.nextEdition } : entry.nextEdition,
+          }
+        : entry;
+    })
+  : isAr
+  ? BATUMI_EVENT_HISTORY.map((entry) => {
+      const ov = AR_BATUMI_HISTORY[entry.id];
+      return ov
+        ? {
+            ...entry,
+            dateLabel: { ...entry.dateLabel, ar: ov.dateLabel },
+            title: { ...entry.title, ar: ov.title },
+            summary: { ...entry.summary, ar: ov.summary },
+            nextEdition: entry.nextEdition && ov.nextEdition ? { ...entry.nextEdition, ar: ov.nextEdition } : entry.nextEdition,
+          }
+        : entry;
+    })
+  : BATUMI_EVENT_HISTORY;
+
+const recentHistory = historyList.slice(0, 5);
+const olderHistory = historyList.slice(5);
 ---
 
-<section class="page-banner">
-  <div class="container">
-    <nav class="breadcrumbs" aria-label="Breadcrumb">
-      <a href={homePath}>{copy.breadcrumbHome}</a>
-      <span aria-hidden="true">/</span>
-      <span aria-current="page">{copy.breadcrumbCurrent}</span>
-    </nav>
+<section class="vb-hero">
+  <div class="vb-hero-media" aria-hidden="true">
+    <img
+      src={withBase('/images/batumi-news/hero-visitbatumi.webp')}
+      alt=""
+      width="1707"
+      height="1280"
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+    />
+  </div>
 
-    <div class="news-banner-meta">
-      <span class="eyebrow" style="margin-bottom: 0;">{copy.eyebrow}</span>
-      <span class="badge badge-forest">
+  <div class="container vb-hero-inner">
+    <div class="vb-hero-top">
+      <nav class="vb-breadcrumbs" aria-label="Breadcrumb">
+        <a href={homePath}>{copy.breadcrumbHome}</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{copy.breadcrumbCurrent}</span>
+      </nav>
+      <span class="vb-verified">
         {copy.verifiedLabel} <time datetime={BATUMI_NEWS_META.lastVerifiedIso}>{copy.verifiedDate}</time>
       </span>
     </div>
 
-    <h1>{copy.h1}</h1>
-    <p style="max-width: 50rem; font-size: 1.06rem;">{copy.heroDesc}</p>
+    <div class="vb-hero-copy">
+      <span class="vb-eyebrow">{copy.eyebrow}</span>
+      <h1>{copy.h1}</h1>
+      <p>{copy.heroDesc}</p>
+    </div>
 
-    <nav class="news-jump-pills" aria-label={isKa ? 'სექციებზე გადასვლა' : 'On this page'}>
-      <a class="btn btn-outline btn-sm" href="#live-updates">{copy.jumpUpdates}</a>
-      <a class="btn btn-outline btn-sm" href="#annual-calendar">{copy.jumpCalendar}</a>
-      <a class="btn btn-outline btn-sm" href="#official-resources">{copy.jumpResources}</a>
-      <a class="btn btn-outline btn-sm" href="#batumi-faq">{copy.jumpFaq}</a>
+    <search class="vb-hero-search" aria-label={copy.searchLandmarkLabel}>
+      <div class="vb-search-field vb-search-keyword">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+        <label class="visually-hidden" for="news-search-input">{copy.searchLabel}</label>
+        <input
+          id="news-search-input"
+          type="search"
+          placeholder={copy.searchPlaceholder}
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="vb-search-field vb-search-timeline">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="18" rx="2" />
+          <line x1="16" y1="2" x2="16" y2="6" />
+          <line x1="8" y1="2" x2="8" y2="6" />
+          <line x1="3" y1="10" x2="21" y2="10" />
+        </svg>
+        <label class="visually-hidden" for="news-status-select">{copy.statusLabel}</label>
+        <select id="news-status-select">
+          {statusOptions.map((st) => <option value={st.id}>{st.label}</option>)}
+        </select>
+      </div>
+
+      <button id="news-search-go" type="button" class="vb-search-submit">
+        {copy.searchBtnLabel}
+      </button>
+    </search>
+
+    <nav class="vb-jump-links" aria-label={isKa ? 'სექციებზე გადასვლა' : 'On this page'}>
+      <a href="#live-updates">{copy.jumpUpdates}</a>
+      <span aria-hidden="true">·</span>
+      <a href="#annual-calendar">{copy.jumpCalendar}</a>
+      <span aria-hidden="true">·</span>
+      <a href="#plan-your-visit">{copy.jumpPlanVisit}</a>
+      <span aria-hidden="true">·</span>
+      <a href="#event-history">{copy.jumpHistory}</a>
+      <span aria-hidden="true">·</span>
+      <a href="#batumi-faq">{copy.jumpFaq}</a>
     </nav>
   </div>
 </section>
 
-<!-- Essential Facts Snapshot -->
-<section class="section-tight" aria-label={copy.snapshotHeading}>
+<!-- Filterable BatumiEvents-style Visual Grid -->
+<section id="live-updates" class="vb-updates-section">
   <div class="container">
-    <div class="facts-snapshot-grid">
-      {
-        factsList.map((fact) => (
-          <a href={`#${fact.targetSlug}`} class="fact-tile">
-            <article class={`fact-tile-inner fact-tone-${fact.tone}`}>
-              <span class="fact-kicker">{l(fact.kicker)}</span>
-              <h2>{l(fact.headline)}</h2>
-              <p>{l(fact.detail)}</p>
-            </article>
-          </a>
-        ))
-      }
-    </div>
-  </div>
-</section>
-
-<!-- Filterable & Searchable Exhaustive Updates -->
-<section id="live-updates" class="section">
-  <div class="container">
-    <search class="news-filter-shell" aria-label={copy.searchLandmarkLabel}>
-      <div class="news-category-pills" role="group" aria-label={isKa ? 'კატეგორიის ფილტრი' : 'Filter by category'}>
+    <div class="vb-tabs-bar">
+      <div class="vb-tabs" role="group" aria-label={isKa ? 'კატეგორიის ფილტრი' : 'Filter by category'}>
         {
           categoryFilters.map((cat, idx) => (
             <button
               type="button"
-              class={`news-cat-btn ${idx === 0 ? 'active' : ''}`}
+              class={`vb-tab-btn ${idx === 0 ? 'active' : ''}`}
               data-news-cat={cat.id}
               aria-pressed={idx === 0 ? 'true' : 'false'}
             >
-              {cat.label} ({cat.count})
+              <span>{cat.label}</span>
+              <span class="vb-tab-count">{cat.count}</span>
             </button>
           ))
         }
       </div>
 
-      <div class="news-inputs-row">
-        <div class="field">
-          <label for="news-search-input">{copy.searchLabel}</label>
-          <input
-            id="news-search-input"
-            type="search"
-            placeholder={copy.searchPlaceholder}
-            autocomplete="off"
-          />
-        </div>
-
-        <div class="field">
-          <label for="news-status-select">{copy.statusLabel}</label>
-          <select id="news-status-select">
-            {statusOptions.map((st) => <option value={st.id}>{st.label}</option>)}
-          </select>
-        </div>
-      </div>
-
-      <div class="news-status-bar">
+      <div class="vb-results-meta">
         <p id="news-results-count" aria-live="polite">
           {copy.showingPrefix} <strong>{BATUMI_NEWS_ITEMS.length}</strong> {copy.showingOf} {BATUMI_NEWS_ITEMS.length}
         </p>
-        <button id="news-clear-btn" type="button" class="btn btn-outline btn-sm" hidden>
+        <button id="news-clear-btn" type="button" class="vb-clear-link" hidden>
           {copy.clearFilters}
         </button>
       </div>
-    </search>
+    </div>
 
-    <ul id="news-list" class="news-grid" role="list">
+    <ul id="news-list" class="vb-cards-grid" role="list">
       {
         newsList.map((item) => {
           const catMeta = BATUMI_CATEGORY_LABELS[item.category];
           const statusText = l(BATUMI_STATUS_LABELS[item.status]);
+          const isLiveNow = item.status === 'happening-now';
           const relatedTour = item.relatedTourSlug
             ? TOURS.find((t) => t.slug === item.relatedTourSlug)
             : undefined;
@@ -721,36 +1001,48 @@ const faqList = isPl
               data-status={item.status}
               data-search={searchHaystack}
             >
-              <article id={item.slug} class="news-card">
+              <article id={item.slug} class="news-card vb-card">
+                <div class="vb-card-topbar">
+                  <span class="vb-card-date">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="3" y="4" width="18" height="18" rx="2" />
+                      <line x1="16" y1="2" x2="16" y2="6" />
+                      <line x1="8" y1="2" x2="8" y2="6" />
+                      <line x1="3" y1="10" x2="21" y2="10" />
+                    </svg>
+                    <span>{l(item.dateRange)}</span>
+                  </span>
+                  <span class="vb-card-status" data-status={item.status}>
+                    {isLiveNow ? statusText : l(catMeta)}
+                  </span>
+                </div>
+
                 {
                   item.image && item.imageAlt && (
-                    <img
-                      src={withBase(item.image)}
-                      alt={l(item.imageAlt)}
-                      width="1200"
-                      height="800"
-                      loading="lazy"
-                      decoding="async"
-                    />
+                    <div class="vb-card-media">
+                      <img
+                        src={withBase(item.image)}
+                        alt={l(item.imageAlt)}
+                        width="1200"
+                        height="750"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </div>
                   )
                 }
 
-                <header class="news-card-head">
-                  <div class="news-card-badges">
-                    <span class={`badge ${catMeta.badgeClass}`}>{l(catMeta)}</span>
-                    <span class="news-status-pill">{statusText}</span>
-                    <span class="news-date-pill">{l(item.dateRange)}</span>
-                  </div>
+                <div class="vb-card-body">
                   <h3>{l(item.title)}</h3>
-                </header>
+                  <p class="vb-card-summary">{l(item.summary)}</p>
 
-                <div class="news-card-body">
-                  <p class="news-summary">{l(item.summary)}</p>
-
-                  <dl class="news-facts">
-                    <div>
-                      <dt>{copy.venueLabel}</dt>
-                      <dd>
+                  <div class="vb-card-meta-rows">
+                    <div class="vb-meta-row">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                        <circle cx="12" cy="10" r="3" />
+                      </svg>
+                      <span>
                         {l(item.venue)}
                         {item.mapsUrl && (
                           <>
@@ -759,56 +1051,59 @@ const faqList = isPl
                               href={item.mapsUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              class="news-inline-map"
+                              class="vb-inline-link"
                             >
                               {copy.mapsLinkLabel}
                             </a>
                           </>
                         )}
-                      </dd>
+                      </span>
                     </div>
-                    <div>
-                      <dt>{copy.admissionLabel}</dt>
-                      <dd>{l(item.admission)}</dd>
-                    </div>
-                  </dl>
 
-                  <details class="news-disclosure">
+                    <div class="vb-meta-row">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" />
+                        <path d="M13 5v2" />
+                        <path d="M13 17v2" />
+                        <path d="M13 11v2" />
+                      </svg>
+                      <span>{l(item.admission)}</span>
+                    </div>
+                  </div>
+
+                  <details class="news-disclosure vb-disclosure">
                     <summary>{copy.detailsSummary}</summary>
-                    <div class="news-disclosure-panel">
-                      <ul class="news-detail-list">
+                    <div class="vb-disclosure-panel">
+                      <ul class="vb-detail-list">
                         {la(item.keyDetails).map((bullet) => <li>{bullet}</li>)}
                       </ul>
 
-                      <div class="news-guide-tip">
+                      <p class="vb-guide-note">
                         <strong>{copy.guideTipLabel}:</strong> {l(item.localTip)}
+                      </p>
+
+                      <div class="vb-disclosure-actions">
+                        {relatedTour && (
+                          <a class="vb-action-primary" href={withBase(`${localizePath(`/tours/${relatedTour.slug}/`, lang)}`)}>
+                            {copy.relatedTourPrefix} {relatedTour.shortTitle} →
+                          </a>
+                        )}
+                        <a
+                          class="vb-action-secondary"
+                          href={`${SITE.whatsappUrl}?text=${encodeURIComponent(
+                            isKa
+                              ? `გამარჯობა Minimalism Tours Georgia! მაინტერესებს: ${item.whatsappTopic.ka}`
+                              : `Hello Minimalism Tours Georgia! I'd like details about: ${l(item.whatsappTopic)}`
+                          )}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {copy.askAboutTopic}
+                        </a>
                       </div>
                     </div>
                   </details>
                 </div>
-
-                <footer class="news-card-foot">
-                  {relatedTour ? (
-                    <a class="btn btn-forest btn-sm" href={withBase(`${localizePath(`/tours/${relatedTour.slug}/`, lang)}`)}>
-                      {copy.relatedTourPrefix} {relatedTour.shortTitle} →
-                    </a>
-                  ) : (
-                    <span class="news-foot-tag">{l(catMeta)}</span>
-                  )}
-
-                  <a
-                    class="btn btn-outline btn-sm"
-                    href={`${SITE.whatsappUrl}?text=${encodeURIComponent(
-                      isKa
-                        ? `გამარჯობა Minimalism Tours Georgia! მაინტერესებს: ${item.whatsappTopic.ka}`
-                        : `Hello Minimalism Tours Georgia! I'd like details about: ${item.whatsappTopic.en}`
-                    )}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {copy.askAboutTopic}
-                  </a>
-                </footer>
               </article>
             </li>
           );
@@ -838,32 +1133,101 @@ const faqList = isPl
   </div>
 </section>
 
-<!-- Year-Round Batumi & Adjara Calendar -->
-<section id="annual-calendar" class="section section-surface">
+<!-- Visit Batumi 4-Column Photographic Season Wall -->
+<section id="annual-calendar" class="vb-seasons-section">
+  <div class="container vb-centered-head">
+    <span class="vb-eyebrow-dark">{copy.calendarEyebrow}</span>
+    <h2>{copy.calendarHeading}</h2>
+    <p>{copy.calendarIntro}</p>
+  </div>
+
+  <div class="vb-seasons-wall">
+    {
+      calendarList.map((block) => (
+        <article class="vb-season-panel">
+          <img
+            src={withBase(block.image)}
+            alt={l(block.imageAlt)}
+            width="900"
+            height="1200"
+            loading="lazy"
+            decoding="async"
+          />
+          <div class="vb-season-overlay">
+            <div class="vb-season-top">
+              <span class="vb-season-months">{l(block.months)}</span>
+              <h3>{l(block.title)}</h3>
+            </div>
+
+            <div class="vb-season-bottom">
+              <ul class="vb-season-list">
+                {la(block.highlights).slice(0, 3).map((hl) => <li>{hl}</li>)}
+              </ul>
+              <a
+                class="vb-season-cta"
+                href={withBase(`${localizePath(`/tours/${block.pairWithTourSlug}/`, lang)}`)}
+              >
+                {copy.exploreSeasonLabel} · {l(block.pairWithTourLabel)}
+              </a>
+            </div>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</section>
+
+<!-- Visit Batumi Coastal-Blue "Plan Your Visit" Open 2x2 Section -->
+<section id="plan-your-visit" class="vb-plan-section" aria-label={copy.snapshotHeading}>
   <div class="container">
-    <div class="section-header">
-      <div>
-        <span class="eyebrow">{copy.calendarEyebrow}</span>
-        <h2>{copy.calendarHeading}</h2>
-      </div>
-      <p>{copy.calendarIntro}</p>
+    <div class="vb-centered-head vb-centered-navy">
+      <h2>{copy.snapshotHeading}</h2>
     </div>
 
-    <div class="calendar-grid">
+    <div class="vb-plan-grid">
       {
-        calendarList.map((block) => (
-          <article class="calendar-card reveal-on-scroll">
-            <span class="badge badge-sea">{l(block.months)}</span>
-            <h3>{l(block.title)}</h3>
-            <ul class="calendar-list">
-              {la(block.highlights).map((hl) => <li>{hl}</li>)}
-            </ul>
-            <footer>
-              <span>{copy.pairLabel}</span>
-              <a href={withBase(`${localizePath(`/tours/${block.pairWithTourSlug}/`, lang)}`)}>
-                {l(block.pairWithTourLabel)} →
+        factsList.map((fact) => (
+          <article class="vb-plan-item">
+            <div class="vb-plan-icon" aria-hidden="true">
+              {fact.id === 'fact-insurance' && (
+                <svg width="52" height="52" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M24 5L9 11v11c0 10 6.4 17.8 15 21 8.6-3.2 15-11 15-21V11L24 5z" />
+                  <path d="M18 24l4.5 4.5L31 20" />
+                </svg>
+              )}
+              {fact.id === 'fact-dec20' && (
+                <svg width="52" height="52" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="7" y="10" width="34" height="31" rx="3" />
+                  <line x1="16" y1="6" x2="16" y2="14" />
+                  <line x1="32" y1="6" x2="32" y2="14" />
+                  <line x1="7" y1="19" x2="41" y2="19" />
+                  <path d="M24 25l1.6 3.3 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6-2.6-2.5 3.6-.5z" />
+                </svg>
+              )}
+              {fact.id === 'fact-airport' && (
+                <svg width="52" height="52" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 33h34" />
+                  <path d="M11 26l14-4 9-9a2.5 2.5 0 0 1 3.5 3.5l-9 9-4 14-4-2 2-9-8-2-3 4-3-1 3-6-5-3 2-3z" />
+                </svg>
+              )}
+              {fact.id === 'fact-concierge' && (
+                <svg width="52" height="52" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="24" cy="24" r="17" />
+                  <polygon points="30,18 26,26 18,30 22,22" />
+                  <line x1="24" y1="7" x2="24" y2="11" />
+                  <line x1="24" y1="37" x2="24" y2="41" />
+                </svg>
+              )}
+            </div>
+
+            <div class="vb-plan-copy">
+              <span class="vb-plan-kicker">{l(fact.kicker)}</span>
+              <h3>{l(fact.headline)}</h3>
+              <p>{l(fact.detail)}</p>
+              <a href={`#${fact.targetSlug}`} class="vb-read-more">
+                {copy.readMoreLabel} <span aria-hidden="true">↗</span>
               </a>
-            </footer>
+            </div>
           </article>
         ))
       }
@@ -871,76 +1235,160 @@ const faqList = isPl
   </div>
 </section>
 
-<!-- Ticketing & Direct Local Concierge -->
-<section id="official-resources" class="section section-forest">
+<!-- Minimal Editorial Events Archive & Update History -->
+<section id="event-history" class="vb-history-section">
   <div class="container">
-    <div class="section-header">
+    <div class="vb-section-split">
       <div>
-        <span class="eyebrow">{copy.resourcesEyebrow}</span>
+        <span class="vb-eyebrow-dark">{copy.historyEyebrow}</span>
+        <h2>{copy.historyHeading}</h2>
+      </div>
+      <p>{copy.historyIntro}</p>
+    </div>
+
+    <ol class="history-timeline">
+      {
+        recentHistory.map((entry) => {
+          const kindLabel = l(BATUMI_HISTORY_KIND_LABELS[entry.kind]);
+
+          return (
+            <li id={entry.id} class="history-item" data-kind={entry.kind}>
+              <div class="history-row">
+                <div class="history-meta">
+                  <time class="history-date" datetime={entry.isoDate}>
+                    {l(entry.dateLabel)}
+                  </time>
+                  <span class="history-kind">{kindLabel}</span>
+                  {entry.nextEdition && <span class="history-next">{l(entry.nextEdition)}</span>}
+                </div>
+                <h3>{l(entry.title)}</h3>
+                <p>{l(entry.summary)}</p>
+                {entry.relatedSlug && (
+                  <a class="history-related-link" href={`#${entry.relatedSlug}`}>
+                    {copy.historyViewRelated}
+                  </a>
+                )}
+              </div>
+            </li>
+          );
+        })
+      }
+    </ol>
+
+    {
+      olderHistory.length > 0 && (
+        <details class="history-archive-toggle">
+          <summary>{copy.historyOlderSummary}</summary>
+          <ol class="history-timeline history-timeline-archive">
+            {olderHistory.map((entry) => {
+              const kindLabel = l(BATUMI_HISTORY_KIND_LABELS[entry.kind]);
+
+              return (
+                <li id={entry.id} class="history-item" data-kind={entry.kind}>
+                  <div class="history-row">
+                    <div class="history-meta">
+                      <time class="history-date" datetime={entry.isoDate}>
+                        {l(entry.dateLabel)}
+                      </time>
+                      <span class="history-kind">{kindLabel}</span>
+                      {entry.nextEdition && <span class="history-next">{l(entry.nextEdition)}</span>}
+                    </div>
+                    <h3>{l(entry.title)}</h3>
+                    <p>{l(entry.summary)}</p>
+                    {entry.relatedSlug && (
+                      <a class="history-related-link" href={`#${entry.relatedSlug}`}>
+                        {copy.historyViewRelated}
+                      </a>
+                    )}
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+        </details>
+      )
+    }
+  </div>
+</section>
+
+<!-- Calm Editorial Resources & Local Desk -->
+<section id="official-resources" class="vb-resources-section">
+  <div class="container">
+    <div class="vb-section-split">
+      <div>
+        <span class="vb-eyebrow-dark">{copy.resourcesEyebrow}</span>
         <h2>{copy.resourcesHeading}</h2>
       </div>
       <p>{copy.resourcesIntro}</p>
     </div>
 
-    <div class="resources-layout">
-      <div class="resources-list">
-        {
-          ticketingPlatforms.map((plat) => (
-            <article class="resource-item">
-              <span class="resource-role">{plat.role}</span>
-              <h3>
-                <a href={plat.url} target="_blank" rel="noopener noreferrer">
-                  {plat.name} ↗
-                </a>
-              </h3>
-              <p>{plat.detail}</p>
-            </article>
-          ))
-        }
-      </div>
+    <div class="vb-resources-grid">
+      {
+        ticketingPlatforms.map((plat) => (
+          <article class="vb-resource-col">
+            <span class="vb-resource-role">{plat.role}</span>
+            <h3>
+              <a href={plat.url} target="_blank" rel="noopener noreferrer">
+                {plat.name} <span aria-hidden="true">↗</span>
+              </a>
+            </h3>
+            <p>{plat.detail}</p>
+          </article>
+        ))
+      }
+    </div>
 
-      <aside class="concierge-box">
-        <span class="eyebrow">{SITE.baseCity} · {SITE.officeHoursDisplay}</span>
+    <aside class="vb-concierge-strip">
+      <div class="vb-concierge-copy">
+        <span class="vb-eyebrow-dark">{SITE.baseCity} · {SITE.officeHoursDisplay}</span>
         <h3>{copy.conciergeTitle}</h3>
         <p>{copy.conciergeDesc}</p>
-        <div class="concierge-actions">
-          <a
-            class="btn btn-coral"
-            href={`${SITE.whatsappUrl}?text=${encodeURIComponent(
-              isKa
-                ? 'გამარჯობა Minimalism Tours Georgia! ბათუმის ღონისძიებებსა და ტურებზე მსურს კონსულტაცია.'
-                : 'Hello Minimalism Tours Georgia! I would like live Batumi event & tour advice.'
-            )}`}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {copy.conciergeWa}
-          </a>
-          <a
-            class="btn btn-outline-light"
-            href={SITE.telegramUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {copy.conciergeTg}
-          </a>
-        </div>
-      </aside>
-    </div>
+      </div>
+      <div class="vb-concierge-actions">
+        <a
+          class="btn btn-coral"
+          href={`${SITE.whatsappUrl}?text=${encodeURIComponent(
+            isKa
+              ? 'გამარჯობა Minimalism Tours Georgia! ბათუმის ღონისძიებებსა და ტურებზე მსურს კონსულტაცია.'
+              : isPl
+              ? 'Cześć Minimalism Tours Georgia! Proszę o aktualne informacje o wydarzeniach i wycieczkach w Batumi.'
+              : isUk
+              ? 'Вітаю Minimalism Tours Georgia! Потрібна актуальна порада щодо подій і турів у Батумі.'
+              : isHe
+              ? 'שלום Minimalism Tours Georgia! נשמח למידע עדכני על אירועים וסיורים בבטומי.'
+              : isAr
+              ? 'مرحباً Minimalism Tours Georgia! أود الحصول على استشارة فورية حول فعاليات وجولات باتومي.'
+              : 'Hello Minimalism Tours Georgia! I would like live Batumi event & tour advice.'
+          )}`}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {copy.conciergeWa}
+        </a>
+        <a
+          class="btn btn-outline"
+          href={SITE.telegramUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {copy.conciergeTg}
+        </a>
+      </div>
+    </aside>
   </div>
 </section>
 
-<!-- FAQ Accordion -->
-<section id="batumi-faq" class="section section-surface">
-  <div class="container" style="max-width: 58rem;">
-    <div class="section-header">
+<!-- Hairline FAQ Accordion -->
+<section id="batumi-faq" class="vb-faq-section">
+  <div class="container" style="max-width: 56rem;">
+    <div class="vb-section-split" style="margin-bottom: 1.75rem;">
       <div>
-        <span class="eyebrow">{copy.faqEyebrow}</span>
+        <span class="vb-eyebrow-dark">{copy.faqEyebrow}</span>
         <h2>{copy.faqHeading}</h2>
       </div>
     </div>
 
-    <section class="accordion" id="batumi-news-faq" aria-label={copy.faqHeading}>
+    <section class="accordion vb-faq-accordion" id="batumi-news-faq" aria-label={copy.faqHeading}>
       <div class="accordion-toolbar">
         <button
           type="button"
@@ -1062,7 +1510,21 @@ const faqList = isPl
     });
   });
 
+  const searchGoBtn = document.getElementById('news-search-go');
+  const updatesSection = document.getElementById('live-updates');
+
   searchInput?.addEventListener('input', applyNewsFilters);
+  searchInput?.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      applyNewsFilters();
+      updatesSection?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+  searchGoBtn?.addEventListener('click', () => {
+    applyNewsFilters();
+    updatesSection?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
   statusSelect?.addEventListener('change', applyNewsFilters);
   clearBtn?.addEventListener('click', resetAllFilters);
   emptyResetBtn?.addEventListener('click', resetAllFilters);
@@ -1093,532 +1555,1129 @@ const faqList = isPl
 </script>
 
 <style>
-  .page-banner {
-    background-color: var(--bg-surface);
-    border-bottom: 1px solid var(--border-subtle);
-    padding-block: clamp(2.25rem, 4.5vw, 3.75rem);
-  }
+  /* ==========================================================================
+     Visit Batumi & BatumiEvents Inspired Editorial Design
+     ========================================================================== */
 
-  .breadcrumbs {
+  /* 1) Full-bleed Photographic Hero + Floating Glass Search Bar */
+  .vb-hero {
+    position: relative;
+    min-height: clamp(27rem, 56vh, 36rem);
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    gap: 0.45rem;
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: var(--ink-600);
-    margin-bottom: 1rem;
-  }
-
-  .breadcrumbs a {
-    color: var(--forest-800);
-    text-decoration: none;
-  }
-
-  .breadcrumbs a:hover {
-    text-decoration: underline;
-  }
-
-  .news-banner-meta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.65rem 1rem;
-    margin-bottom: 0.75rem;
-  }
-
-  .news-jump-pills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.55rem;
-    margin-top: 1.25rem;
-  }
-
-  /* Snapshot Fact Tiles */
-  .facts-snapshot-grid {
-    display: grid;
-    gap: 1rem;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-  }
-
-  .fact-tile {
-    text-decoration: none;
-    color: inherit;
-    display: flex;
-  }
-
-  .fact-tile-inner {
-    width: 100%;
-    background-color: var(--bg-surface);
-    border: 1px solid var(--border-subtle);
-    border-top: 3px solid var(--forest-700);
-    border-radius: var(--radius-lg);
-    padding: 1.15rem;
-    box-shadow: var(--shadow-xs);
-    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
-  }
-
-  .fact-tile-inner.fact-tone-coral {
-    border-top-color: var(--coral-600);
-  }
-
-  .fact-tile-inner.fact-tone-sea {
-    border-top-color: var(--sea-600);
-  }
-
-  .fact-tile:hover .fact-tile-inner,
-  .fact-tile:focus-visible .fact-tile-inner {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-sm);
-    border-color: var(--border-strong);
-  }
-
-  .fact-kicker {
-    display: block;
-    font-size: 0.74rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--ink-600);
-    margin-bottom: 0.35rem;
-  }
-
-  .fact-tile-inner h2 {
-    font-size: 1.08rem;
-    margin-bottom: 0.45rem;
-    color: var(--ink-900);
-  }
-
-  .fact-tile-inner p {
-    margin: 0;
-    font-size: 0.88rem;
-    line-height: 1.5;
-    color: var(--ink-700);
-  }
-
-  /* Filter & Search Shell */
-  .news-filter-shell {
-    display: grid;
-    gap: 1.1rem;
-    background-color: var(--bg-surface);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-lg);
-    padding: 1.25rem;
-    box-shadow: var(--shadow-xs);
-    margin-bottom: 1.75rem;
-  }
-
-  .news-category-pills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-  }
-
-  .news-cat-btn {
-    min-height: 2.35rem;
-    padding: 0.42rem 0.95rem;
-    border-radius: var(--radius-pill);
-    border: 1.5px solid var(--border-strong);
-    background-color: var(--bg-page);
-    color: var(--ink-700);
-    font-family: var(--font-sans);
-    font-size: 0.84rem;
-    font-weight: 700;
-    cursor: pointer;
-    transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
-  }
-
-  .news-cat-btn:hover {
-    border-color: var(--forest-800);
-    background-color: var(--forest-100);
-    color: var(--forest-900);
-  }
-
-  .news-cat-btn.active {
-    background-color: var(--forest-800);
-    border-color: var(--forest-800);
+    padding-block: clamp(2.75rem, 6vw, 4.75rem);
     color: #ffffff;
+    overflow: hidden;
+    background-color: #16324a;
   }
 
-  .news-inputs-row {
+  .vb-hero-media {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .vb-hero-media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(15, 32, 46, 0.62) 0%,
+      rgba(15, 32, 46, 0.50) 46%,
+      rgba(15, 32, 46, 0.80) 100%
+    );
+  }
+
+  .vb-hero-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 22%;
+  }
+
+  .vb-hero-inner {
+    position: relative;
+    z-index: 1;
     display: grid;
-    gap: 1rem;
+    gap: 1.5rem;
   }
 
-  @media (min-width: 44rem) {
-    .news-inputs-row {
-      grid-template-columns: 1.6fr 1fr;
-    }
-  }
-
-  .news-status-bar {
+  .vb-hero-top {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 0.75rem;
-    padding-top: 0.65rem;
-    border-top: 1px solid var(--border-subtle);
+    gap: 0.5rem 1.25rem;
+    font-size: 0.84rem;
+    color: rgba(255, 255, 255, 0.86);
   }
 
-  .news-status-bar p {
+  .vb-breadcrumbs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    font-weight: 600;
+  }
+
+  .vb-breadcrumbs a {
+    color: #ffffff;
+    text-decoration: none;
+  }
+
+  .vb-breadcrumbs a:hover {
+    text-decoration: underline;
+  }
+
+  .vb-verified {
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.84);
+  }
+
+  .vb-hero-copy {
+    max-width: 48rem;
+  }
+
+  .vb-eyebrow {
+    display: block;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #ffd6c9;
+    margin-bottom: 0.55rem;
+  }
+
+  .vb-hero-copy h1 {
+    color: #ffffff;
+    font-size: clamp(2rem, 4.2vw, 3.2rem);
+    line-height: 1.12;
+    margin-bottom: 0.75rem;
+    text-shadow: 0 2px 14px rgba(10, 22, 34, 0.35);
+  }
+
+  .vb-hero-copy p {
     margin: 0;
-    font-size: 0.9rem;
-    color: var(--ink-700);
+    font-size: clamp(0.98rem, 1.5vw, 1.1rem);
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.92);
   }
 
-  /* News Cards */
-  .news-grid {
+  /* Floating Glass Pill Search Bar (Visit Batumi signature) */
+  .vb-hero-search {
+    display: grid;
+    grid-template-columns: 1fr;
+    align-items: stretch;
+    background-color: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    border-radius: 1.25rem;
+    padding: 0.45rem;
+    box-shadow: 0 18px 42px rgba(10, 24, 38, 0.28);
+    max-width: 56rem;
+    color: #16324a;
+  }
+
+  @media (min-width: 48rem) {
+    .vb-hero-search {
+      grid-template-columns: 1.4fr 1fr auto;
+      border-radius: 999px;
+      padding: 0.4rem;
+    }
+  }
+
+  .vb-search-field {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.6rem 1rem;
+    color: #465868;
+  }
+
+  .vb-search-field svg {
+    flex-shrink: 0;
+    color: #16324a;
+    opacity: 0.75;
+  }
+
+  @media (min-width: 48rem) {
+    .vb-search-timeline {
+      border-inline-start: 1px solid #d7dfe6;
+    }
+  }
+
+  @media (max-width: 47.99rem) {
+    .vb-search-timeline {
+      border-top: 1px solid #e3e8ed;
+    }
+  }
+
+  .vb-search-field input,
+  .vb-search-field select {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    color: #16324a;
+    font-family: var(--font-sans);
+    font-size: 0.94rem;
+    font-weight: 500;
+    padding: 0.2rem 0;
+  }
+
+  .vb-search-field input::placeholder {
+    color: #5b6d7d;
+  }
+
+  .vb-search-field input:focus,
+  .vb-search-field select:focus {
+    outline: none;
+  }
+
+  .vb-search-field:focus-within {
+    background-color: rgba(210, 233, 249, 0.28);
+    border-radius: 999px;
+  }
+
+  .vb-search-submit {
+    min-height: 2.85rem;
+    padding: 0.7rem 1.85rem;
+    border: 0;
+    border-radius: 999px;
+    background-color: #c9503e;
+    color: #ffffff;
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.16s ease;
+  }
+
+  .vb-search-submit:hover {
+    background-color: #b13f2e;
+  }
+
+  .vb-jump-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem 0.75rem;
+    font-size: 0.87rem;
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  .vb-jump-links a {
+    color: rgba(255, 255, 255, 0.94);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .vb-jump-links a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+  }
+
+  /* 2) BatumiEvents-Style Clean Underline Tabs + 3-Col Visual Grid */
+  .vb-updates-section {
+    background-color: #fafafa;
+    padding-block: clamp(2.5rem, 4.5vw, 4rem);
+  }
+
+  .vb-tabs-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem 1.5rem;
+    border-bottom: 1px solid #e2e6ea;
+    margin-bottom: 2rem;
+  }
+
+  .vb-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.35rem;
+  }
+
+  .vb-tab-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
+    padding: 0.65rem 0.15rem 0.85rem;
+    border: 0;
+    border-bottom: 2.5px solid transparent;
+    background: transparent;
+    color: #546472;
+    font-family: var(--font-sans);
+    font-size: 0.93rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: -1px;
+    transition: color 0.16s ease, border-color 0.16s ease;
+  }
+
+  .vb-tab-btn:hover {
+    color: #16324a;
+  }
+
+  .vb-tab-btn.active {
+    color: #16324a;
+    border-bottom-color: #16324a;
+    font-weight: 700;
+  }
+
+  .vb-tab-count {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #718190;
+  }
+
+  .vb-tab-btn.active .vb-tab-count {
+    color: #c9503e;
+  }
+
+  .vb-results-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding-bottom: 0.8rem;
+  }
+
+  .vb-results-meta p {
+    margin: 0;
+    font-size: 0.87rem;
+    color: #546472;
+  }
+
+  .vb-clear-link {
+    border: 0;
+    background: transparent;
+    padding: 0;
+    font-family: var(--font-sans);
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: #c9503e;
+    cursor: pointer;
+    text-decoration: underline;
+  }
+
+  .vb-cards-grid {
     list-style: none;
     margin: 0;
     padding: 0;
     display: grid;
     gap: 1.5rem;
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20.5rem), 1fr));
   }
 
-  @media (min-width: 58rem) {
-    .news-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  .news-grid > li {
+  .vb-cards-grid > li {
     display: flex;
   }
 
-  .news-grid > li[hidden] {
+  .vb-cards-grid > li[hidden] {
     display: none !important;
   }
 
-  .news-card {
+  .vb-card {
     width: 100%;
-    container-type: inline-size;
-    background-color: var(--bg-surface);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-xl);
+    background-color: #ffffff;
+    border: 1px solid #e4e8ec;
+    border-radius: 0.625rem;
     overflow: hidden;
-    box-shadow: var(--shadow-xs);
-    display: grid;
-    grid-template-rows: auto 1fr auto;
+    display: flex;
+    flex-direction: column;
     scroll-margin-top: 6.25rem;
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
   }
 
-  .news-card.is-targeted {
-    border-color: var(--coral-600);
-    box-shadow: 0 0 0 3px rgba(194, 72, 37, 0.18), var(--shadow-md);
+  .vb-card:hover {
+    border-color: #cdd5dd;
+    box-shadow: 0 10px 26px rgba(22, 50, 74, 0.08);
   }
 
-  .news-card > img {
+  .vb-card.is-targeted {
+    border-color: #c9503e;
+    box-shadow: 0 0 0 3px rgba(201, 80, 62, 0.18), 0 12px 28px rgba(22, 50, 74, 0.1);
+  }
+
+  .vb-card-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 0.75rem;
+    padding: 0.65rem 1rem;
+    border-bottom: 1px solid #eef1f4;
+    font-size: 0.8rem;
+    color: #546472;
+  }
+
+  .vb-card-date {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-weight: 600;
+    color: #253848;
+  }
+
+  .vb-card-date svg {
+    flex-shrink: 0;
+    color: #5e7080;
+  }
+
+  .vb-card-status {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: #5e7080;
+    white-space: nowrap;
+  }
+
+  .vb-card-status[data-status='happening-now'] {
+    color: #b84231;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.32rem;
+  }
+
+  .vb-card-status[data-status='happening-now']::before {
+    content: '';
+    width: 0.42rem;
+    height: 0.42rem;
+    border-radius: 50%;
+    background-color: #c9503e;
+  }
+
+  .vb-card-media {
+    overflow: hidden;
+    background-color: #eef1f4;
+  }
+
+  .vb-card-media img {
     width: 100%;
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 16 / 10;
     object-fit: cover;
   }
 
-  .news-card-head {
-    padding: 1.35rem 1.35rem 0.65rem;
-  }
+  @media (prefers-reduced-motion: no-preference) {
+    .vb-card-media img {
+      transition: transform 0.35s ease;
+    }
 
-  .news-card-badges {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.45rem;
-    margin-bottom: 0.7rem;
-  }
-
-  .news-status-pill,
-  .news-date-pill {
-    font-size: 0.75rem;
-    font-weight: 700;
-    padding: 0.22rem 0.65rem;
-    border-radius: var(--radius-pill);
-    border: 1px solid var(--border-subtle);
-    background-color: var(--bg-page);
-    color: var(--ink-700);
-  }
-
-  .news-card-head h3 {
-    font-size: 1.28rem;
-    margin: 0;
-  }
-
-  .news-card-body {
-    padding: 0 1.35rem 1.2rem;
-    display: grid;
-    gap: 0.9rem;
-    align-content: start;
-  }
-
-  .news-summary {
-    margin: 0;
-    font-size: 0.95rem;
-    color: var(--ink-700);
-  }
-
-  .news-facts {
-    display: grid;
-    gap: 0.65rem;
-    margin: 0;
-    padding: 0.85rem 1rem;
-    border-radius: var(--radius-md);
-    background-color: var(--bg-page);
-    border: 1px solid var(--border-subtle);
-  }
-
-  @container (min-width: 28rem) {
-    .news-facts {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.75rem 1rem;
+    .vb-card:hover .vb-card-media img {
+      transform: scale(1.03);
     }
   }
 
-  .news-facts dt {
-    font-size: 0.72rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--ink-600);
-    margin-bottom: 0.15rem;
-  }
-
-  .news-facts dd {
-    margin: 0;
-    font-size: 0.87rem;
-    font-weight: 600;
-    color: var(--ink-900);
-  }
-
-  .news-inline-map {
-    font-size: 0.82rem;
-    font-weight: 700;
-    color: var(--sea-800);
-  }
-
-  /* Native <details> inside news card */
-  .news-disclosure {
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-md);
-    background-color: #fcfbfa;
-    padding: 0.15rem 1rem;
-  }
-
-  .news-disclosure[open] {
-    border-color: var(--forest-700);
-    background-color: var(--bg-surface);
-  }
-
-  .news-disclosure summary {
-    list-style: none;
+  .vb-card-body {
+    padding: 1.15rem 1.15rem 1.25rem;
     display: flex;
-    align-items: center;
-    gap: 0.65ch;
-    padding-block: 0.75rem;
-    font-size: 0.92rem;
+    flex-direction: column;
+    flex: 1 1 auto;
+    gap: 0.75rem;
+  }
+
+  .vb-card-body h3 {
+    font-family: var(--font-sans);
+    font-size: 1.1rem;
     font-weight: 700;
-    color: var(--forest-800);
+    line-height: 1.35;
+    color: #16324a;
+    margin: 0;
+  }
+
+  .vb-card-summary {
+    margin: 0;
+    font-size: 0.91rem;
+    line-height: 1.58;
+    color: #465868;
+  }
+
+  .vb-card-meta-rows {
+    margin-top: auto;
+    padding-top: 0.8rem;
+    border-top: 1px solid #eef1f4;
+    display: grid;
+    gap: 0.42rem;
+  }
+
+  .vb-meta-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.48rem;
+    font-size: 0.83rem;
+    line-height: 1.45;
+    color: #465868;
+  }
+
+  .vb-meta-row svg {
+    flex-shrink: 0;
+    margin-top: 0.15rem;
+    color: #6b7c8c;
+  }
+
+  .vb-inline-link {
+    font-weight: 700;
+    color: #16324a;
+  }
+
+  /* Minimal Borderless Inline Disclosure */
+  .vb-disclosure {
+    border-top: 1px solid #eef1f4;
+    padding-top: 0.65rem;
+  }
+
+  .vb-disclosure summary {
+    list-style: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: #16324a;
     cursor: pointer;
   }
 
-  .news-disclosure summary::-webkit-details-marker {
+  .vb-disclosure summary::-webkit-details-marker {
     display: none;
   }
 
-  .news-disclosure summary::before {
-    content: '';
-    inline-size: 1em;
-    block-size: 1em;
-    flex-shrink: 0;
-    background-color: var(--coral-600);
-    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat center / contain;
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat center / contain;
-    rotate: -90deg;
-    transition: rotate 0.18s ease;
+  .vb-disclosure summary::before {
+    content: '+';
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.1rem;
+    height: 1.1rem;
+    border-radius: 50%;
+    border: 1px solid #c9d2db;
+    font-size: 0.8rem;
+    line-height: 1;
+    color: #c9503e;
   }
 
-  .news-disclosure[open] > summary::before {
-    rotate: 0deg;
+  .vb-disclosure[open] summary::before {
+    content: '−';
   }
 
-  .news-disclosure-panel {
-    padding-bottom: 1rem;
+  .vb-disclosure summary:hover {
+    color: #c9503e;
+  }
+
+  .vb-disclosure-panel {
+    padding-top: 0.85rem;
     display: grid;
-    gap: 0.85rem;
+    gap: 0.75rem;
   }
 
-  .news-detail-list {
+  .vb-detail-list {
     margin: 0;
-    padding-inline-start: 1.15rem;
+    padding-inline-start: 1.1rem;
     display: grid;
-    gap: 0.45rem;
-    font-size: 0.91rem;
-    color: var(--ink-700);
+    gap: 0.42rem;
+    font-size: 0.86rem;
+    line-height: 1.55;
+    color: #3a4c5c;
   }
 
-  .news-guide-tip {
-    padding: 0.75rem 0.9rem;
-    border-radius: var(--radius-sm);
-    background-color: var(--forest-100);
-    border-inline-start: 3px solid var(--forest-800);
-    font-size: 0.89rem;
-    color: var(--ink-900);
+  .vb-guide-note {
+    margin: 0;
+    padding: 0.55rem 0.8rem;
+    border-inline-start: 2.5px solid #16324a;
+    background-color: #f4f7fa;
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: #1f3344;
   }
 
-  .news-card-foot {
-    padding: 0.95rem 1.35rem 1.2rem;
-    border-top: 1px solid var(--border-subtle);
-    background-color: #fcfbfa;
+  .vb-disclosure-actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
-    gap: 0.65rem;
+    gap: 0.55rem 1rem;
+    padding-top: 0.25rem;
   }
 
-  .news-foot-tag {
-    font-size: 0.82rem;
+  .vb-action-primary {
+    font-size: 0.84rem;
     font-weight: 700;
-    color: var(--ink-600);
+    color: #1b4332;
+    text-decoration: none;
+  }
+
+  .vb-action-primary:hover {
+    color: #c9503e;
+    text-decoration: underline;
+  }
+
+  .vb-action-secondary {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: #16324a;
+    text-decoration: none;
+  }
+
+  .vb-action-secondary:hover {
+    text-decoration: underline;
   }
 
   .empty-state {
     text-align: center;
     padding: 3rem 1.5rem;
-    background-color: var(--bg-surface);
-    border: 1px dashed var(--border-strong);
-    border-radius: var(--radius-lg);
-    margin-top: 1rem;
+    background-color: #ffffff;
+    border: 1px solid #e4e8ec;
+    border-radius: 0.625rem;
+    margin-top: 1.25rem;
   }
 
-  /* Calendar Grid */
-  .calendar-grid {
-    display: grid;
-    gap: 1.25rem;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  /* 3) Visit Batumi 4-Column Full-Bleed Vertical Season Wall */
+  .vb-seasons-section {
+    background-color: #ffffff;
+    padding-top: clamp(3rem, 5vw, 4.5rem);
   }
 
-  .calendar-card {
-    background-color: var(--bg-page);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-lg);
-    padding: 1.35rem;
-    display: grid;
-    grid-template-rows: auto auto 1fr auto;
-    gap: 0.75rem;
+  .vb-centered-head {
+    text-align: center;
+    max-width: 44rem;
+    margin-inline: auto;
+    margin-bottom: clamp(1.75rem, 3.5vw, 2.75rem);
   }
 
-  .calendar-card h3 {
-    font-size: 1.15rem;
-    margin: 0;
-  }
-
-  .calendar-list {
-    margin: 0;
-    padding-inline-start: 1.15rem;
-    display: grid;
-    gap: 0.45rem;
-    font-size: 0.9rem;
-    color: var(--ink-700);
-  }
-
-  .calendar-card footer {
-    padding-top: 0.8rem;
-    border-top: 1px solid var(--border-subtle);
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.4rem;
-    font-size: 0.85rem;
-  }
-
-  .calendar-card footer span {
-    color: var(--ink-600);
-    font-weight: 600;
-  }
-
-  .calendar-card footer a {
+  .vb-centered-head h2 {
+    font-family: var(--font-sans);
+    font-size: clamp(1.5rem, 2.8vw, 2.1rem);
     font-weight: 700;
-    color: var(--forest-800);
-    text-decoration: none;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #16324a;
+    margin-bottom: 0.55rem;
   }
 
-  .calendar-card footer a:hover {
-    color: var(--coral-600);
-    text-decoration: underline;
+  .vb-centered-head p {
+    margin: 0;
+    font-size: 0.96rem;
+    color: #4a5c6c;
   }
 
-  /* Resources & Concierge */
-  .resources-layout {
+  .vb-eyebrow-dark {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #5b6d7d;
+    margin-bottom: 0.45rem;
+  }
+
+  .vb-seasons-wall {
     display: grid;
-    gap: 1.5rem;
+    grid-template-columns: 1fr;
+    gap: 0;
   }
 
-  @media (min-width: 56rem) {
-    .resources-layout {
-      grid-template-columns: 1.25fr 1fr;
-      align-items: start;
+  @media (min-width: 40rem) {
+    .vb-seasons-wall {
+      grid-template-columns: repeat(2, 1fr);
     }
   }
 
-  .resources-list {
-    display: grid;
-    gap: 1rem;
+  @media (min-width: 66rem) {
+    .vb-seasons-wall {
+      grid-template-columns: repeat(4, 1fr);
+    }
   }
 
-  .resource-item {
-    padding: 1.2rem 1.35rem;
-    border-radius: var(--radius-lg);
-    background-color: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.18);
+  .vb-season-panel {
+    position: relative;
+    min-height: 29rem;
+    overflow: hidden;
+    background-color: #16324a;
   }
 
-  .resource-role {
+  .vb-season-panel img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .vb-season-panel img {
+      transition: transform 0.5s ease;
+    }
+
+    .vb-season-panel:hover img {
+      transform: scale(1.04);
+    }
+  }
+
+  .vb-season-overlay {
+    position: relative;
+    z-index: 1;
+    height: 100%;
+    min-height: 29rem;
+    padding: 2rem 1.4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: linear-gradient(
+      180deg,
+      rgba(12, 26, 39, 0.72) 0%,
+      rgba(12, 26, 39, 0.25) 42%,
+      rgba(12, 26, 39, 0.84) 100%
+    );
+    color: #ffffff;
+  }
+
+  .vb-season-top {
+    text-align: center;
+  }
+
+  .vb-season-months {
     display: block;
     font-size: 0.76rem;
     font-weight: 700;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: #f4b69f;
-    margin-bottom: 0.25rem;
+    color: rgba(255, 255, 255, 0.88);
+    margin-bottom: 0.45rem;
   }
 
-  .resource-item h3 {
-    font-size: 1.15rem;
-    margin-bottom: 0.35rem;
-  }
-
-  .resource-item h3 a {
+  .vb-season-top h3 {
+    font-family: var(--font-sans);
+    font-size: 1.24rem;
+    font-weight: 700;
+    line-height: 1.28;
     color: #ffffff;
+    margin: 0;
+  }
+
+  .vb-season-bottom {
+    display: grid;
+    gap: 1.15rem;
+    justify-items: center;
+  }
+
+  .vb-season-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.45rem;
+    font-size: 0.84rem;
+    line-height: 1.45;
+    color: rgba(255, 255, 255, 0.92);
+    text-align: center;
+  }
+
+  .vb-season-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.55rem 1.35rem;
+    border-radius: 999px;
+    border: 1.5px solid rgba(255, 255, 255, 0.85);
+    color: #ffffff;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-decoration: none;
+    background-color: rgba(12, 26, 39, 0.28);
+    backdrop-filter: blur(4px);
+    transition: background-color 0.18s ease, border-color 0.18s ease;
+  }
+
+  .vb-season-cta:hover {
+    background-color: rgba(255, 255, 255, 0.22);
+    border-color: #ffffff;
+    color: #ffffff;
+  }
+
+  /* 4) Visit Batumi Coastal-Blue "Plan Your Visit" Open 2x2 Section */
+  .vb-plan-section {
+    background-color: #d2e9f9;
+    color: #16324a;
+    padding-block: clamp(3.5rem, 6vw, 5.25rem);
+  }
+
+  .vb-centered-navy h2 {
+    color: #16324a;
+  }
+
+  .vb-plan-grid {
+    max-width: 66rem;
+    margin-inline: auto;
+    display: grid;
+    gap: 2.5rem 3.5rem;
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 48rem) {
+    .vb-plan-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .vb-plan-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.35rem;
+  }
+
+  .vb-plan-icon {
+    flex-shrink: 0;
+    color: #16324a;
+    padding-top: 0.15rem;
+  }
+
+  .vb-plan-copy {
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .vb-plan-kicker {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #365672;
+  }
+
+  .vb-plan-copy h3 {
+    font-family: var(--font-sans);
+    font-size: 1.24rem;
+    font-weight: 700;
+    color: #16324a;
+    margin: 0;
+  }
+
+  .vb-plan-copy p {
+    margin: 0;
+    font-size: 0.94rem;
+    line-height: 1.58;
+    color: #25435d;
+  }
+
+  .vb-read-more {
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.3rem;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #16324a;
     text-decoration: none;
   }
 
-  .resource-item h3 a:hover {
-    color: #f4b69f;
+  .vb-read-more:hover {
+    color: #b13f2e;
     text-decoration: underline;
   }
 
-  .resource-item p {
+  /* 5) Minimal Editorial Archive & History Timeline */
+  .vb-history-section {
+    background-color: #f5f4f0;
+    padding-block: clamp(3.25rem, 5.5vw, 4.75rem);
+  }
+
+  .vb-section-split {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
+  }
+
+  .vb-section-split h2 {
+    font-family: var(--font-sans);
+    font-size: clamp(1.5rem, 2.6vw, 2rem);
+    font-weight: 700;
+    color: #16324a;
     margin: 0;
-    font-size: 0.92rem;
   }
 
-  .concierge-box {
-    padding: 1.5rem;
-    border-radius: var(--radius-xl);
-    background-color: rgba(16, 36, 28, 0.55);
-    border: 1px solid rgba(255, 255, 255, 0.22);
+  .vb-section-split p {
+    max-width: 38rem;
+    margin: 0;
+    font-size: 0.95rem;
+    color: #4a5c6c;
   }
 
-  .concierge-box h3 {
-    font-size: 1.35rem;
-    margin-bottom: 0.65rem;
+  .history-timeline {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    padding-inline-start: 1.75rem;
+    border-inline-start: 1.5px solid #cfd6dd;
+    display: grid;
+    gap: 0;
   }
 
-  .concierge-actions {
+  .history-item {
+    position: relative;
+    scroll-margin-top: 6.25rem;
+  }
+
+  .history-item::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: calc(-1.75rem - 0.36rem - 0.5px);
+    top: 1.55rem;
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 50%;
+    border: 2px solid #f5f4f0;
+    background-color: #2d6a4f;
+  }
+
+  .history-item[data-kind='update']::before {
+    background-color: #c9503e;
+  }
+
+  .history-item[data-kind='milestone']::before {
+    background-color: #16324a;
+  }
+
+  .history-row {
+    padding-block: 1.25rem;
+    border-bottom: 1px solid #e2e4df;
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .history-item:last-child .history-row {
+    border-bottom: 0;
+  }
+
+  .history-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 0.85rem;
+  }
+
+  .history-date {
+    font-size: 0.83rem;
+    font-weight: 700;
+    color: #16324a;
+  }
+
+  .history-kind {
+    font-size: 0.73rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #5b6d7d;
+  }
+
+  .history-item[data-kind='update'] .history-kind {
+    color: #b84231;
+  }
+
+  .history-next {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #365672;
+  }
+
+  .history-row h3 {
+    font-family: var(--font-sans);
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: #16324a;
+    margin: 0;
+  }
+
+  .history-row p {
+    margin: 0;
+    font-size: 0.91rem;
+    line-height: 1.58;
+    color: #465868;
+    max-width: 58rem;
+  }
+
+  .history-related-link {
+    justify-self: start;
+    font-size: 0.83rem;
+    font-weight: 700;
+    color: #16324a;
+    text-decoration: none;
+    margin-top: 0.15rem;
+  }
+
+  .history-related-link:hover {
+    color: #c9503e;
+    text-decoration: underline;
+  }
+
+  .history-archive-toggle {
+    margin-top: 1.35rem;
+  }
+
+  .history-archive-toggle > summary {
+    list-style: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1.15rem;
+    border-radius: 999px;
+    border: 1px solid #c9d2db;
+    background-color: #ffffff;
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: #16324a;
+    cursor: pointer;
+    transition: border-color 0.16s ease, background-color 0.16s ease;
+  }
+
+  .history-archive-toggle > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .history-archive-toggle > summary::before {
+    content: '+';
+    font-weight: 700;
+    color: #c9503e;
+  }
+
+  .history-archive-toggle[open] > summary::before {
+    content: '−';
+  }
+
+  .history-archive-toggle > summary:hover {
+    border-color: #16324a;
+  }
+
+  .history-timeline-archive {
+    margin-top: 1.1rem;
+  }
+
+  /* 6) Calm White Official Resources & Hairline FAQ */
+  .vb-resources-section {
+    background-color: #ffffff;
+    padding-block: clamp(3.25rem, 5.5vw, 4.75rem);
+    border-top: 1px solid #e7ebef;
+  }
+
+  .vb-resources-grid {
+    display: grid;
+    gap: 1.75rem;
+    grid-template-columns: 1fr;
+    margin-bottom: 2.25rem;
+  }
+
+  @media (min-width: 52rem) {
+    .vb-resources-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 2.25rem;
+    }
+  }
+
+  .vb-resource-col {
+    padding-top: 1rem;
+    border-top: 2px solid #16324a;
+  }
+
+  .vb-resource-role {
+    display: block;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #5b6d7d;
+    margin-bottom: 0.35rem;
+  }
+
+  .vb-resource-col h3 {
+    font-family: var(--font-sans);
+    font-size: 1.12rem;
+    font-weight: 700;
+    margin-bottom: 0.45rem;
+  }
+
+  .vb-resource-col h3 a {
+    color: #16324a;
+    text-decoration: none;
+  }
+
+  .vb-resource-col h3 a:hover {
+    color: #c9503e;
+    text-decoration: underline;
+  }
+
+  .vb-resource-col p {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.58;
+    color: #465868;
+  }
+
+  .vb-concierge-strip {
+    background-color: #f5f4f0;
+    border: 1px solid #e5e4de;
+    border-radius: 0.75rem;
+    padding: clamp(1.35rem, 3vw, 2rem);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem 2rem;
+  }
+
+  .vb-concierge-copy {
+    max-width: 42rem;
+  }
+
+  .vb-concierge-copy h3 {
+    font-family: var(--font-sans);
+    font-size: 1.22rem;
+    font-weight: 700;
+    color: #16324a;
+    margin-bottom: 0.4rem;
+  }
+
+  .vb-concierge-copy p {
+    margin: 0;
+    font-size: 0.93rem;
+    color: #465868;
+  }
+
+  .vb-concierge-actions {
     display: flex;
     flex-wrap: wrap;
     gap: 0.65rem;
-    margin-top: 1.25rem;
+  }
+
+  .vb-faq-section {
+    background-color: #fafafa;
+    border-top: 1px solid #e7ebef;
+    padding-block: clamp(3rem, 5vw, 4.5rem);
+  }
+
+  .vb-faq-accordion details {
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid #dde3e8;
+    border-radius: 0;
+    padding: 0.2rem 0;
+    box-shadow: none;
+  }
+
+  .vb-faq-accordion details[open] {
+    border-color: #16324a;
+    box-shadow: none;
+  }
+
+  .vb-faq-accordion summary {
+    color: #16324a;
+    font-size: 1.02rem;
+    padding-block: 1.05rem;
+  }
+
+  .vb-faq-accordion .accordion-panel {
+    padding-inline-start: 1.85ch;
+    color: #465868;
   }
 </style>

@@ -2,7 +2,7 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import MasterclassesHub from '../../../components/MasterclassesHub.astro';
 import { SITE } from '../../../data/site';
-import { MASTERCLASSES, MASTERCLASS_FAQS } from '../../../data/masterclasses';
+import { BATUMI_MOSAIC_MASTERCLASS, MASTERCLASS_FAQS } from '../../../data/masterclasses';
 import { absoluteUrl } from '../../../lib/urls';
 
 const canonicalPath = '/ka/masterclasses/';
@@ -11,40 +11,24 @@ const breadcrumbJsonLd = {
   '@type': 'BreadcrumbList',
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'მთავარი', item: absoluteUrl('/ka/', Astro.site) },
-    { '@type': 'ListItem', position: 2, name: 'მასტერკლასები', item: absoluteUrl(canonicalPath, Astro.site) },
+    { '@type': 'ListItem', position: 2, name: 'მოზაიკის მასტერკლასი', item: absoluteUrl(canonicalPath, Astro.site) },
   ],
 };
 
 const serviceJsonLd = {
   '@type': 'Service',
-  name: 'ბათუმის მოზაიკისა და ქართული სამზარეულოს მასტერკლასები',
-  serviceType: 'Batumi Mosaic Art & Georgian Culinary Workshops',
+  name: BATUMI_MOSAIC_MASTERCLASS.title.ka,
+  serviceType: 'Batumi Mosaic Art Workshop',
   provider: { '@id': `${absoluteUrl('/', Astro.site)}#organization` },
-  areaServed: [
-    { '@type': 'Place', name: 'ბათუმი, აჭარა, საქართველო' },
-    { '@type': 'Place', name: 'მტირალა და მაჭახელა, აჭარა' },
-    { '@type': 'Place', name: 'მესტია, ზემო სვანეთი' },
-  ],
-  hasOfferCatalog: {
-    '@type': 'OfferCatalog',
-    name: 'ბათუმის მოზაიკისა და ქართული სამზარეულოს მასტერკლასები',
-    itemListElement: MASTERCLASSES.map((item) => {
-      const offer: Record<string, unknown> = {
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'Service',
-          name: item.title.ka,
-          description: `${item.regionLabel.ka} — ${item.badgeDuration.ka}. ${item.summary.ka}`,
-        },
-        url: `${absoluteUrl(canonicalPath, Astro.site)}#${item.slug}`,
-      };
-      if (typeof item.pricePerPersonGel === 'number') {
-        offer.price = String(item.pricePerPersonGel);
-        offer.priceCurrency = 'GEL';
-        offer.availability = 'https://schema.org/InStock';
-      }
-      return offer;
-    }),
+  areaServed: [{ '@type': 'Place', name: 'ბათუმი, აჭარა, საქართველო' }],
+  offers: {
+    '@type': 'Offer',
+    name: BATUMI_MOSAIC_MASTERCLASS.title.ka,
+    description: `${BATUMI_MOSAIC_MASTERCLASS.regionLabel.ka} — ${BATUMI_MOSAIC_MASTERCLASS.badgeDuration.ka}, ${BATUMI_MOSAIC_MASTERCLASS.badgeFormat.ka}. ${BATUMI_MOSAIC_MASTERCLASS.summary.ka}`,
+    price: String(BATUMI_MOSAIC_MASTERCLASS.pricePerPersonGel),
+    priceCurrency: 'GEL',
+    url: `${absoluteUrl(canonicalPath, Astro.site)}#${BATUMI_MOSAIC_MASTERCLASS.slug}`,
+    availability: 'https://schema.org/InStock',
   },
 };
 
@@ -62,22 +46,22 @@ const faqJsonLd = {
 ---
 
 <BaseLayout
-  title={`ბათუმის მოზაიკა (60 ₾) და ქართული სამზარეულოს მასტერკლასები | ${SITE.shortBrand}`}
-  description="ბათუმის თემატიკის მოზაიკის მასტერკლასი (კაცზე 60 ₾, მინ. 4 – მაქს. 10 ადამიანი, 2–3 საათი, ნამუშევარი მიგაქვთ თან) და კულინარიული მასტერკლასები ბათუმსა და მესტიაში."
+  title={`ბათუმის მოზაიკის მასტერკლასი (80 ₾ კაცზე · 4–10 სტუმარი · 2–3 სთ) | ${SITE.shortBrand}`}
+  description="ბათუმის თემატიკის მოზაიკის მასტერკლასი მხოლოდ ბათუმში: კაცზე 80 ლარი, მინიმუმ 4 და მაქსიმუმ 10 ადამიანი, 2–3 საათი, ნამუშევარი მიგაქვთ თან."
   canonicalPath={canonicalPath}
   alternateEnPath="/masterclasses/"
   alternateKaPath="/ka/masterclasses/"
   alternatePlPath="/pl/masterclasses/"
   alternateUkPath="/uk/masterclasses/"
   alternateHePath="/he/masterclasses/"
+  alternateArPath="/ar/masterclasses/"
   lang="ka"
   ogImage="/images/batumi-walk.webp"
   keywords={[
-    'ბათუმის მოზაიკის მასტერკლასი 60 ლარი',
+    'ბათუმის მოზაიკის მასტერკლასი 80 ლარი',
+    'მოზაიკის მასტერკლასი მხოლოდ ბათუმში',
     'მოზაიკა ბათუმში ნამუშევარი მიაქვთ თან',
-    'ქართული სამზარეულოს მასტერკლასი ბათუმი',
-    'აჭარული ხაჭაპურის მასტერკლასი',
-    'სვანური კუბდარი მესტია',
+    'ბათუმის შემოქმედებითი მასტერკლასი',
     SITE.brandName,
   ]}
   jsonLd={[breadcrumbJsonLd, serviceJsonLd, faqJsonLd]}

@@ -1,7 +1,11 @@
 ---
-import { SITE } from '../data/site';
+import { SITE, PICKUP_POINTS } from '../data/site';
+import { PL_PICKUP_POINTS } from '../data/i18n-pl';
+import { UK_PICKUP_POINTS } from '../data/i18n-uk';
+import { HE_PICKUP_POINTS } from '../data/i18n-he';
+import { AR_PICKUP_POINTS } from '../data/i18n-ar';
 import {
-  MASTERCLASSES,
+  BATUMI_MOSAIC_MASTERCLASS,
   MASTERCLASS_FAQS,
   MASTERCLASS_STEPS,
   formatMasterclassApproxCurrency,
@@ -18,570 +22,540 @@ const isKa = lang === 'ka';
 const isPl = lang === 'pl';
 const isUk = lang === 'uk';
 const isHe = lang === 'he';
+const isAr = lang === 'ar';
 
 const lp = (path: string) => withBase(localizePath(path, lang));
 const homePath = lp('/');
 const toursPath = lp('/tours/');
-const transfersPath = lp('/transfers/');
-const mtiFoodTourPath = lp('/tours/mtirala-hike-homemade-food/');
-const machakhelaTourPath = lp('/tours/machakhela-guided-hiking/');
-const mestiaWinterPath = lp('/tours/mestia-svaneti-winter-adventure/');
+
+const KA_PICKUP_POINTS: Record<string, { name: string; district: string; address: string }> = {
+  'europe-square': {
+    name: 'ევროპის მოედანი (Europe Square)',
+    district: 'ძველი ბათუმის ცენტრი',
+    address: 'მემედ აბაშიძის გამზ. 29, ბათუმი',
+  },
+  'argo-cable-car': {
+    name: 'საბაგირო გზა „არგო“ (Argo)',
+    district: 'პორტი და საბაგიროს ქვედა სადგური',
+    address: 'ბაქოს ქ. 1, ბათუმი 6010',
+  },
+  'batumi-central-park': {
+    name: 'ბათუმის ცენტრალური პარკი',
+    district: '6 მაისის პარკი და ტბისპირა ზოლი',
+    address: 'ჰ. აბაშიძის ქ. (JJXH+6C3), ბათუმი',
+  },
+  'euphoria-hotel': {
+    name: 'სასტუმრო Euphoria Batumi',
+    district: 'ახალი ბულვარი',
+    address: 'ლეხ და მარია კაჩინსკების ქ. 1, ბათუმი',
+  },
+};
+
+const localizedPickups = PICKUP_POINTS.map((p) => {
+  const tr = isKa
+    ? KA_PICKUP_POINTS[p.id]
+    : isPl
+    ? PL_PICKUP_POINTS[p.id]
+    : isUk
+    ? UK_PICKUP_POINTS[p.id]
+    : isHe
+    ? HE_PICKUP_POINTS[p.id]
+    : isAr
+    ? AR_PICKUP_POINTS[p.id]
+    : undefined;
+  return {
+    id: p.id,
+    name: tr?.name || p.name,
+    district: tr?.district || p.district,
+    address: tr?.address || p.address,
+    mapsUrl: p.mapsUrl,
+  };
+});
+
+const item = BATUMI_MOSAIC_MASTERCLASS;
+const rateGel = item.pricePerPersonGel;
+const minG = item.minGuests;
+const maxG = item.maxGuests;
+const guestOptions = Array.from({ length: maxG - minG + 1 }, (_, idx) => minG + idx);
+const approxUnit = formatMasterclassApproxCurrency(rateGel);
+const defaultTotalGel = rateGel * minG;
+const approxDefaultTotal = formatMasterclassApproxCurrency(defaultTotalGel);
 
 const copy = isKa
   ? {
       breadcrumbHome: 'მთავარი',
-      breadcrumbCurrent: 'მასტერკლასები',
-      eyebrow: 'ხელოვნება და კულინარია · ბათუმი და სვანეთი',
-      h1: 'ბათუმის მოზაიკისა და ქართული სამზარეულოს მასტერკლასები',
+      breadcrumbCurrent: 'მოზაიკის მასტერკლასი',
+      eyebrow: 'მხოლოდ ბათუმში · 80 ₾ კაცზე · 2–3 საათი',
+      h1: 'ბათუმის თემატიკის მოზაიკის მასტერკლასი',
       intro:
-        'შექმენით ბათუმის თემატიკის მოზაიკა და წაიღეთ ნამუშევარი თან (60 ₾ კაცზე · 4–10 სტუმარი · 2–3 საათი), ან ისწავლეთ აჭარული ხაჭაპურის, ხინკლის, სინორის, ბორანოსა და სვანური კუბდარის მომზადება.',
-      jumpCatalog: 'იხილეთ მასტერკლასები',
-      jumpRegions: 'ბათუმი და მესტია',
-      jumpInquiry: 'დაჯავშნა / ფასის მოთხოვნა',
-      pillLocLabel: 'ლოკაციები',
-      pillLocValue: 'ბათუმი / აჭარა და მესტია / სვანეთი',
-      pillFormatLabel: 'ჯგუფი და ფორმატი',
-      pillFormatValue: 'მოზაიკა 4–10 კაცი · კულინარია 2–20',
-      pillDietLabel: 'შედეგი',
-      pillDietValue: 'მოზაიკა მიგაქვთ თან · სრული სუფრა',
-      pillQuoteLabel: 'ფასი და დაჯავშნა',
-      pillQuoteValue: 'მოზაიკა 60 ₾/კაცი · კულინარია შეთანხმებით',
-      catalogEyebrow: 'პრაქტიკული ვორქშოპები',
-      catalogHeading: 'აირჩიეთ მასტერკლასი ბათუმში ან სვანეთში',
-      catalogLead:
-        'ბათუმის თემატიკის მოზაიკის მასტერკლასი ღირს 60 ₾ კაცზე (მინ. 4 – მაქს. 10 ადამიანი, 2–3 საათი, ნამუშევარი მიგაქვთ თან). კულინარიული მასტერკლასების ფასი ითვლება ინდივიდუალურად.',
-      filterLabel: 'ლოკაციის ფილტრი',
-      filterAll: 'ყველა ლოკაცია',
-      filterBatumi: 'ბათუმი და აჭარა',
-      filterSvaneti: 'მესტია და სვანეთი',
-      filterStatusPrefix: 'ნაჩვენებია',
-      filterStatusSuffix: 'მასტერკლასი',
+        'შექმენით ბათუმის თემატიკის საკუთარი მოზაიკა 2–3 საათში (80 ₾ კაცზე · მინ. 4 – მაქს. 10 ადამიანი · მხოლოდ ბათუმში). ყველა მასალა შედის და ნამუშევარი მიგაქვთ თან.',
+      jumpCard: 'ფასი და დეტალები',
+      jumpPickups: 'შეხვედრის წერტილები',
+      jumpSteps: 'როგორ მუშაობს',
+      jumpBooking: 'დაჯავშნა (80 ₾/კაცი)',
+      pillLocLabel: 'ლოკაცია',
+      pillLocValue: 'მხოლოდ ბათუმში · 4 გასვლის წერტილი',
+      pillPriceLabel: 'ფასი',
+      pillPriceValue: '80 ₾ კაცზე',
+      pillGroupLabel: 'ჯგუფის ზომა',
+      pillGroupValue: 'მინ. 4 – მაქს. 10 ადამიანი',
+      pillDurationLabel: 'ხანგრძლივობა და შედეგი',
+      pillDurationValue: '2–3 საათი · ნამუშევარი მიგაქვთ თან',
+      showcaseEyebrow: 'ბათუმის ხელნაკეთი გამოცდილება',
+      showcaseHeading: 'მოზაიკის მასტერკლასის პროგრამა და ფასი',
       createLabel: 'რას შექმნით:',
-      dishesLabel: 'რას მოამზადებთ:',
-      includedLabel: 'რა შედის:',
-      mosaicRateLabel: 'ფიქსირებული ფასი · ყველა მასალა შედის',
-      mosaicPerPersonSuffix: ' / კაცზე',
-      mosaicTakeHomeLabel: 'ნამუშევარი მიგაქვთ თან',
-      mosaicGuestsLabel: 'აირჩიეთ სტუმრების რაოდენობა (მინ. 4 – მაქს. 10)',
-      mosaicGuestWord: 'სტუმარი',
-      mosaicTotalLabel: 'ჯამური ფასი',
-      mosaicBookWa: 'დაჯავშნა WhatsApp-ით',
-      mosaicBookForm: 'ფორმით მოთხოვნა →',
-      mosaicEstimatePrefix: 'მოზაიკის გათვლა',
-      mosaicRangeNote: 'მოზაიკის ჯგუფში დაიშვება მინ. 4 და მაქს. 10 სტუმარი (60 ₾/კაცი)',
-      quoteLabel: 'ინდივიდუალური ფასი',
-      quoteSub: 'დამოკიდებულია სტუმრების რაოდენობაზე და ტრანსფერზე',
-      btnRequestQuote: 'ფასის მოთხოვნა →',
-      btnBookWa: 'WhatsApp-ით მოწერა',
-      regionsEyebrow: 'ორი კულინარიული რეგიონი',
-      regionsHeading: 'სად ტარდება მასტერკლასები',
-      regionsLead:
-        'აირჩიეთ შავი ზღვის სუბტროპიკული აჭარის სოფლის სამზარეულოები ან ზემო სვანეთის მაღალმთიანი კერა მესტიაში.',
-      batumiTag: 'აჭარა · ბათუმი · მტირალა · მაჭახელა',
-      batumiTitle: 'ბათუმი და აჭარის სოფლის სამზარეულოები',
-      batumiDesc:
-        'სტუმრობა ადგილობრივ ოჯახებში ბათუმიდან 30–50 წუთის სავალზე. მოამზადეთ აჭარული ხაჭაპური, სინორი, ბორანო, მჭადი და ხინკალი — იდეალურია ცალკე აქტივობად ან მტირალასა და მაჭახელას ტურებთან ერთად.',
-      batumiLink1: 'მტირალას ლაშქრობა + სოფლის სადილი',
-      batumiLink2: 'მაჭახელას ტური',
-      svanetiTag: 'ზემო სვანეთი · მესტია',
-      svanetiTitle: 'მესტია და სვანეთის მთის კულინარია',
-      svanetiDesc:
-        'იდეალური საღამოს პროგრამა ზაფხულის ლაშქრობის ან ზამთრის სრიალის შემდეგ მესტიაში: მოამზადეთ კუბდარი, ჭვიშტარი, თაშმიჯაბი და სვანური მარილი ადგილობრივ საოჯახო კერაზე.',
-      svanetiLink1: '8-დღიანი მესტიის ზამთრის ტური',
-      svanetiLink2: 'მესტიის 4x4 ტრანსფერები',
-      stepsEyebrow: 'როგორ მუშაობს',
-      stepsHeading: '4 მარტივი ნაბიჯი სუფრამდე',
-      inquiryEyebrow: 'უფასო შეთავაზება · 0% საკომისიო',
-      inquiryHeading: 'მოითხოვეთ მასტერკლასის ინდივიდუალური ფასი',
-      inquiryLead:
-        'შეავსეთ სასურველი ლოკაცია, კერძები და სტუმრების რაოდენობა — მოგიმზადებთ მზა შეტყობინებას ერთი კლიკით WhatsApp-ში ან Telegram-ში გასაგზავნად.',
-      locLegend: 'სად გსურთ მასტერკლასი? *',
-      locOptBatumi: 'ბათუმი / აჭარა',
-      locOptBatumiSub: 'ქალაქი ან მტირალა / მაჭახელას სოფლები',
-      locOptSvaneti: 'მესტია / სვანეთი',
-      locOptSvanetiSub: 'მესტიის საოჯახო სამზარეულოები',
-      locOptBoth: 'მოქნილი / ორივე რეგიონი',
-      locOptBothSub: 'გირჩევთ საუკეთესო ვარიანტს მარშრუტის მიხედვით',
-      classesLegend: 'სასურველი მასტერკლასები (აირჩიეთ ერთი ან მეტი)',
-      customClassOpt: 'ინდივიდუალური კომბინაცია (მინდა კერძების შერევა)',
+      includedLabel: 'რა შედის ფასში:',
+      rateLabel: 'ფიქსირებული ტარიფი · ყველა მასალა შედის',
+      perPersonSuffix: ' / კაცზე',
+      takeHomeLabel: 'ნამუშევარი მიგაქვთ თან',
+      guestsLabel: 'აირჩიეთ სტუმრების რაოდენობა (მინ. 4 – მაქს. 10)',
+      guestWord: 'ადამიანი',
+      totalLabel: 'ჯამური ფასი',
+      bookWa: 'დაჯავშნა WhatsApp-ით',
+      bookForm: 'დაჯავშნა ფორმით →',
+      pickupsEyebrow: 'შეხვედრისა და წაყვანის წერტილები',
+      pickupsHeading: 'ბათუმის 4 ოფიციალური შეხვედრის წერტილი',
+      pickupsLead:
+        'შეგიძლიათ აირჩიოთ ბათუმის 4 ცენტრალური გასვლის წერტილიდან ერთ-ერთი ან პირდაპირ სტუდიაში მობრძანდეთ. დააჭირეთ რუკას ზუსტი პინის სანახავად ან აირჩიეთ ჯავშნისთვის.',
+      pickupStopLabel: 'წერტილი',
+      pickupMapLink: 'Google Maps-ში ნახვა ↗',
+      pickupSelectBtn: 'წერტილის არჩევა →',
+      pickupLabel: 'შეხვედრის / აყვანის წერტილი ბათუმში',
+      pickupHint: 'აირჩიეთ ერთ-ერთი ცენტრალური წერტილი ან პირდაპირი მისვლა სტუდიაში',
+      pickupDirectOpt: 'პირდაპირ სტუდიაში მისვლა / ბათუმის სასტუმროდან წაყვანა',
+      stepsEyebrow: 'როგორ ტარდება',
+      stepsHeading: '4 მარტივი ნაბიჯი თქვენს მოზაიკამდე',
+      bookingEyebrow: 'პირდაპირი დაჯავშნა · 0% საკომისიო',
+      bookingHeading: 'დაჯავშნეთ ბათუმის მოზაიკის მასტერკლასი',
+      bookingLead:
+        'აირჩიეთ სასურველი თარიღი და სტუმრების რაოდენობა (4–10 ადამიანი, კაცზე 80 ₾). ფორმა მოამზადებს მზა შეტყობინებას WhatsApp-ში ან Telegram-ში გასაგზავნად.',
       dateLabel: 'სასურველი თარიღი',
-      dateHint: 'მიუთითეთ მიახლოებითი თარიღი, თუ ჯერ არ ხართ დარწმუნებული',
-      guestsLabel: 'სტუმრების რაოდენობა *',
-      guestsHint: 'მოზრდილები და ბავშვები (1–30)',
-      guestsError: 'გთხოვთ მიუთითოთ სტუმრების რაოდენობა (1–30).',
-      dietLabel: 'კვებითი მოთხოვნები და ტრანსფერი',
-      dietHint: 'ვეგეტარიანული, ჰალალი, ალერგიები ან სასტუმროდან წაყვანა',
-      dietPlaceholder: 'მაგ. 2 ვეგეტარიანელი, აიყვანეთ ბათუმის სასტუმროდან...',
+      dateHint: 'მიუთითეთ სავარაუდო თარიღი, თუ გეგმა ჯერ მოქნილია',
+      formGuestsLabel: 'სტუმრების რაოდენობა (მინ. 4 – მაქს. 10) *',
+      formGuestsHint: 'ფიქსირებული ფასი: 80 ₾ კაცზე (320 ₾ – 800 ₾)',
+      motifLabel: 'სასურველი ბათუმის მოტივი (არასავალდებულო)',
+      motifHint: 'მაგ. შუქურა, ზღვის ტალღები, პალმები ან ძველი ბათუმი',
+      motifPlaceholder: 'მაგ. ბათუმის შუქურა და ზღვის ტალღები...',
       nameLabel: 'სახელი და გვარი *',
       nameHint: 'როგორ მოგმართოთ',
       nameError: 'გთხოვთ შეიყვანოთ მინიმუმ 2 სიმბოლო.',
       contactLabel: 'WhatsApp / ტელეფონი ან ელ-ფოსტა *',
       contactHint: 'მაგ. +995 5XX XX XX XX ან email@example.com',
       contactError: 'გთხოვთ მიუთითოთ საკონტაქტო ნომერი ან ელ-ფოსტა.',
-      notesLabel: 'დამატებითი კითხვები ან სასურველი ტური',
-      notesPlaceholder: 'მაგ. გვსურს მტირალას ლაშქრობასთან ან მესტიის 4x4 ტრანსფერთან შეთავსება...',
-      submitBtn: 'მოთხოვნის მომზადება →',
+      notesLabel: 'დამატებითი კითხვები ან სასურველი დრო',
+      notesPlaceholder: 'მაგ. გვსურს საღამოს 17:00-ზე ან ბავშვების მონაწილეობით...',
+      submitBtn: 'ჯავშნის მომზადება →',
       waDirectBtn: 'პირდაპირ WhatsApp-ში მოწერა',
       tgDirectBtn: 'Telegram',
       resultBadge: '✓ მოთხოვნა მზადაა გასაგზავნად',
-      resultHeading: 'თქვენი მასტერკლასის შეჯამება',
+      resultHeading: 'თქვენი მოზაიკის მასტერკლასის შეჯამება',
       resultSendWa: 'გაგზავნა WhatsApp-ით →',
       resultSendTg: 'გაგზავნა Telegram-ით →',
       resultCopy: 'ტექსტის კოპირება',
       resultCopied: 'ტექსტი დაკოპირდა!',
       faqEyebrow: 'ხშირი კითხვები',
-      faqHeading: 'კულინარიული მასტერკლასების პირობები',
+      faqHeading: 'ბათუმის მოზაიკის მასტერკლასის პირობები',
       expandAll: 'ყველას გაშლა',
       collapseAll: 'ყველას ჩაკეცვა',
-      allToursCta: 'ყველა ტურის ნახვა',
-      waIntro: 'გამარჯობა Minimalism Tours Georgia! მაინტერესებს ქართული სამზარეულოს მასტერკლასის ფასი:',
-      waGeneric:
-        'გამარჯობა Minimalism Tours Georgia! მაინტერესებს ქართული სამზარეულოს მასტერკლასი (ბათუმი / სვანეთი).',
+      allToursCta: 'ბათუმის და საქართველოს ტურები',
+      waIntro: 'გამარჯობა Minimalism Tours Georgia! მინდა დავჯავშნო ბათუმის მოზაიკის მასტერკლასი (მხოლოდ ბათუმში, 80 ₾/კაცი, 2–3 სთ):',
     }
   : isPl
   ? {
       breadcrumbHome: 'Start',
-      breadcrumbCurrent: 'Warsztaty kulinarne',
-      eyebrow: 'Sztuka i Kuchnia · Batumi i Swanetia',
-      h1: 'Warsztaty Mozaiki w Batumi i Kuchni Gruzińskiej',
+      breadcrumbCurrent: 'Warsztaty Mozaiki Batumi',
+      eyebrow: 'Tylko w Batumi · 80 ₾ / os. · 2–3 godz.',
+      h1: 'Warsztaty Mozaiki z Motywem Batumi',
       intro:
-        'Stwórz własną mozaikę z motywem Batumi i zabierz ją do domu (60 ₾/os. · 4–10 osób · 2–3 godz.), albo upiecz chaczapuri po adżarsku, chinkali, sinor, borano i swaneckie kubdari.',
-      jumpCatalog: 'Zobacz warsztaty',
-      jumpRegions: 'Batumi i Mestia',
-      jumpInquiry: 'Rezerwacja / Wycena',
-      pillLocLabel: 'Lokalizacje',
-      pillLocValue: 'Batumi / Adżaria i Mestia / Swanetia',
-      pillFormatLabel: 'Grupy i format',
-      pillFormatValue: 'Mozaika 4–10 os. · Gotowanie 2–20',
-      pillDietLabel: 'Rezultat',
-      pillDietValue: 'Mozaika na własność · Uczta przy stole',
-      pillQuoteLabel: 'Cennik',
-      pillQuoteValue: 'Mozaika 60 ₾/os. · Kuchnia: wycena',
-      catalogEyebrow: 'Warsztaty praktyczne',
-      catalogHeading: 'Wybierz warsztaty mozaiki lub gotowania',
-      catalogLead:
-        'Warsztaty mozaiki z motywem Batumi kosztują 60 ₾ za osobę (min. 4 – maks. 10 osób, 2–3 godz., gotową pracę zabierasz do domu). Warsztaty kulinarne wyceniamy indywidualnie.',
-      filterLabel: 'Filtruj według lokalizacji',
-      filterAll: 'Wszystkie lokalizacje',
-      filterBatumi: 'Batumi i Adżaria',
-      filterSvaneti: 'Mestia i Swanetia',
-      filterStatusPrefix: 'Wyświetlono',
-      filterStatusSuffix: 'warsztatów',
+        'Stwórz własną mozaikę inspirowaną Batumi w 2–3 godziny (80 ₾ GEL za osobę · min. 4 – maks. 10 osób · wyłącznie w Batumi). Wszystkie materiały w cenie, a gotową pracę zabierasz ze sobą.',
+      jumpCard: 'Cena i szczegóły',
+      jumpPickups: 'Miejsca zbiórki',
+      jumpSteps: 'Jak to działa',
+      jumpBooking: 'Rezerwacja (80 ₾/os.)',
+      pillLocLabel: 'Lokalizacja',
+      pillLocValue: 'Wyłącznie w Batumi · 4 punkty zbiórki',
+      pillPriceLabel: 'Cena',
+      pillPriceValue: '80 ₾ GEL za osobę',
+      pillGroupLabel: 'Wielkość grupy',
+      pillGroupValue: 'Min. 4 – Maks. 10 osób',
+      pillDurationLabel: 'Czas i pamiątka',
+      pillDurationValue: '2–3 godz. · Zabierasz pracę ze sobą',
+      showcaseEyebrow: 'Kreatywne warsztaty w Batumi',
+      showcaseHeading: 'Program i cennik warsztatów mozaiki',
       createLabel: 'Co stworzysz:',
-      dishesLabel: 'Co przygotujesz:',
       includedLabel: 'W cenie warsztatów:',
-      mosaicRateLabel: 'Stała cena · Wszystkie materiały w cenie',
-      mosaicPerPersonSuffix: ' / os.',
-      mosaicTakeHomeLabel: 'Zabierasz swoją pracę do domu',
-      mosaicGuestsLabel: 'Wybierz liczbę osób (min. 4 – maks. 10)',
-      mosaicGuestWord: 'osób',
-      mosaicTotalLabel: 'Łączna cena',
-      mosaicBookWa: 'Rezerwuj na WhatsApp',
-      mosaicBookForm: 'Zarezerwuj przez formularz →',
-      mosaicEstimatePrefix: 'Szacunek za mozaikę',
-      mosaicRangeNote: 'Warsztaty mozaiki wymagają min. 4 i maks. 10 osób (60 ₾/os.)',
-      quoteLabel: 'Wycena indywidualna',
-      quoteSub: 'Zależy od liczby osób i ewentualnego odbioru',
-      btnRequestQuote: 'Zapytaj o wycenę →',
-      btnBookWa: 'Napisz na WhatsApp',
-      regionsEyebrow: 'Dwa regiony kulinarne',
-      regionsHeading: 'Gdzie odbywają się warsztaty',
-      regionsLead:
-        'Gotuj w zielonych dolinach Adżarii niedaleko Batumi albo w alpejskiej kuchni Górnej Swanetii w Mestii.',
-      batumiTag: 'Adżaria · Batumi · Mtirala · Machakhela',
-      batumiTitle: 'Batumi i wiejskie kuchnie Adżarii',
-      batumiDesc:
-        'Rodzinne gospodarstwa 30–50 minut od centrum Batumi. Idealne na samodzielne popołudnie kulinarne lub w połączeniu z trekkingiem w Parku Narodowym Mtirala czy dolinie Machakhela.',
-      batumiLink1: 'Mtirala + domowy obiad',
-      batumiLink2: 'Wycieczka do Machakhela',
-      svanetiTag: 'Górna Swanetia · Mestia',
-      svanetiTitle: 'Mestia i alpejska kuchnia Swanetii',
-      svanetiDesc:
-        'Rozgrzewający wieczór po górskim trekkingu lub nartach w Mestii: przygotuj kubdari ze swanecką solą, chvisztari z serem sulguni i kremowe taszmijabi.',
-      svanetiLink1: '8-dniowa zima w Mestii',
-      svanetiLink2: 'Transfery 4x4 z Mestii',
-      stepsEyebrow: 'Jak to działa',
-      stepsHeading: '4 kroki do wspólnego gruzińskiego stołu',
-      inquiryEyebrow: 'Bezpośrednia wycena · 0% prowizji',
-      inquiryHeading: 'Poproś o indywidualną wycenę warsztatów',
-      inquiryLead:
-        'Wybierz region, interesujące Cię dania i liczbę osób — przygotujemy gotową wiadomość do wysłania jednym kliknięciem na WhatsApp lub Telegram.',
-      locLegend: 'Gdzie chcesz gotować? *',
-      locOptBatumi: 'Batumi / Adżaria',
-      locOptBatumiSub: 'Okolice Batumi, Mtirala lub Machakhela',
-      locOptSvaneti: 'Mestia / Swanetia',
-      locOptSvanetiSub: 'Rodzinna kuchnia górska w Mestii',
-      locOptBoth: 'Elastycznie / Oba regiony',
-      locOptBothSub: 'Dobierzemy najlepszą opcję do Twojego planu',
-      classesLegend: 'Preferowane warsztaty (wybierz jedno lub więcej)',
-      customClassOpt: 'Własny miks dań (połączymy wybrane przepisy)',
+      rateLabel: 'Stała cena · Wszystkie materiały w cenie',
+      perPersonSuffix: ' / os.',
+      takeHomeLabel: 'Gotową mozaikę zabierasz do domu',
+      guestsLabel: 'Wybierz liczbę osób (min. 4 – maks. 10)',
+      guestWord: 'osób',
+      totalLabel: 'Łączna cena',
+      bookWa: 'Rezerwuj na WhatsApp',
+      bookForm: 'Zarezerwuj przez formularz →',
+      pickupsEyebrow: 'Miejsca zbiórki i spotkań w Batumi',
+      pickupsHeading: '4 zweryfikowane punkty zbiórki w Batumi',
+      pickupsLead:
+        'Możesz spotkać się z nami w jednym z 4 centralnych punktów w Batumi lub przyjść bezpośrednio do pracowni. Kliknij pinezkę na mapie albo wybierz punkt do rezerwacji.',
+      pickupStopLabel: 'Punkt',
+      pickupMapLink: 'Otwórz w Google Maps ↗',
+      pickupSelectBtn: 'Wybierz punkt →',
+      pickupLabel: 'Miejsce spotkania / odbioru w Batumi',
+      pickupHint: 'Wybierz jeden z 4 punktów w Batumi lub dojazd własny do pracowni',
+      pickupDirectOpt: 'Dojazd własny do pracowni / Odbiór z hotelu w Batumi',
+      stepsEyebrow: 'Przebieg zajęć',
+      stepsHeading: '4 kroki do własnej mozaiki z Batumi',
+      bookingEyebrow: 'Rezerwacja bezpośrednia · 0% prowizji',
+      bookingHeading: 'Zarezerwuj warsztaty mozaiki w Batumi',
+      bookingLead:
+        'Wybierz preferowany termin i liczbę uczestników (4–10 osób, 80 ₾ za osobę), a przygotujemy gotową wiadomość do wysłania na WhatsApp lub Telegram.',
       dateLabel: 'Preferowana data',
-      dateHint: 'Może być przybliżona, jeśli jeszcze planujesz termin',
-      guestsLabel: 'Liczba gości *',
-      guestsHint: 'Dorośli i dzieci (1–30)',
-      guestsError: 'Podaj liczbę uczestników od 1 do 30.',
-      dietLabel: 'Diety i transport z hotelu',
-      dietHint: 'Wegetariańskie, wegańskie, alergie lub odbiór z hotelu',
-      dietPlaceholder: 'np. 2 os. wege, odbiór z hotelu w Batumi...',
+      dateHint: 'Może być orientacyjna, jeśli termin jest elastyczny',
+      formGuestsLabel: 'Liczba uczestników (min. 4 – maks. 10) *',
+      formGuestsHint: 'Stała stawka: 80 ₾ GEL / osoba (320 ₾ – 800 ₾)',
+      motifLabel: 'Preferowany motyw Batumi (opcjonalnie)',
+      motifHint: 'np. latarnia morska, fale Morza Czarnego, palmy lub Stare Batumi',
+      motifPlaceholder: 'np. latarnia morska w Batumi i fale...',
       nameLabel: 'Twoje imię i nazwisko *',
       nameHint: 'Abyśmy wiedzieli, jak się zwrócić',
       nameError: 'Wpisz co najmniej 2 znaki.',
       contactLabel: 'WhatsApp / Telefon lub E-mail *',
       contactHint: 'np. +48 600 000 000 lub email@example.com',
-      contactError: 'Podaj numer kontaktowy lub adres e-mail.',
-      notesLabel: 'Dodatkowe pytania lub łączenie z wycieczką',
-      notesPlaceholder: 'np. chcemy połączyć warsztaty z trekkingiem w Mtirala lub transferem w Mestii...',
-      submitBtn: 'Przygotuj zapytanie o cenę →',
+      contactError: 'Podaj numer telefonu lub adres e-mail.',
+      notesLabel: 'Dodatkowe pytania lub preferowana godzina',
+      notesPlaceholder: 'np. popołudnie o 17:00 lub udział dzieci z rodzicami...',
+      submitBtn: 'Przygotuj rezerwację →',
       waDirectBtn: 'Napisz od razu na WhatsApp',
       tgDirectBtn: 'Telegram',
-      resultBadge: '✓ Zapytanie gotowe do wysyłki',
-      resultHeading: 'Podsumowanie zapytania o warsztaty',
+      resultBadge: '✓ Zgłoszenie gotowe do wysyłki',
+      resultHeading: 'Podsumowanie rezerwacji warsztatów mozaiki',
       resultSendWa: 'Wyślij przez WhatsApp →',
       resultSendTg: 'Wyślij przez Telegram →',
       resultCopy: 'Kopiuj tekst',
       resultCopied: 'Skopiowano do schowka!',
       faqEyebrow: 'Pytania i odpowiedzi',
-      faqHeading: 'Warunki warsztatów kulinarnych',
+      faqHeading: 'Zasady warsztatów mozaiki w Batumi',
       expandAll: 'Rozwiń wszystkie',
       collapseAll: 'Zwiń wszystkie',
-      allToursCta: 'Zobacz wszystkie wycieczki',
-      waIntro: 'Dzień dobry Minimalism Tours Georgia! Poproszę o wycenę gruzińskich warsztatów kulinarnych:',
-      waGeneric:
-        'Dzień dobry Minimalism Tours Georgia! Chciałbym zapytać o warsztaty kulinarne (Batumi / Swanetia).',
+      allToursCta: 'Zobacz wycieczki z Batumi',
+      waIntro: 'Dzień dobry Minimalism Tours Georgia! Chcę zarezerwować warsztaty mozaiki w Batumi (80 GEL/os., 2–3 godz.):',
     }
   : isUk
   ? {
       breadcrumbHome: 'Головна',
-      breadcrumbCurrent: 'Майстер-класи',
-      eyebrow: 'Творчість і Кулінарія · Батумі та Сванетія',
-      h1: 'Майстер-класи з мозаїки в Батумі та грузинської кухні',
+      breadcrumbCurrent: 'Мозаїка в Батумі',
+      eyebrow: 'Лише в Батумі · 80 ₾ / особа · 2–3 год',
+      h1: 'Майстер-клас із мозаїки на тематику Батумі',
       intro:
-        'Створіть авторську мозаїку на тему Батумі та заберіть її з собою (60 ₾/особа · 4–10 гостей · 2–3 год), або спечіть аджарське хачапурі, хінкалі, сінорі, борано та сванське кубдарі.',
-      jumpCatalog: 'Обрати майстер-клас',
-      jumpRegions: 'Батумі та Местія',
-      jumpInquiry: 'Забронювати / Дізнатися ціну',
-      pillLocLabel: 'Локації',
-      pillLocValue: 'Батумі / Аджарія та Местія / Сванетія',
-      pillFormatLabel: 'Групи та формат',
-      pillFormatValue: 'Мозаїка 4–10 осіб · Кулінарія 2–20',
-      pillDietLabel: 'Результат',
-      pillDietValue: 'Мозаїка з собою · Щедре застілля',
-      pillQuoteLabel: 'Вартість',
-      pillQuoteValue: 'Мозаїка 60 ₾/ос. · Кухня: під запит',
-      catalogEyebrow: 'Практичні воркшопи',
-      catalogHeading: 'Оберіть майстер-клас у Батумі чи Сванетії',
-      catalogLead:
-        'Майстер-клас із мозаїки в Батумі коштує 60 ₾ з особи (мін. 4 – макс. 10 осіб, 2–3 год, готову роботу забираєте з собою). Кулінарні майстер-класи прораховуються індивідуально.',
-      filterLabel: 'Фільтр за локацією',
-      filterAll: 'Усі локації',
-      filterBatumi: 'Батумі та Аджарія',
-      filterSvaneti: 'Местія та Сванетія',
-      filterStatusPrefix: 'Показано',
-      filterStatusSuffix: 'майстер-класів',
+        'Створіть власну мозаїку в стилі Батумі за 2–3 години (80 ₾ GEL з особи · мін. 4 – макс. 10 гостей · лише в Батумі). Усі матеріали включено, а готову роботу забираєте з собою.',
+      jumpCard: 'Ціна та деталі',
+      jumpPickups: 'Точки збору',
+      jumpSteps: 'Як це працює',
+      jumpBooking: 'Забронювати (80 ₾/ос.)',
+      pillLocLabel: 'Локація',
+      pillLocValue: 'Лише в Батумі · 4 точки збору',
+      pillPriceLabel: 'Ціна',
+      pillPriceValue: '80 ₾ GEL з особи',
+      pillGroupLabel: 'Розмір групи',
+      pillGroupValue: 'Мін. 4 – Макс. 10 гостей',
+      pillDurationLabel: 'Тривалість і результат',
+      pillDurationValue: '2–3 год · Виріб забираєте з собою',
+      showcaseEyebrow: 'Творча студія в Батумі',
+      showcaseHeading: 'Програма та вартість майстер-класу з мозаїки',
       createLabel: 'Що створите:',
-      dishesLabel: 'Що готуватимете:',
-      includedLabel: 'Що включено:',
-      mosaicRateLabel: 'Фіксована ціна · Усі матеріали включено',
-      mosaicPerPersonSuffix: ' / особа',
-      mosaicTakeHomeLabel: 'Забираєте виріб із собою',
-      mosaicGuestsLabel: 'Оберіть кількість гостей (мін. 4 – макс. 10)',
-      mosaicGuestWord: 'гостей',
-      mosaicTotalLabel: 'Загальна вартість',
-      mosaicBookWa: 'Забронювати у WhatsApp',
-      mosaicBookForm: 'Замовити через форму →',
-      mosaicEstimatePrefix: 'Розрахунок мозаїки',
-      mosaicRangeNote: 'Для мозаїки потрібно від 4 до 10 гостей (60 ₾/особа)',
-      quoteLabel: 'Індивідуальний прорахунок',
-      quoteSub: 'Залежить від кількості гостей і трансферу',
-      btnRequestQuote: 'Запитати ціну →',
-      btnBookWa: 'Написати у WhatsApp',
-      regionsEyebrow: 'Два кулінарні регіони',
-      regionsHeading: 'Де проходять майстер-класи',
-      regionsLead:
-        'Обирайте затишні сільські кухні Аджарії поблизу Батумі або високогірну садибу у Верхній Сванетії в Местії.',
-      batumiTag: 'Аджарія · Батумі · Мтірала · Мачахела',
-      batumiTitle: 'Батумі та сільські кухні Аджарії',
-      batumiDesc:
-        'Родинні садиби за 30–50 хвилин від Батумі. Чудово підходить як окрема подія або як смачне завершення походу в парк Мтірала чи ущелину Мачахела.',
-      batumiLink1: 'Похід у Мтіралу + домашній обід',
-      batumiLink2: 'Екскурсія в Мачахелу',
-      svanetiTag: 'Верхня Сванетія · Местія',
-      svanetiTitle: 'Местія та високогірна кухня Сванетії',
-      svanetiDesc:
-        'Теплий вечір у Местії після гірського трекінгу або лиж: готуйте кубдарі зі сванською сіллю, чвіштарі з сиром сулугуні та вершковий ташміджабі.',
-      svanetiLink1: '8-денний зимовий тур у Местію',
-      svanetiLink2: '4x4 трансфери з Местії',
-      stepsEyebrow: 'Як це працює',
-      stepsHeading: '4 прості кроки до спільного застілля',
-      inquiryEyebrow: 'Прямий запит · 0% комісії',
-      inquiryHeading: 'Отримайте персональну вартість майстер-класу',
-      inquiryLead:
-        'Оберіть локацію, бажані страви та кількість гостей — ми сформуємо готове повідомлення для миттєвого надсилання у WhatsApp або Telegram.',
-      locLegend: 'Де ви хочете провести майстер-клас? *',
-      locOptBatumi: 'Батумі / Аджарія',
-      locOptBatumiSub: 'Батумі або села Мтірали / Мачахели',
-      locOptSvaneti: 'Местія / Сванетія',
-      locOptSvanetiSub: 'Гірські сімейні кухні в Местії',
-      locOptBoth: 'Гнучко / Обидва регіони',
-      locOptBothSub: 'Порадимо найкращий варіант під маршрут',
-      classesLegend: 'Бажані майстер-класи (оберіть один або кілька)',
-      customClassOpt: 'Індивідуальний мікс страв (поєднаємо рецепти)',
+      includedLabel: 'Що входить у вартість:',
+      rateLabel: 'Фіксована ціна · Усі матеріали включено',
+      perPersonSuffix: ' / особа',
+      takeHomeLabel: 'Забираєте готову мозаїку з собою',
+      guestsLabel: 'Оберіть кількість гостей (мін. 4 – макс. 10)',
+      guestWord: 'гостей',
+      totalLabel: 'Загальна вартість',
+      bookWa: 'Забронювати у WhatsApp',
+      bookForm: 'Забронювати через форму →',
+      pickupsEyebrow: 'Зустріч і точки збору в Батумі',
+      pickupsHeading: '4 офіційні точки збору в Батумі',
+      pickupsLead:
+        'Можете зустрітися з нами на будь-якій із 4 центральних точок у Батумі або прийти безпосередньо до студії. Натисніть на мапу для точного піну або оберіть точку для запису.',
+      pickupStopLabel: 'Точка',
+      pickupMapLink: 'Відкрити в Google Maps ↗',
+      pickupSelectBtn: 'Обрати точку →',
+      pickupLabel: 'Точка збору / зустрічі в Батумі',
+      pickupHint: 'Оберіть одну з 4 точок у Батумі або прибуття напряму в студію',
+      pickupDirectOpt: 'Прибуття напряму в студію / Забір із готелю в Батумі',
+      stepsEyebrow: 'Як усе відбувається',
+      stepsHeading: '4 прості кроки до вашої мозаїки',
+      bookingEyebrow: 'Пряме бронювання · 0% комісії',
+      bookingHeading: 'Забронюйте майстер-клас із мозаїки в Батумі',
+      bookingLead:
+        'Оберіть бажану дату та кількість гостей (4–10 осіб, 80 ₾ з особи) — сформуємо готове повідомлення для миттєвого надсилання у WhatsApp або Telegram.',
       dateLabel: 'Бажана дата',
-      dateHint: 'Можна приблизну, якщо маршрут ще планується',
-      guestsLabel: 'Кількість гостей *',
-      guestsHint: 'Дорослі та діти (1–30)',
-      guestsError: 'Вкажіть кількість гостей від 1 до 30.',
-      dietLabel: 'Дієтичні побажання та трансфер',
-      dietHint: 'Вегетаріанське меню, халяль, алергії або забір із готелю',
-      dietPlaceholder: 'напр., 2 вегетаріанці, трансфер із готелю в Батумі...',
+      dateHint: 'Можна орієнтовну, якщо дата ще гнучка',
+      formGuestsLabel: 'Кількість гостей (мін. 4 – макс. 10) *',
+      formGuestsHint: 'Фіксована ставка: 80 ₾ GEL / особа (320 ₾ – 800 ₾)',
+      motifLabel: 'Бажаний мотив Батумі (необов’язково)',
+      motifHint: 'напр., маяк Батумі, хвилі Чорного моря, пальми або Старий Батумі',
+      motifPlaceholder: 'напр., маяк Батумі та морські хвилі...',
       nameLabel: 'Ваше ім’я та прізвище *',
       nameHint: 'Щоб ми знали, як до вас звертатися',
       nameError: 'Введіть щонайменше 2 символи.',
       contactLabel: 'WhatsApp / Телефон або E-mail *',
       contactHint: 'напр., +380 67 000 00 00 або email@example.com',
-      contactError: 'Вкажіть контактний номер або електронну пошту.',
-      notesLabel: 'Додаткові побажання або поєднання з туром',
-      notesPlaceholder: 'напр., хочемо поєднати з трекінгом у Мтіралі або 4x4 у Местії...',
-      submitBtn: 'Сформувати запит →',
+      contactError: 'Вкажіть номер телефону або електронну пошту.',
+      notesLabel: 'Додаткові побажання або зручний час',
+      notesPlaceholder: 'напр., зручно о 17:00 або участь дітей із батьками...',
+      submitBtn: 'Сформувати бронювання →',
       waDirectBtn: 'Написати напряму в WhatsApp',
       tgDirectBtn: 'Telegram',
       resultBadge: '✓ Запит готовий до надсилання',
-      resultHeading: 'Підсумок запиту на майстер-клас',
+      resultHeading: 'Підсумок бронювання майстер-класу',
       resultSendWa: 'Надіслати у WhatsApp →',
       resultSendTg: 'Надіслати в Telegram →',
       resultCopy: 'Копіювати текст',
       resultCopied: 'Скопійовано!',
       faqEyebrow: 'Часті запитання',
-      faqHeading: 'Умови кулінарних майстер-класів',
+      faqHeading: 'Умови майстер-класу з мозаїки в Батумі',
       expandAll: 'Розгорнути всі',
       collapseAll: 'Згорнути всі',
-      allToursCta: 'Усі тури Грузією',
-      waIntro: 'Вітаю, Minimalism Tours Georgia! Цікавить розрахунок вартості кулінарного майстер-класу:',
-      waGeneric:
-        'Вітаю, Minimalism Tours Georgia! Цікавить грузинський кулінарний майстер-клас (Батумі / Сванетія).',
+      allToursCta: 'Усі тури з Батумі',
+      waIntro: 'Вітаю, Minimalism Tours Georgia! Хочу забронювати майстер-клас із мозаїки в Батумі (80 GEL/особа, 2–3 год):',
     }
   : isHe
   ? {
       breadcrumbHome: 'ראשי',
-      breadcrumbCurrent: 'סדנאות בישול',
-      eyebrow: 'אמנות וקולינריה · בטומי וסוואנתי',
-      h1: 'סדנאות פסיפס בבטומי וסדנאות בישול גאורגיות',
+      breadcrumbCurrent: 'סדנת פסיפס בטומי',
+      eyebrow: 'בבטומי בלבד · 80 ₾ למשתתף · 2–3 שעות',
+      h1: 'סדנת פסיפס בנושא בטומי',
       intro:
-        'צרו יצירת פסיפס בנושא בטומי וקחו אותה הביתה (60 ₾ למשתתף · 4–10 אורחים · 2–3 שעות), או הצטרפו לסדנאות חצ׳פורי אג׳רי, חינקאלי, סינור, בוראנו וקובדארי.',
-      jumpCatalog: 'לרשימת הסדנאות',
-      jumpRegions: 'בטומי ומסטיה',
-      jumpInquiry: 'הזמנה / הצעת מחיר',
-      pillLocLabel: 'מיקומים',
-      pillLocValue: 'בטומי / אג׳רה ומסטיה / סוואנתי',
-      pillFormatLabel: 'קבוצה ופורמט',
-      pillFormatValue: 'פסיפס 4–10 אורחים · בישול 2–20',
-      pillDietLabel: 'תוצאה',
-      pillDietValue: 'לוקחים את הפסיפס הביתה · ארוחה מלאה',
-      pillQuoteLabel: 'תמחור',
-      pillQuoteValue: 'פסיפס 60 ₾/אורח · בישול בהתאמה אישית',
-      catalogEyebrow: 'סדנאות מעשיות',
-      catalogHeading: 'בחרו סדנת פסיפס או בישול גאורגית',
-      catalogLead:
-        'סדנת הפסיפס בנושא בטומי עולה 60 ₾ למשתתף (מינימום 4 – מקסימום 10 אורחים, 2–3 שעות, היצירה שלכם לקחת הביתה). סדנאות הבישול מתומחרות בהתאמה אישית.',
-      filterLabel: 'סינון לפי אזור',
-      filterAll: 'כל האזורים',
-      filterBatumi: 'בטומי ואג׳רה',
-      filterSvaneti: 'מסטיה וסוואנתי',
-      filterStatusPrefix: 'מוצגות',
-      filterStatusSuffix: 'סדנאות',
+        'צרו יצירת פסיפס ייחודית בהשראת בטומי במשך 2–3 שעות (80 ₾ למשתתף · מינימום 4 – מקסימום 10 אורחים · בבטומי בלבד). כל החומרים כלולים והיצירה נשארת אצלכם.',
+      jumpCard: 'מחיר ופרטים',
+      jumpPickups: 'נקודות איסוף',
+      jumpSteps: 'איך זה עובד',
+      jumpBooking: 'הזמנה (80 ₾/אורח)',
+      pillLocLabel: 'מיקום',
+      pillLocValue: 'בבטומי בלבד · 4 נקודות מפגש',
+      pillPriceLabel: 'מחיר',
+      pillPriceValue: '80 ₾ למשתתף',
+      pillGroupLabel: 'גודל קבוצה',
+      pillGroupValue: 'מינימום 4 – מקסימום 10 אורחים',
+      pillDurationLabel: 'משך ותוצאה',
+      pillDurationValue: '2–3 שעות · לוקחים את היצירה הביתה',
+      showcaseEyebrow: 'סדנת אמנות בבטומי',
+      showcaseHeading: 'פירוט ומחיר סדנת הפסיפס',
       createLabel: 'מה תיצרו:',
-      dishesLabel: 'מה מכינים:',
-      includedLabel: 'מה כלול:',
-      mosaicRateLabel: 'מחיר קבוע · כל החומרים כלולים',
-      mosaicPerPersonSuffix: ' / לאורח',
-      mosaicTakeHomeLabel: 'לוקחים את היצירה הביתה',
-      mosaicGuestsLabel: 'בחרו מספר משתתפים (מינ׳ 4 – מקס׳ 10)',
-      mosaicGuestWord: 'משתתפים',
-      mosaicTotalLabel: 'מחיר כולל',
-      mosaicBookWa: 'הזמנה ב-WhatsApp',
-      mosaicBookForm: 'הזמנה דרך הטופס →',
-      mosaicEstimatePrefix: 'חישוב לסדנת פסיפס',
-      mosaicRangeNote: 'בסדנת הפסיפס נדרשים מינ׳ 4 ומקס׳ 10 משתתפים (60 ₾/אורח)',
-      quoteLabel: 'הצעת מחיר מותאמת',
-      quoteSub: 'בהתאם למספר המשתתפים ולאפשרות איסוף',
-      btnRequestQuote: 'בקשת הצעת מחיר →',
-      btnBookWa: 'פנייה ב-WhatsApp',
-      regionsEyebrow: 'שני אזורים קולינריים',
-      regionsHeading: 'איפה מתקיימות הסדנאות',
-      regionsLead:
-        'בחרו בין מטבחים כפריים ירוקים באג׳רה ליד בטומי לבין אירוח הררי חמים בלב מסטיה שבסוואנתי העליונה.',
-      batumiTag: 'אג׳רה · בטומי · מטירלה · מצ׳אחלה',
-      batumiTitle: 'בטומי והמטבחים הכפריים של אג׳רה',
-      batumiDesc:
-        'משקים משפחתיים במרחק 30–50 דקות מבטומי. מושלם כפעילות בפני עצמה או בשילוב עם טיול רגלי בפארק הלאומי מטירלה ובעמק מצ׳אחלה.',
-      batumiLink1: 'טיול במטירלה + ארוחה כפרית',
-      batumiLink2: 'סיור בעמק מצ׳אחלה',
-      svanetiTag: 'סוואנתי העליונה · מסטיה',
-      svanetiTitle: 'מסטיה והמטבח ההררי של סוואנתי',
-      svanetiDesc:
-        'בילוי ערב חמים במסטיה אחרי טרק או יום סקי: הכינו קובדארי עם מלח סוואני ארומטי, צ׳ווישטארי במילוי סולוגוני וטשמיג׳אבי.',
-      svanetiLink1: 'טיול חורף 8 ימים במסטיה',
-      svanetiLink2: 'הסעות 4x4 ממסטיה',
-      stepsEyebrow: 'איך זה עובד',
-      stepsHeading: '4 צעדים פשוטים אל השולחן הגאורגי',
-      inquiryEyebrow: 'הצעה ישירה · 0% עמלות תיווך',
-      inquiryHeading: 'קבלו הצעת מחיר מותאמת לסדנת הבישול',
-      inquiryLead:
-        'בחרו מיקום, מנות מועדפות ומספר אורחים — ונכין עבורכם הודעה מסודרת לשליחה בלחיצה אחת ב-WhatsApp או ב-Telegram.',
-      locLegend: 'איפה תרצו לקיים את הסדנה? *',
-      locOptBatumi: 'בטומי / אג׳רה',
-      locOptBatumiSub: 'בטומי או כפרי מטירלה / מצ׳אחלה',
-      locOptSvaneti: 'מסטיה / סוואנתי',
-      locOptSvanetiSub: 'מטבח משפחתי במסטיה',
-      locOptBoth: 'גמיש / שני האזורים',
-      locOptBothSub: 'נתאים את האפשרות הטובה למסלול שלכם',
-      classesLegend: 'סדנאות מועדפות (ניתן לבחור יותר מאחת)',
-      customClassOpt: 'שילוב מנות מותאם אישית',
+      includedLabel: 'מה כלול במחיר:',
+      rateLabel: 'מחיר קבוע · כל החומרים כלולים',
+      perPersonSuffix: ' / לאורח',
+      takeHomeLabel: 'לוקחים את היצירה הביתה',
+      guestsLabel: 'בחרו מספר משתתפים (מינ׳ 4 – מקס׳ 10)',
+      guestWord: 'משתתפים',
+      totalLabel: 'מחיר כולל',
+      bookWa: 'הזמנה ב-WhatsApp',
+      bookForm: 'הזמנה דרך הטופס →',
+      pickupsEyebrow: 'נקודות איסוף ומפגש בבטומי',
+      pickupsHeading: '4 נקודות איסוף מאומתות בבטומי',
+      pickupsLead:
+        'ניתן לפגוש אותנו בכל אחת מ-4 נקודות המפגש המרכזיות בבטומי או להגיע ישירות לסטודיו. לחצו לפתיחת המיקום במפות Google או בחרו נקודה בטופס ההזמנה.',
+      pickupStopLabel: 'תחנה',
+      pickupMapLink: 'פתיחה ב-Google Maps ↗',
+      pickupSelectBtn: 'בחירת נקודה →',
+      pickupLabel: 'נקודת איסוף / מפגש בבטומי',
+      pickupHint: 'בחרו אחת מ-4 הנקודות בבטומי או הגעה ישירה לסטודיו',
+      pickupDirectOpt: 'הגעה ישירה לסטודיו / איסוף ממלון במרכז בטומי',
+      stepsEyebrow: 'איך זה מתנהל',
+      stepsHeading: '4 צעדים פשוטים ליצירת הפסיפס שלכם',
+      bookingEyebrow: 'הזמנה ישירה · 0% עמלות תיווך',
+      bookingHeading: 'הזמינו את סדנת הפסיפס בבטומי',
+      bookingLead:
+        'בחרו תאריך ומספר משתתפים (4–10 אורחים, 80 ₾ למשתתף) — ונכין עבורכם הודעת הזמנה מוכנה לשליחה ב-WhatsApp או ב-Telegram.',
       dateLabel: 'תאריך מועדף',
       dateHint: 'אפשר לציין תאריך משוער אם המסלול עדיין גמיש',
-      guestsLabel: 'מספר אורחים *',
-      guestsHint: 'מבוגרים וילדים (1–30)',
-      guestsError: 'אנא הזינו מספר אורחים בין 1 ל-30.',
-      dietLabel: 'העדפות תזונה ואיסוף',
-      dietHint: 'צמחוני, טבעוני, ללא חזיר, אלרגיות או איסוף מהמלון',
-      dietPlaceholder: 'לדוגמה: 2 צמחונים, איסוף ממלון בבטומי...',
+      formGuestsLabel: 'מספר אורחים (מינ׳ 4 – מקס׳ 10) *',
+      formGuestsHint: 'מחיר קבוע: 80 ₾ למשתתף (320 ₾ – 800 ₾)',
+      motifLabel: 'מוטיב בטומי מועדף (אופציונלי)',
+      motifHint: 'לדוגמה: המגדלור של בטומי, גלי הים השחור, דקלים או בטומי העתיקה',
+      motifPlaceholder: 'לדוגמה: המגדלור של בטומי וגלי הים...',
       nameLabel: 'שם מלא *',
       nameHint: 'כדי שנדע איך לפנות אליכם',
       nameError: 'אנא הזינו לפחות 2 תווים.',
       contactLabel: 'WhatsApp / טלפון או דוא״ל *',
       contactHint: 'לדוגמה: +972 50 000 0000 או email@example.com',
       contactError: 'אנא הזינו מספר טלפון או כתובת דוא״ל.',
-      notesLabel: 'הערות נוספות או שילוב עם סיור',
-      notesPlaceholder: 'לדוגמה: מעוניינים לשלב עם סיור במטירלה או הסעת 4x4 במסטיה...',
-      submitBtn: 'הכנת בקשת הצעת מחיר →',
+      notesLabel: 'הערות נוספות או שעה מועדפת',
+      notesPlaceholder: 'לדוגמה: מעדיפים בשעה 17:00 או השתתפות עם ילדים...',
+      submitBtn: 'הכנת הזמנה →',
       waDirectBtn: 'שליחה ישירה ב-WhatsApp',
       tgDirectBtn: 'Telegram',
-      resultBadge: '✓ הבקשה מוכנה לשליחה',
-      resultHeading: 'סיכום הבקשה לסדנת הבישול',
+      resultBadge: '✓ ההזמנה מוכנה לשליחה',
+      resultHeading: 'סיכום הזמנת סדנת הפסיפס',
       resultSendWa: 'שליחה ב-WhatsApp →',
       resultSendTg: 'שליחה ב-Telegram →',
       resultCopy: 'העתקת הטקסט',
       resultCopied: 'הטקסט הועתק!',
       faqEyebrow: 'שאלות נפוצות',
-      faqHeading: 'פרטים ותנאים לסדנאות הבישול',
+      faqHeading: 'תנאי סדנת הפסיפס בבטומי',
       expandAll: 'הרחבת הכל',
       collapseAll: 'כיווץ הכל',
-      allToursCta: 'לכל הסיורים בגאורגיה',
-      waIntro: 'שלום Minimalism Tours Georgia! אשמח לקבל הצעת מחיר לסדנת בישול גאורגית:',
-      waGeneric: 'שלום Minimalism Tours Georgia! אשמח לפרטים על סדנאות בישול בגאורגיה (בטומי / סוואנתי).',
+      allToursCta: 'לכל הסיורים מבטומי',
+      waIntro: 'שלום Minimalism Tours Georgia! אשמח להזמין את סדנת הפסיפס בבטומי (80 GEL למשתתף, 2–3 שעות):',
+    }
+  : isAr
+  ? {
+      breadcrumbHome: 'الرئيسية',
+      breadcrumbCurrent: 'ورشة فسيفساء باتومي',
+      eyebrow: 'في باتومي فقط · 80 ₾ للشخص · 2–3 ساعات',
+      h1: 'ورشة عمل الفسيفساء المستوحاة من باتومي',
+      intro:
+        'اصنع لوحتك الفسيفسائية المستوحاة من باتومي خلال جلسة فنية مريحة تستغرق 2–3 ساعات حصرياً في باتومي (80 ₾ للشخص · الحد الأدنى 4 – الحد الأقصى 10 ضيوف). جميع المواد مشمولة وتأخذ عملك الفني معك.',
+      jumpCard: 'السعر والتفاصيل',
+      jumpPickups: 'نقاط الالتقاء',
+      jumpSteps: 'كيف تعمل الورشة',
+      jumpBooking: 'احجز الجلسة (80 ₾/شخص)',
+      pillLocLabel: 'الموقع',
+      pillLocValue: 'باتومي فقط · 4 نقاط التقاء',
+      pillPriceLabel: 'السعر',
+      pillPriceValue: '80 ₾ للشخص الواحد',
+      pillGroupLabel: 'حجم المجموعة',
+      pillGroupValue: 'الحد الأدنى 4 – الحد الأقصى 10 ضيوف',
+      pillDurationLabel: 'المدة والنتيجة',
+      pillDurationValue: '2–3 ساعات · تحتفظ بعملك الفني',
+      showcaseEyebrow: 'تجربة فنية في باتومي',
+      showcaseHeading: 'تفاصيل وأسعار ورشة الفسيفساء',
+      createLabel: 'ماذا ستصنع:',
+      includedLabel: 'ما يشمله السعر:',
+      rateLabel: 'سعر ثابت · جميع المواد مشمولة',
+      perPersonSuffix: ' / للشخص',
+      takeHomeLabel: 'تأخذ عملك الفني معك للمنزل',
+      guestsLabel: 'اختر عدد الضيوف (من 4 إلى 10)',
+      guestWord: 'ضيوف',
+      totalLabel: 'السعر الإجمالي',
+      bookWa: 'احجز عبر واتساب',
+      bookForm: 'احجز عبر النموذج ←',
+      pickupsEyebrow: 'نقاط الالتقاء والانطلاق في باتومي',
+      pickupsHeading: '4 نقاط التقاء معتمدة في باتومي',
+      pickupsLead:
+        'التقِ بنا في أي من نقاط الالتقاء المركزية الأربع في باتومي أو توجه مباشرة إلى الاستوديو. اضغط لفتح الموقع على خرائط Google أو اختر نقطتك في نموذج الحجز.',
+      pickupStopLabel: 'نقطة',
+      pickupMapLink: 'فتح في خرائط Google ↗',
+      pickupSelectBtn: 'اختر النقطة ←',
+      pickupLabel: 'نقطة الالتقاء / الانطلاق في باتومي',
+      pickupHint: 'اختر واحدة من النقاط الأربع في باتومي أو التوجه مباشرة إلى الاستوديو',
+      pickupDirectOpt: 'التوجه مباشرة إلى الاستوديو / الاستلام من فندق في وسط باتومي',
+      stepsEyebrow: 'كيف تسير التجربة',
+      stepsHeading: '4 خطوات بسيطة لصنع لوحة الفسيفساء الخاصة بك',
+      bookingEyebrow: 'حجز مباشر · بدون عمولات وسطاء 0%',
+      bookingHeading: 'احجز ورشة الفسيفساء في باتومي',
+      bookingLead:
+        'اختر التاريخ وعدد الضيوف (4–10 ضيوف، 80 ₾ للشخص) — وسنُعد لك رسالة حجز جاهزة للإرسال عبر واتساب أو تيليغرام.',
+      dateLabel: 'التاريخ المفضل',
+      dateHint: 'يمكنك إدخال تاريخ تقريبي إذا كان جدولك لا يزال مرناً',
+      formGuestsLabel: 'عدد الضيوف (من 4 إلى 10) *',
+      formGuestsHint: 'سعر ثابت: 80 ₾ للشخص (320 ₾ – 800 ₾)',
+      motifLabel: 'الشكل المفضل مستوحى من باتومي (اختياري)',
+      motifHint: 'مثال: منارة باتومي، أمواج البحر الأسود، أشجار النخيل أو باتومي القديمة',
+      motifPlaceholder: 'مثال: منارة باتومي وأمواج البحر...',
+      nameLabel: 'الاسم الكامل *',
+      nameHint: 'حتى نعرف لمن نوجّه الحجز',
+      nameError: 'يرجى إدخال حرفين على الأقل.',
+      contactLabel: 'واتساب / الهاتف أو البريد الإلكتروني *',
+      contactHint: 'مثال: ‎+971 50 000 0000 أو email@example.com',
+      contactError: 'يرجى إدخال رقم هاتف أو بريد إلكتروني.',
+      notesLabel: 'ملاحظات إضافية أو الوقت المفضل',
+      notesPlaceholder: 'مثال: نفضل الساعة 17:00 أو نشارك مع أطفال...',
+      submitBtn: 'تجهيز الحجز ←',
+      waDirectBtn: 'واتساب مباشر',
+      tgDirectBtn: 'تيليغرام',
+      resultBadge: '✓ الحجز جاهز للإرسال',
+      resultHeading: 'ملخص حجز ورشة الفسيفساء',
+      resultSendWa: 'إرسال عبر واتساب ←',
+      resultSendTg: 'إرسال عبر تيليغرام ←',
+      resultCopy: 'نسخ النص',
+      resultCopied: 'تم نسخ النص!',
+      faqEyebrow: 'الأسئلة الشائعة',
+      faqHeading: 'شروط ورشة الفسيفساء في باتومي',
+      expandAll: 'توسيع الكل',
+      collapseAll: 'طي الكل',
+      allToursCta: 'استعراض جميع جولات باتومي',
+      waIntro: 'مرحباً Minimalism Tours Georgia! أود حجز ورشة الفسيفساء في باتومي (80 GEL للشخص، 2–3 ساعات):',
     }
   : {
       breadcrumbHome: 'Home',
-      breadcrumbCurrent: 'Masterclasses',
-      eyebrow: 'Art & Culinary Experiences · Batumi & Svaneti',
-      h1: 'Batumi Mosaic & Georgian Cooking Masterclasses',
+      breadcrumbCurrent: 'Batumi Mosaic Masterclass',
+      eyebrow: 'Batumi Only · 80 ₾ / person · 2–3 hours',
+      h1: 'Batumi-Themed Mosaic Masterclass',
       intro:
-        'Create your own Batumi-themed mosaic artwork and take it home (60 ₾ / person · min 4 – max 10 guests · 2–3h), or cook Adjarian Khachapuri, Khinkali, Sinor, Borano & Svanetian Kubdari.',
-      jumpCatalog: 'Explore Masterclasses',
-      jumpRegions: 'Batumi & Mestia',
-      jumpInquiry: 'Book / Request Quote',
-      pillLocLabel: 'Locations',
-      pillLocValue: 'Batumi / Adjara & Mestia / Svaneti',
-      pillFormatLabel: 'Group & Format',
-      pillFormatValue: 'Mosaic 4–10 guests · Cooking 2–20',
-      pillDietLabel: 'Takeaway & Feast',
-      pillDietValue: 'Take Mosaic Home · Full Georgian Meal',
-      pillQuoteLabel: 'Pricing',
-      pillQuoteValue: '60 ₾/person (Mosaic) · Custom Quote (Cooking)',
-      catalogEyebrow: 'Hands-On Workshops',
-      catalogHeading: 'Choose a Batumi Mosaic or Georgian Cooking Masterclass',
-      catalogLead:
-        'Our Batumi Mosaic Masterclass is 60 ₾ GEL per person (min 4 – max 10 guests, 2–3 hours, you take your finished artwork home). Cooking workshops are custom-quoted by group size and menu.',
-      filterLabel: 'Filter by region',
-      filterAll: 'All Locations',
-      filterBatumi: 'Batumi & Adjara',
-      filterSvaneti: 'Mestia & Svaneti',
-      filterStatusPrefix: 'Showing',
-      filterStatusSuffix: 'masterclasses',
+        'Craft your own Batumi-inspired mosaic artwork in a relaxed 2–3 hour studio session exclusively in Batumi (80 ₾ GEL per person · min 4 – max 10 guests). All materials included and you take your artwork home.',
+      jumpCard: 'Price & Details',
+      jumpPickups: 'Pickup Points',
+      jumpSteps: 'How It Works',
+      jumpBooking: 'Book Session (80 ₾/pax)',
+      pillLocLabel: 'Location',
+      pillLocValue: 'Batumi Only · 4 Pickup Points',
+      pillPriceLabel: 'Price',
+      pillPriceValue: '80 ₾ GEL per person',
+      pillGroupLabel: 'Group Size',
+      pillGroupValue: 'Min 4 – Max 10 guests',
+      pillDurationLabel: 'Duration & Takeaway',
+      pillDurationValue: '2–3 hours · Take artwork home',
+      showcaseEyebrow: 'Hands-On Art Workshop in Batumi',
+      showcaseHeading: 'Batumi Mosaic Masterclass Overview & Pricing',
       createLabel: 'What you will create:',
-      dishesLabel: 'What you will cook:',
-      includedLabel: 'Included in the session:',
-      mosaicRateLabel: 'Fixed Rate · All Materials Included',
-      mosaicPerPersonSuffix: ' / person',
-      mosaicTakeHomeLabel: 'Take your finished mosaic home',
-      mosaicGuestsLabel: 'Select group size (min 4 – max 10 guests)',
-      mosaicGuestWord: 'guests',
-      mosaicTotalLabel: 'Total session price',
-      mosaicBookWa: 'Book Mosaic on WhatsApp',
-      mosaicBookForm: 'Book via Form →',
-      mosaicEstimatePrefix: 'Mosaic estimate',
-      mosaicRangeNote: 'Mosaic sessions require min 4 and max 10 guests (60 ₾/person)',
-      quoteLabel: 'Custom Group Quote',
-      quoteSub: 'Tailored to guest count, dishes & optional transfer',
-      btnRequestQuote: 'Request Quote →',
-      btnBookWa: 'Ask on WhatsApp',
-      regionsEyebrow: 'Two Culinary Regions',
-      regionsHeading: 'Where Our Masterclasses Take Place',
-      regionsLead:
-        'Cook in lush Adjarian village kitchens near Batumi or warm up inside a mountain family hearth in Mestia, Upper Svaneti.',
-      batumiTag: 'Adjara · Batumi · Mtirala · Machakhela',
-      batumiTitle: 'Batumi & Adjara Village Kitchens',
-      batumiDesc:
-        'Hosted in welcoming rural homesteads 30–50 minutes from Batumi. Book as a standalone food experience or combine easily with our Mtirala National Park or Machakhela valley hikes.',
-      batumiLink1: 'Mtirala Hike + Homemade Food',
-      batumiLink2: 'Machakhela Valley Tour',
-      svanetiTag: 'Upper Svaneti · Mestia',
-      svanetiTitle: 'Mestia & Upper Svaneti Mountain Hearth',
-      svanetiDesc:
-        'A warm, memorable evening after a day of hiking, 4x4 exploring, or skiing in Mestia: learn Kubdari with Svanetian spiced salt, cheesy Chvishtari, and velvety Tashmijabi.',
-      svanetiLink1: '8-Day Mestia Winter Tour',
-      svanetiLink2: 'Mestia 4x4 Transfers',
+      includedLabel: 'Included in the 80 ₾ rate:',
+      rateLabel: 'Fixed Per-Person Rate · All Materials Included',
+      perPersonSuffix: ' / person',
+      takeHomeLabel: 'Take your finished mosaic home',
+      guestsLabel: 'Select group size (min 4 – max 10 guests)',
+      guestWord: 'guests',
+      totalLabel: 'Total session price',
+      bookWa: 'Book on WhatsApp',
+      bookForm: 'Book via Form →',
+      pickupsEyebrow: 'Batumi Meeting & Pickup Locations',
+      pickupsHeading: '4 Verified Batumi Pickup Points',
+      pickupsLead:
+        'Meet us at any of our four central Batumi pickup stops or head directly to the studio. Click any stop to open its exact Google Maps pin or select it for your booking.',
+      pickupStopLabel: 'Stop',
+      pickupMapLink: 'Open in Google Maps ↗',
+      pickupSelectBtn: 'Select Pickup →',
+      pickupLabel: 'Batumi Pickup / Meeting Point',
+      pickupHint: 'Choose one of our 4 central Batumi stops or direct studio arrival',
+      pickupDirectOpt: 'Direct studio arrival / Custom central Batumi hotel pickup',
       stepsEyebrow: 'How It Works',
-      stepsHeading: 'Four Simple Steps to Your Georgian Table',
-      inquiryEyebrow: 'Direct Custom Quote · 0% Platform Fees',
-      inquiryHeading: 'Request a Custom Masterclass Quote',
-      inquiryLead:
-        'Choose your region, preferred dishes, and guest count below. We will build a ready-to-send quote request you can send straight to WhatsApp or Telegram.',
-      locLegend: 'Preferred Location *',
-      locOptBatumi: 'Batumi / Adjara',
-      locOptBatumiSub: 'Batumi area, Mtirala, or Machakhela villages',
-      locOptSvaneti: 'Mestia / Svaneti',
-      locOptSvanetiSub: 'Mountain family kitchen in Mestia',
-      locOptBoth: 'Flexible / Both Regions',
-      locOptBothSub: 'Recommend the best fit for our itinerary',
-      classesLegend: 'Preferred Masterclasses (Select one or more)',
-      customClassOpt: 'Custom Mix (Combine dishes across workshops)',
+      stepsHeading: 'Four Simple Steps to Your Batumi Mosaic',
+      bookingEyebrow: 'Direct Booking · 0% Platform Fees',
+      bookingHeading: 'Book the Batumi Mosaic Masterclass',
+      bookingLead:
+        'Pick your preferred date and group size (4–10 guests at 80 ₾ GEL per person). We will build a ready-to-send booking summary for WhatsApp or Telegram.',
       dateLabel: 'Preferred Date',
-      dateHint: 'Approximate date is fine if your itinerary is still flexible',
-      guestsLabel: 'Number of Guests *',
-      guestsHint: 'Adults & children combined (1–30)',
-      guestsError: 'Please enter a guest count between 1 and 30.',
-      dietLabel: 'Dietary Needs & Pickup Preference',
-      dietHint: 'Vegetarian, vegan, halal, allergies, or hotel pickup request',
-      dietPlaceholder: 'e.g., 2 vegetarian guests, pickup from Batumi hotel...',
+      dateHint: 'Approximate date is fine if your Batumi schedule is still flexible',
+      formGuestsLabel: 'Number of Guests (Min 4 – Max 10) *',
+      formGuestsHint: 'Fixed rate: 80 ₾ GEL / person (320 ₾ – 800 ₾ total)',
+      motifLabel: 'Preferred Batumi Motif (Optional)',
+      motifHint: 'e.g., Batumi Lighthouse, Black Sea waves, palms, or Old Batumi pattern',
+      motifPlaceholder: 'e.g., Batumi Lighthouse & Black Sea waves...',
       nameLabel: 'Your Name *',
       nameHint: 'So we know how to greet you',
       nameError: 'Please enter at least 2 characters.',
       contactLabel: 'WhatsApp / Phone or Email *',
       contactHint: 'Include country code (e.g. +995...) or email address',
       contactError: 'Please provide a WhatsApp number, phone, or email.',
-      notesLabel: 'Extra Notes or Tour Pairing',
-      notesPlaceholder: 'e.g., Would love to pair this with our Mtirala hike or Mestia 4x4 transfer...',
-      submitBtn: 'Build Quote Request →',
+      notesLabel: 'Preferred Time or Questions',
+      notesPlaceholder: 'e.g., Afternoon around 17:00, family with kids, or hotel directions...',
+      submitBtn: 'Prepare Booking Request →',
       waDirectBtn: 'Chat Directly on WhatsApp',
       tgDirectBtn: 'Telegram',
-      resultBadge: '✓ Quote Request Ready',
-      resultHeading: 'Your Masterclass Inquiry Summary',
+      resultBadge: '✓ Booking Summary Ready',
+      resultHeading: 'Your Batumi Mosaic Booking Summary',
       resultSendWa: 'Send via WhatsApp →',
       resultSendTg: 'Send via Telegram →',
-      resultCopy: 'Copy Quote Text',
+      resultCopy: 'Copy Text',
       resultCopied: 'Copied to clipboard!',
       faqEyebrow: 'Practical Answers',
-      faqHeading: 'Masterclasses FAQ',
+      faqHeading: 'Batumi Mosaic Masterclass FAQ',
       expandAll: 'Expand all',
       collapseAll: 'Collapse all',
-      allToursCta: 'Explore All Tours',
-      waIntro: 'Hello Minimalism Tours Georgia! I would like a custom quote for a Georgian cooking masterclass:',
-      waGeneric:
-        'Hello Minimalism Tours Georgia! I would like to ask about Georgian cooking masterclasses (Batumi / Svaneti).',
+      allToursCta: 'Explore Batumi Tours',
+      waIntro: 'Hello Minimalism Tours Georgia! I would like to book the Batumi Mosaic Masterclass (Batumi only, 80 GEL/person, 2–3h):',
     };
 
-const genericWaHref = `${SITE.whatsappUrl}?text=${encodeURIComponent(copy.waGeneric)}`;
+const defaultWaHref = `${SITE.whatsappUrl}?text=${encodeURIComponent(`${item.whatsappPrefill[lang]} — ${minG} ${copy.guestWord} (${defaultTotalGel} GEL)`)}`;
 ---
 
 <section class="page-banner">
@@ -595,9 +569,10 @@ const genericWaHref = `${SITE.whatsappUrl}?text=${encodeURIComponent(copy.waGene
     <h1>{copy.h1}</h1>
     <p style="max-width: 46rem; font-size: 1.05rem;">{copy.intro}</p>
     <div class="mc-hero-actions">
-      <a class="btn btn-coral" href="#masterclasses-catalog">{copy.jumpCatalog}</a>
-      <a class="btn btn-outline" href="#masterclasses-regions">{copy.jumpRegions}</a>
-      <a class="btn btn-forest" href="#masterclass-inquiry">{copy.jumpInquiry}</a>
+      <a class="btn btn-coral" href={`#${item.slug}`}>{copy.jumpCard}</a>
+      <a class="btn btn-outline" href="#masterclasses-pickups">{copy.jumpPickups}</a>
+      <a class="btn btn-outline" href="#how-it-works">{copy.jumpSteps}</a>
+      <a class="btn btn-forest" href="#masterclass-inquiry">{copy.jumpBooking}</a>
     </div>
   </div>
 </section>
@@ -610,16 +585,16 @@ const genericWaHref = `${SITE.whatsappUrl}?text=${encodeURIComponent(copy.waGene
         <strong>{copy.pillLocValue}</strong>
       </div>
       <div class="term-pill">
-        <span class="term-label">{copy.pillFormatLabel}</span>
-        <strong>{copy.pillFormatValue}</strong>
+        <span class="term-label">{copy.pillPriceLabel}</span>
+        <strong>{copy.pillPriceValue}</strong>
       </div>
       <div class="term-pill">
-        <span class="term-label">{copy.pillDietLabel}</span>
-        <strong>{copy.pillDietValue}</strong>
+        <span class="term-label">{copy.pillGroupLabel}</span>
+        <strong>{copy.pillGroupValue}</strong>
       </div>
       <div class="term-pill">
-        <span class="term-label">{copy.pillQuoteLabel}</span>
-        <strong>{copy.pillQuoteValue}</strong>
+        <span class="term-label">{copy.pillDurationLabel}</span>
+        <strong>{copy.pillDurationValue}</strong>
       </div>
     </div>
   </div>
@@ -629,246 +604,153 @@ const genericWaHref = `${SITE.whatsappUrl}?text=${encodeURIComponent(copy.waGene
   <div class="container">
     <div class="section-header">
       <div>
-        <span class="eyebrow">{copy.catalogEyebrow}</span>
-        <h2>{copy.catalogHeading}</h2>
-        <p>{copy.catalogLead}</p>
+        <span class="eyebrow">{copy.showcaseEyebrow}</span>
+        <h2>{copy.showcaseHeading}</h2>
+      </div>
+    </div>
+
+    <article id={item.slug} class="mc-card mc-card-featured reveal-on-scroll">
+      <div class="mc-card-media">
+        <img
+          src={withBase(item.image)}
+          alt={item.imageAlt[lang]}
+          loading="lazy"
+          width="960"
+          height="600"
+        />
+        <span class="mc-media-badge">{item.regionLabel[lang]}</span>
       </div>
 
-      <div class="mc-filter-wrap">
-        <span class="mc-filter-caption">{copy.filterLabel}:</span>
-        <div class="mc-filter-group" role="group" aria-label={copy.filterLabel}>
+      <div class="mc-card-content">
+        <div class="mc-card-badges">
+          <span class="badge badge-sea">{item.badgeDuration[lang]}</span>
+          <span class="badge badge-forest">{item.badgeFormat[lang]}</span>
+          <span class="badge badge-coral">{item.badgeTakeHome[lang]}</span>
+        </div>
+
+        <h3>{item.title[lang]}</h3>
+        <p class="mc-subtitle">{item.subtitle[lang]}</p>
+        <p class="mc-summary">{item.summary[lang]}</p>
+
+        <div class="mc-list-block">
+          <span class="mc-list-label">{copy.createLabel}</span>
+          <ul class="mc-dishes-list">
+            {item.highlights[lang].map((point) => (
+              <li>{point}</li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="mc-list-block">
+          <span class="mc-list-label">{copy.includedLabel}</span>
+          <ul class="mc-included-list">
+            {item.included[lang].map((inc) => (
+              <li>{inc}</li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="mc-fixed-price-panel">
+          <div>
+            <span class="mc-fixed-caption">{copy.rateLabel}</span>
+            <div class="mc-fixed-rate">
+              {rateGel} ₾ GEL<span>{copy.perPersonSuffix}</span>
+            </div>
+            <small class="mc-fixed-approx">
+              ~€{approxUnit.eur} / ~${approxUnit.usd} {copy.perPersonSuffix.replace('/', '').trim()} · {copy.takeHomeLabel}
+            </small>
+          </div>
+
+          <div class="mc-mosaic-calc">
+            <div class="field">
+              <label for="mosaic-guest-select">{copy.guestsLabel}</label>
+              <select
+                id="mosaic-guest-select"
+                data-mosaic-rate={rateGel}
+                data-eur-rate={SITE.currencyRates.GEL.rate}
+                data-usd-rate={SITE.currencyRates.USD.rate}
+              >
+                {guestOptions.map((count) => (
+                  <option value={count} selected={count === minG}>
+                    {count} {copy.guestWord} — {count * rateGel} ₾ GEL
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div class="mc-mosaic-total">
+              <span>{copy.totalLabel}</span>
+              <strong id="mosaic-total-price">
+                {defaultTotalGel} ₾ GEL (~€{approxDefaultTotal.eur} / ~${approxDefaultTotal.usd})
+              </strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="mc-card-footer">
+          <a
+            id="mosaic-wa-btn"
+            class="btn btn-coral"
+            href={defaultWaHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-wa-base={SITE.whatsappUrl}
+            data-wa-prefix={item.whatsappPrefill[lang]}
+            data-guest-word={copy.guestWord}
+          >
+            {copy.bookWa}
+          </a>
           <button
             type="button"
-            class="mc-filter-btn active"
-            data-mc-filter="all"
-            aria-pressed="true"
+            class="btn btn-outline"
+            data-use-mosaic-guests="true"
           >
-            {copy.filterAll}
-          </button>
-          <button
-            type="button"
-            class="mc-filter-btn"
-            data-mc-filter="batumi-adjara"
-            aria-pressed="false"
-          >
-            {copy.filterBatumi}
-          </button>
-          <button
-            type="button"
-            class="mc-filter-btn"
-            data-mc-filter="mestia-svaneti"
-            aria-pressed="false"
-          >
-            {copy.filterSvaneti}
+            {copy.bookForm}
           </button>
         </div>
-        <p id="mc-filter-status" class="mc-filter-status" aria-live="polite">
-          {copy.filterStatusPrefix} {MASTERCLASSES.length} {copy.filterStatusSuffix}
-        </p>
       </div>
-    </div>
-
-    <div class="mc-grid">
-      {
-        MASTERCLASSES.map((item) => {
-          const waHref = `${SITE.whatsappUrl}?text=${encodeURIComponent(item.whatsappPrefill[lang])}`;
-          const isFeaturedFixed = typeof item.pricePerPersonGel === 'number';
-          const fixedRate = item.pricePerPersonGel ?? 0;
-          const minG = item.minGuests ?? 4;
-          const maxG = item.maxGuests ?? 10;
-          const guestOptions = isFeaturedFixed
-            ? Array.from({ length: maxG - minG + 1 }, (_, idx) => minG + idx)
-            : [];
-          const approxUnit = isFeaturedFixed ? formatMasterclassApproxCurrency(fixedRate) : null;
-          const defaultTotalGel = fixedRate * minG;
-          const approxDefaultTotal = isFeaturedFixed ? formatMasterclassApproxCurrency(defaultTotalGel) : null;
-
-          return (
-            <article
-              id={item.slug}
-              class={`mc-card reveal-on-scroll ${isFeaturedFixed ? 'mc-card-featured' : ''}`}
-              data-mc-card
-              data-region={item.region}
-            >
-              <div class="mc-card-media">
-                <img
-                  src={withBase(item.image)}
-                  alt={item.imageAlt[lang]}
-                  loading="lazy"
-                  width="960"
-                  height="600"
-                />
-                <span class="mc-media-badge">{item.regionLabel[lang]}</span>
-              </div>
-
-              <div class="mc-card-content">
-                <div class="mc-card-badges">
-                  <span class="badge badge-sea">{item.badgeDuration[lang]}</span>
-                  <span class="badge badge-forest">{item.badgeFormat[lang]}</span>
-                  <span class="badge badge-coral">{item.badgeSeason[lang]}</span>
-                </div>
-
-                <h3>{item.title[lang]}</h3>
-                <p class="mc-subtitle">{item.subtitle[lang]}</p>
-                <p class="mc-summary">{item.summary[lang]}</p>
-
-                <div class="mc-list-block">
-                  <span class="mc-list-label">{item.category === 'art' ? copy.createLabel : copy.dishesLabel}</span>
-                  <ul class="mc-dishes-list">
-                    {item.dishes[lang].map((dish) => (
-                      <li>{dish}</li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div class="mc-list-block">
-                  <span class="mc-list-label">{copy.includedLabel}</span>
-                  <ul class="mc-included-list">
-                    {item.included[lang].map((inc) => (
-                      <li>{inc}</li>
-                    ))}
-                  </ul>
-                </div>
-
-                {
-                  isFeaturedFixed ? (
-                    <div class="mc-fixed-price-panel">
-                      <div class="mc-fixed-price-head">
-                        <div>
-                          <span class="mc-fixed-caption">{copy.mosaicRateLabel}</span>
-                          <div class="mc-fixed-rate">
-                            {fixedRate} ₾ GEL<span>{copy.mosaicPerPersonSuffix}</span>
-                          </div>
-                          {approxUnit && (
-                            <small class="mc-fixed-approx">
-                              ~€{approxUnit.eur} / ~${approxUnit.usd} {copy.mosaicPerPersonSuffix.replace('/', '').trim()} · {copy.mosaicTakeHomeLabel}
-                            </small>
-                          )}
-                        </div>
-                      </div>
-
-                      <div class="mc-mosaic-calc">
-                        <div class="field">
-                          <label for="mosaic-guest-select">{copy.mosaicGuestsLabel}</label>
-                          <select
-                            id="mosaic-guest-select"
-                            data-mosaic-rate={fixedRate}
-                            data-eur-rate={SITE.currencyRates.GEL.rate}
-                            data-usd-rate={SITE.currencyRates.USD.rate}
-                          >
-                            {guestOptions.map((count) => (
-                              <option value={count} selected={count === minG}>
-                                {count} {copy.mosaicGuestWord} — {count * fixedRate} ₾ GEL
-                              </option>
-                            ))}
-                          </select>
-                        </div>
-
-                        <div class="mc-mosaic-total">
-                          <span>{copy.mosaicTotalLabel}</span>
-                          <strong id="mosaic-total-price">
-                            {defaultTotalGel} ₾ GEL{approxDefaultTotal ? ` (~€${approxDefaultTotal.eur} / ~$${approxDefaultTotal.usd})` : ''}
-                          </strong>
-                        </div>
-                      </div>
-                    </div>
-                  ) : (
-                    <div class="mc-quote-strip">
-                      <div>
-                        <strong>{copy.quoteLabel}</strong>
-                        <span>{copy.quoteSub}</span>
-                      </div>
-                    </div>
-                  )
-                }
-
-                <div class="mc-card-footer">
-                  {
-                    isFeaturedFixed ? (
-                      <>
-                        <a
-                          id="mosaic-wa-btn"
-                          class="btn btn-coral"
-                          href={waHref}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          data-wa-base={SITE.whatsappUrl}
-                          data-wa-prefix={item.whatsappPrefill[lang]}
-                          data-guest-word={copy.mosaicGuestWord}
-                        >
-                          {copy.mosaicBookWa}
-                        </a>
-                        <button
-                          type="button"
-                          class="btn btn-outline"
-                          data-select-mc={item.slug}
-                          data-select-region={item.region}
-                          data-use-mosaic-guests="true"
-                        >
-                          {copy.mosaicBookForm}
-                        </button>
-                      </>
-                    ) : (
-                      <>
-                        <button
-                          type="button"
-                          class="btn btn-coral"
-                          data-select-mc={item.slug}
-                          data-select-region={item.region}
-                        >
-                          {copy.btnRequestQuote}
-                        </button>
-                        <a
-                          class="btn btn-outline"
-                          href={waHref}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          {copy.btnBookWa}
-                        </a>
-                      </>
-                    )
-                  }
-                </div>
-              </div>
-            </article>
-          );
-        })
-      }
-    </div>
+    </article>
   </div>
 </section>
 
-<section id="masterclasses-regions" class="section section-surface">
+<section id="masterclasses-pickups" class="section section-surface">
   <div class="container">
     <div class="section-header">
       <div>
-        <span class="eyebrow">{copy.regionsEyebrow}</span>
-        <h2>{copy.regionsHeading}</h2>
-        <p>{copy.regionsLead}</p>
+        <span class="eyebrow">{copy.pickupsEyebrow}</span>
+        <h2>{copy.pickupsHeading}</h2>
+        <p>{copy.pickupsLead}</p>
       </div>
     </div>
 
-    <div class="mc-regions-grid">
-      <article class="mc-region-card reveal-on-scroll">
-        <span class="badge badge-forest">{copy.batumiTag}</span>
-        <h3>{copy.batumiTitle}</h3>
-        <p>{copy.batumiDesc}</p>
-        <div class="mc-region-links">
-          <a class="btn btn-outline btn-sm" href={mtiFoodTourPath}>{copy.batumiLink1}</a>
-          <a class="btn btn-outline btn-sm" href={machakhelaTourPath}>{copy.batumiLink2}</a>
-        </div>
-      </article>
-
-      <article class="mc-region-card reveal-on-scroll">
-        <span class="badge badge-sea">{copy.svanetiTag}</span>
-        <h3>{copy.svanetiTitle}</h3>
-        <p>{copy.svanetiDesc}</p>
-        <div class="mc-region-links">
-          <a class="btn btn-outline btn-sm" href={mestiaWinterPath}>{copy.svanetiLink1}</a>
-          <a class="btn btn-outline btn-sm" href={transfersPath}>{copy.svanetiLink2}</a>
-        </div>
-      </article>
+    <div class="mc-pickup-grid">
+      {
+        localizedPickups.map((p, i) => (
+          <article class="mc-pickup-card reveal-on-scroll">
+            <span class="badge badge-forest">{copy.pickupStopLabel} 0{i + 1}</span>
+            <h3>{p.name}</h3>
+            <p class="mc-pickup-district">{p.district}</p>
+            <p class="mc-pickup-address">{p.address}</p>
+            <div class="mc-pickup-actions">
+              <a
+                class="mc-pickup-map"
+                href={p.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {copy.pickupMapLink}
+              </a>
+              <button
+                type="button"
+                class="btn btn-outline btn-sm"
+                data-select-pickup={p.id}
+              >
+                {copy.pickupSelectBtn}
+              </button>
+            </div>
+          </article>
+        ))
+      }
     </div>
   </div>
 </section>
@@ -900,9 +782,9 @@ const genericWaHref = `${SITE.whatsappUrl}?text=${encodeURIComponent(copy.waGene
   <div class="container">
     <div class="mc-inquiry-card">
       <div class="mc-inquiry-head">
-        <span class="eyebrow">{copy.inquiryEyebrow}</span>
-        <h2 id="mc-inquiry-heading">{copy.inquiryHeading}</h2>
-        <p>{copy.inquiryLead}</p>
+        <span class="eyebrow">{copy.bookingEyebrow}</span>
+        <h2 id="mc-inquiry-heading">{copy.bookingHeading}</h2>
+        <p>{copy.bookingLead}</p>
       </div>
 
       <form
@@ -912,77 +794,6 @@ const genericWaHref = `${SITE.whatsappUrl}?text=${encodeURIComponent(copy.waGene
         novalidate
         aria-labelledby="mc-inquiry-heading"
       >
-        <fieldset class="mc-fieldset">
-          <legend>{copy.locLegend}</legend>
-          <div class="mc-radio-grid">
-            <label class="mc-choice-card">
-              <input
-                type="radio"
-                name="location"
-                value={copy.locOptBatumi}
-                data-region-key="batumi-adjara"
-                checked
-              />
-              <span>
-                <strong>{copy.locOptBatumi}</strong>
-                <small>{copy.locOptBatumiSub}</small>
-              </span>
-            </label>
-            <label class="mc-choice-card">
-              <input
-                type="radio"
-                name="location"
-                value={copy.locOptSvaneti}
-                data-region-key="mestia-svaneti"
-              />
-              <span>
-                <strong>{copy.locOptSvaneti}</strong>
-                <small>{copy.locOptSvanetiSub}</small>
-              </span>
-            </label>
-            <label class="mc-choice-card">
-              <input
-                type="radio"
-                name="location"
-                value={copy.locOptBoth}
-                data-region-key="both"
-              />
-              <span>
-                <strong>{copy.locOptBoth}</strong>
-                <small>{copy.locOptBothSub}</small>
-              </span>
-            </label>
-          </div>
-        </fieldset>
-
-        <fieldset class="mc-fieldset">
-          <legend>{copy.classesLegend}</legend>
-          <div class="mc-checkbox-grid">
-            {
-              MASTERCLASSES.map((item) => (
-                <label class="mc-check-pill">
-                  <input
-                    type="checkbox"
-                    name="classes"
-                    value={item.title[lang]}
-                    data-mc-checkbox={item.slug}
-                  />
-                  <span>{item.title[lang]}</span>
-                </label>
-              ))
-            }
-            <label class="mc-check-pill">
-              <input
-                type="checkbox"
-                name="classes"
-                value={copy.customClassOpt}
-                data-mc-checkbox="custom-mix"
-              />
-              <span>{copy.customClassOpt}</span>
-            </label>
-          </div>
-        </fieldset>
-
         <div class="form-grid form-grid-2">
           <div class="field">
             <label for="mc-date">{copy.dateLabel}</label>
@@ -997,40 +808,55 @@ const genericWaHref = `${SITE.whatsappUrl}?text=${encodeURIComponent(copy.waGene
           </div>
 
           <div class="field">
-            <label for="mc-guests">
-              {copy.guestsLabel}
-            </label>
-            <span id="mc-guests-hint" class="field-hint">{copy.guestsHint}</span>
-            <input
+            <label for="mc-guests">{copy.formGuestsLabel}</label>
+            <span id="mc-guests-hint" class="field-hint">{copy.formGuestsHint}</span>
+            <select
               id="mc-guests"
               name="guests"
-              type="number"
-              min="1"
-              max="30"
-              value="2"
               required
-              inputmode="numeric"
-              enterkeyhint="next"
               aria-describedby="mc-guests-hint"
-              data-error="mc-guests-error"
-            />
-            <div id="mc-guests-error" class="error-msg">
-              <span role="img" aria-label="Error">⚠</span> {copy.guestsError}
-            </div>
+            >
+              {guestOptions.map((count) => (
+                <option value={count} selected={count === minG}>
+                  {count} {copy.guestWord} — {count * rateGel} ₾ GEL
+                </option>
+              ))}
+            </select>
           </div>
         </div>
 
-        <div class="field">
-          <label for="mc-diet">{copy.dietLabel}</label>
-          <span id="mc-diet-hint" class="field-hint">{copy.dietHint}</span>
-          <input
-            id="mc-diet"
-            name="dietary"
-            type="text"
-            enterkeyhint="next"
-            aria-describedby="mc-diet-hint"
-            placeholder={copy.dietPlaceholder}
-          />
+        <div class="form-grid form-grid-2">
+          <div class="field">
+            <label for="mc-pickup">{copy.pickupLabel}</label>
+            <span id="mc-pickup-hint" class="field-hint">{copy.pickupHint}</span>
+            <select
+              id="mc-pickup"
+              name="pickup"
+              aria-describedby="mc-pickup-hint"
+            >
+              {localizedPickups.map((p) => (
+                <option value={`${p.name} (${p.address})`} data-pickup-id={p.id}>
+                  {p.name} — {p.district}
+                </option>
+              ))}
+              <option value={copy.pickupDirectOpt} data-pickup-id="direct">
+                {copy.pickupDirectOpt}
+              </option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="mc-motif">{copy.motifLabel}</label>
+            <span id="mc-motif-hint" class="field-hint">{copy.motifHint}</span>
+            <input
+              id="mc-motif"
+              name="motif"
+              type="text"
+              enterkeyhint="next"
+              aria-describedby="mc-motif-hint"
+              placeholder={copy.motifPlaceholder}
+            />
+          </div>
         </div>
 
         <div class="form-grid form-grid-2">
@@ -1090,7 +916,7 @@ const genericWaHref = `${SITE.whatsappUrl}?text=${encodeURIComponent(copy.waGene
           <button type="submit" class="btn btn-coral">{copy.submitBtn}</button>
           <a
             class="btn btn-forest"
-            href={genericWaHref}
+            href={defaultWaHref}
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -1117,7 +943,7 @@ const genericWaHref = `${SITE.whatsappUrl}?text=${encodeURIComponent(copy.waGene
           <a
             id="mc-result-wa"
             class="btn btn-coral"
-            href={genericWaHref}
+            href={defaultWaHref}
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -1187,16 +1013,12 @@ const genericWaHref = `${SITE.whatsappUrl}?text=${encodeURIComponent(copy.waGene
     whatsappUrl: SITE.whatsappUrl,
     telegramUrl: SITE.telegramUrl,
     waIntro: copy.waIntro,
-    statusPrefix: copy.filterStatusPrefix,
-    statusSuffix: copy.filterStatusSuffix,
     copiedText: copy.resultCopied,
-    mosaicSlug: 'batumi-mosaic-masterclass',
-    mosaicRateGel: 60,
-    mosaicMin: 4,
-    mosaicMax: 10,
-    mosaicEstimatePrefix: copy.mosaicEstimatePrefix,
-    mosaicGuestWord: copy.mosaicGuestWord,
-    mosaicRangeNote: copy.mosaicRangeNote,
+    rateGel,
+    minGuests: minG,
+    maxGuests: maxG,
+    guestWord: copy.guestWord,
+    takeHomeLabel: copy.takeHomeLabel,
   })}
 />
 
@@ -1208,13 +1030,14 @@ const genericWaHref = `${SITE.whatsappUrl}?text=${encodeURIComponent(copy.waGene
     const mosaicSelect = document.getElementById('mosaic-guest-select');
     const mosaicTotalEl = document.getElementById('mosaic-total-price');
     const mosaicWaBtn = document.getElementById('mosaic-wa-btn');
+    const formGuestsSelect = document.getElementById('mc-guests');
 
     const updateMosaicTotal = () => {
       if (!(mosaicSelect instanceof HTMLSelectElement) || !mosaicTotalEl) return;
-      const minG = Number(cfg.mosaicMin || 4);
-      const maxG = Number(cfg.mosaicMax || 10);
+      const minG = Number(cfg.minGuests || 4);
+      const maxG = Number(cfg.maxGuests || 10);
       const guests = Math.max(minG, Math.min(maxG, Number(mosaicSelect.value || String(minG))));
-      const rate = Number(mosaicSelect.getAttribute('data-mosaic-rate') || '60');
+      const rate = Number(mosaicSelect.getAttribute('data-mosaic-rate') || '80');
       const gelPerEur = Number(mosaicSelect.getAttribute('data-eur-rate') || '2.85');
       const usdPerEur = Number(mosaicSelect.getAttribute('data-usd-rate') || '1.06');
 
@@ -1238,69 +1061,18 @@ const genericWaHref = `${SITE.whatsappUrl}?text=${encodeURIComponent(copy.waGene
       updateMosaicTotal();
     }
 
-    const filterButtons = Array.from(document.querySelectorAll('[data-mc-filter]'));
-    const cards = Array.from(document.querySelectorAll('[data-mc-card]'));
-    const filterStatus = document.getElementById('mc-filter-status');
-
-    const applyFilter = (region) => {
-      let visibleCount = 0;
-      cards.forEach((card) => {
-        const cardRegion = card.getAttribute('data-region') || 'both';
-        const show = region === 'all' || cardRegion === 'both' || cardRegion === region;
-        card.hidden = !show;
-        if (show) visibleCount += 1;
-      });
-
-      filterButtons.forEach((btn) => {
-        const active = btn.getAttribute('data-mc-filter') === region;
-        btn.classList.toggle('active', active);
-        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
-      });
-
-      if (filterStatus) {
-        filterStatus.textContent = `${cfg.statusPrefix || 'Showing'} ${visibleCount} ${cfg.statusSuffix || 'masterclasses'}`;
-      }
-    };
-
-    filterButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        applyFilter(btn.getAttribute('data-mc-filter') || 'all');
-      });
-    });
-
-    const form = document.getElementById('masterclass-inquiry-form');
     const inquirySection = document.getElementById('masterclass-inquiry');
-    const selectButtons = Array.from(document.querySelectorAll('[data-select-mc]'));
-    const resultBox = document.getElementById('mc-inquiry-result');
-    const resultText = document.getElementById('mc-result-text');
-    const resultWa = document.getElementById('mc-result-wa');
-    const resultTg = document.getElementById('mc-result-tg');
-    const copyBtn = document.getElementById('mc-result-copy');
-    const copyStatus = document.getElementById('mc-copy-status');
-
-    selectButtons.forEach((btn) => {
+    const pickupSelect = document.getElementById('mc-pickup');
+    const pickupButtons = Array.from(document.querySelectorAll('[data-select-pickup]'));
+    pickupButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
-        const slug = btn.getAttribute('data-select-mc') || '';
-        const region = btn.getAttribute('data-select-region') || 'both';
-        const useMosaicGuests = btn.getAttribute('data-use-mosaic-guests') === 'true';
-
-        const checkbox = document.querySelector(`[data-mc-checkbox="${CSS.escape(slug)}"]`);
-        if (checkbox instanceof HTMLInputElement) {
-          checkbox.checked = true;
-        }
-
-        const radio = document.querySelector(`input[name="location"][data-region-key="${CSS.escape(region)}"]`);
-        if (radio instanceof HTMLInputElement) {
-          radio.checked = true;
-        }
-
-        if (useMosaicGuests && mosaicSelect instanceof HTMLSelectElement) {
-          const guestsInput = document.getElementById('mc-guests');
-          if (guestsInput instanceof HTMLInputElement) {
-            guestsInput.value = mosaicSelect.value || '4';
+        const pickupId = btn.getAttribute('data-select-pickup') || '';
+        if (pickupSelect instanceof HTMLSelectElement && pickupId) {
+          const match = pickupSelect.querySelector(`option[data-pickup-id="${CSS.escape(pickupId)}"]`);
+          if (match instanceof HTMLOptionElement) {
+            pickupSelect.value = match.value;
           }
         }
-
         if (inquirySection) {
           inquirySection.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
@@ -1310,6 +1082,30 @@ const genericWaHref = `${SITE.whatsappUrl}?text=${encodeURIComponent(copy.waGene
         }
       });
     });
+
+    const bookFormBtn = document.querySelector('[data-use-mosaic-guests="true"]');
+    if (bookFormBtn) {
+      bookFormBtn.addEventListener('click', () => {
+        if (mosaicSelect instanceof HTMLSelectElement && formGuestsSelect instanceof HTMLSelectElement) {
+          formGuestsSelect.value = mosaicSelect.value || String(cfg.minGuests || 4);
+        }
+        if (inquirySection) {
+          inquirySection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        const dateInput = document.getElementById('mc-date');
+        if (dateInput instanceof HTMLElement) {
+          setTimeout(() => dateInput.focus({ preventScroll: true }), 260);
+        }
+      });
+    }
+
+    const form = document.getElementById('masterclass-inquiry-form');
+    const resultBox = document.getElementById('mc-inquiry-result');
+    const resultText = document.getElementById('mc-result-text');
+    const resultWa = document.getElementById('mc-result-wa');
+    const resultTg = document.getElementById('mc-result-tg');
+    const copyBtn = document.getElementById('mc-result-copy');
+    const copyStatus = document.getElementById('mc-copy-status');
 
     let lastQuoteMessage = '';
 
@@ -1323,37 +1119,24 @@ const genericWaHref = `${SITE.whatsappUrl}?text=${encodeURIComponent(copy.waGene
         }
 
         const data = new FormData(form);
-        const location = String(data.get('location') || '').trim();
-        const selectedClasses = data.getAll('classes').map((v) => String(v).trim()).filter(Boolean);
         const date = String(data.get('date') || '').trim() || 'Flexible';
-        const guestsRaw = String(data.get('guests') || '2').trim();
-        const guestsNum = Number(guestsRaw);
-        const dietary = String(data.get('dietary') || '').trim() || 'Standard menu';
+        const guestsNum = Number(data.get('guests') || cfg.minGuests || 4);
+        const rate = Number(cfg.rateGel || 80);
+        const totalGel = guestsNum * rate;
+        const pickup = String(data.get('pickup') || '').trim();
+        const motif = String(data.get('motif') || '').trim();
         const contactName = String(data.get('contactName') || '').trim();
         const contactInfo = String(data.get('contactInfo') || '').trim();
         const notes = String(data.get('notes') || '').trim();
 
-        const mosaicChecked = document.querySelector(`[data-mc-checkbox="${CSS.escape(cfg.mosaicSlug || 'batumi-mosaic-masterclass')}"]`);
-        let mosaicLine = '';
-        if (mosaicChecked instanceof HTMLInputElement && mosaicChecked.checked) {
-          const minG = Number(cfg.mosaicMin || 4);
-          const maxG = Number(cfg.mosaicMax || 10);
-          const rate = Number(cfg.mosaicRateGel || 60);
-          if (guestsNum >= minG && guestsNum <= maxG) {
-            mosaicLine = `${cfg.mosaicEstimatePrefix || 'Mosaic estimate'}: ${guestsNum} ${cfg.mosaicGuestWord || 'guests'} × ${rate} GEL = ${guestsNum * rate} GEL`;
-          } else {
-            mosaicLine = `${cfg.mosaicEstimatePrefix || 'Mosaic'}: ${cfg.mosaicRangeNote || 'Min 4 – max 10 guests (60 GEL/person)'}`;
-          }
-        }
-
         const lines = [
-          cfg.waIntro || 'Hello Minimalism Tours Georgia! I would like a custom quote for a masterclass:',
-          `Location: ${location}`,
-          `Masterclass(es): ${selectedClasses.length ? selectedClasses.join(', ') : 'Open to recommendation'}`,
+          cfg.waIntro || 'Hello Minimalism Tours Georgia! I would like to book the Batumi Mosaic Masterclass (Batumi only, 80 GEL/person, 2–3h):',
+          `Location: Batumi`,
+          pickup ? `Pickup Point: ${pickup}` : '',
+          `Duration: 2–3 hours (${cfg.takeHomeLabel || 'Take artwork home'})`,
+          `Guests: ${guestsNum} ${cfg.guestWord || 'guests'} × ${rate} GEL = ${totalGel} GEL`,
           `Preferred Date: ${date}`,
-          `Guests: ${guestsRaw}`,
-          mosaicLine,
-          `Dietary / Pickup: ${dietary}`,
+          motif ? `Batumi Motif: ${motif}` : '',
           `Name: ${contactName}`,
           `Contact: ${contactInfo}`,
           notes ? `Notes: ${notes}` : '',
@@ -1426,68 +1209,19 @@ const genericWaHref = `${SITE.whatsappUrl}?text=${encodeURIComponent(copy.waGene
     color: var(--ink-900);
   }
 
-  .mc-filter-wrap {
-    display: grid;
-    gap: 0.45rem;
-    justify-items: start;
-  }
-
-  .mc-filter-caption {
-    font-size: 0.82rem;
-    font-weight: 600;
-    color: var(--ink-600);
-  }
-
-  .mc-filter-group {
-    display: inline-flex;
-    flex-wrap: wrap;
-    gap: 0.35rem;
-  }
-
-  .mc-filter-btn {
-    min-height: 2.5rem;
-    padding: 0.42rem 0.95rem;
-    border-radius: var(--radius-pill);
-    border: 1px solid var(--border-strong);
+  .mc-card {
+    display: flex;
+    flex-direction: column;
     background: var(--bg-surface);
-    color: var(--ink-800);
-    font-size: 0.85rem;
-    font-weight: 700;
-    cursor: pointer;
-    transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
-  }
-
-  .mc-filter-btn:hover {
-    border-color: var(--forest-700);
-    background: var(--forest-100);
-  }
-
-  .mc-filter-btn.active {
-    background: var(--forest-800);
-    border-color: var(--forest-800);
-    color: #ffffff;
-  }
-
-  .mc-filter-status {
-    margin: 0;
-    font-size: 0.82rem;
-    font-weight: 600;
-    color: var(--ink-600);
-  }
-
-  .mc-grid {
-    display: grid;
-    gap: 1.5rem;
-    grid-template-columns: 1fr;
+    border: 1px solid var(--border-subtle);
+    border-top: 4px solid var(--coral-600);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
   }
 
   @media (min-width: 58rem) {
-    .mc-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
     .mc-card-featured {
-      grid-column: 1 / -1;
       display: grid;
       grid-template-columns: minmax(20rem, 42%) 1fr;
     }
@@ -1498,9 +1232,85 @@ const genericWaHref = `${SITE.whatsappUrl}?text=${encodeURIComponent(copy.waGene
     }
   }
 
-  .mc-card-featured {
-    border-top: 4px solid var(--coral-600);
-    box-shadow: var(--shadow-sm);
+  .mc-card-media {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: var(--forest-900);
+  }
+
+  .mc-card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .mc-media-badge {
+    position: absolute;
+    inset-block-end: 0.85rem;
+    inset-inline-start: 0.85rem;
+    padding: 0.32rem 0.78rem;
+    border-radius: var(--radius-pill);
+    background: rgba(17, 30, 24, 0.84);
+    color: #ffffff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    backdrop-filter: blur(4px);
+  }
+
+  .mc-card-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    gap: 0.95rem;
+    padding: 1.35rem;
+  }
+
+  .mc-card-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .mc-card-content h3 {
+    margin-bottom: 0;
+    font-size: 1.35rem;
+  }
+
+  .mc-subtitle {
+    margin: -0.45rem 0 0;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--sea-800);
+  }
+
+  .mc-summary {
+    margin: 0;
+    font-size: 0.95rem;
+    color: var(--ink-700);
+  }
+
+  .mc-list-block {
+    display: grid;
+    gap: 0.4rem;
+  }
+
+  .mc-list-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--forest-800);
+  }
+
+  .mc-dishes-list,
+  .mc-included-list {
+    margin: 0;
+    padding-inline-start: 1.15rem;
+    display: grid;
+    gap: 0.3rem;
+    font-size: 0.9rem;
+    color: var(--ink-700);
   }
 
   .mc-fixed-price-panel {
@@ -1584,121 +1394,6 @@ const genericWaHref = `${SITE.whatsappUrl}?text=${encodeURIComponent(copy.waGene
     color: var(--forest-900);
   }
 
-  .mc-card {
-    display: flex;
-    flex-direction: column;
-    background: var(--bg-surface);
-    border: 1px solid var(--border-subtle);
-    border-top: 4px solid var(--forest-700);
-    border-radius: var(--radius-xl);
-    overflow: hidden;
-    box-shadow: var(--shadow-xs);
-  }
-
-  .mc-card[hidden] {
-    display: none;
-  }
-
-  .mc-card-media {
-    position: relative;
-    aspect-ratio: 16 / 10;
-    overflow: hidden;
-    background: var(--forest-900);
-  }
-
-  .mc-card-media img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  .mc-media-badge {
-    position: absolute;
-    inset-block-end: 0.85rem;
-    inset-inline-start: 0.85rem;
-    padding: 0.32rem 0.78rem;
-    border-radius: var(--radius-pill);
-    background: rgba(17, 30, 24, 0.84);
-    color: #ffffff;
-    font-size: 0.78rem;
-    font-weight: 700;
-    backdrop-filter: blur(4px);
-  }
-
-  .mc-card-content {
-    display: flex;
-    flex-direction: column;
-    flex: 1 1 auto;
-    gap: 0.95rem;
-    padding: 1.35rem;
-  }
-
-  .mc-card-badges {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-  }
-
-  .mc-card-content h3 {
-    margin-bottom: 0;
-    font-size: 1.32rem;
-  }
-
-  .mc-subtitle {
-    margin: -0.45rem 0 0;
-    font-size: 0.88rem;
-    font-weight: 600;
-    color: var(--sea-800);
-  }
-
-  .mc-summary {
-    margin: 0;
-    font-size: 0.95rem;
-    color: var(--ink-700);
-  }
-
-  .mc-list-block {
-    display: grid;
-    gap: 0.4rem;
-  }
-
-  .mc-list-label {
-    font-size: 0.78rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--forest-800);
-  }
-
-  .mc-dishes-list,
-  .mc-included-list {
-    margin: 0;
-    padding-inline-start: 1.15rem;
-    display: grid;
-    gap: 0.3rem;
-    font-size: 0.9rem;
-    color: var(--ink-700);
-  }
-
-  .mc-quote-strip {
-    margin-top: auto;
-    padding: 0.75rem 0.95rem;
-    border-radius: var(--radius-md);
-    background: var(--bg-page);
-    border: 1px solid var(--border-subtle);
-  }
-
-  .mc-quote-strip strong {
-    display: block;
-    font-size: 0.92rem;
-    color: var(--forest-900);
-  }
-
-  .mc-quote-strip span {
-    font-size: 0.82rem;
-    color: var(--ink-600);
-  }
-
   .mc-card-footer {
     display: flex;
     flex-wrap: wrap;
@@ -1709,44 +1404,55 @@ const genericWaHref = `${SITE.whatsappUrl}?text=${encodeURIComponent(copy.waGene
     flex: 1 1 11rem;
   }
 
-  .mc-regions-grid {
+  .mc-pickup-grid {
     display: grid;
-    gap: 1.35rem;
-    grid-template-columns: 1fr;
+    gap: 1.1rem;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
   }
 
-  @media (min-width: 48rem) {
-    .mc-regions-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  .mc-region-card {
+  .mc-pickup-card {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 0.75rem;
-    padding: 1.5rem;
-    border-radius: var(--radius-xl);
+    gap: 0.45rem;
+    padding: 1.25rem;
+    border-radius: var(--radius-lg);
     background: var(--bg-page);
     border: 1px solid var(--border-subtle);
   }
 
-  .mc-region-card h3 {
-    margin: 0;
+  .mc-pickup-card h3 {
+    margin: 0.25rem 0 0;
+    font-size: 1.12rem;
   }
 
-  .mc-region-card p {
+  .mc-pickup-district {
     margin: 0;
-    font-size: 0.95rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--sea-800);
   }
 
-  .mc-region-links {
+  .mc-pickup-address {
+    margin: 0 0 0.5rem;
+    font-size: 0.88rem;
+    color: var(--ink-600);
+  }
+
+  .mc-pickup-actions {
+    margin-top: auto;
+    width: 100%;
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
     gap: 0.55rem;
-    margin-top: auto;
     padding-top: 0.35rem;
+  }
+
+  .mc-pickup-map {
+    font-size: 0.86rem;
+    font-weight: 700;
   }
 
   .mc-steps-grid {
@@ -1806,95 +1512,6 @@ const genericWaHref = `${SITE.whatsappUrl}?text=${encodeURIComponent(copy.waGene
 
   .mc-inquiry-head p {
     margin-bottom: 0;
-  }
-
-  .mc-fieldset {
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-md);
-    padding: 1rem 1.15rem 1.15rem;
-    margin: 0;
-    background: var(--bg-surface);
-  }
-
-  .mc-fieldset legend {
-    padding-inline: 0.45rem;
-    font-weight: 700;
-    font-size: 0.93rem;
-    color: var(--ink-900);
-  }
-
-  .mc-radio-grid {
-    display: grid;
-    gap: 0.7rem;
-    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
-    margin-top: 0.35rem;
-  }
-
-  .mc-choice-card {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.65rem;
-    padding: 0.85rem 0.95rem;
-    border-radius: var(--radius-md);
-    border: 1.5px solid var(--border-strong);
-    background: var(--bg-page);
-    cursor: pointer;
-    min-height: 48px;
-  }
-
-  .mc-choice-card input {
-    margin-top: 0.2rem;
-    accent-color: var(--forest-800);
-    flex-shrink: 0;
-  }
-
-  .mc-choice-card:has(input:checked) {
-    border-color: var(--forest-800);
-    background: var(--forest-100);
-  }
-
-  .mc-choice-card strong {
-    display: block;
-    font-size: 0.93rem;
-    color: var(--ink-900);
-  }
-
-  .mc-choice-card small {
-    display: block;
-    font-size: 0.8rem;
-    color: var(--ink-600);
-  }
-
-  .mc-checkbox-grid {
-    display: grid;
-    gap: 0.55rem;
-    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
-    margin-top: 0.35rem;
-  }
-
-  .mc-check-pill {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    padding: 0.65rem 0.85rem;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--border-strong);
-    background: var(--bg-page);
-    font-size: 0.88rem;
-    font-weight: 600;
-    color: var(--ink-900);
-    cursor: pointer;
-    min-height: 48px;
-  }
-
-  .mc-check-pill input {
-    accent-color: var(--forest-800);
-    flex-shrink: 0;
-  }
-
-  .mc-check-pill:has(input:checked) {
-    border-color: var(--forest-800);
-    background: var(--forest-100);
   }
 
   .mc-inquiry-card .field input,

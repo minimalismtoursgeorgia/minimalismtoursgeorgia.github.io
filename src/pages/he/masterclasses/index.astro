@@ -2,7 +2,7 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import MasterclassesHub from '../../../components/MasterclassesHub.astro';
 import { SITE } from '../../../data/site';
-import { MASTERCLASSES, MASTERCLASS_FAQS } from '../../../data/masterclasses';
+import { BATUMI_MOSAIC_MASTERCLASS, MASTERCLASS_FAQS } from '../../../data/masterclasses';
 import { absoluteUrl } from '../../../lib/urls';
 
 const canonicalPath = '/he/masterclasses/';
@@ -11,40 +11,24 @@ const breadcrumbJsonLd = {
   '@type': 'BreadcrumbList',
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'ראשי', item: absoluteUrl('/he/', Astro.site) },
-    { '@type': 'ListItem', position: 2, name: 'סדנאות', item: absoluteUrl(canonicalPath, Astro.site) },
+    { '@type': 'ListItem', position: 2, name: 'סדנת פסיפס בטומי', item: absoluteUrl(canonicalPath, Astro.site) },
   ],
 };
 
 const serviceJsonLd = {
   '@type': 'Service',
-  name: 'סדנת פסיפס בבטומי וסדנאות בישול גאורגיות',
-  serviceType: 'Batumi Mosaic Art & Georgian Culinary Workshops',
+  name: BATUMI_MOSAIC_MASTERCLASS.title.he,
+  serviceType: 'Batumi Mosaic Art Workshop',
   provider: { '@id': `${absoluteUrl('/', Astro.site)}#organization` },
-  areaServed: [
-    { '@type': 'Place', name: 'בטומי, אג׳רה, גאורגיה' },
-    { '@type': 'Place', name: 'עמקי מטירלה ומצ׳אחלה, אג׳רה' },
-    { '@type': 'Place', name: 'מסטיה, סוואנתי העליונה, גאורגיה' },
-  ],
-  hasOfferCatalog: {
-    '@type': 'OfferCatalog',
-    name: 'סדנת פסיפס בבטומי וסדנאות בישול גאורגיות',
-    itemListElement: MASTERCLASSES.map((item) => {
-      const offer: Record<string, unknown> = {
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'Service',
-          name: item.title.he,
-          description: `${item.regionLabel.he} — ${item.badgeDuration.he}. ${item.summary.he}`,
-        },
-        url: `${absoluteUrl(canonicalPath, Astro.site)}#${item.slug}`,
-      };
-      if (typeof item.pricePerPersonGel === 'number') {
-        offer.price = String(item.pricePerPersonGel);
-        offer.priceCurrency = 'GEL';
-        offer.availability = 'https://schema.org/InStock';
-      }
-      return offer;
-    }),
+  areaServed: [{ '@type': 'Place', name: 'בטומי, אג׳רה, גאורגיה' }],
+  offers: {
+    '@type': 'Offer',
+    name: BATUMI_MOSAIC_MASTERCLASS.title.he,
+    description: `${BATUMI_MOSAIC_MASTERCLASS.regionLabel.he} — ${BATUMI_MOSAIC_MASTERCLASS.badgeDuration.he}, ${BATUMI_MOSAIC_MASTERCLASS.badgeFormat.he}. ${BATUMI_MOSAIC_MASTERCLASS.summary.he}`,
+    price: String(BATUMI_MOSAIC_MASTERCLASS.pricePerPersonGel),
+    priceCurrency: 'GEL',
+    url: `${absoluteUrl(canonicalPath, Astro.site)}#${BATUMI_MOSAIC_MASTERCLASS.slug}`,
+    availability: 'https://schema.org/InStock',
   },
 };
 
@@ -62,22 +46,22 @@ const faqJsonLd = {
 ---
 
 <BaseLayout
-  title={`סדנת פסיפס בבטומי (60 GEL) וסדנאות בישול גאורגיות | ${SITE.shortBrand}`}
-  description="סדנת פסיפס בנושא בטומי (60 GEL למשתתף, 4–10 אורחים, 2–3 שעות, לוקחים את היצירה הביתה) לצד סדנאות בישול גאורגיות בבטומי ובמסטיה."
+  title={`סדנת פסיפס בבטומי (80 GEL · 4–10 אורחים · 2–3 שעות) | ${SITE.shortBrand}`}
+  description="סדנת פסיפס בנושא בטומי בבטומי בלבד: 80 GEL למשתתף, מינימום 4 – מקסימום 10 אורחים, 2–3 שעות, כל החומרים כלולים ולוקחים את היצירה הביתה."
   canonicalPath={canonicalPath}
   alternateEnPath="/masterclasses/"
   alternateKaPath="/ka/masterclasses/"
   alternatePlPath="/pl/masterclasses/"
   alternateUkPath="/uk/masterclasses/"
   alternateHePath="/he/masterclasses/"
+  alternateArPath="/ar/masterclasses/"
   lang="he"
   ogImage="/images/batumi-walk.webp"
   keywords={[
-    'סדנת פסיפס בטומי 60 GEL',
-    'סדנת יצירה בטומי גאורגיה',
-    'סדנת בישול גאורגית בטומי',
-    'סדנת חצ׳פורי וחינקאלי גאורגיה',
-    'סדנת בישול מסטיה סוואנתי',
+    'סדנת פסיפס בטומי 80 GEL',
+    'סדנת יצירה בבטומי בלבד',
+    'סדנת פסיפס גאורגיה בטומי',
+    'אטרקציות בבטומי',
     SITE.brandName,
   ]}
   jsonLd={[breadcrumbJsonLd, serviceJsonLd, faqJsonLd]}

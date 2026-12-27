@@ -2,7 +2,7 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import MasterclassesHub from '../../../components/MasterclassesHub.astro';
 import { SITE } from '../../../data/site';
-import { MASTERCLASSES, MASTERCLASS_FAQS } from '../../../data/masterclasses';
+import { BATUMI_MOSAIC_MASTERCLASS, MASTERCLASS_FAQS } from '../../../data/masterclasses';
 import { absoluteUrl } from '../../../lib/urls';
 
 const canonicalPath = '/uk/masterclasses/';
@@ -11,40 +11,24 @@ const breadcrumbJsonLd = {
   '@type': 'BreadcrumbList',
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Головна', item: absoluteUrl('/uk/', Astro.site) },
-    { '@type': 'ListItem', position: 2, name: 'Майстер-класи', item: absoluteUrl(canonicalPath, Astro.site) },
+    { '@type': 'ListItem', position: 2, name: 'Мозаїка в Батумі', item: absoluteUrl(canonicalPath, Astro.site) },
   ],
 };
 
 const serviceJsonLd = {
   '@type': 'Service',
-  name: 'Майстер-класи з мозаїки в Батумі та грузинської кухні',
-  serviceType: 'Batumi Mosaic Art & Georgian Culinary Workshops',
+  name: BATUMI_MOSAIC_MASTERCLASS.title.uk,
+  serviceType: 'Batumi Mosaic Art Workshop',
   provider: { '@id': `${absoluteUrl('/', Astro.site)}#organization` },
-  areaServed: [
-    { '@type': 'Place', name: 'Батумі, Аджарія, Грузія' },
-    { '@type': 'Place', name: 'Долини Мтірала та Мачахела, Аджарія' },
-    { '@type': 'Place', name: 'Местія, Верхня Сванетія, Грузія' },
-  ],
-  hasOfferCatalog: {
-    '@type': 'OfferCatalog',
-    name: 'Майстер-класи з мозаїки в Батумі та грузинської кухні',
-    itemListElement: MASTERCLASSES.map((item) => {
-      const offer: Record<string, unknown> = {
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'Service',
-          name: item.title.uk,
-          description: `${item.regionLabel.uk} — ${item.badgeDuration.uk}. ${item.summary.uk}`,
-        },
-        url: `${absoluteUrl(canonicalPath, Astro.site)}#${item.slug}`,
-      };
-      if (typeof item.pricePerPersonGel === 'number') {
-        offer.price = String(item.pricePerPersonGel);
-        offer.priceCurrency = 'GEL';
-        offer.availability = 'https://schema.org/InStock';
-      }
-      return offer;
-    }),
+  areaServed: [{ '@type': 'Place', name: 'Батумі, Аджарія, Грузія' }],
+  offers: {
+    '@type': 'Offer',
+    name: BATUMI_MOSAIC_MASTERCLASS.title.uk,
+    description: `${BATUMI_MOSAIC_MASTERCLASS.regionLabel.uk} — ${BATUMI_MOSAIC_MASTERCLASS.badgeDuration.uk}, ${BATUMI_MOSAIC_MASTERCLASS.badgeFormat.uk}. ${BATUMI_MOSAIC_MASTERCLASS.summary.uk}`,
+    price: String(BATUMI_MOSAIC_MASTERCLASS.pricePerPersonGel),
+    priceCurrency: 'GEL',
+    url: `${absoluteUrl(canonicalPath, Astro.site)}#${BATUMI_MOSAIC_MASTERCLASS.slug}`,
+    availability: 'https://schema.org/InStock',
   },
 };
 
@@ -62,22 +46,22 @@ const faqJsonLd = {
 ---
 
 <BaseLayout
-  title={`Майстер-клас із мозаїки Батумі (60 GEL) і грузинської кухні | ${SITE.shortBrand}`}
-  description="Майстер-клас із мозаїки на тематику Батумі (60 GEL/особа, мін. 4 – макс. 10 гостей, 2–3 год, виріб забираєте з собою) та кулінарні воркшопи в Батумі й Местії."
+  title={`Майстер-клас із мозаїки в Батумі (80 GEL · 4–10 гостей · 2–3 год) | ${SITE.shortBrand}`}
+  description="Майстер-клас із мозаїки на тематику Батумі виключно в Батумі: 80 GEL з особи, мін. 4 – макс. 10 гостей, 2–3 години, усі матеріали включено, виріб забираєте з собою."
   canonicalPath={canonicalPath}
   alternateEnPath="/masterclasses/"
   alternateKaPath="/ka/masterclasses/"
   alternatePlPath="/pl/masterclasses/"
   alternateUkPath="/uk/masterclasses/"
   alternateHePath="/he/masterclasses/"
+  alternateArPath="/ar/masterclasses/"
   lang="uk"
   ogImage="/images/batumi-walk.webp"
   keywords={[
-    'майстер-клас мозаїка Батумі 60 GEL',
-    'творчий майстер-клас Батумі',
-    'кулінарний майстер-клас Батумі Грузія',
-    'майстер-клас хачапурі хінкалі',
-    'сванське кубдарі Местія',
+    'майстер-клас мозаїка Батумі 80 GEL',
+    'творчий майстер-клас лише в Батумі',
+    'мозаїка Батумі сувенір з собою',
+    'дозвілля в Батумі Грузія',
     SITE.brandName,
   ]}
   jsonLd={[breadcrumbJsonLd, serviceJsonLd, faqJsonLd]}

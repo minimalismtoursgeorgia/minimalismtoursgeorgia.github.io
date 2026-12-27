@@ -1,0 +1,539 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import SocialIcon from '../../../components/SocialIcon.astro';
+import { SITE, PICKUP_POINTS, SOCIAL_LINKS } from '../../../data/site';
+import { AR_SITE, AR_PICKUP_POINTS, getToursForLangAr } from '../../../data/i18n-ar';
+import { withBase, absoluteUrl } from '../../../lib/urls';
+
+const arTours = getToursForLangAr('ar');
+
+const breadcrumbJsonLd = {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'الرئيسية', item: absoluteUrl('/ar/', Astro.site) },
+    { '@type': 'ListItem', position: 2, name: 'اتصل بنا', item: absoluteUrl('/ar/contact/', Astro.site) },
+  ],
+};
+---
+
+<BaseLayout
+  title={`تواصل معنا واحجز جولتك | ${SITE.brandName}`}
+  description="احجز جولات من باتومي، مسارات خاصة في أدجارا، رحلات مجموعات B2B، أو بعثات القوقاز مباشرة عبر واتساب أو تيليغرام أو الهاتف."
+  canonicalPath="/ar/contact/"
+  alternateEnPath="/contact/"
+  alternatePlPath="/pl/contact/"
+  alternateUkPath="/uk/contact/"
+  alternateHePath="/he/contact/"
+  alternateArPath="/ar/contact/"
+  lang="ar"
+  keywords={[
+    'حجز جولات باتومي',
+    'تواصل Minimalism Tours Georgia',
+    'واتساب جولات جورجيا',
+    'رحلات خاصة أدجارا والقوقاز',
+  ]}
+  jsonLd={[breadcrumbJsonLd]}
+>
+  <section class="page-banner">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href={withBase('/ar/')}>الرئيسية</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">اتصل بنا</span>
+      </nav>
+      <span class="eyebrow">0% عمولات وسطاء · رد مباشر من باتومي</span>
+      <h1>خطّط لجولتك أو أرسل استفساراً</h1>
+      <p style="max-width: 46rem; font-size: 1.05rem;">
+        أرسل التواريخ المفضلة وحجم المجموعة ونقطة الالتقاء في باتومي مباشرة إلى فريق الحجوزات لدينا — أو راسلنا فوراً على واتساب للتحقق من حالة المسارات.{' '}
+        <a href={withBase('/ar/partners/')}>تبحث عن أسعار صافية لشركاء B2B؟ انتقل إلى B2B والشركاء ←</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container contact-grid">
+      <!-- Accessible Direct Request Form -->
+      <div class="contact-form-card">
+        <h2>الحجز المباشر وتخطيط المسار</h2>
+        <p style="font-size: 0.94rem; margin-bottom: 1.5rem;">
+          املأ التفاصيل أدناه واختر وسيلة الإرسال: رسالة جاهزة عبر <strong>واتساب</strong> أو <strong>تيليغرام</strong> أو النسخ إلى الحافظة.
+        </p>
+
+        <form id="full-contact-form" class="form-grid" data-enhanced-validation novalidate>
+          <div class="form-grid form-grid-2">
+            <div class="field">
+              <label for="c-name">الاسم الكامل *</label>
+              <span id="c-name-hint" class="field-hint">مطلوب لتأكيد الحجز</span>
+              <input
+                id="c-name"
+                name="name"
+                type="text"
+                required
+                minlength="2"
+                autocomplete="name"
+                aria-describedby="c-name-hint"
+                data-error="c-name-error"
+                placeholder="اسمك الكامل"
+              />
+              <div id="c-name-error" class="error-msg">
+                <span role="img" aria-label="خطأ">⚠</span> يرجى إدخال حرفين على الأقل للاسم.
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="c-email">البريد الإلكتروني *</label>
+              <span id="c-email-hint" class="field-hint">الصيغة: you@example.com</span>
+              <input
+                id="c-email"
+                name="email"
+                type="email"
+                required
+                autocomplete="email"
+                aria-describedby="c-email-hint"
+                data-error="c-email-error"
+                placeholder="you@example.com"
+              />
+              <div id="c-email-error" class="error-msg">
+                <span role="img" aria-label="خطأ">⚠</span> يرجى إدخال بريد إلكتروني صحيح.
+              </div>
+            </div>
+          </div>
+
+          <div class="form-grid form-grid-2">
+            <div class="field">
+              <label for="c-tour">الجولة أو المسار المطلوب *</label>
+              <span id="c-tour-hint" class="field-hint">اختر جولة قياسية أو مساراً مخصصاً</span>
+              <select
+                id="c-tour"
+                name="tour"
+                required
+                aria-describedby="c-tour-hint"
+                data-error="c-tour-error"
+              >
+                <option value="">اختر جولة...</option>
+                {arTours.map((t) => <option value={t.title}>{t.shortTitle} ({t.duration})</option>)}
+                <option value="مسار خاص في أدجارا / البحيرة الخضراء / كولخيس">
+                  مسار خاص في أدجارا / البحيرة الخضراء / كولخيس
+                </option>
+                <option value="شراكة B2B (فندق / وكالة سفر)">
+                  شراكة B2B (فندق / وكالة سفر)
+                </option>
+              </select>
+              <div id="c-tour-error" class="error-msg">
+                <span role="img" aria-label="خطأ">⚠</span> يرجى اختيار جولة أو نوع الاستفسار.
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="c-pickup">نقطة الالتقاء في باتومي</label>
+              <span id="c-pickup-hint" class="field-hint">أو اختر فندقك في المركز / منطقة أخرى</span>
+              <select id="c-pickup" name="pickup" aria-describedby="c-pickup-hint">
+                {PICKUP_POINTS.map((p) => {
+                  const arP = AR_PICKUP_POINTS[p.id];
+                  return <option value={arP ? arP.name : p.name}>{arP ? arP.name : p.name}</option>;
+                })}
+                <option value="فندقي في وسط باتومي">فندقي في وسط باتومي</option>
+                <option value="ستيبانتسميندا / كازبيجي / منطقة أخرى">ستيبانتسميندا / كازبيجي / منطقة أخرى</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid form-grid-2">
+            <div class="field">
+              <label for="c-date">التاريخ المفضل</label>
+              <span id="c-date-hint" class="field-hint">اتركه فارغاً إذا كانت التواريخ مرنة</span>
+              <input id="c-date" name="date" type="date" aria-describedby="c-date-hint" />
+            </div>
+
+            <div class="field">
+              <label for="c-guests">عدد المسافرين (1–16) *</label>
+              <span id="c-guests-hint" class="field-hint">إجمالي المشاركين شامل الأطفال</span>
+              <input
+                id="c-guests"
+                name="guests"
+                type="number"
+                min="1"
+                max="16"
+                value="2"
+                required
+                aria-describedby="c-guests-hint"
+                data-error="c-guests-error"
+              />
+              <div id="c-guests-error" class="error-msg">
+                <span role="img" aria-label="خطأ">⚠</span> يجب أن يكون حجم المجموعة بين 1 و 16 مسافراً.
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="c-notes">الأسئلة أو التفضيلات الغذائية أو المعدات</label>
+            <span id="c-notes-hint" class="field-hint">اختياري: وجبات حلال/نباتية، عصي مشي، تواريخ كازبيجي، أو أعمار الأطفال</span>
+            <textarea
+              id="c-notes"
+              name="notes"
+              aria-describedby="c-notes-hint"
+              placeholder="أخبرنا كيف تتخيل يوم رحلتك المثالي..."
+            ></textarea>
+          </div>
+
+          <div class="contact-submit-row">
+            <button type="submit" class="btn btn-coral">
+              إرسال عبر واتساب ←
+            </button>
+            <button id="c-tg-btn" type="button" class="btn btn-forest">
+              إرسال عبر تيليغرام ←
+            </button>
+            <button id="c-copy-btn" type="button" class="btn btn-outline">
+              نسخ الملخص
+            </button>
+          </div>
+
+          <p id="c-feedback" class="contact-feedback" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <!-- Direct Channels -->
+      <aside class="contact-side">
+        <div class="side-panel">
+          <span class="eyebrow">قنوات التواصل المباشرة</span>
+          <h2>بيانات التواصل — Minimalism Tours Georgia</h2>
+          <ul class="direct-list">
+            <li>
+              <strong>واتساب والهاتف</strong>
+              <a href={SITE.whatsappUrl} target="_blank" rel="noopener noreferrer">
+                {SITE.phoneDisplay} (الأسرع استجابةً)
+              </a>
+              <a href={`tel:${SITE.phoneRaw}`}>اتصل على {SITE.phoneDisplay}</a>
+            </li>
+            <li>
+              <strong>تيليغرام</strong>
+              <a href={SITE.telegramUrl} target="_blank" rel="noopener noreferrer">
+                @MinimalismToursGeorgia ↗
+              </a>
+            </li>
+            <li>
+              <strong>عنوان المكتب</strong>
+              <a href={SITE.googleBusinessUrl} target="_blank" rel="noopener noreferrer">
+                {SITE.officeAddressDisplay} ↗
+              </a>
+            </li>
+            <li>
+              <strong>ساعات العمل</strong>
+              <span>{AR_SITE.officeHoursDisplay}</span>
+            </li>
+            <li>
+              <strong>GetYourGuide</strong>
+              <a href={SITE.getYourGuideSupplierUrl} target="_blank" rel="noopener noreferrer">
+                جميع جولات Minimalism Tours Georgia ↗
+              </a>
+            </li>
+            <li>
+              <strong>تقييمات Google</strong>
+              <a href={SITE.googleReviewUrl} target="_blank" rel="noopener noreferrer">
+                اترك تقييماً على Google ↗
+              </a>
+            </li>
+            <li>
+              <strong>Tripadvisor</strong>
+              <a href={SITE.tripadvisorReviewUrl} target="_blank" rel="noopener noreferrer">
+                التقييمات على Tripadvisor ↗
+              </a>
+            </li>
+            <li>
+              <strong>Trustpilot</strong>
+              <a href={SITE.trustpilotUrl} target="_blank" rel="noopener noreferrer">
+                التقييمات على Trustpilot ↗
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="side-panel">
+          <span class="eyebrow">تابع Minimalism Tours Georgia</span>
+          <h3>الحسابات الرسمية</h3>
+          <ul class="social-grid">
+            {
+              SOCIAL_LINKS.map((s) => (
+                <li>
+                  <a class="social-card-link" href={s.url} target="_blank" rel="noopener noreferrer">
+                    <span class="social-icon-badge" aria-hidden="true">
+                      <SocialIcon id={s.id} size={18} />
+                    </span>
+                    <span class="social-card-meta">
+                      <strong>{s.name}</strong>
+                      <span>{s.handle} ↗</span>
+                    </span>
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div class="side-panel">
+          <span class="eyebrow">نقاط الالتقاء</span>
+          <h3>4 نقاط التقاء معتمدة في باتومي</h3>
+          <ul class="pickup-compact">
+            {
+              PICKUP_POINTS.map((p) => {
+                const arP = AR_PICKUP_POINTS[p.id];
+                return (
+                  <li>
+                    <strong>{arP ? arP.name : p.name}</strong>
+                    <span>{arP ? arP.address : p.address}</span>
+                    <a href={p.mapsUrl} target="_blank" rel="noopener noreferrer">خرائط Google ↗</a>
+                  </li>
+                );
+              })
+            }
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<script
+  id="contact-config"
+  type="application/json"
+  set:html={JSON.stringify({
+    whatsappUrl: SITE.whatsappUrl,
+    telegramUrl: SITE.telegramUrl,
+    formspreeEndpoint: SITE.formspreeEndpoint,
+  })}
+/>
+
+<script>
+  const cfgNode = document.getElementById('contact-config');
+  const cfg = cfgNode?.textContent ? JSON.parse(cfgNode.textContent) : null;
+
+  const form = document.getElementById('full-contact-form') as HTMLFormElement | null;
+  const tgBtn = document.getElementById('c-tg-btn');
+  const copyBtn = document.getElementById('c-copy-btn');
+  const feedbackEl = document.getElementById('c-feedback');
+
+  const getSummary = () => {
+    if (!form) return '';
+    const d = new FormData(form);
+    return [
+      'Minimalism Tours Georgia — استفسار / حجز (AR)',
+      `الاسم: ${d.get('name')}`,
+      `البريد الإلكتروني: ${d.get('email')}`,
+      `الجولة: ${d.get('tour')}`,
+      `نقطة الالتقاء: ${d.get('pickup')}`,
+      `التاريخ المفضل: ${d.get('date') || 'مرن'}`,
+      `عدد الضيوف: ${d.get('guests')}`,
+      d.get('notes') ? `ملاحظات: ${d.get('notes')}` : '',
+    ]
+      .filter(Boolean)
+      .join('\n');
+  };
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!form.reportValidity() || !cfg) return;
+    const summary = getSummary();
+
+    if (cfg.formspreeEndpoint) {
+      try {
+        await fetch(cfg.formspreeEndpoint, {
+          method: 'POST',
+          headers: { Accept: 'application/json' },
+          body: new FormData(form),
+        });
+      } catch {
+        // Fallback cleanly to WhatsApp
+      }
+    }
+
+    const waUrl = `${cfg.whatsappUrl}?text=${encodeURIComponent(summary)}`;
+    window.open(waUrl, '_blank', 'noopener,noreferrer');
+    if (feedbackEl) {
+      feedbackEl.textContent = 'جارٍ فتح واتساب مع تفاصيل الجولة الكاملة.';
+    }
+  });
+
+  tgBtn?.addEventListener('click', () => {
+    if (!form || !form.reportValidity() || !cfg) return;
+    const summary = getSummary();
+    const tgUrl = `${cfg.telegramUrl}?text=${encodeURIComponent(summary)}`;
+    window.open(tgUrl, '_blank', 'noopener,noreferrer');
+    if (feedbackEl) {
+      feedbackEl.textContent = 'جارٍ فتح تيليغرام مع تفاصيل الجولة الكاملة.';
+    }
+  });
+
+  copyBtn?.addEventListener('click', async () => {
+    if (!form || !form.reportValidity()) return;
+    try {
+      await navigator.clipboard.writeText(getSummary());
+      if (feedbackEl) {
+        feedbackEl.textContent = 'تم نسخ ملخص الاستفسار إلى الحافظة!';
+      }
+    } catch {
+      if (feedbackEl) {
+        feedbackEl.textContent = 'يرجى استخدام زر الإرسال عبر واتساب أو تيليغرام أعلاه.';
+      }
+    }
+  });
+</script>
+
+<style>
+  .page-banner {
+    background-color: var(--bg-surface);
+    border-bottom: 1px solid var(--border-subtle);
+    padding-block: clamp(2.25rem, 4.5vw, 3.75rem);
+  }
+
+  .breadcrumbs {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.86rem;
+    color: var(--ink-600);
+    margin-bottom: 1rem;
+  }
+
+  .breadcrumbs a {
+    color: var(--ink-700);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .contact-grid {
+    display: grid;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  @media (min-width: 58rem) {
+    .contact-grid {
+      grid-template-columns: 1.35fr 0.85fr;
+    }
+  }
+
+  .contact-form-card,
+  .side-panel {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-xl);
+    padding: clamp(1.4rem, 3vw, 2.25rem);
+    box-shadow: var(--shadow-xs);
+  }
+
+  .contact-side {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .direct-list,
+  .pickup-compact {
+    list-style: none;
+    margin: 0.75rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 0.9rem;
+  }
+
+  .direct-list li,
+  .pickup-compact li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border-subtle);
+    font-size: 0.92rem;
+  }
+
+  .direct-list li:last-child,
+  .pickup-compact li:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .pickup-compact span {
+    color: var(--ink-600);
+    font-size: 0.85rem;
+  }
+
+  .social-grid {
+    list-style: none;
+    margin: 0.9rem 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr));
+    gap: 0.65rem;
+  }
+
+  .social-card-link {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.75rem 0.9rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-subtle);
+    background-color: var(--bg-page);
+    color: var(--ink-900);
+    text-decoration: none;
+    transition: border-color 160ms ease, background-color 160ms ease, transform 160ms ease;
+  }
+
+  .social-icon-badge {
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 0.65rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background-color: var(--forest-100);
+    color: var(--forest-800);
+    transition: background-color 160ms ease, color 160ms ease;
+  }
+
+  .social-card-meta {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .social-card-link strong {
+    font-size: 0.92rem;
+    color: var(--forest-800);
+  }
+
+  .social-card-link span {
+    font-size: 0.8rem;
+    color: var(--ink-600);
+    overflow-wrap: anywhere;
+  }
+
+  .social-card-link:hover,
+  .social-card-link:focus-visible {
+    border-color: var(--forest-800);
+    background-color: var(--forest-100);
+    transform: translateY(-1px);
+  }
+
+  .social-card-link:hover .social-icon-badge,
+  .social-card-link:focus-visible .social-icon-badge {
+    background-color: var(--forest-800);
+    color: #ffffff;
+  }
+
+  .contact-submit-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.4rem;
+  }
+
+  .contact-feedback {
+    margin: 0.25rem 0 0;
+    min-height: 1.4rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--forest-800);
+  }
+</style>

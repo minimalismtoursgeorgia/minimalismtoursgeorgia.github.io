@@ -45,6 +45,14 @@
   --container-max: 76rem;
 }
 
+html[lang='ar'] {
+  --font-sans: 'Noto Sans Arabic', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+html[lang='he'] {
+  --font-sans: 'Noto Sans Hebrew', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
 /* Seasonal Color Themes (Winter, Summer, Autumn) */
 [data-season='winter'] {
   --forest-900: #0f2744;

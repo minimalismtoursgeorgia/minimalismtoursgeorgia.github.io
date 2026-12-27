@@ -1,0 +1,114 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import TransfersHub from '../../../components/TransfersHub.astro';
+import { SITE } from '../../../data/site';
+import {
+  MESTIA_PDF_GUIDE,
+  SVANETI_HORSE_RIDING,
+  SVANETI_TRANSFERS,
+  TRANSFERS_FAQS,
+} from '../../../data/transfers';
+import { absoluteUrl } from '../../../lib/urls';
+
+const canonicalPath = '/ar/transfers/';
+
+const breadcrumbJsonLd = {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'الرئيسية', item: absoluteUrl('/ar/', Astro.site) },
+    { '@type': 'ListItem', position: 2, name: 'النقل والخيول', item: absoluteUrl(canonicalPath, Astro.site) },
+  ],
+};
+
+const serviceJsonLd = {
+  '@type': 'Service',
+  name: 'نقل الدفع الرباعي 4x4 وركوب الخيل من ميستيا في سفانيتي',
+  serviceType: '4x4 Mountain Transfer & Horseback Trail Riding',
+  inLanguage: 'ar',
+  provider: { '@id': `${absoluteUrl('/', Astro.site)}#organization` },
+  areaServed: [
+    { '@type': 'Place', name: 'ميستيا، سفانيتي العليا، جورجيا' },
+    { '@type': 'Place', name: 'بحيرات كورولدي' },
+    { '@type': 'Place', name: 'نهر تشالادي الجليدي' },
+    { '@type': 'Place', name: 'أوشغولي' },
+    { '@type': 'Place', name: 'بيتشو وشلال أوشبا' },
+  ],
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'أسعار نقل 4x4 وركوب الخيل من ميستيا (GEL)',
+    itemListElement: [
+      ...SVANETI_TRANSFERS.map((route) => ({
+        '@type': 'Offer',
+        name: route.routeTitle.ar,
+        description: `${route.vehicleLabel.ar} — ${route.tripTypeLabel.ar}. ${route.summary.ar}`,
+        price: String(route.priceGel),
+        priceCurrency: 'GEL',
+        url: `${absoluteUrl(canonicalPath, Astro.site)}#${route.slug}`,
+        availability: 'https://schema.org/InStock',
+      })),
+      {
+        '@type': 'Offer',
+        name: `${SVANETI_HORSE_RIDING.title.ar} (${SVANETI_HORSE_RIDING.badgePrice.ar})`,
+        description: `${SVANETI_HORSE_RIDING.unitLabel.ar} — ${SVANETI_HORSE_RIDING.serviceLabel.ar}. السعر لكل حصان، حتى ${SVANETI_HORSE_RIDING.maxHorses} خيول.`,
+        price: String(SVANETI_HORSE_RIDING.pricePerHorseGel),
+        priceCurrency: 'GEL',
+        url: `${absoluteUrl(canonicalPath, Astro.site)}#${SVANETI_HORSE_RIDING.slug}`,
+        availability: 'https://schema.org/InStock',
+      },
+    ],
+  },
+};
+
+const bookJsonLd = {
+  '@type': 'Book',
+  name: MESTIA_PDF_GUIDE.title.ar,
+  description: MESTIA_PDF_GUIDE.summary.ar,
+  bookFormat: 'https://schema.org/EBook',
+  inLanguage: 'ar',
+  author: { '@id': `${absoluteUrl('/', Astro.site)}#organization` },
+  offers: {
+    '@type': 'Offer',
+    price: String(MESTIA_PDF_GUIDE.priceGel),
+    priceCurrency: 'GEL',
+    url: `${absoluteUrl(canonicalPath, Astro.site)}#${MESTIA_PDF_GUIDE.slug}`,
+    availability: 'https://schema.org/InStock',
+  },
+};
+
+const faqJsonLd = {
+  '@type': 'FAQPage',
+  inLanguage: 'ar',
+  mainEntity: TRANSFERS_FAQS.map((faq) => ({
+    '@type': 'Question',
+    name: faq.question.ar,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: faq.answer.ar,
+    },
+  })),
+};
+---
+
+<BaseLayout
+  title={`نقل 4x4، ركوب الخيل ودليل ميستيا PDF | ${SITE.shortBrand}`}
+  description="نقل دفع رباعي 4x4 من ميستيا (حتى 5 ركاب: كورولدي 150، تشالادي 320، أوشغولي 350، بيتشو 450 GEL)، ركوب الخيل (200 GEL للحصان، حتى 10 خيول) وكتاب دليل PDF عن ميستيا (25 GEL)."
+  canonicalPath="/ar/transfers/"
+  alternateEnPath="/transfers/"
+  alternateKaPath="/ka/transfers/"
+  alternatePlPath="/pl/transfers/"
+  alternateUkPath="/uk/transfers/"
+  alternateHePath="/he/transfers/"
+  alternateArPath="/ar/transfers/"
+  lang="ar"
+  ogImage="/images/mestia-svaneti.webp"
+  keywords={[
+    'نقل 4x4 ميستيا سفانيتي',
+    'ركوب الخيل في ميستيا وسفانيتي',
+    'كتاب دليل ميستيا PDF',
+    'سيارة خاصة ميستيا أوشغولي كورولدي تشالادي',
+    SITE.brandName,
+  ]}
+  jsonLd={[breadcrumbJsonLd, serviceJsonLd, bookJsonLd, faqJsonLd]}
+>
+  <TransfersHub lang="ar" />
+</BaseLayout>

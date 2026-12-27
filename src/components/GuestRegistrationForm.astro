@@ -13,6 +13,7 @@ const isKa = lang === 'ka';
 const isPl = lang === 'pl';
 const isUk = lang === 'uk';
 const isHe = lang === 'he';
+const isAr = lang === 'ar';
 
 const copy = isKa
   ? {
@@ -309,6 +310,80 @@ const copy = isKa
       statusOpenedWa: 'WhatsApp נפתח עם הטופס המלא.',
       statusOpenedTg: 'Telegram נפתח עם הטופס המלא.',
       printNote: 'Minimalism Tours Georgia · טופס רישום אורח והצהרת בריאות · סודי בהחלט',
+    }
+  : isAr
+  ? {
+      badge: 'سري للغاية · STRICTLY CONFIDENTIAL',
+      heading: 'نموذج تسجيل الضيف والإقرار الطبي للطوارئ',
+      intro:
+        'يُرجى تعبئة النموذج قبل الانطلاق في الجولة. تبقى جميع البيانات داخل متصفحك فقط (ولا تُحفظ على أي خادم) — يمكنك حفظها كملف PDF أو طباعتها أو إرسالها مباشرة عبر واتساب أو تيليغرام.',
+      tripLegend: '1. تفاصيل الرحلة والأنشطة الاختيارية',
+      tripNameLabel: 'اسم الرحلة',
+      tripDateLabel: 'تاريخ الرحلة',
+      customTourOption: 'مسار خاص مخصص في جورجيا',
+      addonsLegend: 'أنشطة إضافية اختيارية في متيرالا (حسب الرغبة)',
+      addonsHint: 'جميعها اختيارية بالكامل — حدّد فقط ما ترغب بإضافته:',
+      addons: [
+        { value: 'Zipline (80 GEL)', label: 'الانزلاق بالحبل Zipline — 80 GEL' },
+        { value: 'ATV Quad Ride (150 GEL)', label: 'جولة دباب ATV رباعي — 150 GEL' },
+        { value: 'Local Mountain Honey (50 GEL)', label: 'عسل جبال محلي (مع شمع العسل أو مصفى) — 50 GEL' },
+        { value: 'Propolis / დინდგელი (40 GEL)', label: 'عكبر النحل الطبيعي Propolis — 40 GEL' },
+        { value: 'Georgian Lunch (With Guide)', label: 'غداء جورجي تقليدي (بالتنسيق مع المرشد)' },
+      ],
+      personalLegend: '2. البيانات الشخصية للمسافر',
+      fullNameLabel: 'الاسم الكامل',
+      fullNameHint: 'كما يظهر في جواز السفر أو الهوية',
+      fullNameError: 'يرجى إدخال الاسم الكامل (حرفين على الأقل).',
+      dobLabel: 'تاريخ الميلاد',
+      dobError: 'يرجى تحديد تاريخ الميلاد.',
+      addressLabel: 'عنوان السكن',
+      addressHint: 'الشارع، المدينة، الرمز البريدي، والدولة',
+      addressError: 'يرجى إدخال عنوان السكن.',
+      mobileLabel: 'رقم الهاتف المحمول (مع رمز الدولة)',
+      mobileHint: 'أدخل رمز الدولة الدولي (مثال: ‎+971 أو ‎+966 أو ‎+995)',
+      mobileError: 'يرجى إدخال رقم هاتف صحيح.',
+      medicalLegend: '3. المعلومات الطبية وجهة اتصال الطوارئ',
+      doctorLabel: 'اسم الطبيب والعيادة (اختياري)',
+      medicalLabel: 'الحالات الطبية والأدوية والحساسية (الطعام، الأدوية، اللسعات، إلخ)',
+      medicalHint: 'اكتب "لا يوجد" (None) إذا لم تكن هناك حالات طبية أو أدوية أو حساسية.',
+      medicalError: 'يرجى تعبئة الحقل الطبي (أو كتابة "لا يوجد").',
+      kinNameLabel: 'جهة الاتصال للطوارئ (الاسم الكامل)',
+      kinNameError: 'يرجى إدخال اسم جهة الاتصال للطوارئ.',
+      kinPhoneLabel: 'رقم هاتف جهة الاتصال للطوارئ',
+      kinPhoneError: 'يرجى إدخال رقم هاتف جهة الاتصال للطوارئ.',
+      insuranceLegend: '4. بيانات تأمين السفر',
+      insCompLabel: 'اسم شركة التأمين',
+      insCompError: 'يرجى إدخال اسم شركة التأمين.',
+      insPolicyLabel: 'رقم بوليصة التأمين',
+      insPolicyError: 'يرجى إدخال رقم البوليصة.',
+      insPhoneLabel: 'رقم طوارئ التأمين على مدار 24 ساعة',
+      insPhoneError: 'يرجى إدخال رقم طوارئ شركة التأمين.',
+      heliLegend: 'هل تشمل بوليصة التأمين الإخلاء بالمروحية؟',
+      heliOptions: [
+        { value: 'Yes', label: 'نعم (Yes)' },
+        { value: 'No', label: 'لا (No)' },
+        { value: 'Not sure', label: 'غير متأكد' },
+      ],
+      heliError: 'يرجى تحديد ما إذا كانت البوليصة تشمل الإخلاء بالمروحية.',
+      declLegend: '5. الإقرار والتوقيع',
+      agreePrefix: 'أقرّ بأن جميع المعلومات المقدمة صحيحة وأوافق على ',
+      agreeLinkText: 'شروط السلامة والطقس والتشغيل الخاصة بـ Minimalism Tours Georgia',
+      agreeSuffix: '. تتوفر نسخة ورقية أيضاً أثناء الجولة.',
+      agreeError: 'يرجى تحديد مربع الموافقة قبل المتابعة.',
+      signedLabel: 'التوقيع (اكتب اسمك الكامل)',
+      signedError: 'يرجى كتابة اسمك الكامل كتوقيع.',
+      signedDateLabel: 'التاريخ',
+      signedDateError: 'يرجى إدخال تاريخ اليوم.',
+      btnPrint: 'حفظ كـ PDF / طباعة',
+      btnWa: 'إرسال عبر واتساب',
+      btnTg: 'إرسال عبر تيليغرام',
+      btnCopy: 'نسخ النموذج',
+      btnReset: 'مسح',
+      statusInvalid: 'يرجى تعبئة جميع الحقول الإلزامية المميزة.',
+      statusCopied: 'تم نسخ بيانات التسجيل الكاملة إلى الحافظة.',
+      statusOpenedWa: 'تم فتح واتساب مع تفاصيل النموذج الكامل.',
+      statusOpenedTg: 'تم فتح تيليغرام مع تفاصيل النموذج الكامل.',
+      printNote: 'Minimalism Tours Georgia · نموذج تسجيل الضيف والإقرار الطبي · سري للغاية',
     }
   : {
       badge: 'STRICTLY CONFIDENTIAL',
