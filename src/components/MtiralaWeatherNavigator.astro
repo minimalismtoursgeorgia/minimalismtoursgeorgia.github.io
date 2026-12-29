@@ -1,4 +1,5 @@
 ---
+import { SITE } from '../data/site';
 import type { Lang } from '../lib/i18n';
 
 export interface Props {
@@ -18,20 +19,32 @@ const EARTH_URL =
 // Note: Swap URL below with your saved Chakvistavi Meteoblue tab URL if you use a separate village ID
 const METEOBLUE_URL = 'https://www.meteoblue.com/en/weather/week/ch%27ak%27vi_georgia_615297';
 const METEO_GOV_URL = lang === 'ka' ? 'https://meteo.gov.ge/Ge/Month/59' : 'https://meteo.gov.ge/En/Month/59';
-const DIRECTIONS_URL = 'https://www.google.com/maps/dir/?api=1&destination=41.675278,41.874444';
-const MAP_EMBED_URL = 'https://maps.google.com/maps?q=41.675278,41.874444&z=13&output=embed';
+
+const waText =
+  lang === 'ka'
+    ? 'გამარჯობა Minimalism Tours Georgia! გადავამოწმე მტირალას ამინდისა და პირობების გვერდი ჩემი ლაშქრობისთვის.'
+    : lang === 'pl'
+    ? 'Dzień dobry Minimalism Tours Georgia! Sprawdziłem stronę warunków pogodowych Mtirala przed moją wędrówką.'
+    : lang === 'uk'
+    ? 'Вітаю, Minimalism Tours Georgia! Перевірив сторінку погодних умов Мтірали перед походом.'
+    : lang === 'he'
+    ? 'שלום Minimalism Tours Georgia! בדקתי את עמוד תנאי מזג האוויר במטירלה לקראת הטיול שלי.'
+    : lang === 'ar'
+    ? 'مرحباً Minimalism Tours Georgia! اطّلعتُ على صفحة حالة الطقس في متيرالا من أجل رحلتي.'
+    : 'Hello Minimalism Tours Georgia! I checked the Mtirala conditions page for my hike.';
+
+const companyWaUrl = `${SITE.whatsappUrl}?text=${encodeURIComponent(waText)}`;
 
 const copy =
   lang === 'ka'
     ? {
         heading: 'მტირალას ბილიკის პირობები და ამინდის ცოცხალი ნავიგატორი',
-        refPin: 'საკონტროლო წერტილი: 41.6753°N, 41.8744°E',
+        zoneBadge: 'UNESCO კოლხური ტყე · ~570 მ+',
         intro:
-          'სანაპირო ბათუმის ამინდის აპლიკაციები მტირალას ეროვნულ პარკში ნალექსა და სიცივეს ნაკლებად აჩვენებს. გამოიყენეთ ქვემოთ მოცემული პირდაპირი ბმულები მთის დაკალიბრებული წვიმის პროგნოზის, ოფიციალური გაფრთხილებებისა და ბილიკის საწყის წერტილამდე ნავიგაციისთვის.',
+          'სანაპირო ბათუმის ამინდის აპლიკაციები მტირალას ეროვნულ პარკში ნალექსა და სიცივეს ნაკლებად აჩვენებს. გამოიყენეთ ქვემოთ მოცემული პირდაპირი ბმულები მთის დაკალიბრებული წვიმის პროგნოზისა და ოფიციალური გაფრთხილებების შესამოწმებლად.',
         btnEarth: '15-დღიანი ნალექის ფენა (Google Earth)',
         btnMeteoblue: 'საათობრივი პროგნოზი (Meteoblue ჩაქვი)',
         btnWarnings: 'ოფიციალური გაფრთხილებები (meteo.gov.ge)',
-        btnDirections: 'მარშრუტი ბილიკის საწყის წერტილამდე',
         readHeading: 'როგორ წავიკითხოთ ეს მონაცემები',
         readItems: [
           {
@@ -53,21 +66,17 @@ const copy =
           'სათადარიგო მშრალი შუა ფენა და ხელთათმანები ზამთრის/გაზაფხულის წვიმიან პერიოდში.',
         ],
         emergencyPrefix: 'გადაუდებელი დახმარების ნომერი საქართველოში:',
-        waLabel: 'ბილიკზე გასვლის დადასტურება WhatsApp-ზე (+995 557 204 307)',
-        waUrl:
-          'https://wa.me/995557204307?text=Hi%20Beka%2C%20I%20checked%20the%20Mtirala%20conditions%20page%20for%20my%20hike.',
-        mapTitle: 'მტირალას ეროვნული პარკის საკონტროლო წერტილი',
+        waLabel: `ბილიკზე გასვლის დადასტურება WhatsApp-ზე (${SITE.phoneDisplay})`,
       }
     : lang === 'pl'
     ? {
         heading: 'Warunki na szlakach Mtirala i nawigator pogody na żywo',
-        refPin: 'Punkt ref.: 41.6753°N, 41.8744°E',
+        zoneBadge: 'Las deszczowy UNESCO · ~570 m+',
         intro:
-          'Nadmorskie aplikacje pogodowe dla Batumi zaniżają opady i chłód w Parku Narodowym Mtirala. Skorzystaj z poniższych bezpośrednich linków do górskich prognoz opadów, oficjalnych ostrzeżeń oraz nawigacji do początku szlaku.',
+          'Nadmorskie aplikacje pogodowe dla Batumi zaniżają opady i chłód w Parku Narodowym Mtirala. Skorzystaj z poniższych bezpośrednich linków do górskich prognoz opadów oraz oficjalnych ostrzeżeń.',
         btnEarth: '15-dniowa warstwa opadów (Google Earth)',
         btnMeteoblue: 'Prognoza godzinowa (Meteoblue Chakvi)',
         btnWarnings: 'Oficjalne ostrzeżenia (meteo.gov.ge)',
-        btnDirections: 'Nawiguj do pinezki początku szlaku',
         readHeading: 'Jak czytać te dane',
         readItems: [
           {
@@ -89,21 +98,17 @@ const copy =
           'Zapasowa sucha warstwa docieplająca i rękawiczki w zimowo-wiosennych oknach deszczowych.',
         ],
         emergencyPrefix: 'Numer alarmowy w Gruzji:',
-        waLabel: 'Potwierdź decyzję o wyjściu na szlak przez WhatsApp (+995 557 204 307)',
-        waUrl:
-          'https://wa.me/995557204307?text=Hi%20Beka%2C%20I%20checked%20the%20Mtirala%20conditions%20page%20for%20my%20hike.',
-        mapTitle: 'Pinezka referencyjna Parku Narodowego Mtirala',
+        waLabel: `Potwierdź wyjście na szlak przez WhatsApp (${SITE.phoneDisplay})`,
       }
     : lang === 'uk'
     ? {
         heading: 'Стан стежок Мтірали та навігатор погоди наживо',
-        refPin: 'Орієнтир: 41.6753°N, 41.8744°E',
+        zoneBadge: 'Колхідський ліс UNESCO · ~570 м+',
         intro:
-          'Прибережні погодні додатки для Батумі занижують кількість опадів і прохолоду в Національному парку Мтірала. Скористайтеся прямими посиланнями нижче для гірських прогнозів дощу, офіційних попереджень і навігації до початку маршруту.',
+          'Прибережні погодні додатки для Батумі занижують кількість опадів і прохолоду в Національному парку Мтірала. Скористайтеся прямими посиланнями нижче для гірських прогнозів дощу та офіційних попереджень.',
         btnEarth: '15-денний шар опадів (Google Earth)',
         btnMeteoblue: 'Погодинний прогноз (Meteoblue Чакві)',
         btnWarnings: 'Офіційні попередження (meteo.gov.ge)',
-        btnDirections: 'Маршрут до точки старту стежки',
         readHeading: 'Як читати ці показники',
         readItems: [
           {
@@ -125,21 +130,17 @@ const copy =
           'Запасний сухий середній шар і рукавички у зимово-весняні дощові періоди.',
         ],
         emergencyPrefix: 'Екстрена лінія в Грузії:',
-        waLabel: 'Підтвердити рішення щодо виходу у WhatsApp (+995 557 204 307)',
-        waUrl:
-          'https://wa.me/995557204307?text=Hi%20Beka%2C%20I%20checked%20the%20Mtirala%20conditions%20page%20for%20my%20hike.',
-        mapTitle: 'Контрольна точка Національного парку Мтірала',
+        waLabel: `Підтвердити вихід на маршрут у WhatsApp (${SITE.phoneDisplay})`,
       }
     : lang === 'he'
     ? {
         heading: 'מצב השבילים במטירלה וניווט מזג אוויר בזמן אמת',
-        refPin: 'נקודת ייחוס: 41.6753°N, 41.8744°E',
+        zoneBadge: 'יער הגשם הקולכי (UNESCO) · ~570 מ׳+',
         intro:
-          'אפליקציות מזג אוויר חופיות של בטומי ממעיטות בכמות הגשם והקור בפארק הלאומי מטירלה. השתמשו בקישורים הישירים למטה לתחזיות גשם מכוילות להרים, התרעות רשמיות וניווט לתחילת המסלול.',
+          'אפליקציות מזג אוויר חופיות של בטומי ממעיטות בכמות הגשם והקור בפארק הלאומי מטירלה. השתמשו בקישורים הישירים למטה לתחזיות גשם מכוילות להרים ולהתרעות רשמיות.',
         btnEarth: 'שכבת גשם ל-15 יום (Google Earth)',
         btnMeteoblue: 'תחזית שעתית (Meteoblue צ׳אקווי)',
         btnWarnings: 'התרעות רשמיות (meteo.gov.ge)',
-        btnDirections: 'ניווט לנקודת תחילת המסלול',
         readHeading: 'איך לקרוא את הנתונים האלה',
         readItems: [
           {
@@ -161,21 +162,17 @@ const copy =
           'שכבת ביניים יבשה להחלפה וכפפות בחלונות גשם בחורף ובאביב.',
         ],
         emergencyPrefix: 'קו חירום בגאורגיה:',
-        waLabel: 'אישור החלטת יציאה למסלול ב-WhatsApp (+995 557 204 307)',
-        waUrl:
-          'https://wa.me/995557204307?text=Hi%20Beka%2C%20I%20checked%20the%20Mtirala%20conditions%20page%20for%20my%20hike.',
-        mapTitle: 'נקודת ייחוס — הפארק הלאומי מטירלה',
+        waLabel: `אישור יציאה למסלול ב-WhatsApp (${SITE.phoneDisplay})`,
       }
     : lang === 'ar'
     ? {
         heading: 'حالة مسارات متيرالا ودليل الطقس المباشر',
-        refPin: 'نقطة مرجعية: 41.6753°N, 41.8744°E',
+        zoneBadge: 'غابات كولخيس المطيرة (يونسكو) · ~570 م+',
         intro:
-          'تقلّل تطبيقات الطقس الساحلية لمدينة باتومي من كميات الأمطار والبرودة الفعلية في منتزه متيرالا الوطني. استخدم الروابط المباشرة أدناه لتوقعات الأمطار الجبلية الدقيقة، والتحذيرات الرسمية، والملاحة إلى نقطة بداية المسار.',
+          'تقلّل تطبيقات الطقس الساحلية لمدينة باتومي من كميات الأمطار والبرودة الفعلية في منتزه متيرالا الوطني. استخدم الروابط المباشرة أدناه لتوقعات الأمطار الجبلية الدقيقة والتحذيرات الرسمية.',
         btnEarth: 'طبقة الأمطار لـ 15 يوماً (Google Earth)',
         btnMeteoblue: 'التوقعات بالساعة (Meteoblue تشاكفي)',
         btnWarnings: 'التحذيرات الرسمية (meteo.gov.ge)',
-        btnDirections: 'الاتجاهات إلى نقطة بداية المسار',
         readHeading: 'كيفية قراءة هذه الأرقام',
         readItems: [
           {
@@ -197,20 +194,16 @@ const copy =
           'طبقة وسطى جافة احتياطية وقفازات خلال فترات الأمطار في الشتاء والربيع.',
         ],
         emergencyPrefix: 'رقم الطوارئ في جورجيا:',
-        waLabel: 'تأكيد قرار المسار عبر واتساب (+995 557 204 307)',
-        waUrl:
-          'https://wa.me/995557204307?text=Hi%20Beka%2C%20I%20checked%20the%20Mtirala%20conditions%20page%20for%20my%20hike.',
-        mapTitle: 'النقطة المرجعية لمنتزه متيرالا الوطني',
+        waLabel: `تأكيد قرار المسار عبر واتساب (${SITE.phoneDisplay})`,
       }
     : {
         heading: 'Mtirala Trail Conditions & Live Weather Navigator',
-        refPin: 'Ref Pin: 41.6753°N, 41.8744°E',
+        zoneBadge: 'UNESCO Colchic Rainforest · ~570 m+',
         intro:
-          'Coastal Batumi weather apps understate rainfall and cold in Mtirala National Park. Use the direct links below for mountain-calibrated rain forecasts, official warnings, and trailhead navigation.',
+          'Coastal Batumi weather apps understate rainfall and cold in Mtirala National Park. Use the direct links below for mountain-calibrated rain forecasts and official warnings.',
         btnEarth: '15-Day Rain Layer (Google Earth)',
         btnMeteoblue: 'Hourly Forecast (Meteoblue Chakvi)',
         btnWarnings: 'Official Warnings (meteo.gov.ge)',
-        btnDirections: 'Directions to Trailhead Pin',
         readHeading: 'How to Read These Numbers',
         readItems: [
           {
@@ -232,10 +225,7 @@ const copy =
           'Spare dry mid-layer and gloves in winter/spring rain windows.',
         ],
         emergencyPrefix: 'Emergency line in Georgia:',
-        waLabel: 'Confirm trail decision on WhatsApp (+995 557 204 307)',
-        waUrl:
-          'https://wa.me/995557204307?text=Hi%20Beka%2C%20I%20checked%20the%20Mtirala%20conditions%20page%20for%20my%20hike.',
-        mapTitle: 'Mtirala National Park Reference Pin',
+        waLabel: `Confirm trail decision on WhatsApp (${SITE.phoneDisplay})`,
       };
 ---
 
@@ -246,7 +236,7 @@ const copy =
 >
   <div class="mc-header">
     <h2 id={`${sectionId}-heading`}>{copy.heading}</h2>
-    <span class="mc-ref-pin" dir="ltr">{copy.refPin}</span>
+    <span class="mc-zone-badge">{copy.zoneBadge}</span>
   </div>
 
   <p class="mc-intro">{copy.intro}</p>
@@ -279,15 +269,6 @@ const copy =
     >
       {copy.btnWarnings}
     </a>
-
-    <a
-      href={DIRECTIONS_URL}
-      target="_blank"
-      rel="noopener noreferrer"
-      class="mc-btn mc-btn-gold"
-    >
-      {copy.btnDirections}
-    </a>
   </div>
 
   <!-- How to Read Guide + What to Pack -->
@@ -314,7 +295,7 @@ const copy =
         </li>
       </ul>
       <a
-        href={copy.waUrl}
+        href={companyWaUrl}
         target="_blank"
         rel="noopener noreferrer"
         class="mc-wa-link"
@@ -322,20 +303,6 @@ const copy =
         {copy.waLabel}
       </a>
     </div>
-  </div>
-
-  <!-- Free No-Key Trailhead Map Embed -->
-  <div class="mc-map-wrap">
-    <iframe
-      title={copy.mapTitle}
-      src={MAP_EMBED_URL}
-      width="100%"
-      height="300"
-      loading="lazy"
-      referrerpolicy="no-referrer-when-downgrade"
-      allowfullscreen
-    >
-    </iframe>
   </div>
 </section>
 
@@ -375,7 +342,7 @@ const copy =
     line-height: 1.3;
   }
 
-  .mc-ref-pin {
+  .mc-zone-badge {
     font-size: 0.85rem;
     color: #173b35;
     font-weight: 600;
@@ -424,16 +391,10 @@ const copy =
     color: #f6f2e9;
   }
 
-  .mc-btn-gold {
-    background: #d2a052;
-    color: #202c2b;
-  }
-
   .mc-info-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
     gap: 14px;
-    margin-bottom: 20px;
   }
 
   .mc-info-box {
@@ -479,18 +440,5 @@ const copy =
 
   .mc-wa-link:hover {
     color: #0f2824;
-  }
-
-  .mc-map-wrap {
-    border-radius: 8px;
-    overflow: hidden;
-    border: 1px solid #99aa9b;
-    background: #e9e4d8;
-  }
-
-  .mc-map-wrap iframe {
-    border: 0;
-    display: block;
-    width: 100%;
   }
 </style>
