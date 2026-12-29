@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import MtiralaWeatherNavigator from '../../../components/MtiralaWeatherNavigator.astro';
 import { SITE } from '../../../data/site';
 import { getDestinationsForLangHe, getToursForLangHe } from '../../../data/i18n-he';
 import { withBase, absoluteUrl } from '../../../lib/urls';
@@ -52,7 +53,8 @@ const breadcrumbJsonLd = {
             .filter((t): t is NonNullable<typeof t> => Boolean(t));
 
           return (
-            <article id={dest.slug} class={`dest-row reveal-on-scroll ${idx % 2 === 1 ? 'dest-row-reverse' : ''}`}>
+            <>
+              <article id={dest.slug} class={`dest-row reveal-on-scroll ${idx % 2 === 1 ? 'dest-row-reverse' : ''}`}>
               <div class="dest-photo">
                 <img
                   src={withBase(dest.image)}
@@ -109,7 +111,11 @@ const breadcrumbJsonLd = {
                   )}
                 </div>
               </div>
-            </article>
+              </article>
+              {dest.slug === 'mtirala' && (
+                <MtiralaWeatherNavigator lang="he" fullWidth={true} />
+              )}
+            </>
           );
         })
       }

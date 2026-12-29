@@ -1,0 +1,83 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import MtiralaWeatherNavigator from '../../../components/MtiralaWeatherNavigator.astro';
+import { SITE } from '../../../data/site';
+import { withBase, absoluteUrl } from '../../../lib/urls';
+
+const breadcrumbJsonLd = {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'მთავარი', item: absoluteUrl('/ka/', Astro.site) },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: 'მტირალას ბილიკის პირობები და ამინდი',
+      item: absoluteUrl('/ka/mtirala-conditions/', Astro.site),
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title={`მტირალას ბილიკის პირობები და ამინდის ცოცხალი ნავიგატორი | ${SITE.brandName}`}
+  description="მტირალას ეროვნული პარკის 15-დღიანი ნალექის პროგნოზი, ჩაქვის საათობრივი ამინდი, meteo.gov.ge გაფრთხილებები და ბილიკის საწყისი წერტილის რუკა."
+  canonicalPath="/ka/mtirala-conditions/"
+  alternateEnPath="/mtirala-conditions/"
+  alternateKaPath="/ka/mtirala-conditions/"
+  alternatePlPath="/pl/mtirala-conditions/"
+  alternateUkPath="/uk/mtirala-conditions/"
+  alternateHePath="/he/mtirala-conditions/"
+  alternateArPath="/ar/mtirala-conditions/"
+  ogImage="/images/mtirala-hero.webp"
+  lang="ka"
+  jsonLd={[breadcrumbJsonLd]}
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href={withBase('/ka/')}>მთავარი</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">მტირალას ბილიკის პირობები და ამინდი</span>
+      </nav>
+      <span class="eyebrow">მტირალას ეროვნული პარკი (UNESCO) · საველე უსაფრთხოება</span>
+      <h1>მტირალას ბილიკის პირობები და ამინდის ცოცხალი ნავიგატორი</h1>
+      <p>
+        მთის დაკალიბრებული ამინდის პროგნოზი, 6-საათიანი ნალექის წაკითხვის გზამკვლევი და ბილიკის საწყისი წერტილის რუკა ({SITE.brandName}).
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <MtiralaWeatherNavigator lang="ka" />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero {
+    background-color: var(--bg-surface);
+    border-bottom: 1px solid var(--border-subtle);
+    padding-block: clamp(2.25rem, 4.5vw, 3.5rem);
+  }
+
+  .breadcrumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    font-size: 0.85rem;
+    color: var(--ink-600);
+    margin-bottom: 0.85rem;
+  }
+
+  .breadcrumbs a {
+    color: var(--ink-700);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .page-hero p {
+    max-width: 46rem;
+    margin-bottom: 0;
+  }
+</style>

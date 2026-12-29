@@ -1,0 +1,102 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import MtiralaWeatherNavigator from '../../../components/MtiralaWeatherNavigator.astro';
+import TourCard from '../../../components/TourCard.astro';
+import { SITE } from '../../../data/site';
+import { getToursForLangUk } from '../../../data/i18n-uk';
+import { withBase, absoluteUrl } from '../../../lib/urls';
+
+const mtiralaTours = getToursForLangUk('uk').filter((t) => t.regionSlug === 'mtirala');
+
+const breadcrumbJsonLd = {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Головна', item: absoluteUrl('/uk/', Astro.site) },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: 'Стан стежок Мтірали та погода',
+      item: absoluteUrl('/uk/mtirala-conditions/', Astro.site),
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title={`Стан стежок Мтірали та навігатор погоди наживо | ${SITE.brandName}`}
+  description="Гірський прогноз дощів на 15 днів, погодинна погода Чакві, попередження meteo.gov.ge, чекліст спорядження та карта початку маршруту в Мтіралі."
+  canonicalPath="/uk/mtirala-conditions/"
+  alternateEnPath="/mtirala-conditions/"
+  alternateKaPath="/ka/mtirala-conditions/"
+  alternatePlPath="/pl/mtirala-conditions/"
+  alternateUkPath="/uk/mtirala-conditions/"
+  alternateHePath="/he/mtirala-conditions/"
+  alternateArPath="/ar/mtirala-conditions/"
+  ogImage="/images/mtirala-hero.webp"
+  lang="uk"
+  jsonLd={[breadcrumbJsonLd]}
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href={withBase('/uk/')}>Головна</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Стан стежок Мтірали та погода</span>
+      </nav>
+      <span class="eyebrow">Національний парк Мтірала (UNESCO) · Безпека</span>
+      <h1>Стан стежок Мтірали та навігатор погоди наживо</h1>
+      <p>
+        Гірські погодні інструменти, пояснення 6-годинних сум опадів і навігація до точки старту від гідів {SITE.brandName}.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <MtiralaWeatherNavigator lang="uk" />
+    </div>
+  </section>
+
+  <section class="section section-surface">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">Походи з гідом</span>
+          <h2>Тури в Національний парк Мтірала</h2>
+        </div>
+        <a class="btn btn-outline btn-sm" href={withBase('/uk/tours/?region=mtirala')}>Усі маршрути Мтірали →</a>
+      </div>
+      <div class="tours-grid">
+        {mtiralaTours.map((tour) => <TourCard tour={tour} lang="uk" />)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero {
+    background-color: var(--bg-surface);
+    border-bottom: 1px solid var(--border-subtle);
+    padding-block: clamp(2.25rem, 4.5vw, 3.5rem);
+  }
+
+  .breadcrumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    font-size: 0.85rem;
+    color: var(--ink-600);
+    margin-bottom: 0.85rem;
+  }
+
+  .breadcrumbs a {
+    color: var(--ink-700);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .page-hero p {
+    max-width: 46rem;
+    margin-bottom: 0;
+  }
+</style>

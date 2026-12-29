@@ -1,0 +1,102 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import MtiralaWeatherNavigator from '../../../components/MtiralaWeatherNavigator.astro';
+import TourCard from '../../../components/TourCard.astro';
+import { SITE } from '../../../data/site';
+import { getToursForLang } from '../../../data/i18n-pl';
+import { withBase, absoluteUrl } from '../../../lib/urls';
+
+const mtiralaTours = getToursForLang('pl').filter((t) => t.regionSlug === 'mtirala');
+
+const breadcrumbJsonLd = {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Start', item: absoluteUrl('/pl/', Astro.site) },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: 'Warunki na szlakach Mtirala i pogoda',
+      item: absoluteUrl('/pl/mtirala-conditions/', Astro.site),
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title={`Warunki na szlakach Mtirala i nawigator pogody na żywo | ${SITE.brandName}`}
+  description="Górskie prognozy opadów na 15 dni, pogoda godzinowa dla Chakvi, ostrzeżenia meteo.gov.ge, lista ekwipunku i pinezka szlaku w Parku Narodowym Mtirala."
+  canonicalPath="/pl/mtirala-conditions/"
+  alternateEnPath="/mtirala-conditions/"
+  alternateKaPath="/ka/mtirala-conditions/"
+  alternatePlPath="/pl/mtirala-conditions/"
+  alternateUkPath="/uk/mtirala-conditions/"
+  alternateHePath="/he/mtirala-conditions/"
+  alternateArPath="/ar/mtirala-conditions/"
+  ogImage="/images/mtirala-hero.webp"
+  lang="pl"
+  jsonLd={[breadcrumbJsonLd]}
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href={withBase('/pl/')}>Start</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Warunki na szlakach Mtirala i pogoda</span>
+      </nav>
+      <span class="eyebrow">Park Narodowy Mtirala (UNESCO) · Bezpieczeństwo</span>
+      <h1>Warunki na szlakach Mtirala i nawigator pogody na żywo</h1>
+      <p>
+        Górskie narzędzia pogodowe, interpretacja 6-godzinnych opadów oraz nawigacja do początku szlaku wykorzystywane przez przewodników {SITE.brandName}.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <MtiralaWeatherNavigator lang="pl" />
+    </div>
+  </section>
+
+  <section class="section section-surface">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">Wędrówki z przewodnikiem</span>
+          <h2>Wycieczki do Parku Narodowego Mtirala</h2>
+        </div>
+        <a class="btn btn-outline btn-sm" href={withBase('/pl/tours/?region=mtirala')}>Wszystkie trasy Mtirala →</a>
+      </div>
+      <div class="tours-grid">
+        {mtiralaTours.map((tour) => <TourCard tour={tour} lang="pl" />)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero {
+    background-color: var(--bg-surface);
+    border-bottom: 1px solid var(--border-subtle);
+    padding-block: clamp(2.25rem, 4.5vw, 3.5rem);
+  }
+
+  .breadcrumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    font-size: 0.85rem;
+    color: var(--ink-600);
+    margin-bottom: 0.85rem;
+  }
+
+  .breadcrumbs a {
+    color: var(--ink-700);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .page-hero p {
+    max-width: 46rem;
+    margin-bottom: 0;
+  }
+</style>

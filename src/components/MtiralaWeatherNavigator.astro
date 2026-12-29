@@ -1,0 +1,496 @@
+---
+import type { Lang } from '../lib/i18n';
+
+export interface Props {
+  lang?: Lang;
+  sectionId?: string;
+  fullWidth?: boolean;
+}
+
+const {
+  lang = 'en',
+  sectionId = 'mtirala-conditions',
+  fullWidth = false,
+} = Astro.props;
+
+const EARTH_URL =
+  'https://earth.google.com/web/@41.67864243,41.81161948,569.50493082a,26989.37622523d,35y,0h,0t,0r/data=CgRCAggBOgMKATBCAggAah8IARINcHJlY2lwaXRhdGlvbhoMCgQIDxABEgQIBhAC';
+// Note: Swap URL below with your saved Chakvistavi Meteoblue tab URL if you use a separate village ID
+const METEOBLUE_URL = 'https://www.meteoblue.com/en/weather/week/ch%27ak%27vi_georgia_615297';
+const METEO_GOV_URL = lang === 'ka' ? 'https://meteo.gov.ge/Ge/Month/59' : 'https://meteo.gov.ge/En/Month/59';
+const DIRECTIONS_URL = 'https://www.google.com/maps/dir/?api=1&destination=41.675278,41.874444';
+const MAP_EMBED_URL = 'https://maps.google.com/maps?q=41.675278,41.874444&z=13&output=embed';
+
+const copy =
+  lang === 'ka'
+    ? {
+        heading: 'მტირალას ბილიკის პირობები და ამინდის ცოცხალი ნავიგატორი',
+        refPin: 'საკონტროლო წერტილი: 41.6753°N, 41.8744°E',
+        intro:
+          'სანაპირო ბათუმის ამინდის აპლიკაციები მტირალას ეროვნულ პარკში ნალექსა და სიცივეს ნაკლებად აჩვენებს. გამოიყენეთ ქვემოთ მოცემული პირდაპირი ბმულები მთის დაკალიბრებული წვიმის პროგნოზის, ოფიციალური გაფრთხილებებისა და ბილიკის საწყის წერტილამდე ნავიგაციისთვის.',
+        btnEarth: '15-დღიანი ნალექის ფენა (Google Earth)',
+        btnMeteoblue: 'საათობრივი პროგნოზი (Meteoblue ჩაქვი)',
+        btnWarnings: 'ოფიციალური გაფრთხილებები (meteo.gov.ge)',
+        btnDirections: 'მარშრუტი ბილიკის საწყის წერტილამდე',
+        readHeading: 'როგორ წავიკითხოთ ეს მონაცემები',
+        readItems: [
+          {
+            strong: '6-საათიანი ჯამი:',
+            text: 'Google Earth-ის 15-დღიანი ხედი აჩვენებს დაგროვილ ნალექს 6-საათიან ინტერვალში — და არა დღიურ ჯამს ან საათობრივ მაჩვენებელს.',
+          },
+          {
+            strong: 'სიმაღლის სხვაობა:',
+            text: '~570 მ სიმაღლეზე ელოდეთ ბათუმთან შედარებით ~3.5°C–4°C-ით დაბალ ტემპერატურას (ხოლო ზედა ქედებზე — კიდევ უფრო გრილ ამინდს).',
+          },
+          {
+            strong: 'ცდომილების დიაპაზონი:',
+            text: 'ფეხსაცმლისა და საწვიმარი ქურთუკის შერჩევისას დაჩრდილული ზედა ზღვარი მიიჩნიეთ ყველაზე ნალექიან სავარაუდო სცენარად.',
+          },
+        ],
+        checkHeading: 'სტუმრის წინასალაშქრო ჩეკლისტი',
+        checkItems: [
+          'წყალგაუმტარი ქურთუკი (shell) და კარგი მოჭიდების სალაშქრო ფეხსაცმელი (სველი ფიქალი სრიალაა).',
+          'სათადარიგო მშრალი შუა ფენა და ხელთათმანები ზამთრის/გაზაფხულის წვიმიან პერიოდში.',
+        ],
+        emergencyPrefix: 'გადაუდებელი დახმარების ნომერი საქართველოში:',
+        waLabel: 'ბილიკზე გასვლის დადასტურება WhatsApp-ზე (+995 557 204 307)',
+        waUrl:
+          'https://wa.me/995557204307?text=Hi%20Beka%2C%20I%20checked%20the%20Mtirala%20conditions%20page%20for%20my%20hike.',
+        mapTitle: 'მტირალას ეროვნული პარკის საკონტროლო წერტილი',
+      }
+    : lang === 'pl'
+    ? {
+        heading: 'Warunki na szlakach Mtirala i nawigator pogody na żywo',
+        refPin: 'Punkt ref.: 41.6753°N, 41.8744°E',
+        intro:
+          'Nadmorskie aplikacje pogodowe dla Batumi zaniżają opady i chłód w Parku Narodowym Mtirala. Skorzystaj z poniższych bezpośrednich linków do górskich prognoz opadów, oficjalnych ostrzeżeń oraz nawigacji do początku szlaku.',
+        btnEarth: '15-dniowa warstwa opadów (Google Earth)',
+        btnMeteoblue: 'Prognoza godzinowa (Meteoblue Chakvi)',
+        btnWarnings: 'Oficjalne ostrzeżenia (meteo.gov.ge)',
+        btnDirections: 'Nawiguj do pinezki początku szlaku',
+        readHeading: 'Jak czytać te dane',
+        readItems: [
+          {
+            strong: 'Sumy 6-godzinne:',
+            text: '15-dniowy widok Google Earth pokazuje deszcz skumulowany w 6-godzinnych oknach — a nie sumy dobowe ani opad godzinowy.',
+          },
+          {
+            strong: 'Spadek temperatury z wysokością:',
+            text: 'Na wysokości ~570 m spodziewaj się temperatur o ~3,5°C–4°C niższych niż w Batumi (i jeszcze chłodniej na wyższych grzbietach).',
+          },
+          {
+            strong: 'Pasmo niepewności:',
+            text: 'Traktuj zacieniowaną górną krawędź wykresu jako najbardziej mokry prawdopodobny scenariusz przy doborze butów i kurtki przeciwdeszczowej.',
+          },
+        ],
+        checkHeading: 'Lista kontrolna przed wyjściem na szlak',
+        checkItems: [
+          'Kurtka membranowa (waterproof shell) i buty trekkingowe z dobrą przyczepnością (mokry łupek pozostaje śliski).',
+          'Zapasowa sucha warstwa docieplająca i rękawiczki w zimowo-wiosennych oknach deszczowych.',
+        ],
+        emergencyPrefix: 'Numer alarmowy w Gruzji:',
+        waLabel: 'Potwierdź decyzję o wyjściu na szlak przez WhatsApp (+995 557 204 307)',
+        waUrl:
+          'https://wa.me/995557204307?text=Hi%20Beka%2C%20I%20checked%20the%20Mtirala%20conditions%20page%20for%20my%20hike.',
+        mapTitle: 'Pinezka referencyjna Parku Narodowego Mtirala',
+      }
+    : lang === 'uk'
+    ? {
+        heading: 'Стан стежок Мтірали та навігатор погоди наживо',
+        refPin: 'Орієнтир: 41.6753°N, 41.8744°E',
+        intro:
+          'Прибережні погодні додатки для Батумі занижують кількість опадів і прохолоду в Національному парку Мтірала. Скористайтеся прямими посиланнями нижче для гірських прогнозів дощу, офіційних попереджень і навігації до початку маршруту.',
+        btnEarth: '15-денний шар опадів (Google Earth)',
+        btnMeteoblue: 'Погодинний прогноз (Meteoblue Чакві)',
+        btnWarnings: 'Офіційні попередження (meteo.gov.ge)',
+        btnDirections: 'Маршрут до точки старту стежки',
+        readHeading: 'Як читати ці показники',
+        readItems: [
+          {
+            strong: '6-годинні суми:',
+            text: '15-денний перегляд Google Earth показує кількість дощу за 6-годинне вікно — а не добову суму чи погодинну інтенсивність.',
+          },
+          {
+            strong: 'Поправка на висоту:',
+            text: 'На висоті ~570 м очікуйте температуру на ~3,5°C–4°C нижчу, ніж у Батумі (і ще прохолодніше на верхніх хребтах).',
+          },
+          {
+            strong: 'Діапазон похибки:',
+            text: 'Орієнтуйтеся на затінений верхній край графіка як на найбільш вологий імовірний сценарій під час вибору взуття та мембранної куртки.',
+          },
+        ],
+        checkHeading: 'Чекліст гостя перед походом',
+        checkItems: [
+          'Водонепроникна мембранна куртка та трекінгове взуття з надійним протектором (мокрий сланець залишається слизьким).',
+          'Запасний сухий середній шар і рукавички у зимово-весняні дощові періоди.',
+        ],
+        emergencyPrefix: 'Екстрена лінія в Грузії:',
+        waLabel: 'Підтвердити рішення щодо виходу у WhatsApp (+995 557 204 307)',
+        waUrl:
+          'https://wa.me/995557204307?text=Hi%20Beka%2C%20I%20checked%20the%20Mtirala%20conditions%20page%20for%20my%20hike.',
+        mapTitle: 'Контрольна точка Національного парку Мтірала',
+      }
+    : lang === 'he'
+    ? {
+        heading: 'מצב השבילים במטירלה וניווט מזג אוויר בזמן אמת',
+        refPin: 'נקודת ייחוס: 41.6753°N, 41.8744°E',
+        intro:
+          'אפליקציות מזג אוויר חופיות של בטומי ממעיטות בכמות הגשם והקור בפארק הלאומי מטירלה. השתמשו בקישורים הישירים למטה לתחזיות גשם מכוילות להרים, התרעות רשמיות וניווט לתחילת המסלול.',
+        btnEarth: 'שכבת גשם ל-15 יום (Google Earth)',
+        btnMeteoblue: 'תחזית שעתית (Meteoblue צ׳אקווי)',
+        btnWarnings: 'התרעות רשמיות (meteo.gov.ge)',
+        btnDirections: 'ניווט לנקודת תחילת המסלול',
+        readHeading: 'איך לקרוא את הנתונים האלה',
+        readItems: [
+          {
+            strong: 'סיכומים של 6 שעות:',
+            text: 'תצוגת 15 הימים של Google Earth מציגה משקעים מצטברים לכל חלון של 6 שעות — ולא סיכום יומי או קצב שעתי.',
+          },
+          {
+            strong: 'ירידת טמפרטורה בגובה:',
+            text: 'צפו לטמפרטורה קרירה ב-~3.5°C–4°C בגובה ~570 מ׳ לעומת בטומי (וקר אף יותר ברכסים העליונים).',
+          },
+          {
+            strong: 'טווח אי-ודאות:',
+            text: 'התייחסו לקצה העליון המוצלל כאל התרחיש הרטוב הסביר ביותר בעת בחירת נעלי טיולים ומעיל גשם.',
+          },
+        ],
+        checkHeading: 'רשימת ציוד לאורחים לפני המסלול',
+        checkItems: [
+          'מעיל גשם אטום למים ונעלי טיולים בעלות אחיזה גבוהה (סלעי צפחה רטובים נשארים חלקלקים).',
+          'שכבת ביניים יבשה להחלפה וכפפות בחלונות גשם בחורף ובאביב.',
+        ],
+        emergencyPrefix: 'קו חירום בגאורגיה:',
+        waLabel: 'אישור החלטת יציאה למסלול ב-WhatsApp (+995 557 204 307)',
+        waUrl:
+          'https://wa.me/995557204307?text=Hi%20Beka%2C%20I%20checked%20the%20Mtirala%20conditions%20page%20for%20my%20hike.',
+        mapTitle: 'נקודת ייחוס — הפארק הלאומי מטירלה',
+      }
+    : lang === 'ar'
+    ? {
+        heading: 'حالة مسارات متيرالا ودليل الطقس المباشر',
+        refPin: 'نقطة مرجعية: 41.6753°N, 41.8744°E',
+        intro:
+          'تقلّل تطبيقات الطقس الساحلية لمدينة باتومي من كميات الأمطار والبرودة الفعلية في منتزه متيرالا الوطني. استخدم الروابط المباشرة أدناه لتوقعات الأمطار الجبلية الدقيقة، والتحذيرات الرسمية، والملاحة إلى نقطة بداية المسار.',
+        btnEarth: 'طبقة الأمطار لـ 15 يوماً (Google Earth)',
+        btnMeteoblue: 'التوقعات بالساعة (Meteoblue تشاكفي)',
+        btnWarnings: 'التحذيرات الرسمية (meteo.gov.ge)',
+        btnDirections: 'الاتجاهات إلى نقطة بداية المسار',
+        readHeading: 'كيفية قراءة هذه الأرقام',
+        readItems: [
+          {
+            strong: 'مجاميع كل 6 ساعات:',
+            text: 'يعرض منظور الـ 15 يوماً في Google Earth كمية الأمطار المتراكمة لكل نافذة مدتها 6 ساعات — وليس المجموع اليومي أو المعدل بالساعة.',
+          },
+          {
+            strong: 'فرق الارتفاع:',
+            text: 'توقّع انخفاض الحرارة بنحو 3.5°C–4°C عند ارتفاع ~570 م مقارنةً بباتومي (وأكثر برودة على القمم العلوية).',
+          },
+          {
+            strong: 'نطاق عدم اليقين:',
+            text: 'تعامل مع الحافة العلوية المظللة باعتبارها السيناريو الأكثر أمطاراً عند اختيار حذاء المشي الجبلي وسترة المطر.',
+          },
+        ],
+        checkHeading: 'قائمة تجهيز الضيوف قبل المسير',
+        checkItems: [
+          'سترة مقاومة للماء وحذاء مشي جبلي عالي التماسك (الصخور المبللة تظل زلقة).',
+          'طبقة وسطى جافة احتياطية وقفازات خلال فترات الأمطار في الشتاء والربيع.',
+        ],
+        emergencyPrefix: 'رقم الطوارئ في جورجيا:',
+        waLabel: 'تأكيد قرار المسار عبر واتساب (+995 557 204 307)',
+        waUrl:
+          'https://wa.me/995557204307?text=Hi%20Beka%2C%20I%20checked%20the%20Mtirala%20conditions%20page%20for%20my%20hike.',
+        mapTitle: 'النقطة المرجعية لمنتزه متيرالا الوطني',
+      }
+    : {
+        heading: 'Mtirala Trail Conditions & Live Weather Navigator',
+        refPin: 'Ref Pin: 41.6753°N, 41.8744°E',
+        intro:
+          'Coastal Batumi weather apps understate rainfall and cold in Mtirala National Park. Use the direct links below for mountain-calibrated rain forecasts, official warnings, and trailhead navigation.',
+        btnEarth: '15-Day Rain Layer (Google Earth)',
+        btnMeteoblue: 'Hourly Forecast (Meteoblue Chakvi)',
+        btnWarnings: 'Official Warnings (meteo.gov.ge)',
+        btnDirections: 'Directions to Trailhead Pin',
+        readHeading: 'How to Read These Numbers',
+        readItems: [
+          {
+            strong: '6-hour totals:',
+            text: "Google Earth's 15-day view shows rain accumulated per 6-hour window—not daily totals or hourly rates.",
+          },
+          {
+            strong: 'Elevation drop:',
+            text: 'Expect ~3.5°C–4°C cooler temperatures at ~570 m than in Batumi (and colder on upper ridges).',
+          },
+          {
+            strong: 'Uncertainty band:',
+            text: 'Treat the shaded top edge as the wettest likely scenario when choosing footwear and rain shells.',
+          },
+        ],
+        checkHeading: 'Guest Pre-Hike Checklist',
+        checkItems: [
+          'Waterproof shell and high-traction hiking boots (wet slate stays slick).',
+          'Spare dry mid-layer and gloves in winter/spring rain windows.',
+        ],
+        emergencyPrefix: 'Emergency line in Georgia:',
+        waLabel: 'Confirm trail decision on WhatsApp (+995 557 204 307)',
+        waUrl:
+          'https://wa.me/995557204307?text=Hi%20Beka%2C%20I%20checked%20the%20Mtirala%20conditions%20page%20for%20my%20hike.',
+        mapTitle: 'Mtirala National Park Reference Pin',
+      };
+---
+
+<section
+  id={sectionId}
+  class:list={['mtirala-conditions-card', { 'mtirala-conditions-full': fullWidth }]}
+  aria-labelledby={`${sectionId}-heading`}
+>
+  <div class="mc-header">
+    <h2 id={`${sectionId}-heading`}>{copy.heading}</h2>
+    <span class="mc-ref-pin" dir="ltr">{copy.refPin}</span>
+  </div>
+
+  <p class="mc-intro">{copy.intro}</p>
+
+  <!-- Quick Navigator Buttons -->
+  <div class="mc-btn-grid">
+    <a
+      href={EARTH_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="mc-btn mc-btn-forest"
+    >
+      {copy.btnEarth}
+    </a>
+
+    <a
+      href={METEOBLUE_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="mc-btn mc-btn-forest"
+    >
+      {copy.btnMeteoblue}
+    </a>
+
+    <a
+      href={METEO_GOV_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="mc-btn mc-btn-charcoal"
+    >
+      {copy.btnWarnings}
+    </a>
+
+    <a
+      href={DIRECTIONS_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="mc-btn mc-btn-gold"
+    >
+      {copy.btnDirections}
+    </a>
+  </div>
+
+  <!-- How to Read Guide + What to Pack -->
+  <div class="mc-info-grid">
+    <div class="mc-info-box mc-info-gold">
+      <h3>{copy.readHeading}</h3>
+      <ul>
+        {
+          copy.readItems.map((item) => (
+            <li>
+              <strong>{item.strong}</strong> {item.text}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="mc-info-box mc-info-forest">
+      <h3>{copy.checkHeading}</h3>
+      <ul>
+        {copy.checkItems.map((line) => <li>{line}</li>)}
+        <li>
+          {copy.emergencyPrefix} <strong dir="ltr">112</strong>.
+        </li>
+      </ul>
+      <a
+        href={copy.waUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="mc-wa-link"
+      >
+        {copy.waLabel}
+      </a>
+    </div>
+  </div>
+
+  <!-- Free No-Key Trailhead Map Embed -->
+  <div class="mc-map-wrap">
+    <iframe
+      title={copy.mapTitle}
+      src={MAP_EMBED_URL}
+      width="100%"
+      height="300"
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      allowfullscreen
+    >
+    </iframe>
+  </div>
+</section>
+
+<style>
+  .mtirala-conditions-card {
+    background: #f6f2e9;
+    color: #202c2b;
+    font-family: var(--font-sans, system-ui, -apple-system, sans-serif);
+    padding: 24px;
+    border-radius: 12px;
+    border: 1px solid #99aa9b;
+    max-width: 900px;
+    margin: 0 auto;
+    box-shadow: var(--shadow-xs, 0 1px 3px rgba(23, 59, 53, 0.07));
+  }
+
+  .mtirala-conditions-full {
+    max-width: none;
+    width: 100%;
+  }
+
+  .mc-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+    border-bottom: 2px solid #173b35;
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+  }
+
+  .mc-header h2 {
+    margin: 0;
+    color: #173b35;
+    font-size: 1.35rem;
+    line-height: 1.3;
+  }
+
+  .mc-ref-pin {
+    font-size: 0.85rem;
+    color: #173b35;
+    font-weight: 600;
+  }
+
+  .mc-intro {
+    margin: 0 0 16px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: #202c2b;
+  }
+
+  .mc-btn-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .mc-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.93rem;
+    line-height: 1.35;
+    text-align: center;
+    transition: transform 0.14s ease, filter 0.14s ease;
+  }
+
+  .mc-btn:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.07);
+  }
+
+  .mc-btn-forest {
+    background: #173b35;
+    color: #f6f2e9;
+  }
+
+  .mc-btn-charcoal {
+    background: #202c2b;
+    color: #f6f2e9;
+  }
+
+  .mc-btn-gold {
+    background: #d2a052;
+    color: #202c2b;
+  }
+
+  .mc-info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  .mc-info-box {
+    background: #ffffff;
+    padding: 14px;
+    border-radius: 6px;
+  }
+
+  .mc-info-gold {
+    border-inline-start: 4px solid #d2a052;
+  }
+
+  .mc-info-forest {
+    border-inline-start: 4px solid #173b35;
+  }
+
+  .mc-info-box h3 {
+    margin: 0 0 8px;
+    color: #173b35;
+    font-size: 1rem;
+  }
+
+  .mc-info-box ul {
+    margin: 0;
+    padding-inline-start: 18px;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: #202c2b;
+  }
+
+  .mc-info-box li + li {
+    margin-top: 4px;
+  }
+
+  .mc-wa-link {
+    display: inline-block;
+    margin-top: 8px;
+    color: #173b35;
+    font-weight: 700;
+    text-decoration: underline;
+    font-size: 0.9rem;
+  }
+
+  .mc-wa-link:hover {
+    color: #0f2824;
+  }
+
+  .mc-map-wrap {
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #99aa9b;
+    background: #e9e4d8;
+  }
+
+  .mc-map-wrap iframe {
+    border: 0;
+    display: block;
+    width: 100%;
+  }
+</style>

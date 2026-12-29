@@ -7,6 +7,7 @@ const KA_SUPPORTED_PATHS = new Set([
   '/winter/',
   '/batumi-news/',
   '/guest-registration/',
+  '/mtirala-conditions/',
 ]);
 
 /**

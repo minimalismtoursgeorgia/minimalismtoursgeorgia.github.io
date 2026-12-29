@@ -1,0 +1,102 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import MtiralaWeatherNavigator from '../../../components/MtiralaWeatherNavigator.astro';
+import TourCard from '../../../components/TourCard.astro';
+import { SITE } from '../../../data/site';
+import { getToursForLangHe } from '../../../data/i18n-he';
+import { withBase, absoluteUrl } from '../../../lib/urls';
+
+const mtiralaTours = getToursForLangHe('he').filter((t) => t.regionSlug === 'mtirala');
+
+const breadcrumbJsonLd = {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'ראשי', item: absoluteUrl('/he/', Astro.site) },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: 'מצב השבילים ומזג אוויר במטירלה',
+      item: absoluteUrl('/he/mtirala-conditions/', Astro.site),
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title={`מצב השבילים במטירלה וניווט מזג אוויר בזמן אמת | ${SITE.brandName}`}
+  description="תחזיות גשם מכוילות להרים ל-15 יום, תחזית שעתית לצ׳אקווי, התרעות meteo.gov.ge, רשימת ציוד ומפת תחילת המסלול בפארק הלאומי מטירלה."
+  canonicalPath="/he/mtirala-conditions/"
+  alternateEnPath="/mtirala-conditions/"
+  alternateKaPath="/ka/mtirala-conditions/"
+  alternatePlPath="/pl/mtirala-conditions/"
+  alternateUkPath="/uk/mtirala-conditions/"
+  alternateHePath="/he/mtirala-conditions/"
+  alternateArPath="/ar/mtirala-conditions/"
+  ogImage="/images/mtirala-hero.webp"
+  lang="he"
+  jsonLd={[breadcrumbJsonLd]}
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href={withBase('/he/')}>ראשי</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">מצב השבילים ומזג אוויר במטירלה</span>
+      </nav>
+      <span class="eyebrow">הפארק הלאומי מטירלה (UNESCO) · בטיחות בשטח</span>
+      <h1>מצב השבילים במטירלה וניווט מזג אוויר בזמן אמת</h1>
+      <p>
+        כלי מזג אוויר מכוילים להרים, הסבר לקריאת משקעים בחלונות של 6 שעות וניווט לתחילת המסלול מבית {SITE.brandName}.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <MtiralaWeatherNavigator lang="he" />
+    </div>
+  </section>
+
+  <section class="section section-surface">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">מסלולים מודרכים</span>
+          <h2>סיורים בפארק הלאומי מטירלה</h2>
+        </div>
+        <a class="btn btn-outline btn-sm" href={withBase('/he/tours/?region=mtirala')}>לכל סיורי מטירלה →</a>
+      </div>
+      <div class="tours-grid">
+        {mtiralaTours.map((tour) => <TourCard tour={tour} lang="he" />)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero {
+    background-color: var(--bg-surface);
+    border-bottom: 1px solid var(--border-subtle);
+    padding-block: clamp(2.25rem, 4.5vw, 3.5rem);
+  }
+
+  .breadcrumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    font-size: 0.85rem;
+    color: var(--ink-600);
+    margin-bottom: 0.85rem;
+  }
+
+  .breadcrumbs a {
+    color: var(--ink-700);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .page-hero p {
+    max-width: 46rem;
+    margin-bottom: 0;
+  }
+</style>

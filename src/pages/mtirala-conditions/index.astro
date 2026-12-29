@@ -1,0 +1,101 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import MtiralaWeatherNavigator from '../../components/MtiralaWeatherNavigator.astro';
+import TourCard from '../../components/TourCard.astro';
+import { SITE } from '../../data/site';
+import { getToursByRegion } from '../../data/tours';
+import { withBase, absoluteUrl } from '../../lib/urls';
+
+const mtiralaTours = getToursByRegion('mtirala');
+
+const breadcrumbJsonLd = {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: absoluteUrl('/', Astro.site) },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: 'Mtirala Trail Conditions & Live Weather',
+      item: absoluteUrl('/mtirala-conditions/', Astro.site),
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title={`Mtirala Trail Conditions & Live Weather Navigator | ${SITE.brandName}`}
+  description="Mountain-calibrated 15-day rain forecasts, hourly Chakvi weather, official meteo.gov.ge warnings, pre-hike checklist, and trailhead map pin for Mtirala National Park."
+  canonicalPath="/mtirala-conditions/"
+  alternateEnPath="/mtirala-conditions/"
+  alternateKaPath="/ka/mtirala-conditions/"
+  alternatePlPath="/pl/mtirala-conditions/"
+  alternateUkPath="/uk/mtirala-conditions/"
+  alternateHePath="/he/mtirala-conditions/"
+  alternateArPath="/ar/mtirala-conditions/"
+  ogImage="/images/mtirala-hero.webp"
+  jsonLd={[breadcrumbJsonLd]}
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href={withBase('/')}>Home</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Mtirala Trail Conditions &amp; Live Weather</span>
+      </nav>
+      <span class="eyebrow">UNESCO Mtirala National Park · Field Safety</span>
+      <h1>Mtirala Trail Conditions &amp; Live Weather Navigator</h1>
+      <p>
+        Live mountain-calibrated weather tools, 6-hour rain forecast interpretation, and trailhead navigation used by {SITE.brandName} guides.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <MtiralaWeatherNavigator lang="en" />
+    </div>
+  </section>
+
+  <section class="section section-surface">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">Guided Routes</span>
+          <h2>Guided Mtirala National Park Hikes</h2>
+        </div>
+        <a class="btn btn-outline btn-sm" href={withBase('/tours/?region=mtirala')}>View All Mtirala Tours →</a>
+      </div>
+      <div class="tours-grid">
+        {mtiralaTours.map((tour) => <TourCard tour={tour} />)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero {
+    background-color: var(--bg-surface);
+    border-bottom: 1px solid var(--border-subtle);
+    padding-block: clamp(2.25rem, 4.5vw, 3.5rem);
+  }
+
+  .breadcrumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    font-size: 0.85rem;
+    color: var(--ink-600);
+    margin-bottom: 0.85rem;
+  }
+
+  .breadcrumbs a {
+    color: var(--ink-700);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .page-hero p {
+    max-width: 46rem;
+    margin-bottom: 0;
+  }
+</style>
