@@ -7,7 +7,6 @@ import GroupInquiryForm from '../../components/GroupInquiryForm.astro';
 import TravelDatesTable from '../../components/TravelDatesTable.astro';
 import TourDocumentsBox from '../../components/TourDocumentsBox.astro';
 import MtiralaGuestMenu from '../../components/MtiralaGuestMenu.astro';
-import MtiralaWeatherNavigator from '../../components/MtiralaWeatherNavigator.astro';
 import WinterRouteMap from '../../components/WinterRouteMap.astro';
 import { SITE, PICKUP_POINTS } from '../../data/site';
 import { TOURS, type Tour } from '../../data/tours';
@@ -419,10 +418,6 @@ const videoJsonLd = (tour.videos || []).map((v) => ({
 
         {tour.regionSlug === 'mtirala' && (
           <MtiralaGuestMenu lang="en" fullWidth={true} />
-        )}
-
-        {tour.regionSlug === 'mtirala' && (
-          <MtiralaWeatherNavigator lang="en" fullWidth={true} />
         )}
 
         <!-- Pickup Locations -->

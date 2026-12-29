@@ -5,18 +5,15 @@ import type { Lang } from '../lib/i18n';
 export interface Props {
   lang?: Lang;
   sectionId?: string;
-  fullWidth?: boolean;
 }
 
 const {
   lang = 'en',
   sectionId = 'mtirala-conditions',
-  fullWidth = false,
 } = Astro.props;
 
 const EARTH_URL =
   'https://earth.google.com/web/@41.67864243,41.81161948,569.50493082a,26989.37622523d,35y,0h,0t,0r/data=CgRCAggBOgMKATBCAggAah8IARINcHJlY2lwaXRhdGlvbhoMCgQIDxABEgQIBhAC';
-// Note: Swap URL below with your saved Chakvistavi Meteoblue tab URL if you use a separate village ID
 const METEOBLUE_URL = 'https://www.meteoblue.com/en/weather/week/ch%27ak%27vi_georgia_615297';
 const METEO_GOV_URL = lang === 'ka' ? 'https://meteo.gov.ge/Ge/Month/59' : 'https://meteo.gov.ge/En/Month/59';
 
@@ -39,12 +36,18 @@ const copy =
   lang === 'ka'
     ? {
         heading: 'მტირალას ბილიკის პირობები და ამინდის ცოცხალი ნავიგატორი',
-        zoneBadge: 'UNESCO კოლხური ტყე · ~570 მ+',
+        zoneBadge: 'დახურული ბმული · ~570 მ+',
         intro:
-          'სანაპირო ბათუმის ამინდის აპლიკაციები მტირალას ეროვნულ პარკში ნალექსა და სიცივეს ნაკლებად აჩვენებს. გამოიყენეთ ქვემოთ მოცემული პირდაპირი ბმულები მთის დაკალიბრებული წვიმის პროგნოზისა და ოფიციალური გაფრთხილებების შესამოწმებლად.',
+          'სანაპირო ბათუმის ამინდის აპლიკაციები მტირალას ეროვნულ პარკში ნალექსა და სიცივეს ნაკლებად აჩვენებს. გახსენით ჩამოსაშლელი მენიუ მთის დაკალიბრებული წვიმის პროგნოზისა და ოფიციალური გაფრთხილებების სანახავად.',
+        dropdownTrigger: '🌦️ აირჩიეთ ამინდის პროგნოზის წყარო (ჩამოსაშლელი მენიუ)',
         btnEarth: '15-დღიანი ნალექის ფენა (Google Earth)',
+        btnEarthSub: '6-საათიანი ნალექის რუკა მთის ზონისთვის',
         btnMeteoblue: 'საათობრივი პროგნოზი (Meteoblue ჩაქვი)',
+        btnMeteoblueSub: 'ტემპერატურა, ქარი და საათობრივი წვიმა',
         btnWarnings: 'ოფიციალური გაფრთხილებები (meteo.gov.ge)',
+        btnWarningsSub: 'გარემოს ეროვნული სააგენტოს შეტყობინებები',
+        copyLink: '🔗 ამ დახურული გვერდის ბმულის კოპირება',
+        copiedLink: '✓ ბმული დაკოპირდა',
         readHeading: 'როგორ წავიკითხოთ ეს მონაცემები',
         readItems: [
           {
@@ -71,12 +74,18 @@ const copy =
     : lang === 'pl'
     ? {
         heading: 'Warunki na szlakach Mtirala i nawigator pogody na żywo',
-        zoneBadge: 'Las deszczowy UNESCO · ~570 m+',
+        zoneBadge: 'Link niepubliczny · ~570 m+',
         intro:
-          'Nadmorskie aplikacje pogodowe dla Batumi zaniżają opady i chłód w Parku Narodowym Mtirala. Skorzystaj z poniższych bezpośrednich linków do górskich prognoz opadów oraz oficjalnych ostrzeżeń.',
+          'Nadmorskie aplikacje pogodowe dla Batumi zaniżają opady i chłód w Parku Narodowym Mtirala. Otwórz poniższe menu rozwijane, aby sprawdzić górskie prognozy opadów i oficjalne ostrzeżenia.',
+        dropdownTrigger: '🌦️ Wybierz źródło prognozy pogody (Menu rozwijane)',
         btnEarth: '15-dniowa warstwa opadów (Google Earth)',
+        btnEarthSub: 'Skumulowany deszcz w oknach 6-godzinnych',
         btnMeteoblue: 'Prognoza godzinowa (Meteoblue Chakvi)',
+        btnMeteoblueSub: 'Godzinowy rozkład temperatury, wiatru i opadów',
         btnWarnings: 'Oficjalne ostrzeżenia (meteo.gov.ge)',
+        btnWarningsSub: 'Komunikaty Narodowej Agencji Środowiska Gruzji',
+        copyLink: '🔗 Skopiuj niepubliczny link do tej strony',
+        copiedLink: '✓ Link skopiowany',
         readHeading: 'Jak czytać te dane',
         readItems: [
           {
@@ -103,12 +112,18 @@ const copy =
     : lang === 'uk'
     ? {
         heading: 'Стан стежок Мтірали та навігатор погоди наживо',
-        zoneBadge: 'Колхідський ліс UNESCO · ~570 м+',
+        zoneBadge: 'Непублічне посилання · ~570 м+',
         intro:
-          'Прибережні погодні додатки для Батумі занижують кількість опадів і прохолоду в Національному парку Мтірала. Скористайтеся прямими посиланнями нижче для гірських прогнозів дощу та офіційних попереджень.',
+          'Прибережні погодні додатки для Батумі занижують кількість опадів і прохолоду в Національному парку Мтірала. Відкрийте спадне меню нижче для гірських прогнозів дощу та офіційних попереджень.',
+        dropdownTrigger: '🌦️ Оберіть джерело прогнозу погоди (Спадне меню)',
         btnEarth: '15-денний шар опадів (Google Earth)',
+        btnEarthSub: 'Накопичення опадів за 6-годинними вікнами',
         btnMeteoblue: 'Погодинний прогноз (Meteoblue Чакві)',
+        btnMeteoblueSub: 'Погодинна температура, вітер та опади',
         btnWarnings: 'Офіційні попередження (meteo.gov.ge)',
+        btnWarningsSub: 'Повідомлення Національного агентства довкілля Грузії',
+        copyLink: '🔗 Скопіювати непублічне посилання',
+        copiedLink: '✓ Посилання скопійовано',
         readHeading: 'Як читати ці показники',
         readItems: [
           {
@@ -135,12 +150,18 @@ const copy =
     : lang === 'he'
     ? {
         heading: 'מצב השבילים במטירלה וניווט מזג אוויר בזמן אמת',
-        zoneBadge: 'יער הגשם הקולכי (UNESCO) · ~570 מ׳+',
+        zoneBadge: 'קישור לא רשום · ~570 מ׳+',
         intro:
-          'אפליקציות מזג אוויר חופיות של בטומי ממעיטות בכמות הגשם והקור בפארק הלאומי מטירלה. השתמשו בקישורים הישירים למטה לתחזיות גשם מכוילות להרים ולהתרעות רשמיות.',
+          'אפליקציות מזג אוויר חופיות של בטומי ממעיטות בכמות הגשם והקור בפארק הלאומי מטירלה. פתחו את התפריט הנפתח למטה לתחזיות גשם מכוילות להרים ולהתרעות רשמיות.',
+        dropdownTrigger: '🌦️ בחרו כלי תחזית מזג אוויר (תפריט נפתח)',
         btnEarth: 'שכבת גשם ל-15 יום (Google Earth)',
+        btnEarthSub: 'משקעים מצטברים בחלונות של 6 שעות',
         btnMeteoblue: 'תחזית שעתית (Meteoblue צ׳אקווי)',
+        btnMeteoblueSub: 'טמפרטורה, רוח ומשקעים לפי שעה',
         btnWarnings: 'התרעות רשמיות (meteo.gov.ge)',
+        btnWarningsSub: 'עדכוני הסוכנות הלאומית לסביבה של גאורגיה',
+        copyLink: '🔗 העתקת קישור ישיר לעמוד זה',
+        copiedLink: '✓ הקישור הועתק',
         readHeading: 'איך לקרוא את הנתונים האלה',
         readItems: [
           {
@@ -167,12 +188,18 @@ const copy =
     : lang === 'ar'
     ? {
         heading: 'حالة مسارات متيرالا ودليل الطقس المباشر',
-        zoneBadge: 'غابات كولخيس المطيرة (يونسكو) · ~570 م+',
+        zoneBadge: 'رابط غير مدرج · ~570 م+',
         intro:
-          'تقلّل تطبيقات الطقس الساحلية لمدينة باتومي من كميات الأمطار والبرودة الفعلية في منتزه متيرالا الوطني. استخدم الروابط المباشرة أدناه لتوقعات الأمطار الجبلية الدقيقة والتحذيرات الرسمية.',
+          'تقلّل تطبيقات الطقس الساحلية لمدينة باتومي من كميات الأمطار والبرودة الفعلية في منتزه متيرالا الوطني. افتح القائمة المنسدلة أدناه لتوقعات الأمطار الجبلية الدقيقة والتحذيرات الرسمية.',
+        dropdownTrigger: '🌦️ اختر مصدر توقعات الطقس (قائمة منسدلة)',
         btnEarth: 'طبقة الأمطار لـ 15 يوماً (Google Earth)',
+        btnEarthSub: 'تراكم الأمطار لكل نافذة مدتها 6 ساعات',
         btnMeteoblue: 'التوقعات بالساعة (Meteoblue تشاكفي)',
+        btnMeteoblueSub: 'الحرارة والرياح والأمطار بالساعة',
         btnWarnings: 'التحذيرات الرسمية (meteo.gov.ge)',
+        btnWarningsSub: 'تنبيهات الوكالة الوطنية للبيئة في جورجيا',
+        copyLink: '🔗 نسخ الرابط غير المدرج لهذه الصفحة',
+        copiedLink: '✓ تم نسخ الرابط',
         readHeading: 'كيفية قراءة هذه الأرقام',
         readItems: [
           {
@@ -198,12 +225,18 @@ const copy =
       }
     : {
         heading: 'Mtirala Trail Conditions & Live Weather Navigator',
-        zoneBadge: 'UNESCO Colchic Rainforest · ~570 m+',
+        zoneBadge: 'Unlisted Weather Desk · ~570 m+',
         intro:
-          'Coastal Batumi weather apps understate rainfall and cold in Mtirala National Park. Use the direct links below for mountain-calibrated rain forecasts and official warnings.',
+          'Coastal Batumi weather apps understate rainfall and cold in Mtirala National Park. Open the dropdown menu below for mountain-calibrated rain forecasts and official warnings.',
+        dropdownTrigger: '🌦️ Live Weather Navigator Menu',
         btnEarth: '15-Day Rain Layer (Google Earth)',
+        btnEarthSub: '6-hour accumulated mountain precipitation view',
         btnMeteoblue: 'Hourly Forecast (Meteoblue Chakvi)',
+        btnMeteoblueSub: 'Hourly temperature, wind & rain windows',
         btnWarnings: 'Official Warnings (meteo.gov.ge)',
+        btnWarningsSub: 'National Environmental Agency of Georgia alerts',
+        copyLink: '🔗 Copy Unlisted Page Link',
+        copiedLink: '✓ Unlisted Link Copied',
         readHeading: 'How to Read These Numbers',
         readItems: [
           {
@@ -231,7 +264,7 @@ const copy =
 
 <section
   id={sectionId}
-  class:list={['mtirala-conditions-card', { 'mtirala-conditions-full': fullWidth }]}
+  class="mtirala-conditions-card"
   aria-labelledby={`${sectionId}-heading`}
 >
   <div class="mc-header">
@@ -241,70 +274,134 @@ const copy =
 
   <p class="mc-intro">{copy.intro}</p>
 
-  <!-- Quick Navigator Buttons -->
-  <div class="mc-btn-grid">
-    <a
-      href={EARTH_URL}
-      target="_blank"
-      rel="noopener noreferrer"
-      class="mc-btn mc-btn-forest"
-    >
-      {copy.btnEarth}
-    </a>
+  <!-- Compact Forecast Dropdown Menu -->
+  <details class="mc-dropdown" id="mc-forecast-dropdown">
+    <summary class="mc-dropdown-trigger">
+      <span>{copy.dropdownTrigger}</span>
+      <span class="mc-caret" aria-hidden="true">▾</span>
+    </summary>
 
-    <a
-      href={METEOBLUE_URL}
-      target="_blank"
-      rel="noopener noreferrer"
-      class="mc-btn mc-btn-forest"
-    >
-      {copy.btnMeteoblue}
-    </a>
-
-    <a
-      href={METEO_GOV_URL}
-      target="_blank"
-      rel="noopener noreferrer"
-      class="mc-btn mc-btn-charcoal"
-    >
-      {copy.btnWarnings}
-    </a>
-  </div>
-
-  <!-- How to Read Guide + What to Pack -->
-  <div class="mc-info-grid">
-    <div class="mc-info-box mc-info-gold">
-      <h3>{copy.readHeading}</h3>
-      <ul>
-        {
-          copy.readItems.map((item) => (
-            <li>
-              <strong>{item.strong}</strong> {item.text}
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-
-    <div class="mc-info-box mc-info-forest">
-      <h3>{copy.checkHeading}</h3>
-      <ul>
-        {copy.checkItems.map((line) => <li>{line}</li>)}
-        <li>
-          {copy.emergencyPrefix} <strong dir="ltr">112</strong>.
-        </li>
-      </ul>
+    <div class="mc-dropdown-menu" role="menu">
       <a
-        href={companyWaUrl}
+        href={EARTH_URL}
         target="_blank"
         rel="noopener noreferrer"
-        class="mc-wa-link"
+        class="mc-menu-item"
+        role="menuitem"
       >
-        {copy.waLabel}
+        <span class="mc-menu-dot mc-dot-forest" aria-hidden="true"></span>
+        <span class="mc-menu-text">
+          <strong>{copy.btnEarth} ↗</strong>
+          <small>{copy.btnEarthSub}</small>
+        </span>
       </a>
+
+      <a
+        href={METEOBLUE_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="mc-menu-item"
+        role="menuitem"
+      >
+        <span class="mc-menu-dot mc-dot-forest" aria-hidden="true"></span>
+        <span class="mc-menu-text">
+          <strong>{copy.btnMeteoblue} ↗</strong>
+          <small>{copy.btnMeteoblueSub}</small>
+        </span>
+      </a>
+
+      <a
+        href={METEO_GOV_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="mc-menu-item"
+        role="menuitem"
+      >
+        <span class="mc-menu-dot mc-dot-gold" aria-hidden="true"></span>
+        <span class="mc-menu-text">
+          <strong>{copy.btnWarnings} ↗</strong>
+          <small>{copy.btnWarningsSub}</small>
+        </span>
+      </a>
+
+      <button
+        type="button"
+        class="mc-menu-item mc-copy-btn"
+        id="mc-copy-unlisted-btn"
+        data-default-label={copy.copyLink}
+        data-copied-label={copy.copiedLink}
+      >
+        <span class="mc-copy-label">{copy.copyLink}</span>
+      </button>
     </div>
+  </details>
+
+  <!-- Collapsible Dropdown Guides -->
+  <div class="mc-info-stack">
+    <details class="mc-accordion mc-accordion-gold" open>
+      <summary>{copy.readHeading}</summary>
+      <div class="mc-accordion-body">
+        <ul>
+          {
+            copy.readItems.map((item) => (
+              <li>
+                <strong>{item.strong}</strong> {item.text}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </details>
+
+    <details class="mc-accordion mc-accordion-forest" open>
+      <summary>{copy.checkHeading}</summary>
+      <div class="mc-accordion-body">
+        <ul>
+          {copy.checkItems.map((line) => <li>{line}</li>)}
+          <li>
+            {copy.emergencyPrefix} <strong dir="ltr">112</strong>.
+          </li>
+        </ul>
+        <a
+          href={companyWaUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mc-wa-link"
+        >
+          {copy.waLabel}
+        </a>
+      </div>
+    </details>
   </div>
 </section>
+
+<script>
+  const dropdown = document.getElementById('mc-forecast-dropdown') as HTMLDetailsElement | null;
+  const copyBtn = document.getElementById('mc-copy-unlisted-btn') as HTMLButtonElement | null;
+  const copyLabel = copyBtn?.querySelector('.mc-copy-label');
+
+  document.addEventListener('click', (e) => {
+    if (dropdown?.open && e.target instanceof Node && !dropdown.contains(e.target)) {
+      dropdown.open = false;
+    }
+  });
+
+  copyBtn?.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      if (copyLabel && copyBtn.dataset.copiedLabel) {
+        copyLabel.textContent = copyBtn.dataset.copiedLabel;
+        setTimeout(() => {
+          if (copyBtn.dataset.defaultLabel) {
+            copyLabel.textContent = copyBtn.dataset.defaultLabel;
+          }
+        }, 2200);
+      }
+    } catch {
+      // Clipboard fallback ignored
+    }
+  });
+</script>
 
 <style>
   .mtirala-conditions-card {
@@ -314,14 +411,9 @@ const copy =
     padding: 24px;
     border-radius: 12px;
     border: 1px solid #99aa9b;
-    max-width: 900px;
+    max-width: 720px;
     margin: 0 auto;
-    box-shadow: var(--shadow-xs, 0 1px 3px rgba(23, 59, 53, 0.07));
-  }
-
-  .mtirala-conditions-full {
-    max-width: none;
-    width: 100%;
+    box-shadow: var(--shadow-sm, 0 4px 14px rgba(23, 59, 53, 0.08));
   }
 
   .mc-header {
@@ -332,106 +424,216 @@ const copy =
     gap: 8px;
     border-bottom: 2px solid #173b35;
     padding-bottom: 12px;
-    margin-bottom: 16px;
+    margin-bottom: 14px;
   }
 
   .mc-header h2 {
     margin: 0;
     color: #173b35;
-    font-size: 1.35rem;
+    font-size: 1.3rem;
     line-height: 1.3;
   }
 
   .mc-zone-badge {
-    font-size: 0.85rem;
+    font-size: 0.82rem;
     color: #173b35;
-    font-weight: 600;
+    background: rgba(23, 59, 53, 0.09);
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-weight: 700;
   }
 
   .mc-intro {
     margin: 0 0 16px;
-    font-size: 0.95rem;
+    font-size: 0.94rem;
     line-height: 1.5;
     color: #202c2b;
   }
 
-  .mc-btn-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 10px;
-    margin-bottom: 20px;
+  /* Compact Dropdown Menu */
+  .mc-dropdown {
+    position: relative;
+    margin-bottom: 16px;
   }
 
-  .mc-btn {
+  .mc-dropdown-trigger {
+    list-style: none;
     display: flex;
     align-items: center;
-    justify-content: center;
-    text-decoration: none;
-    padding: 12px 14px;
-    border-radius: 8px;
-    font-weight: 600;
-    font-size: 0.93rem;
-    line-height: 1.35;
-    text-align: center;
-    transition: transform 0.14s ease, filter 0.14s ease;
-  }
-
-  .mc-btn:hover {
-    transform: translateY(-1px);
-    filter: brightness(1.07);
-  }
-
-  .mc-btn-forest {
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
     background: #173b35;
     color: #f6f2e9;
+    padding: 13px 16px;
+    border-radius: 9px;
+    font-weight: 700;
+    font-size: 0.96rem;
+    cursor: pointer;
+    user-select: none;
+    box-shadow: 0 3px 10px rgba(23, 59, 53, 0.18);
+    transition: filter 0.15s ease;
   }
 
-  .mc-btn-charcoal {
-    background: #202c2b;
-    color: #f6f2e9;
+  .mc-dropdown-trigger::-webkit-details-marker {
+    display: none;
   }
 
-  .mc-info-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 14px;
+  .mc-dropdown-trigger:hover {
+    filter: brightness(1.08);
   }
 
-  .mc-info-box {
+  .mc-caret {
+    transition: transform 0.18s ease;
+    font-size: 1.05rem;
+  }
+
+  .mc-dropdown[open] .mc-caret {
+    transform: rotate(180deg);
+  }
+
+  .mc-dropdown-menu {
+    margin-top: 8px;
     background: #ffffff;
-    padding: 14px;
-    border-radius: 6px;
+    border: 1.5px solid #173b35;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 10px 26px rgba(23, 59, 53, 0.15);
+    display: grid;
   }
 
-  .mc-info-gold {
+  .mc-menu-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 12px 15px;
+    text-decoration: none;
+    color: #202c2b;
+    background: #ffffff;
+    border: 0;
+    border-bottom: 1px solid #e6e1d5;
+    width: 100%;
+    text-align: start;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background-color 0.12s ease;
+  }
+
+  .mc-menu-item:last-child {
+    border-bottom: 0;
+  }
+
+  .mc-menu-item:hover {
+    background: #f6f2e9;
+  }
+
+  .mc-menu-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 999px;
+    margin-top: 6px;
+    flex-shrink: 0;
+  }
+
+  .mc-dot-forest {
+    background: #173b35;
+  }
+
+  .mc-dot-gold {
+    background: #d2a052;
+  }
+
+  .mc-menu-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .mc-menu-text strong {
+    font-size: 0.93rem;
+    color: #173b35;
+  }
+
+  .mc-menu-text small {
+    font-size: 0.81rem;
+    color: #4f5e5b;
+  }
+
+  .mc-copy-btn {
+    justify-content: center;
+    background: #fbf9f4;
+    font-weight: 700;
+    font-size: 0.86rem;
+    color: #173b35;
+  }
+
+  /* Collapsible Guide Accordions */
+  .mc-info-stack {
+    display: grid;
+    gap: 10px;
+  }
+
+  .mc-accordion {
+    background: #ffffff;
+    border-radius: 8px;
+    border: 1px solid #dfd9cb;
+    overflow: hidden;
+  }
+
+  .mc-accordion-gold {
     border-inline-start: 4px solid #d2a052;
   }
 
-  .mc-info-forest {
+  .mc-accordion-forest {
     border-inline-start: 4px solid #173b35;
   }
 
-  .mc-info-box h3 {
-    margin: 0 0 8px;
+  .mc-accordion summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px;
+    font-weight: 700;
+    font-size: 0.96rem;
     color: #173b35;
-    font-size: 1rem;
+    cursor: pointer;
+    user-select: none;
   }
 
-  .mc-info-box ul {
+  .mc-accordion summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .mc-accordion summary::after {
+    content: '▾';
+    font-size: 0.95rem;
+    transition: transform 0.16s ease;
+  }
+
+  .mc-accordion[open] summary::after {
+    transform: rotate(180deg);
+  }
+
+  .mc-accordion-body {
+    padding: 0 14px 14px;
+  }
+
+  .mc-accordion-body ul {
     margin: 0;
     padding-inline-start: 18px;
-    font-size: 0.9rem;
+    font-size: 0.89rem;
     line-height: 1.5;
     color: #202c2b;
   }
 
-  .mc-info-box li + li {
+  .mc-accordion-body li + li {
     margin-top: 4px;
   }
 
   .mc-wa-link {
     display: inline-block;
-    margin-top: 8px;
+    margin-top: 10px;
     color: #173b35;
     font-weight: 700;
     text-decoration: underline;

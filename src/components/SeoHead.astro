@@ -17,6 +17,7 @@ export interface Props {
   alternateHePath?: string;
   alternateArPath?: string;
   keywords?: string[];
+  noindex?: boolean;
   jsonLd?: Record<string, unknown>[];
 }
 
@@ -79,6 +80,7 @@ const {
         'Adjara DMC tour operator',
         'Batumi B2B ground handling',
       ],
+  noindex = false,
   jsonLd = [],
 } = Astro.props;
 
@@ -305,7 +307,10 @@ const schemaGraph = {
 <meta name="description" content={description} />
 <meta name="keywords" content={keywords.join(', ')} />
 <meta name="author" content={SITE.brandName} />
-<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+<meta
+  name="robots"
+  content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1'}
+/>
 <meta name="theme-color" content="#1B4332" />
 
 <link rel="canonical" href={canonicalUrl} />
