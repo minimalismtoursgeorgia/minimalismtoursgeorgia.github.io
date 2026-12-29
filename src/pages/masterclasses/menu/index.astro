@@ -1,11 +1,11 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import MtiralaGuestMenu from '../../components/MtiralaGuestMenu.astro';
-import TourCard from '../../components/TourCard.astro';
-import { SITE } from '../../data/site';
-import { MTIRALA_MENU_CATEGORIES, MTIRALA_MENU_ITEMS } from '../../data/mtirala-menu';
-import { getToursByRegion } from '../../data/tours';
-import { withBase, absoluteUrl } from '../../lib/urls';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import MtiralaGuestMenu from '../../../components/MtiralaGuestMenu.astro';
+import TourCard from '../../../components/TourCard.astro';
+import { SITE } from '../../../data/site';
+import { MTIRALA_MENU_CATEGORIES, MTIRALA_MENU_ITEMS } from '../../../data/mtirala-menu';
+import { getToursByRegion } from '../../../data/tours';
+import { withBase, absoluteUrl } from '../../../lib/urls';
 
 const mtiralaTours = getToursByRegion('mtirala');
 
@@ -13,7 +13,7 @@ const menuJsonLd = {
   '@type': 'Menu',
   name: 'Mtirala National Park Guest Menu',
   inLanguage: 'en',
-  url: absoluteUrl('/mtirala-menu/', Astro.site),
+  url: absoluteUrl('/masterclasses/menu/', Astro.site),
   hasMenuSection: MTIRALA_MENU_CATEGORIES.map((cat) => ({
     '@type': 'MenuSection',
     name: cat.labels.en,
@@ -34,11 +34,12 @@ const breadcrumbJsonLd = {
   '@type': 'BreadcrumbList',
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Home', item: absoluteUrl('/', Astro.site) },
+    { '@type': 'ListItem', position: 2, name: 'Masterclasses', item: absoluteUrl('/masterclasses/', Astro.site) },
     {
       '@type': 'ListItem',
-      position: 2,
-      name: 'Mtirala Guest Menu & Pre-Order',
-      item: absoluteUrl('/mtirala-menu/', Astro.site),
+      position: 3,
+      name: 'Mtirala National Park Menu',
+      item: absoluteUrl('/masterclasses/menu/', Astro.site),
     },
   ],
 };
@@ -47,13 +48,13 @@ const breadcrumbJsonLd = {
 <BaseLayout
   title={`Mtirala National Park Guest Menu & Pre-Order | ${SITE.brandName}`}
   description="View all 22 dishes from the original Mtirala printed menu plus tea and coffee (5 GEL), +20% VAT notice, instant WhatsApp/Email pre-order, and downloadable branded menu."
-  canonicalPath="/mtirala-menu/"
-  alternateEnPath="/mtirala-menu/"
-  alternateKaPath="/ka/mtirala-menu/"
-  alternatePlPath="/pl/mtirala-menu/"
-  alternateUkPath="/uk/mtirala-menu/"
-  alternateHePath="/he/mtirala-menu/"
-  alternateArPath="/ar/mtirala-menu/"
+  canonicalPath="/masterclasses/menu/"
+  alternateEnPath="/masterclasses/menu/"
+  alternateKaPath="/ka/masterclasses/menu/"
+  alternatePlPath="/pl/masterclasses/menu/"
+  alternateUkPath="/uk/masterclasses/menu/"
+  alternateHePath="/he/masterclasses/menu/"
+  alternateArPath="/ar/masterclasses/menu/"
   ogImage="/images/mtirala-original-menu.webp"
   jsonLd={[menuJsonLd, breadcrumbJsonLd]}
 >
@@ -62,7 +63,9 @@ const breadcrumbJsonLd = {
       <nav class="breadcrumbs" aria-label="Breadcrumb">
         <a href={withBase('/')}>Home</a>
         <span aria-hidden="true">/</span>
-        <span aria-current="page">Mtirala Guest Menu</span>
+        <a href={withBase('/masterclasses/')}>Masterclasses</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Mtirala National Park Menu</span>
       </nav>
       <span class="eyebrow">UNESCO Mtirala National Park · Guest Dining</span>
       <h1>Mtirala Guest Food Menu &amp; Original Menu Download</h1>

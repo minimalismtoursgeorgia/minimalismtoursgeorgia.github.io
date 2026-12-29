@@ -48,7 +48,19 @@ const heSwitchHref = withBase(props.alternateHePath || localizePath(props.canoni
 const arSwitchHref = withBase(props.alternateArPath || localizePath(props.canonicalPath || '/', 'ar'));
 const kaSwitchHref = withBase(props.alternateKaPath || '/ka/');
 
-const navLinks = isWinterPage
+interface NavChildItem {
+  label: string;
+  sublabel?: string;
+  href: string;
+}
+interface NavLinkItem {
+  label: string;
+  href: string;
+  toggleLabel?: string;
+  children?: NavChildItem[];
+}
+
+const navLinks: NavLinkItem[] = isWinterPage
   ? [
       { label: isKa ? 'რუკა' : isPl ? 'Mapa trasy' : isUk ? 'Карта маршруту' : isHe ? 'מפת מסלול' : isAr ? 'خريطة المسار' : 'Route Map', href: '#winter-map' },
       { label: isKa ? 'ზამთრის ტურები' : isPl ? 'Zimowe wycieczki' : isUk ? 'Зимові тури' : isHe ? 'סיורי חורף' : isAr ? 'الرحلات الشتوية' : 'Tours', href: '#winter-tours' },
@@ -58,7 +70,48 @@ const navLinks = isWinterPage
   : [
       { label: isKa ? 'მთავარი' : isPl ? 'Start' : isUk ? 'Головна' : isHe ? 'ראשי' : isAr ? 'الرئيسية' : 'Home', href: lp('/') },
       { label: isKa ? 'ტურები' : isPl ? 'Wycieczki' : isUk ? 'Екскурсії' : isHe ? 'סיורים' : isAr ? 'الرحلات' : 'Tours', href: lp('/tours/') },
-      { label: isKa ? 'მასტერკლასები' : isPl ? 'Warsztaty' : isUk ? 'Майстер-класи' : isHe ? 'סדנאות' : isAr ? 'ورش العمل' : 'Masterclasses', href: lp('/masterclasses/') },
+      {
+        label: isKa ? 'მასტერკლასები' : isPl ? 'Warsztaty' : isUk ? 'Майстер-класи' : isHe ? 'סדנאות' : isAr ? 'ورش العمل' : 'Masterclasses',
+        href: lp('/masterclasses/'),
+        toggleLabel: isKa
+          ? 'მასტერკლასების ქვემენიუ'
+          : isPl
+          ? 'Podmenu Warsztaty'
+          : isUk
+          ? 'Підменю Майстер-класи'
+          : isHe
+          ? 'תפריט משנה סדנאות'
+          : isAr
+          ? 'القائمة الفرعية لورش العمل'
+          : 'Masterclasses submenu',
+        children: [
+          {
+            label: isKa
+              ? 'მტირალას ეროვნული პარკის მენიუ'
+              : isPl
+              ? 'Menu Parku Narodowego Mtirala'
+              : isUk
+              ? 'Меню Національного парку Мтірала'
+              : isHe
+              ? 'תפריט הפארק הלאומי מטירלה'
+              : isAr
+              ? 'قائمة حديقة متيرالا الوطنية'
+              : 'Mtirala National Park Menu',
+            sublabel: isKa
+              ? 'Mtirala National Park Menu · ჩაი და ყავა 5 ₾'
+              : isPl
+              ? 'Mtirala National Park Menu · Herbata i kawa 5 ₾'
+              : isUk
+              ? '22 страви · Чай і кава 5 ₾ · Передзамовлення'
+              : isHe
+              ? 'תפריט אורחים · תה וקפה 5 ₾ · הזמנה מראש'
+              : isAr
+              ? 'قائمة الضيوف · شاي وقهوة 5 ₾ · طلب مسبق'
+              : 'Guest Menu · Tea & Coffee 5 ₾ · Pre-Order',
+            href: lp('/masterclasses/menu/'),
+          },
+        ],
+      },
       { label: isKa ? 'ტრანსფერები' : isPl ? 'Transfery' : isUk ? 'Трансфери' : isHe ? 'הסעות' : isAr ? 'التنقلات' : 'Transfers', href: lp('/transfers/') },
       {
         label: isKa ? 'ბათუმის სიახლეები' : isPl ? 'Batumi News' : isUk ? 'Новини Батумі' : isHe ? 'חדשות בטומי' : isAr ? 'أخبار باتومي' : 'Batumi News',
@@ -133,14 +186,92 @@ const analyticsPagePath = props.canonicalPath || currentPath;
 
         <nav class="primary-nav" aria-label={isPl ? 'Nawigacja główna' : isUk ? 'Головна навігація' : isHe ? 'ניווט ראשי' : isAr ? 'التنقل الرئيسي' : 'Main navigation'}>
           {
-            navLinks.map((item) => (
-              <a
-                href={item.href}
-                aria-current={currentPath === item.href ? 'page' : undefined}
-              >
-                {item.label}
-              </a>
-            ))
+            navLinks.map((item, idx) =>
+              item.children?.length ? (
+                <div
+                  class="nav-dropdown"
+                  data-nav-dropdown
+                  data-active={
+                    currentPath === item.href || item.children.some((c) => currentPath === c.href)
+                      ? 'true'
+                      : undefined
+                  }
+                >
+                  <div class="nav-dropdown-trigger">
+                    <a
+                      href={item.href}
+                      class="nav-dropdown-link"
+                      aria-current={currentPath === item.href ? 'page' : undefined}
+                    >
+                      {item.label}
+                    </a>
+                    <button
+                      type="button"
+                      class="nav-dropdown-toggle"
+                      aria-expanded="false"
+                      aria-controls={`nav-submenu-${idx}`}
+                      aria-label={item.toggleLabel || item.label}
+                    >
+                      <svg
+                        class="nav-dropdown-caret"
+                        width="12"
+                        height="12"
+                        viewBox="0 0 12 12"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M2.5 4.5L6 8L9.5 4.5" />
+                      </svg>
+                    </button>
+                  </div>
+                  <ul id={`nav-submenu-${idx}`} class="nav-dropdown-menu">
+                    {item.children.map((child) => (
+                      <li>
+                        <a
+                          href={child.href}
+                          class="nav-dropdown-item"
+                          aria-current={currentPath === child.href ? 'page' : undefined}
+                        >
+                          <span class="nav-dropdown-item-icon" aria-hidden="true">
+                            <svg
+                              width="16"
+                              height="16"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="2"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            >
+                              <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" />
+                              <path d="M7 2v20" />
+                              <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" />
+                            </svg>
+                          </span>
+                          <span class="nav-dropdown-item-text">
+                            <span class="nav-dropdown-item-title">{child.label}</span>
+                            {child.sublabel && (
+                              <span class="nav-dropdown-item-sub">{child.sublabel}</span>
+                            )}
+                          </span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : (
+                <a
+                  href={item.href}
+                  aria-current={currentPath === item.href ? 'page' : undefined}
+                >
+                  {item.label}
+                </a>
+              )
+            )
           }
         </nav>
 
@@ -419,7 +550,7 @@ const analyticsPagePath = props.canonicalPath || currentPath;
                       </a>
                     </li>
                     <li>
-                      <a href={lp('/mtirala-menu/')}>
+                      <a href={lp('/masterclasses/menu/')}>
                         {isKa ? 'მტირალას სტუმრის მენიუ (ჩაი/ყავა 5 ₾)' : isPl ? 'Menu Mtirala i Original Menu Download' : isUk ? 'Меню Мтірали та завантаження меню' : isHe ? 'תפריט מטירלה והורדת התפריט המקורי' : isAr ? 'قائمة طعام متيرالا وتحميل القائمة الأصلية' : 'Mtirala Guest Menu & Pre-Order'}
                       </a>
                     </li>
@@ -584,14 +715,27 @@ const analyticsPagePath = props.canonicalPath || currentPath;
         <nav aria-label={isPl ? 'Nawigacja mobilna' : isUk ? 'Мобільна навігація' : isHe ? 'ניווט בנייד' : isAr ? 'التنقل عبر الجوال' : 'Mobile navigation'} style="display: grid; gap: 0.6rem; margin-bottom: 1.5rem;">
           {
             navLinks.map((item) => (
-              <a
-                href={item.href}
-                class="btn btn-outline"
-                style="justify-content: flex-start; border-radius: var(--radius-md);"
-                onclick="if(this.getAttribute('href')?.startsWith('#')) document.getElementById('mobile-nav-dialog')?.close()"
-              >
-                {item.label}
-              </a>
+              <>
+                <a
+                  href={item.href}
+                  class="btn btn-outline"
+                  aria-current={currentPath === item.href ? 'page' : undefined}
+                  style="justify-content: flex-start; border-radius: var(--radius-md);"
+                  onclick="if(this.getAttribute('href')?.startsWith('#')) document.getElementById('mobile-nav-dialog')?.close()"
+                >
+                  {item.label}
+                </a>
+                {item.children?.map((child) => (
+                  <a
+                    href={child.href}
+                    class="btn btn-outline mobile-nav-sublink"
+                    aria-current={currentPath === child.href ? 'page' : undefined}
+                  >
+                    <span aria-hidden="true">↳ 🍽️</span>
+                    <span>{child.label}</span>
+                  </a>
+                ))}
+              </>
             ))
           }
           <div class="mobile-season-row">

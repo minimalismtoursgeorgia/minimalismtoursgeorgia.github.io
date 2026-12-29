@@ -573,6 +573,9 @@ const defaultWaHref = `${SITE.whatsappUrl}?text=${encodeURIComponent(`${item.wha
       <a class="btn btn-outline" href="#masterclasses-pickups">{copy.jumpPickups}</a>
       <a class="btn btn-outline" href="#how-it-works">{copy.jumpSteps}</a>
       <a class="btn btn-forest" href="#masterclass-inquiry">{copy.jumpBooking}</a>
+      <a class="btn btn-outline" href={lp('/masterclasses/menu/')}>
+        🍽️ {isKa ? 'მტირალას ეროვნული პარკის მენიუ →' : isPl ? 'Menu Parku Narodowego Mtirala →' : isUk ? 'Меню Національного парку Мтірала →' : isHe ? 'תפריט הפארק הלאומי מטירלה →' : isAr ? 'قائمة حديقة متيرالا الوطنية →' : 'Mtirala National Park Menu →'}
+      </a>
     </div>
   </div>
 </section>

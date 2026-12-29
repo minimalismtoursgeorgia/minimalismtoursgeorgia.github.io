@@ -1,11 +1,11 @@
 ---
-import BaseLayout from '../../../layouts/BaseLayout.astro';
-import MtiralaGuestMenu from '../../../components/MtiralaGuestMenu.astro';
-import TourCard from '../../../components/TourCard.astro';
-import { SITE } from '../../../data/site';
-import { MTIRALA_MENU_CATEGORIES, MTIRALA_MENU_ITEMS } from '../../../data/mtirala-menu';
-import { getToursForLangAr } from '../../../data/i18n-ar';
-import { withBase, absoluteUrl } from '../../../lib/urls';
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import MtiralaGuestMenu from '../../../../components/MtiralaGuestMenu.astro';
+import TourCard from '../../../../components/TourCard.astro';
+import { SITE } from '../../../../data/site';
+import { MTIRALA_MENU_CATEGORIES, MTIRALA_MENU_ITEMS } from '../../../../data/mtirala-menu';
+import { getToursForLangAr } from '../../../../data/i18n-ar';
+import { withBase, absoluteUrl } from '../../../../lib/urls';
 
 const mtiralaTours = getToursForLangAr('ar').filter((t) => t.regionSlug === 'mtirala');
 
@@ -13,7 +13,7 @@ const menuJsonLd = {
   '@type': 'Menu',
   name: 'قائمة طعام الضيوف — منتزه متيرالا الوطني',
   inLanguage: 'ar',
-  url: absoluteUrl('/ar/mtirala-menu/', Astro.site),
+  url: absoluteUrl('/ar/masterclasses/menu/', Astro.site),
   hasMenuSection: MTIRALA_MENU_CATEGORIES.map((cat) => ({
     '@type': 'MenuSection',
     name: cat.labels.ar,
@@ -30,11 +30,12 @@ const breadcrumbJsonLd = {
   '@type': 'BreadcrumbList',
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'الرئيسية', item: absoluteUrl('/ar/', Astro.site) },
+    { '@type': 'ListItem', position: 2, name: 'ورش العمل', item: absoluteUrl('/ar/masterclasses/', Astro.site) },
     {
       '@type': 'ListItem',
-      position: 2,
-      name: 'قائمة طعام متيرالا',
-      item: absoluteUrl('/ar/mtirala-menu/', Astro.site),
+      position: 3,
+      name: 'قائمة حديقة متيرالا الوطنية',
+      item: absoluteUrl('/ar/masterclasses/menu/', Astro.site),
     },
   ],
 };
@@ -43,13 +44,13 @@ const breadcrumbJsonLd = {
 <BaseLayout
   title={`قائمة طعام متيرالا و Original Menu Download | ${SITE.brandName}`}
   description="تصفح جميع الأطباق الـ 22 من قائمة متيرالا الأصلية مع الشاي والقهوة (5 لاري)، وملاحظة +20% ضريبة القيمة المضافة، والطلب التلقائي عبر واتساب والبريد، وتحميل PDF/JPG."
-  canonicalPath="/ar/mtirala-menu/"
-  alternateEnPath="/mtirala-menu/"
-  alternateKaPath="/ka/mtirala-menu/"
-  alternatePlPath="/pl/mtirala-menu/"
-  alternateUkPath="/uk/mtirala-menu/"
-  alternateHePath="/he/mtirala-menu/"
-  alternateArPath="/ar/mtirala-menu/"
+  canonicalPath="/ar/masterclasses/menu/"
+  alternateEnPath="/masterclasses/menu/"
+  alternateKaPath="/ka/masterclasses/menu/"
+  alternatePlPath="/pl/masterclasses/menu/"
+  alternateUkPath="/uk/masterclasses/menu/"
+  alternateHePath="/he/masterclasses/menu/"
+  alternateArPath="/ar/masterclasses/menu/"
   ogImage="/images/mtirala-original-menu.webp"
   lang="ar"
   jsonLd={[menuJsonLd, breadcrumbJsonLd]}
@@ -59,7 +60,9 @@ const breadcrumbJsonLd = {
       <nav class="breadcrumbs" aria-label="Breadcrumb">
         <a href={withBase('/ar/')}>الرئيسية</a>
         <span aria-hidden="true">/</span>
-        <span aria-current="page">قائمة طعام متيرالا</span>
+        <a href={withBase('/ar/masterclasses/')}>ورش العمل</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">قائمة حديقة متيرالا الوطنية</span>
       </nav>
       <span class="eyebrow">منتزه متيرالا الوطني (يونسكو) · الطعام والمشروبات</span>
       <h1>قائمة طعام متيرالا و Original Menu Download</h1>

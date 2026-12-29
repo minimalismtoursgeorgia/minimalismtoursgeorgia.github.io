@@ -484,9 +484,140 @@ function initAnalyticsTracking() {
   window.addEventListener('scroll', onScroll, { passive: true });
 }
 
+function initNavDropdowns() {
+  const header = document.querySelector<HTMLElement>('.site-header');
+  const dropdowns = Array.from(document.querySelectorAll<HTMLElement>('[data-nav-dropdown]'));
+  if (!header || !dropdowns.length) return;
+
+  header.setAttribute('data-nav-ready', 'true');
+
+  const supportsHover = window.matchMedia('(hover: hover)');
+  const controllers = dropdowns.map((dropdown) => {
+    const toggleBtn = dropdown.querySelector<HTMLButtonElement>('.nav-dropdown-toggle');
+    const menu = dropdown.querySelector<HTMLElement>('.nav-dropdown-menu');
+    let closeTimer: number | undefined;
+
+    const clearCloseTimer = () => {
+      if (closeTimer !== undefined) {
+        window.clearTimeout(closeTimer);
+        closeTimer = undefined;
+      }
+    };
+
+    const close = () => {
+      clearCloseTimer();
+      dropdown.classList.remove('is-open');
+      toggleBtn?.setAttribute('aria-expanded', 'false');
+    };
+
+    const open = () => {
+      clearCloseTimer();
+      controllers.forEach((ctrl) => {
+        if (ctrl.dropdown !== dropdown) ctrl.close();
+      });
+      dropdown.classList.add('is-open');
+      toggleBtn?.setAttribute('aria-expanded', 'true');
+    };
+
+    dropdown.addEventListener('pointerenter', (e) => {
+      if (supportsHover.matches && e.pointerType !== 'touch') {
+        open();
+      }
+    });
+
+    dropdown.addEventListener('pointerleave', (e) => {
+      if (e.pointerType === 'touch') return;
+      clearCloseTimer();
+      closeTimer = window.setTimeout(() => {
+        const active = document.activeElement;
+        if (menu && active && menu.contains(active)) return;
+        close();
+      }, 130);
+    });
+
+    toggleBtn?.addEventListener('click', () => {
+      clearCloseTimer();
+      if (dropdown.classList.contains('is-open')) {
+        close();
+      } else {
+        open();
+      }
+    });
+
+    dropdown.addEventListener('focusout', (e) => {
+      const related = e.relatedTarget;
+      if (related instanceof Node && !dropdown.contains(related)) {
+        close();
+      }
+    });
+
+    return { dropdown, toggleBtn, menu, close };
+  });
+
+  document.addEventListener('pointerdown', (e) => {
+    const target = e.target;
+    if (!(target instanceof Node)) return;
+    controllers.forEach(({ dropdown, close }) => {
+      if (dropdown.classList.contains('is-open') && !dropdown.contains(target)) {
+        close();
+      }
+    });
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    controllers.forEach(({ dropdown, toggleBtn, menu, close }) => {
+      if (!dropdown.classList.contains('is-open')) return;
+      const focusInsideMenu = menu && document.activeElement && menu.contains(document.activeElement);
+      close();
+      if (focusInsideMenu) {
+        toggleBtn?.focus();
+      }
+    });
+  });
+}
+
+function initHeaderOverflowGuard() {
+  const header = document.querySelector<HTMLElement>('.site-header');
+  const inner = header?.querySelector<HTMLElement>('.header-inner');
+  const nav = header?.querySelector<HTMLElement>('.primary-nav');
+  if (!header || !inner || !nav) return;
+
+  let collapsedWidth = 0;
+  const checkFit = () => {
+    if (header.classList.contains('is-nav-overflow')) {
+      if (inner.clientWidth <= collapsedWidth + 8) return;
+      header.classList.remove('is-nav-overflow');
+    }
+    if (getComputedStyle(nav).display === 'none') return;
+    const navRect = nav.getBoundingClientRect();
+    const actions = inner.querySelector<HTMLElement>('.header-actions');
+    const actionsRect = actions?.getBoundingClientRect();
+    const isRtl = document.documentElement.dir === 'rtl';
+    const collides = actionsRect
+      ? isRtl
+        ? navRect.left < actionsRect.right + 6
+        : navRect.right > actionsRect.left - 6
+      : inner.scrollWidth > inner.clientWidth + 1;
+    if (collides) {
+      collapsedWidth = inner.clientWidth;
+      header.classList.add('is-nav-overflow');
+    }
+  };
+
+  if ('ResizeObserver' in window) {
+    const ro = new ResizeObserver(checkFit);
+    ro.observe(inner);
+  }
+  window.addEventListener('load', checkFit, { once: true });
+  checkFit();
+}
+
 initHeaderShrinkFallback();
 initDialogFallbacks();
 initAccessibleFormValidation();
 initQuickInquiryModal();
 initMobileLangMenu();
+initNavDropdowns();
+initHeaderOverflowGuard();
 initAnalyticsTracking();

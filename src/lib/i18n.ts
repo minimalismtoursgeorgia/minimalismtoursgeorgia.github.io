@@ -8,7 +8,7 @@ const KA_SUPPORTED_PATHS = new Set([
   '/batumi-news/',
   '/guest-registration/',
   '/mtirala-conditions/',
-  '/mtirala-menu/',
+  '/masterclasses/menu/',
 ]);
 
 /**

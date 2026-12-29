@@ -33,7 +33,7 @@ export const MTIRALA_MENU_PDF_PATH = '/docs/minimalism-tours-georgia-mtirala-ori
 export const MTIRALA_MENU_JPG_PATH = '/docs/minimalism-tours-georgia-mtirala-original-menu.jpg';
 export const MTIRALA_MENU_PDF_FILENAME = 'Minimalism-Tours-Georgia-Mtirala-Original-Menu.pdf';
 export const MTIRALA_MENU_JPG_FILENAME = 'Minimalism-Tours-Georgia-Mtirala-Original-Menu.jpg';
-export const MTIRALA_MENU_CANONICAL_URL = 'https://minimalismtoursgeorgia.github.io/mtirala-menu/';
+export const MTIRALA_MENU_CANONICAL_URL = 'https://minimalismtoursgeorgia.github.io/masterclasses/menu/';
 
 export const MTIRALA_MENU_CATEGORIES: MenuCategory[] = [
   {

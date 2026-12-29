@@ -1,15 +1,15 @@
 ---
-import BaseLayout from '../../../layouts/BaseLayout.astro';
-import MtiralaGuestMenu from '../../../components/MtiralaGuestMenu.astro';
-import { SITE } from '../../../data/site';
-import { MTIRALA_MENU_CATEGORIES, MTIRALA_MENU_ITEMS } from '../../../data/mtirala-menu';
-import { withBase, absoluteUrl } from '../../../lib/urls';
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import MtiralaGuestMenu from '../../../../components/MtiralaGuestMenu.astro';
+import { SITE } from '../../../../data/site';
+import { MTIRALA_MENU_CATEGORIES, MTIRALA_MENU_ITEMS } from '../../../../data/mtirala-menu';
+import { withBase, absoluteUrl } from '../../../../lib/urls';
 
 const menuJsonLd = {
   '@type': 'Menu',
   name: 'მტირალას ეროვნული პარკის სტუმრის მენიუ',
   inLanguage: 'ka',
-  url: absoluteUrl('/ka/mtirala-menu/', Astro.site),
+  url: absoluteUrl('/ka/masterclasses/menu/', Astro.site),
   hasMenuSection: MTIRALA_MENU_CATEGORIES.map((cat) => ({
     '@type': 'MenuSection',
     name: cat.labels.ka,
@@ -26,11 +26,12 @@ const breadcrumbJsonLd = {
   '@type': 'BreadcrumbList',
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'მთავარი', item: absoluteUrl('/ka/', Astro.site) },
+    { '@type': 'ListItem', position: 2, name: 'მასტერკლასები', item: absoluteUrl('/ka/masterclasses/', Astro.site) },
     {
       '@type': 'ListItem',
-      position: 2,
-      name: 'მტირალას სტუმრის მენიუ',
-      item: absoluteUrl('/ka/mtirala-menu/', Astro.site),
+      position: 3,
+      name: 'მტირალას ეროვნული პარკის მენიუ',
+      item: absoluteUrl('/ka/masterclasses/menu/', Astro.site),
     },
   ],
 };
@@ -39,13 +40,13 @@ const breadcrumbJsonLd = {
 <BaseLayout
   title={`მტირალას სტუმრის მენიუ და ორიგინალი მენიუს ჩამოტვირთვა | ${SITE.brandName}`}
   description="მტირალას ეროვნული პარკის ორიგინალი მენიუს 22-ვე კერძი, ჩაი და ყავა (5 ლარი), +20% დღგ-ს შენიშვნა, WhatsApp/ელფოსტის წინასწარი შეკვეთა და ბრენდირებული ჩამოტვირთვა."
-  canonicalPath="/ka/mtirala-menu/"
-  alternateEnPath="/mtirala-menu/"
-  alternateKaPath="/ka/mtirala-menu/"
-  alternatePlPath="/pl/mtirala-menu/"
-  alternateUkPath="/uk/mtirala-menu/"
-  alternateHePath="/he/mtirala-menu/"
-  alternateArPath="/ar/mtirala-menu/"
+  canonicalPath="/ka/masterclasses/menu/"
+  alternateEnPath="/masterclasses/menu/"
+  alternateKaPath="/ka/masterclasses/menu/"
+  alternatePlPath="/pl/masterclasses/menu/"
+  alternateUkPath="/uk/masterclasses/menu/"
+  alternateHePath="/he/masterclasses/menu/"
+  alternateArPath="/ar/masterclasses/menu/"
   ogImage="/images/mtirala-original-menu.webp"
   lang="ka"
   jsonLd={[menuJsonLd, breadcrumbJsonLd]}
@@ -55,7 +56,9 @@ const breadcrumbJsonLd = {
       <nav class="breadcrumbs" aria-label="Breadcrumb">
         <a href={withBase('/ka/')}>მთავარი</a>
         <span aria-hidden="true">/</span>
-        <span aria-current="page">მტირალას სტუმრის მენიუ</span>
+        <a href={withBase('/ka/masterclasses/')}>მასტერკლასები</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">მტირალას ეროვნული პარკის მენიუ</span>
       </nav>
       <span class="eyebrow">მტირალას ეროვნული პარკი (UNESCO) · კვება</span>
       <h1>მტირალას სტუმრის მენიუ და ორიგინალი მენიუს ჩამოტვირთვა</h1>
