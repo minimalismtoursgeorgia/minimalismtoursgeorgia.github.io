@@ -92,7 +92,7 @@ export const SITE = {
   currencyRates: {
     EUR: { symbol: '€', rate: 1, label: 'EUR (€)' },
     USD: { symbol: '$', rate: 1.06, label: 'USD ($)' },
-    GEL: { symbol: '₾', rate: 2.85, label: 'GEL (₾)' },
+    GEL: { symbol: '₾', rate: 2.76, label: 'GEL (₾)' },
   },
   childDiscountRatio: 0.75,
   logoPath: '/images/brand-logo.png',

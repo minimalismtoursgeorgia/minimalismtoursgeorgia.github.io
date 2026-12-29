@@ -1002,7 +1002,7 @@ const pdfOrderHref =
       if (!(horseSelect instanceof HTMLSelectElement) || !horseTotalEl) return;
       const qty = Math.max(1, Math.min(10, Number(horseSelect.value || '2')));
       const rateGel = Number(horseSelect.getAttribute('data-horse-rate') || '200');
-      const gelPerEur = Number(horseSelect.getAttribute('data-eur-rate') || '2.85');
+      const gelPerEur = Number(horseSelect.getAttribute('data-eur-rate') || '2.76');
       const usdPerEur = Number(horseSelect.getAttribute('data-usd-rate') || '1.06');
 
       const totalGel = qty * rateGel;

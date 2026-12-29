@@ -1038,7 +1038,7 @@ const defaultWaHref = `${SITE.whatsappUrl}?text=${encodeURIComponent(`${item.wha
       const maxG = Number(cfg.maxGuests || 10);
       const guests = Math.max(minG, Math.min(maxG, Number(mosaicSelect.value || String(minG))));
       const rate = Number(mosaicSelect.getAttribute('data-mosaic-rate') || '80');
-      const gelPerEur = Number(mosaicSelect.getAttribute('data-eur-rate') || '2.85');
+      const gelPerEur = Number(mosaicSelect.getAttribute('data-eur-rate') || '2.76');
       const usdPerEur = Number(mosaicSelect.getAttribute('data-usd-rate') || '1.06');
 
       const totalGel = guests * rate;
