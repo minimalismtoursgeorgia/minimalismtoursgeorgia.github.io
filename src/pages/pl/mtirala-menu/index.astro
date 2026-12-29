@@ -1,0 +1,124 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import MtiralaGuestMenu from '../../../components/MtiralaGuestMenu.astro';
+import TourCard from '../../../components/TourCard.astro';
+import { SITE } from '../../../data/site';
+import { MTIRALA_MENU_CATEGORIES, MTIRALA_MENU_ITEMS } from '../../../data/mtirala-menu';
+import { getToursForLang } from '../../../data/i18n-pl';
+import { withBase, absoluteUrl } from '../../../lib/urls';
+
+const mtiralaTours = getToursForLang('pl').filter((t) => t.regionSlug === 'mtirala');
+
+const menuJsonLd = {
+  '@type': 'Menu',
+  name: 'Menu dla gości — Park Narodowy Mtirala',
+  inLanguage: 'pl',
+  url: absoluteUrl('/pl/mtirala-menu/', Astro.site),
+  hasMenuSection: MTIRALA_MENU_CATEGORIES.map((cat) => ({
+    '@type': 'MenuSection',
+    name: cat.labels.pl,
+    hasMenuItem: MTIRALA_MENU_ITEMS.filter((i) => i.category === cat.id).map((item) => ({
+      '@type': 'MenuItem',
+      name: `${item.names.pl} (${item.ka})`,
+      description: item.descriptions.pl,
+      offers: { '@type': 'Offer', price: String(item.priceGel), priceCurrency: 'GEL' },
+    })),
+  })),
+};
+
+const breadcrumbJsonLd = {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Start', item: absoluteUrl('/pl/', Astro.site) },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: 'Menu Mtirala',
+      item: absoluteUrl('/pl/mtirala-menu/', Astro.site),
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title={`Menu dla gości Mtirala i Original Menu Download | ${SITE.brandName}`}
+  description="Zobacz 22 dania z oryginalnego menu Parku Narodowego Mtirala oraz herbatę i kawę (5 GEL), informację o +20% VAT, zamówienie przez WhatsApp/e-mail i pobieranie PDF/JPG."
+  canonicalPath="/pl/mtirala-menu/"
+  alternateEnPath="/mtirala-menu/"
+  alternateKaPath="/ka/mtirala-menu/"
+  alternatePlPath="/pl/mtirala-menu/"
+  alternateUkPath="/uk/mtirala-menu/"
+  alternateHePath="/he/mtirala-menu/"
+  alternateArPath="/ar/mtirala-menu/"
+  ogImage="/images/mtirala-original-menu.webp"
+  lang="pl"
+  jsonLd={[menuJsonLd, breadcrumbJsonLd]}
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href={withBase('/pl/')}>Start</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Menu Mtirala</span>
+      </nav>
+      <span class="eyebrow">Park Narodowy Mtirala (UNESCO) · Posiłki</span>
+      <h1>Menu dla gości Mtirala i Original Menu Download</h1>
+      <p>
+        Przeglądaj wszystkie dania po polsku, gruzińsku i angielsku, dodaj herbatę lub kawę (5 GEL), sprawdź sumę z +20% VAT i pobierz oryginalne menu w barwach marki.
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:0.65rem;margin-top:1.1rem;">
+        <a class="btn btn-coral btn-sm" href="#original-menu-download">Original Menu Download ↓</a>
+        <a class="btn btn-outline btn-sm" href={withBase('/pl/mtirala-conditions/')}>Pogoda i warunki na szlakach →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <MtiralaGuestMenu lang="pl" fullWidth={true} showStandaloneLink={false} />
+    </div>
+  </section>
+
+  <section class="section section-surface">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">Wędrówki z przewodnikiem</span>
+          <h2>Wycieczki do Parku Narodowego Mtirala</h2>
+        </div>
+        <a class="btn btn-outline btn-sm" href={withBase('/pl/tours/?region=mtirala')}>Wszystkie trasy Mtirala →</a>
+      </div>
+      <div class="tours-grid">
+        {mtiralaTours.map((tour) => <TourCard tour={tour} lang="pl" />)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero {
+    background-color: var(--bg-surface);
+    border-bottom: 1px solid var(--border-subtle);
+    padding-block: clamp(2.25rem, 4.5vw, 3.5rem);
+  }
+
+  .breadcrumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    font-size: 0.85rem;
+    color: var(--ink-600);
+    margin-bottom: 0.85rem;
+  }
+
+  .breadcrumbs a {
+    color: var(--ink-700);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .page-hero p {
+    max-width: 48rem;
+    margin-bottom: 0;
+  }
+</style>

@@ -1,0 +1,127 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import MtiralaGuestMenu from '../../components/MtiralaGuestMenu.astro';
+import TourCard from '../../components/TourCard.astro';
+import { SITE } from '../../data/site';
+import { MTIRALA_MENU_CATEGORIES, MTIRALA_MENU_ITEMS } from '../../data/mtirala-menu';
+import { getToursByRegion } from '../../data/tours';
+import { withBase, absoluteUrl } from '../../lib/urls';
+
+const mtiralaTours = getToursByRegion('mtirala');
+
+const menuJsonLd = {
+  '@type': 'Menu',
+  name: 'Mtirala National Park Guest Menu',
+  inLanguage: 'en',
+  url: absoluteUrl('/mtirala-menu/', Astro.site),
+  hasMenuSection: MTIRALA_MENU_CATEGORIES.map((cat) => ({
+    '@type': 'MenuSection',
+    name: cat.labels.en,
+    hasMenuItem: MTIRALA_MENU_ITEMS.filter((i) => i.category === cat.id).map((item) => ({
+      '@type': 'MenuItem',
+      name: `${item.en} (${item.ka})`,
+      description: item.descriptions.en,
+      offers: {
+        '@type': 'Offer',
+        price: String(item.priceGel),
+        priceCurrency: 'GEL',
+      },
+    })),
+  })),
+};
+
+const breadcrumbJsonLd = {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: absoluteUrl('/', Astro.site) },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: 'Mtirala Guest Menu & Pre-Order',
+      item: absoluteUrl('/mtirala-menu/', Astro.site),
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title={`Mtirala National Park Guest Menu & Pre-Order | ${SITE.brandName}`}
+  description="View all 22 dishes from the original Mtirala printed menu plus tea and coffee (5 GEL), +20% VAT notice, instant WhatsApp/Email pre-order, and downloadable branded menu."
+  canonicalPath="/mtirala-menu/"
+  alternateEnPath="/mtirala-menu/"
+  alternateKaPath="/ka/mtirala-menu/"
+  alternatePlPath="/pl/mtirala-menu/"
+  alternateUkPath="/uk/mtirala-menu/"
+  alternateHePath="/he/mtirala-menu/"
+  alternateArPath="/ar/mtirala-menu/"
+  ogImage="/images/mtirala-original-menu.webp"
+  jsonLd={[menuJsonLd, breadcrumbJsonLd]}
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href={withBase('/')}>Home</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Mtirala Guest Menu</span>
+      </nav>
+      <span class="eyebrow">UNESCO Mtirala National Park · Guest Dining</span>
+      <h1>Mtirala Guest Food Menu &amp; Original Menu Download</h1>
+      <p>
+        Explore every dish in English &amp; Georgian, add tea or coffee (5 GEL), calculate +20% VAT, send an automated pre-order via WhatsApp or Email, or download the branded original menu.
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:0.65rem;margin-top:1.1rem;">
+        <a class="btn btn-coral btn-sm" href="#original-menu-download">Original Menu Download ↓</a>
+        <a class="btn btn-outline btn-sm" href={withBase('/mtirala-conditions/')}>Live Weather &amp; Trail Conditions →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <MtiralaGuestMenu lang="en" fullWidth={true} showStandaloneLink={false} />
+    </div>
+  </section>
+
+  <section class="section section-surface">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">Guided Routes</span>
+          <h2>Guided Mtirala National Park Hikes</h2>
+        </div>
+        <a class="btn btn-outline btn-sm" href={withBase('/tours/?region=mtirala')}>View All Mtirala Tours →</a>
+      </div>
+      <div class="tours-grid">
+        {mtiralaTours.map((tour) => <TourCard tour={tour} />)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero {
+    background-color: var(--bg-surface);
+    border-bottom: 1px solid var(--border-subtle);
+    padding-block: clamp(2.25rem, 4.5vw, 3.5rem);
+  }
+
+  .breadcrumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    font-size: 0.85rem;
+    color: var(--ink-600);
+    margin-bottom: 0.85rem;
+  }
+
+  .breadcrumbs a {
+    color: var(--ink-700);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .page-hero p {
+    max-width: 48rem;
+    margin-bottom: 0;
+  }
+</style>

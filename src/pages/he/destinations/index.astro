@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import MtiralaGuestMenu from '../../../components/MtiralaGuestMenu.astro';
 import MtiralaWeatherNavigator from '../../../components/MtiralaWeatherNavigator.astro';
 import { SITE } from '../../../data/site';
 import { getDestinationsForLangHe, getToursForLangHe } from '../../../data/i18n-he';
@@ -112,6 +113,9 @@ const breadcrumbJsonLd = {
                 </div>
               </div>
               </article>
+              {dest.slug === 'mtirala' && (
+                <MtiralaGuestMenu lang="he" fullWidth={true} collapsible={true} instanceId="dest-mtirala" />
+              )}
               {dest.slug === 'mtirala' && (
                 <MtiralaWeatherNavigator lang="he" fullWidth={true} />
               )}

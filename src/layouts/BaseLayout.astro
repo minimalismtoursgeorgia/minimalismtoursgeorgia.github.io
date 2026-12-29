@@ -419,6 +419,11 @@ const analyticsPagePath = props.canonicalPath || currentPath;
                       </a>
                     </li>
                     <li>
+                      <a href={lp('/mtirala-menu/')}>
+                        {isKa ? 'მტირალას სტუმრის მენიუ (ჩაი/ყავა 5 ₾)' : isPl ? 'Menu Mtirala i Original Menu Download' : isUk ? 'Меню Мтірали та завантаження меню' : isHe ? 'תפריט מטירלה והורדת התפריט המקורי' : isAr ? 'قائمة طعام متيرالا وتحميل القائمة الأصلية' : 'Mtirala Guest Menu & Pre-Order'}
+                      </a>
+                    </li>
+                    <li>
                       <a href={lp('/batumi-news/')}>
                         {isKa ? 'ბათუმის სიახლეები (2026–2027)' : isPl ? 'Batumi News i wydarzenia (2026–2027)' : isUk ? 'Новини та події Батумі (2026–2027)' : isHe ? 'חדשות ואירועים בבטומי (2026–2027)' : isAr ? 'أخبار وفعاليات باتومي (2026–2027)' : 'Batumi News & Events (2026–2027)'}
                       </a>

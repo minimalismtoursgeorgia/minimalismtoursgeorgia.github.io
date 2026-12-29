@@ -86,6 +86,12 @@ export const SITE = {
    * Leave empty to route direct inquiries seamlessly through WhatsApp, Telegram, and instant clipboard quote copy.
    */
   formspreeEndpoint: '',
+  /**
+   * Optional webhook URL (e.g. Google Apps Script Web App or Make/Zapier endpoint)
+   * for zero-click background logging and automated email/WhatsApp replies on Mtirala food pre-orders.
+   * Direct WhatsApp (+995 592 04 30 80) and Email (minimalismtoursgeorgia@gmail.com) links always work even when empty.
+   */
+  foodOrderWebhookUrl: '',
   defaultStartTime: '10:00',
   cancellationPolicy: 'Free cancellation up to 24 hours before departure',
   languages: ['English', 'Georgian (ქართული)'],
