@@ -52,6 +52,7 @@ interface NavChildItem {
   label: string;
   sublabel?: string;
   href: string;
+  icon?: 'dining' | 'gear';
 }
 interface NavLinkItem {
   label: string;
@@ -69,7 +70,49 @@ const navLinks: NavLinkItem[] = isWinterPage
     ]
   : [
       { label: isKa ? 'მთავარი' : isPl ? 'Start' : isUk ? 'Головна' : isHe ? 'ראשי' : isAr ? 'الرئيسية' : 'Home', href: lp('/') },
-      { label: isKa ? 'ტურები' : isPl ? 'Wycieczki' : isUk ? 'Екскурсії' : isHe ? 'סיורים' : isAr ? 'الرحلات' : 'Tours', href: lp('/tours/') },
+      {
+        label: isKa ? 'ტურები' : isPl ? 'Wycieczki' : isUk ? 'Екскурсії' : isHe ? 'סיורים' : isAr ? 'الرحلات' : 'Tours',
+        href: lp('/tours/'),
+        toggleLabel: isKa
+          ? 'ტურების ქვემენიუ'
+          : isPl
+          ? 'Podmenu Wycieczki'
+          : isUk
+          ? 'Підменю Екскурсії'
+          : isHe
+          ? 'תפריט משנה סיורים'
+          : isAr
+          ? 'القائمة الفرعية للرحلات'
+          : 'Tours submenu',
+        children: [
+          {
+            label: isKa
+              ? 'აღჭურვილობის გაქირავება'
+              : isPl
+              ? 'Wypożyczalnia sprzętu'
+              : isUk
+              ? 'Прокат спорядження'
+              : isHe
+              ? 'השכרת ציוד טיולים וקמפינג'
+              : isAr
+              ? 'تأجير معدات التخييم والمشي'
+              : 'Hiking & Camping Gear Rental',
+            sublabel: isKa
+              ? 'კარავი · საძილე ტომარა · ზურგჩანთა · ჯოხები'
+              : isPl
+              ? 'Namioty · Śpiwory · Plecaki · Kijki · −10% od 3 dni'
+              : isUk
+              ? 'Намети · Спальники · Рюкзаки · Палиці · −10% від 3 дн.'
+              : isHe
+              ? 'אוהלים · שקי שינה · תרמילים · מקלות הליכה'
+              : isAr
+              ? 'خيام · أكياس نوم · حقائب ظهر · عصي مشي'
+              : 'Tents · Sleeping Bags · Backpacks · Poles',
+            href: lp('/tours/equipment-rental/'),
+            icon: 'gear',
+          },
+        ],
+      },
       {
         label: isKa ? 'მასტერკლასები' : isPl ? 'Warsztaty' : isUk ? 'Майстер-класи' : isHe ? 'סדנאות' : isAr ? 'ورش العمل' : 'Masterclasses',
         href: lp('/masterclasses/'),
@@ -109,6 +152,7 @@ const navLinks: NavLinkItem[] = isWinterPage
               ? 'قائمة الضيوف · شاي وقهوة 5 ₾ · طلب مسبق'
               : 'Guest Menu · Tea & Coffee 5 ₾ · Pre-Order',
             href: lp('/masterclasses/menu/'),
+            icon: 'dining',
           },
         ],
       },
@@ -237,20 +281,38 @@ const analyticsPagePath = props.canonicalPath || currentPath;
                           aria-current={currentPath === child.href ? 'page' : undefined}
                         >
                           <span class="nav-dropdown-item-icon" aria-hidden="true">
-                            <svg
-                              width="16"
-                              height="16"
-                              viewBox="0 0 24 24"
-                              fill="none"
-                              stroke="currentColor"
-                              stroke-width="2"
-                              stroke-linecap="round"
-                              stroke-linejoin="round"
-                            >
-                              <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" />
-                              <path d="M7 2v20" />
-                              <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" />
-                            </svg>
+                            {child.icon === 'gear' ? (
+                              <svg
+                                width="16"
+                                height="16"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                              >
+                                <path d="M3.5 21 14 3" />
+                                <path d="M20.5 21 10 3" />
+                                <path d="M15.5 21 12 15l-3.5 6" />
+                                <path d="M2 21h20" />
+                              </svg>
+                            ) : (
+                              <svg
+                                width="16"
+                                height="16"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                              >
+                                <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" />
+                                <path d="M7 2v20" />
+                                <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" />
+                              </svg>
+                            )}
                           </span>
                           <span class="nav-dropdown-item-text">
                             <span class="nav-dropdown-item-title">{child.label}</span>
@@ -545,6 +607,21 @@ const analyticsPagePath = props.canonicalPath || currentPath;
                   <h3>{isPl ? 'Przydatne linki' : isUk ? 'Корисні посилання' : isHe ? 'קישורים שימושיים' : isAr ? 'روابط مفيدة' : 'Useful Links'}</h3>
                   <ul class="footer-links">
                     <li>
+                      <a href={lp('/tours/equipment-rental/')}>
+                        {isKa
+                          ? 'სალაშქრო და საკემპინგე აღჭურვილობის გაქირავება'
+                          : isPl
+                          ? 'Wypożyczalnia sprzętu trekkingowego i kempingowego'
+                          : isUk
+                          ? 'Прокат туристичного та кемпінгового спорядження'
+                          : isHe
+                          ? 'השכרת ציוד טיולים וקמפינג בבטומי'
+                          : isAr
+                          ? 'تأجير معدات التخييم والمشي الجبلي'
+                          : 'Hiking & Camping Equipment Rental'}
+                      </a>
+                    </li>
+                    <li>
                       <a href={lp('/masterclasses/menu/')}>
                         {isKa ? 'მტირალას სტუმრის მენიუ (ჩაი/ყავა 5 ₾)' : isPl ? 'Menu Mtirala i Original Menu Download' : isUk ? 'Меню Мтірали та завантаження меню' : isHe ? 'תפריט מטירלה והורדת התפריט המקורי' : isAr ? 'قائمة طعام متيرالا وتحميل القائمة الأصلية' : 'Mtirala Guest Menu & Pre-Order'}
                       </a>
@@ -726,7 +803,7 @@ const analyticsPagePath = props.canonicalPath || currentPath;
                     class="btn btn-outline mobile-nav-sublink"
                     aria-current={currentPath === child.href ? 'page' : undefined}
                   >
-                    <span aria-hidden="true">↳ 🍽️</span>
+                    <span aria-hidden="true">{child.icon === 'gear' ? '↳ ⛺' : '↳ 🍽️'}</span>
                     <span>{child.label}</span>
                   </a>
                 ))}

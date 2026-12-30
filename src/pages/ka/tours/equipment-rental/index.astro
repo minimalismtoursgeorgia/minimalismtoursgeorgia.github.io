@@ -1,0 +1,108 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import EquipmentRentalHub from '../../../../components/EquipmentRentalHub.astro';
+import { SITE } from '../../../../data/site';
+import { EQUIPMENT_ITEMS } from '../../../../data/equipment-rental';
+import { withBase, absoluteUrl } from '../../../../lib/urls';
+
+const offerCatalogJsonLd = {
+  '@type': 'OfferCatalog',
+  name: 'სალაშქრო და საკემპინგე აღჭურვილობის გაქირავება ბათუმში',
+  inLanguage: 'ka',
+  url: absoluteUrl('/ka/tours/equipment-rental/', Astro.site),
+  itemListElement: EQUIPMENT_ITEMS.map((item, idx) => ({
+    '@type': 'Offer',
+    position: idx + 1,
+    itemOffered: {
+      '@type': 'Product',
+      name: item.names.ka,
+      description: item.descriptions.ka,
+    },
+    price: String(item.priceGelPerDay),
+    priceCurrency: 'GEL',
+  })),
+};
+
+const breadcrumbJsonLd = {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'მთავარი', item: absoluteUrl('/ka/', Astro.site) },
+    { '@type': 'ListItem', position: 2, name: 'ტურები', item: absoluteUrl('/tours/', Astro.site) },
+    {
+      '@type': 'ListItem',
+      position: 3,
+      name: 'აღჭურვილობის გაქირავება',
+      item: absoluteUrl('/ka/tours/equipment-rental/', Astro.site),
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title={`სალაშქრო და საკემპინგე აღჭურვილობის გაქირავება ბათუმში | ${SITE.brandName}`}
+  description="იქირავეთ წყალგაუმტარი კარვები, საძილე ტომრები, პარალონები, სალაშქრო ზურგჩანთები, ჯოხები და საწვიმრები ბათუმში — მრავალდღიანი ფასდაკლებით და WhatsApp ჯავშნით."
+  canonicalPath="/ka/tours/equipment-rental/"
+  alternateEnPath="/tours/equipment-rental/"
+  alternateKaPath="/ka/tours/equipment-rental/"
+  alternatePlPath="/pl/tours/equipment-rental/"
+  alternateUkPath="/uk/tours/equipment-rental/"
+  alternateHePath="/he/tours/equipment-rental/"
+  alternateArPath="/ar/tours/equipment-rental/"
+  lang="ka"
+  jsonLd={[offerCatalogJsonLd, breadcrumbJsonLd]}
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href={withBase('/ka/')}>მთავარი</a>
+        <span aria-hidden="true">/</span>
+        <a href={withBase('/tours/')}>ტურები</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">აღჭურვილობის გაქირავება</span>
+      </nav>
+      <span class="eyebrow">ბათუმი · აჭარა · მტირალა და კავკასიონის ბილიკები</span>
+      <h1>სალაშქრო და საკემპინგე აღჭურვილობის გაქირავება</h1>
+      <p>
+        წყალგაუმტარი სამთო კარვები, სუფთა 3-სეზონიანი საძილე ტომრები, თერმო-პარალონები, 60-ლიტრიანი სალაშქრო ზურგჩანთები, ჯოხები და საწვიმრები — აღება ბათუმის ცენტრში ან უფასოდ მოტანა თქვენს დაჯავშნილ ტურზე.
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:0.65rem;margin-top:1.1rem;">
+        <a class="btn btn-coral btn-sm" href="#equipment-rental-hub">აღჭურვილობა და ფასები ↓</a>
+        <a class="btn btn-outline btn-sm" href={withBase('/ka/mtirala-conditions/')}>მტირალას ამინდი და ბილიკები →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <EquipmentRentalHub lang="ka" />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero {
+    background-color: var(--bg-surface);
+    border-bottom: 1px solid var(--border-subtle);
+    padding-block: clamp(2.25rem, 4.5vw, 3.5rem);
+  }
+
+  .breadcrumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    font-size: 0.85rem;
+    color: var(--ink-600);
+    margin-bottom: 0.85rem;
+  }
+
+  .breadcrumbs a {
+    color: var(--ink-700);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .page-hero p {
+    max-width: 48rem;
+    margin-bottom: 0;
+  }
+</style>

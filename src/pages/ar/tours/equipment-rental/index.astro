@@ -1,0 +1,129 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import EquipmentRentalHub from '../../../../components/EquipmentRentalHub.astro';
+import TourCard from '../../../../components/TourCard.astro';
+import { SITE } from '../../../../data/site';
+import { EQUIPMENT_ITEMS } from '../../../../data/equipment-rental';
+import { getToursForLangAr } from '../../../../data/i18n-ar';
+import { withBase, absoluteUrl } from '../../../../lib/urls';
+
+const featuredHikingTours = getToursForLangAr('ar')
+  .filter((t) => t.regionSlug === 'mtirala' || t.slug.includes('green-lake') || t.slug.includes('svaneti'))
+  .slice(0, 3);
+
+const offerCatalogJsonLd = {
+  '@type': 'OfferCatalog',
+  name: 'تأجير معدات المشي الجبلي والتخييم في باتومي',
+  inLanguage: 'ar',
+  url: absoluteUrl('/ar/tours/equipment-rental/', Astro.site),
+  itemListElement: EQUIPMENT_ITEMS.map((item, idx) => ({
+    '@type': 'Offer',
+    position: idx + 1,
+    itemOffered: {
+      '@type': 'Product',
+      name: item.names.ar,
+      description: item.descriptions.ar,
+    },
+    price: String(item.priceGelPerDay),
+    priceCurrency: 'GEL',
+  })),
+};
+
+const breadcrumbJsonLd = {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'الرئيسية', item: absoluteUrl('/ar/', Astro.site) },
+    { '@type': 'ListItem', position: 2, name: 'الرحلات', item: absoluteUrl('/ar/tours/', Astro.site) },
+    {
+      '@type': 'ListItem',
+      position: 3,
+      name: 'تأجير معدات التخييم والمشي',
+      item: absoluteUrl('/ar/tours/equipment-rental/', Astro.site),
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title={`تأجير معدات التخييم والمشي الجبلي في باتومي | ${SITE.brandName}`}
+  description="استأجر خياماً مقاومة للماء وأكياس نوم وفرشات وحقائب ظهر وعصي مشي ومعاطف مطر في باتومي مع خصم للأيام المتعددة وحجز مباشر عبر واتساب."
+  canonicalPath="/ar/tours/equipment-rental/"
+  alternateEnPath="/tours/equipment-rental/"
+  alternateKaPath="/ka/tours/equipment-rental/"
+  alternatePlPath="/pl/tours/equipment-rental/"
+  alternateUkPath="/uk/tours/equipment-rental/"
+  alternateHePath="/he/tours/equipment-rental/"
+  alternateArPath="/ar/tours/equipment-rental/"
+  lang="ar"
+  jsonLd={[offerCatalogJsonLd, breadcrumbJsonLd]}
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href={withBase('/ar/')}>الرئيسية</a>
+        <span aria-hidden="true">/</span>
+        <a href={withBase('/ar/tours/')}>الرحلات</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">تأجير معدات التخييم والمشي</span>
+      </nav>
+      <span class="eyebrow">باتومي · أجاريا · مسارات متيرالا وجبال القوقاز</span>
+      <h1>تأجير معدات التخييم والمشي الجبلي في باتومي</h1>
+      <p>
+        خيام جبلية مقاومة للمطر، وأكياس نوم معقمة لثلاثة فصول، وفرشات عازلة، وحقائب ظهر 60 لتراً، وعصي مشي ومعاطف مطر — للاستلام في وسط باتومي أو التوصيل المجاني مباشرة إلى رحلتك المحجوزة.
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:0.65rem;margin-top:1.1rem;">
+        <a class="btn btn-coral btn-sm" href="#equipment-rental-hub">تصفح المعدات والأسعار ↓</a>
+        <a class="btn btn-outline btn-sm" href={withBase('/ar/tours/')}>استكشف الرحلات المصحوبة بمرشد ←</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <EquipmentRentalHub lang="ar" />
+    </div>
+  </section>
+
+  <section class="section section-surface">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">ادمجها مع رحلة جبلية</span>
+          <h2>أشهر مسارات المشي والتخييم من باتومي</h2>
+        </div>
+        <a class="btn btn-outline btn-sm" href={withBase('/ar/tours/')}>عرض جميع الرحلات ←</a>
+      </div>
+      <div class="tours-grid">
+        {featuredHikingTours.map((tour) => <TourCard tour={tour} lang="ar" />)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero {
+    background-color: var(--bg-surface);
+    border-bottom: 1px solid var(--border-subtle);
+    padding-block: clamp(2.25rem, 4.5vw, 3.5rem);
+  }
+
+  .breadcrumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    font-size: 0.85rem;
+    color: var(--ink-600);
+    margin-bottom: 0.85rem;
+  }
+
+  .breadcrumbs a {
+    color: var(--ink-700);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .page-hero p {
+    max-width: 48rem;
+    margin-bottom: 0;
+  }
+</style>

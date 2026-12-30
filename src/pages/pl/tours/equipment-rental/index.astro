@@ -1,0 +1,129 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import EquipmentRentalHub from '../../../../components/EquipmentRentalHub.astro';
+import TourCard from '../../../../components/TourCard.astro';
+import { SITE } from '../../../../data/site';
+import { EQUIPMENT_ITEMS } from '../../../../data/equipment-rental';
+import { getToursForLang } from '../../../../data/i18n-pl';
+import { withBase, absoluteUrl } from '../../../../lib/urls';
+
+const featuredHikingTours = getToursForLang('pl')
+  .filter((t) => t.regionSlug === 'mtirala' || t.slug.includes('green-lake') || t.slug.includes('svaneti'))
+  .slice(0, 3);
+
+const offerCatalogJsonLd = {
+  '@type': 'OfferCatalog',
+  name: 'Wypożyczalnia sprzętu trekkingowego i kempingowego w Batumi',
+  inLanguage: 'pl',
+  url: absoluteUrl('/pl/tours/equipment-rental/', Astro.site),
+  itemListElement: EQUIPMENT_ITEMS.map((item, idx) => ({
+    '@type': 'Offer',
+    position: idx + 1,
+    itemOffered: {
+      '@type': 'Product',
+      name: item.names.pl,
+      description: item.descriptions.pl,
+    },
+    price: String(item.priceGelPerDay),
+    priceCurrency: 'GEL',
+  })),
+};
+
+const breadcrumbJsonLd = {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Start', item: absoluteUrl('/pl/', Astro.site) },
+    { '@type': 'ListItem', position: 2, name: 'Wycieczki', item: absoluteUrl('/pl/tours/', Astro.site) },
+    {
+      '@type': 'ListItem',
+      position: 3,
+      name: 'Wypożyczalnia sprzętu',
+      item: absoluteUrl('/pl/tours/equipment-rental/', Astro.site),
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title={`Wypożyczalnia sprzętu trekkingowego i kempingowego Batumi | ${SITE.brandName}`}
+  description="Wypożycz wodoodporne namioty, śpiwory, karimaty, plecaki trekkingowe, kijki i peleryny przeciwdeszczowe w Batumi z rabatem wielodniowym i rezerwacją przez WhatsApp."
+  canonicalPath="/pl/tours/equipment-rental/"
+  alternateEnPath="/tours/equipment-rental/"
+  alternateKaPath="/ka/tours/equipment-rental/"
+  alternatePlPath="/pl/tours/equipment-rental/"
+  alternateUkPath="/uk/tours/equipment-rental/"
+  alternateHePath="/he/tours/equipment-rental/"
+  alternateArPath="/ar/tours/equipment-rental/"
+  lang="pl"
+  jsonLd={[offerCatalogJsonLd, breadcrumbJsonLd]}
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href={withBase('/pl/')}>Start</a>
+        <span aria-hidden="true">/</span>
+        <a href={withBase('/pl/tours/')}>Wycieczki</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Wypożyczalnia sprzętu</span>
+      </nav>
+      <span class="eyebrow">Batumi · Adżaria · Mtirala i szlaki Kaukazu</span>
+      <h1>Wypożyczalnia sprzętu trekkingowego i kempingowego w Batumi</h1>
+      <p>
+        Wodoodporne namioty górskie, czyste śpiwory 3-sezonowe, karimaty, plecaki 60 L, kijki trekkingowe i peleryny przeciwdeszczowe — odbiór w centrum Batumi lub bezpłatna dostawa na zarezerwowaną wycieczkę.
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:0.65rem;margin-top:1.1rem;">
+        <a class="btn btn-coral btn-sm" href="#equipment-rental-hub">Katalog i cennik ↓</a>
+        <a class="btn btn-outline btn-sm" href={withBase('/pl/tours/')}>Zobacz wycieczki z przewodnikiem →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <EquipmentRentalHub lang="pl" />
+    </div>
+  </section>
+
+  <section class="section section-surface">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">Połącz ze szlakiem</span>
+          <h2>Popularne trasy trekkingowe z Batumi</h2>
+        </div>
+        <a class="btn btn-outline btn-sm" href={withBase('/pl/tours/')}>Wszystkie wycieczki →</a>
+      </div>
+      <div class="tours-grid">
+        {featuredHikingTours.map((tour) => <TourCard tour={tour} lang="pl" />)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero {
+    background-color: var(--bg-surface);
+    border-bottom: 1px solid var(--border-subtle);
+    padding-block: clamp(2.25rem, 4.5vw, 3.5rem);
+  }
+
+  .breadcrumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    font-size: 0.85rem;
+    color: var(--ink-600);
+    margin-bottom: 0.85rem;
+  }
+
+  .breadcrumbs a {
+    color: var(--ink-700);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .page-hero p {
+    max-width: 48rem;
+    margin-bottom: 0;
+  }
+</style>

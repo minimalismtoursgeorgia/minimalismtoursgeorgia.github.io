@@ -1,0 +1,128 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import EquipmentRentalHub from '../../../components/EquipmentRentalHub.astro';
+import TourCard from '../../../components/TourCard.astro';
+import { SITE } from '../../../data/site';
+import { EQUIPMENT_ITEMS } from '../../../data/equipment-rental';
+import { TOURS } from '../../../data/tours';
+import { withBase, absoluteUrl } from '../../../lib/urls';
+
+const featuredHikingTours = TOURS.filter(
+  (t) => t.regionSlug === 'mtirala' || t.slug.includes('green-lake') || t.slug.includes('svaneti')
+).slice(0, 3);
+
+const offerCatalogJsonLd = {
+  '@type': 'OfferCatalog',
+  name: 'Batumi Hiking & Camping Equipment Rental',
+  inLanguage: 'en',
+  url: absoluteUrl('/tours/equipment-rental/', Astro.site),
+  itemListElement: EQUIPMENT_ITEMS.map((item, idx) => ({
+    '@type': 'Offer',
+    position: idx + 1,
+    itemOffered: {
+      '@type': 'Product',
+      name: item.names.en,
+      description: item.descriptions.en,
+    },
+    price: String(item.priceGelPerDay),
+    priceCurrency: 'GEL',
+  })),
+};
+
+const breadcrumbJsonLd = {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: absoluteUrl('/', Astro.site) },
+    { '@type': 'ListItem', position: 2, name: 'Tours', item: absoluteUrl('/tours/', Astro.site) },
+    {
+      '@type': 'ListItem',
+      position: 3,
+      name: 'Hiking & Camping Gear Rental',
+      item: absoluteUrl('/tours/equipment-rental/', Astro.site),
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title={`Hiking & Camping Equipment Rental in Batumi | ${SITE.brandName}`}
+  description="Rent waterproof tents, sleeping bags, sleeping pads, trekking backpacks, hiking poles, and rain ponchos in Batumi with multi-day discounts and WhatsApp reservation."
+  canonicalPath="/tours/equipment-rental/"
+  alternateEnPath="/tours/equipment-rental/"
+  alternateKaPath="/ka/tours/equipment-rental/"
+  alternatePlPath="/pl/tours/equipment-rental/"
+  alternateUkPath="/uk/tours/equipment-rental/"
+  alternateHePath="/he/tours/equipment-rental/"
+  alternateArPath="/ar/tours/equipment-rental/"
+  jsonLd={[offerCatalogJsonLd, breadcrumbJsonLd]}
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href={withBase('/')}>Home</a>
+        <span aria-hidden="true">/</span>
+        <a href={withBase('/tours/')}>Tours</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Hiking &amp; Camping Gear Rental</span>
+      </nav>
+      <span class="eyebrow">Batumi · Adjara · Mtirala &amp; Caucasus Trails</span>
+      <h1>Hiking &amp; Camping Equipment Rental in Batumi</h1>
+      <p>
+        Waterproof mountain tents, sanitized 3-season sleeping bags, thermal sleeping pads, 60L trekking backpacks, poles, and rain ponchos — available for pickup in central Batumi or free handover on your guided Minimalism Tour.
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:0.65rem;margin-top:1.1rem;">
+        <a class="btn btn-coral btn-sm" href="#equipment-rental-hub">Browse Gear &amp; Prices ↓</a>
+        <a class="btn btn-outline btn-sm" href={withBase('/tours/')}>Explore Guided Hikes →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <EquipmentRentalHub lang="en" />
+    </div>
+  </section>
+
+  <section class="section section-surface">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">Combine With a Guided Trek</span>
+          <h2>Popular Hiking &amp; Camping Routes From Batumi</h2>
+        </div>
+        <a class="btn btn-outline btn-sm" href={withBase('/tours/')}>View All Tours →</a>
+      </div>
+      <div class="tours-grid">
+        {featuredHikingTours.map((tour) => <TourCard tour={tour} />)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero {
+    background-color: var(--bg-surface);
+    border-bottom: 1px solid var(--border-subtle);
+    padding-block: clamp(2.25rem, 4.5vw, 3.5rem);
+  }
+
+  .breadcrumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    font-size: 0.85rem;
+    color: var(--ink-600);
+    margin-bottom: 0.85rem;
+  }
+
+  .breadcrumbs a {
+    color: var(--ink-700);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .page-hero p {
+    max-width: 48rem;
+    margin-bottom: 0;
+  }
+</style>

@@ -9,6 +9,7 @@ const KA_SUPPORTED_PATHS = new Set([
   '/guest-registration/',
   '/mtirala-conditions/',
   '/masterclasses/menu/',
+  '/tours/equipment-rental/',
 ]);
 
 /**

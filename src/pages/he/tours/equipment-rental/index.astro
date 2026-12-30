@@ -1,0 +1,129 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import EquipmentRentalHub from '../../../../components/EquipmentRentalHub.astro';
+import TourCard from '../../../../components/TourCard.astro';
+import { SITE } from '../../../../data/site';
+import { EQUIPMENT_ITEMS } from '../../../../data/equipment-rental';
+import { getToursForLangHe } from '../../../../data/i18n-he';
+import { withBase, absoluteUrl } from '../../../../lib/urls';
+
+const featuredHikingTours = getToursForLangHe('he')
+  .filter((t) => t.regionSlug === 'mtirala' || t.slug.includes('green-lake') || t.slug.includes('svaneti'))
+  .slice(0, 3);
+
+const offerCatalogJsonLd = {
+  '@type': 'OfferCatalog',
+  name: 'השכרת ציוד טיולים וקמפינג בבטומי',
+  inLanguage: 'he',
+  url: absoluteUrl('/he/tours/equipment-rental/', Astro.site),
+  itemListElement: EQUIPMENT_ITEMS.map((item, idx) => ({
+    '@type': 'Offer',
+    position: idx + 1,
+    itemOffered: {
+      '@type': 'Product',
+      name: item.names.he,
+      description: item.descriptions.he,
+    },
+    price: String(item.priceGelPerDay),
+    priceCurrency: 'GEL',
+  })),
+};
+
+const breadcrumbJsonLd = {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'ראשי', item: absoluteUrl('/he/', Astro.site) },
+    { '@type': 'ListItem', position: 2, name: 'סיורים', item: absoluteUrl('/he/tours/', Astro.site) },
+    {
+      '@type': 'ListItem',
+      position: 3,
+      name: 'השכרת ציוד טיולים וקמפינג',
+      item: absoluteUrl('/he/tours/equipment-rental/', Astro.site),
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title={`השכרת ציוד טיולים וקמפינג בבטומי | ${SITE.brandName}`}
+  description="השכרת אוהלים עמידים למים, שקי שינה, מזרני שטח, תרמילי טרקים, מקלות הליכה ומעילי גשם בבטומי עם הנחה רב-יומית והזמנה ישירה בוואטסאפ."
+  canonicalPath="/he/tours/equipment-rental/"
+  alternateEnPath="/tours/equipment-rental/"
+  alternateKaPath="/ka/tours/equipment-rental/"
+  alternatePlPath="/pl/tours/equipment-rental/"
+  alternateUkPath="/uk/tours/equipment-rental/"
+  alternateHePath="/he/tours/equipment-rental/"
+  alternateArPath="/ar/tours/equipment-rental/"
+  lang="he"
+  jsonLd={[offerCatalogJsonLd, breadcrumbJsonLd]}
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href={withBase('/he/')}>ראשי</a>
+        <span aria-hidden="true">/</span>
+        <a href={withBase('/he/tours/')}>סיורים</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">השכרת ציוד טיולים וקמפינג</span>
+      </nav>
+      <span class="eyebrow">בטומי · אג׳רה · מטירלה ושבילי הקווקז</span>
+      <h1>השכרת ציוד טיולים וקמפינג בבטומי</h1>
+      <p>
+        אוהלי הרים עמידים לגשם, שקי שינה מחוטאים ל-3 עונות, מזרני שטח מבודדים, תרמילי 60 ליטר, מקלות הליכה ושכמיות גשם — לאיסוף במרכז בטומי או מסירה חינם בסיור שהזמנתם.
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:0.65rem;margin-top:1.1rem;">
+        <a class="btn btn-coral btn-sm" href="#equipment-rental-hub">לצפייה בציוד ומחירים ↓</a>
+        <a class="btn btn-outline btn-sm" href={withBase('/he/tours/')}>לכל הסיורים המודרכים ←</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <EquipmentRentalHub lang="he" />
+    </div>
+  </section>
+
+  <section class="section section-surface">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">שלבו עם טיול מודרך</span>
+          <h2>מסלולי טבע וטרקים מובילים מבטומי</h2>
+        </div>
+        <a class="btn btn-outline btn-sm" href={withBase('/he/tours/')}>כל הסיורים ←</a>
+      </div>
+      <div class="tours-grid">
+        {featuredHikingTours.map((tour) => <TourCard tour={tour} lang="he" />)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero {
+    background-color: var(--bg-surface);
+    border-bottom: 1px solid var(--border-subtle);
+    padding-block: clamp(2.25rem, 4.5vw, 3.5rem);
+  }
+
+  .breadcrumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    font-size: 0.85rem;
+    color: var(--ink-600);
+    margin-bottom: 0.85rem;
+  }
+
+  .breadcrumbs a {
+    color: var(--ink-700);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .page-hero p {
+    max-width: 48rem;
+    margin-bottom: 0;
+  }
+</style>

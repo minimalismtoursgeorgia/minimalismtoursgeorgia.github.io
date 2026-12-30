@@ -544,6 +544,14 @@ function initNavDropdowns() {
       }
     });
 
+    toggleBtn?.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        open();
+        menu?.querySelector<HTMLAnchorElement>('a[href]')?.focus();
+      }
+    });
+
     dropdown.addEventListener('focusout', (e) => {
       const related = e.relatedTarget;
       if (related instanceof Node && !dropdown.contains(related)) {

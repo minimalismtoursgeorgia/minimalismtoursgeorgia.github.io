@@ -1,0 +1,1055 @@
+---
+import { SITE } from '../data/site';
+import {
+  EQUIPMENT_CATEGORIES,
+  EQUIPMENT_ITEMS,
+  EQUIPMENT_RENTAL_UI,
+} from '../data/equipment-rental';
+import type { Lang } from '../lib/i18n';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'en' } = Astro.props;
+const copy = EQUIPMENT_RENTAL_UI[lang] || EQUIPMENT_RENTAL_UI.en;
+
+const serializedItems = JSON.stringify(
+  EQUIPMENT_ITEMS.map((item) => ({
+    id: item.id,
+    category: item.category,
+    name: item.names[lang],
+    nameEn: item.names.en,
+    priceGel: item.priceGelPerDay,
+  }))
+);
+
+const serializedConfig = JSON.stringify({
+  lang,
+  brandName: SITE.brandName,
+  whatsappUrl: SITE.whatsappUrl,
+  telegramUrl: SITE.telegramUrl,
+  email: SITE.email,
+  currencyRates: SITE.currencyRates,
+  perDay: copy.perDay,
+  daysUnit: copy.daysUnit,
+  summaryEmpty: copy.summaryEmpty,
+  copiedMsg: copy.copiedMsg,
+  copyBtn: copy.copyBtn,
+  pickupBatumi: copy.pickupOptions.batumi,
+  pickupWithTour: copy.pickupOptions.withTour,
+});
+
+const defaultWaHref = `${SITE.whatsappUrl}?text=${encodeURIComponent(
+  `[GEAR-RENTAL]\nHello ${SITE.brandName}! I would like to rent hiking & camping equipment in Batumi.`
+)}`;
+const defaultTgHref = `${SITE.telegramUrl}?text=${encodeURIComponent(
+  `[GEAR-RENTAL]\nHello ${SITE.brandName}! I would like to rent hiking & camping equipment in Batumi.`
+)}`;
+const defaultMailHref = `mailto:${SITE.email}?subject=${encodeURIComponent(
+  `[GEAR-RENTAL] Equipment Rental Inquiry — ${SITE.brandName}`
+)}&body=${encodeURIComponent(
+  `Hello ${SITE.brandName},\n\nI would like to inquire about hiking & camping equipment rental in Batumi.`
+)}`;
+---
+
+<section
+  id="equipment-rental-hub"
+  class="er-hub"
+  aria-labelledby="er-hub-heading"
+  data-er-root
+  data-er-items={serializedItems}
+  data-er-config={serializedConfig}
+>
+  <div class="er-highlights">
+    {
+      copy.highlights.map((h, i) => (
+        <div class="er-highlight-card">
+          <span class="er-highlight-num" aria-hidden="true">
+            {i === 0 ? '🧼' : i === 1 ? '🚐' : '🏷️'}
+          </span>
+          <div>
+            <h3>{h.title}</h3>
+            <p>{h.body}</p>
+          </div>
+        </div>
+      ))
+    }
+  </div>
+
+  <div class="er-toolbar">
+    <div class="er-header-copy">
+      <span class="eyebrow">{copy.eyebrow}</span>
+      <h2 id="er-hub-heading">{copy.heading}</h2>
+      <p>{copy.subtitle}</p>
+    </div>
+
+    <div class="er-controls-row">
+      <div class="er-cat-pills" role="group" aria-label={copy.heading}>
+        <button
+          type="button"
+          class="er-cat-pill is-active"
+          data-er-cat="all"
+          aria-pressed="true"
+        >
+          <span>{copy.allCategories}</span>
+          <span class="er-cat-count">{EQUIPMENT_ITEMS.length}</span>
+        </button>
+        {
+          EQUIPMENT_CATEGORIES.map((cat) => {
+            const count = EQUIPMENT_ITEMS.filter((it) => it.category === cat.id).length;
+            return (
+              <button
+                type="button"
+                class="er-cat-pill"
+                data-er-cat={cat.id}
+                aria-pressed="false"
+              >
+                <span aria-hidden="true">{cat.icon}</span>
+                <span>{cat.labels[lang]}</span>
+                <span class="er-cat-count">{count}</span>
+              </button>
+            );
+          })
+        }
+      </div>
+
+      <div class="er-currency-group" role="group" aria-label={copy.currencyLabel}>
+        <button
+          type="button"
+          class="er-curr-btn is-active"
+          data-er-currency="GEL"
+          aria-pressed="true"
+        >
+          ₾ GEL
+        </button>
+        <button
+          type="button"
+          class="er-curr-btn"
+          data-er-currency="EUR"
+          aria-pressed="false"
+        >
+          € EUR
+        </button>
+        <button
+          type="button"
+          class="er-curr-btn"
+          data-er-currency="USD"
+          aria-pressed="false"
+        >
+          $ USD
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="er-layout">
+    <div class="er-catalog">
+      {
+        EQUIPMENT_CATEGORIES.map((cat) => {
+          const catItems = EQUIPMENT_ITEMS.filter((i) => i.category === cat.id);
+          return (
+            <div class="er-cat-section" data-er-section={cat.id}>
+              <h3 class="er-cat-heading">
+                <span aria-hidden="true">{cat.icon}</span>
+                <span>{cat.labels[lang]}</span>
+              </h3>
+              <div class="er-grid">
+                {catItems.map((item) => (
+                  <article class="er-item-card" data-er-item={item.id}>
+                    <div class="er-item-top">
+                      <div class="er-item-icon" aria-hidden="true">
+                        {item.icon}
+                      </div>
+                      <div class="er-item-price-wrap">
+                        {item.badge && (
+                          <span class="er-item-badge">{item.badge[lang]}</span>
+                        )}
+                        <div class="er-item-price" dir="ltr">
+                          <strong data-er-price-val={item.priceGelPerDay}>
+                            {item.priceGelPerDay} ₾
+                          </strong>
+                          <span>{copy.perDay}</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <h4 class="er-item-title">{item.names[lang]}</h4>
+                    <p class="er-item-specs">{item.specs[lang]}</p>
+                    <p class="er-item-desc">{item.descriptions[lang]}</p>
+
+                    <div class="er-item-footer">
+                      <div class="er-qty-stepper">
+                        <button
+                          type="button"
+                          class="er-qty-btn"
+                          data-er-dec={item.id}
+                          aria-label={`${copy.decreaseAria}: ${item.names[lang]}`}
+                          disabled
+                        >
+                          −
+                        </button>
+                        <output
+                          class="er-qty-output"
+                          data-er-qty={item.id}
+                          aria-live="off"
+                        >
+                          0
+                        </output>
+                        <button
+                          type="button"
+                          class="er-qty-btn er-qty-plus"
+                          data-er-inc={item.id}
+                          aria-label={`${copy.increaseAria}: ${item.names[lang]}`}
+                        >
+                          +
+                        </button>
+                      </div>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+          );
+        })
+      }
+    </div>
+
+    <aside class="er-summary-panel" aria-labelledby="er-summary-title">
+      <div class="er-summary-card">
+        <div class="er-summary-head">
+          <h3 id="er-summary-title">{copy.summaryTitle}</h3>
+          <button
+            type="button"
+            class="er-clear-btn"
+            data-er-clear
+            hidden
+          >
+            {copy.clearBtn}
+          </button>
+        </div>
+
+        <div class="er-form-fields">
+          <div class="field">
+            <label for="er-days">{copy.rentalDaysLabel}</label>
+            <select id="er-days" data-er-days>
+              {[1, 2, 3, 4, 5, 6, 7, 10, 14].map((d) => (
+                <option value={d} selected={d === 2}>
+                  {d} {copy.daysUnit}{d >= 3 ? ' (−10%)' : ''}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div class="er-form-row">
+            <div class="field">
+              <label for="er-guest-name">{copy.guestNameLabel}</label>
+              <input
+                id="er-guest-name"
+                type="text"
+                placeholder={copy.guestNamePlaceholder}
+                autocomplete="name"
+                data-er-name
+              />
+            </div>
+            <div class="field">
+              <label for="er-start-date">{copy.startDateLabel}</label>
+              <input id="er-start-date" type="date" data-er-date />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="er-pickup">{copy.pickupOptionLabel}</label>
+            <select id="er-pickup" data-er-pickup>
+              <option value="batumi">{copy.pickupOptions.batumi}</option>
+              <option value="tour">{copy.pickupOptions.withTour}</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="er-notes">{copy.notesLabel}</label>
+            <textarea
+              id="er-notes"
+              rows="2"
+              placeholder={copy.notesPlaceholder}
+              data-er-notes
+            ></textarea>
+          </div>
+        </div>
+
+        <div class="er-cart-box" aria-live="polite">
+          <p class="er-cart-empty" data-er-empty>{copy.summaryEmpty}</p>
+          <ul class="er-cart-list" data-er-list hidden></ul>
+
+          <div class="er-totals" data-er-totals hidden>
+            <div class="er-total-row">
+              <span>{copy.durationSummaryLabel}</span>
+              <strong data-er-duration-out>2 {copy.daysUnit}</strong>
+            </div>
+            <div class="er-total-row er-total-grand">
+              <span>{copy.estimatedTotalLabel}</span>
+              <strong data-er-total-out dir="ltr">0 ₾</strong>
+            </div>
+            <p class="er-discount-note">{copy.multiDayHint}</p>
+          </div>
+        </div>
+
+        <div class="er-actions">
+          <a
+            class="btn btn-forest er-action-primary"
+            href={defaultWaHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-er-wa
+          >
+            {copy.whatsappBtn}
+          </a>
+          <div class="er-actions-secondary">
+            <a
+              class="btn btn-outline btn-sm"
+              href={defaultTgHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-er-tg
+            >
+              {copy.telegramBtn}
+            </a>
+            <a
+              class="btn btn-outline btn-sm"
+              href={defaultMailHref}
+              data-er-mail
+            >
+              {copy.emailBtn}
+            </a>
+            <button
+              type="button"
+              class="btn btn-outline btn-sm"
+              data-er-copy
+            >
+              {copy.copyBtn}
+            </button>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<script>
+  function initEquipmentRentalHubs() {
+    const roots = document.querySelectorAll<HTMLElement>('[data-er-root]');
+    roots.forEach((root) => {
+      if (root.dataset.erReady === 'true') return;
+      root.dataset.erReady = 'true';
+
+      const items: {
+        id: string;
+        category: string;
+        name: string;
+        nameEn: string;
+        priceGel: number;
+      }[] = JSON.parse(root.dataset.erItems || '[]');
+
+      const cfg: {
+        lang: string;
+        brandName: string;
+        whatsappUrl: string;
+        telegramUrl: string;
+        email: string;
+        currencyRates: Record<string, { symbol: string; rate: number }>;
+        perDay: string;
+        daysUnit: string;
+        summaryEmpty: string;
+        copiedMsg: string;
+        copyBtn: string;
+        pickupBatumi: string;
+        pickupWithTour: string;
+      } = JSON.parse(root.dataset.erConfig || '{}');
+
+      const quantities = new Map<string, number>();
+      let activeCurrency: 'GEL' | 'EUR' | 'USD' = 'GEL';
+
+      const daysSelect = root.querySelector<HTMLSelectElement>('[data-er-days]');
+      const nameInput = root.querySelector<HTMLInputElement>('[data-er-name]');
+      const dateInput = root.querySelector<HTMLInputElement>('[data-er-date]');
+      const pickupSelect = root.querySelector<HTMLSelectElement>('[data-er-pickup]');
+      const notesInput = root.querySelector<HTMLTextAreaElement>('[data-er-notes]');
+
+      const emptyEl = root.querySelector<HTMLElement>('[data-er-empty]');
+      const listEl = root.querySelector<HTMLUListElement>('[data-er-list]');
+      const totalsEl = root.querySelector<HTMLElement>('[data-er-totals]');
+      const durationOut = root.querySelector<HTMLElement>('[data-er-duration-out]');
+      const totalOut = root.querySelector<HTMLElement>('[data-er-total-out]');
+      const clearBtn = root.querySelector<HTMLButtonElement>('[data-er-clear]');
+
+      const waLink = root.querySelector<HTMLAnchorElement>('[data-er-wa]');
+      const tgLink = root.querySelector<HTMLAnchorElement>('[data-er-tg]');
+      const mailLink = root.querySelector<HTMLAnchorElement>('[data-er-mail]');
+      const copyBtn = root.querySelector<HTMLButtonElement>('[data-er-copy]');
+
+      if (dateInput && !dateInput.value) {
+        const tomorrow = new Date(Date.now() + 86400000);
+        dateInput.value = tomorrow.toISOString().slice(0, 10);
+      }
+
+      const convertFromGel = (gelAmount: number, currency: 'GEL' | 'EUR' | 'USD') => {
+        if (currency === 'GEL') return `${Math.round(gelAmount)} ₾`;
+        const gelRate = cfg.currencyRates?.GEL?.rate || 2.76;
+        const eurValue = gelAmount / gelRate;
+        if (currency === 'EUR') return `€${Math.max(1, Math.round(eurValue))}`;
+        const usdRate = cfg.currencyRates?.USD?.rate || 1.06;
+        return `$${Math.max(1, Math.round(eurValue * usdRate))}`;
+      };
+
+      const buildQuoteText = () => {
+        const days = Math.max(1, Number(daysSelect?.value || '2'));
+        const discountMultiplier = days >= 3 ? 0.9 : 1;
+        const selectedLines: string[] = [];
+        let dailySumGel = 0;
+
+        items.forEach((item) => {
+          const qty = quantities.get(item.id) || 0;
+          if (qty <= 0) return;
+          const lineGel = item.priceGel * qty * days * discountMultiplier;
+          dailySumGel += item.priceGel * qty;
+          selectedLines.push(
+            `• ${qty}× ${item.name}${cfg.lang !== 'en' ? ` (${item.nameEn})` : ''} — ${convertFromGel(lineGel, activeCurrency)}`
+          );
+        });
+
+        const grandGel = dailySumGel * days * discountMultiplier;
+        const pickupText =
+          pickupSelect?.value === 'tour' ? cfg.pickupWithTour : cfg.pickupBatumi;
+
+        const lines = [
+          `[GEAR-RENTAL] ${cfg.brandName}`,
+          nameInput?.value?.trim() ? `Name: ${nameInput.value.trim()}` : '',
+          dateInput?.value ? `Pickup Date: ${dateInput.value}` : '',
+          `Duration: ${days} ${cfg.daysUnit}${days >= 3 ? ' (-10% multi-day discount)' : ''}`,
+          `Handover: ${pickupText}`,
+          '',
+          selectedLines.length
+            ? `Equipment:\n${selectedLines.join('\n')}`
+            : 'Equipment: Inquiry about available hiking & camping gear',
+          selectedLines.length
+            ? `\nEstimated Total: ${convertFromGel(grandGel, activeCurrency)}${activeCurrency !== 'GEL' ? ` (~${Math.round(grandGel)} GEL)` : ''}`
+            : '',
+          notesInput?.value?.trim() ? `Notes: ${notesInput.value.trim()}` : '',
+        ].filter(Boolean);
+
+        return lines.join('\n');
+      };
+
+      const render = () => {
+        // Update unit price displays
+        root.querySelectorAll<HTMLElement>('[data-er-price-val]').forEach((el) => {
+          const gel = Number(el.dataset.erPriceVal || '0');
+          el.textContent = convertFromGel(gel, activeCurrency);
+        });
+
+        const days = Math.max(1, Number(daysSelect?.value || '2'));
+        const discountMultiplier = days >= 3 ? 0.9 : 1;
+
+        let totalSelectedCount = 0;
+        let dailyGel = 0;
+
+        if (listEl) listEl.innerHTML = '';
+
+        items.forEach((item) => {
+          const qty = quantities.get(item.id) || 0;
+          const out = root.querySelector<HTMLElement>(`[data-er-qty="${item.id}"]`);
+          const decBtn = root.querySelector<HTMLButtonElement>(`[data-er-dec="${item.id}"]`);
+          const card = root.querySelector<HTMLElement>(`[data-er-item="${item.id}"]`);
+          if (out) out.textContent = String(qty);
+          if (decBtn) decBtn.disabled = qty <= 0;
+          card?.classList.toggle('is-selected', qty > 0);
+
+          if (qty > 0) {
+            totalSelectedCount += qty;
+            dailyGel += item.priceGel * qty;
+            if (listEl) {
+              const li = document.createElement('li');
+              li.className = 'er-cart-item';
+              const lineTotalGel = item.priceGel * qty * days * discountMultiplier;
+              const nameSpan = document.createElement('span');
+              nameSpan.textContent = `${qty}× ${item.name}`;
+              const priceStrong = document.createElement('strong');
+              priceStrong.dir = 'ltr';
+              priceStrong.textContent = convertFromGel(lineTotalGel, activeCurrency);
+              li.append(nameSpan, priceStrong);
+              listEl.append(li);
+            }
+          }
+        });
+
+        const hasItems = totalSelectedCount > 0;
+        if (emptyEl) emptyEl.hidden = hasItems;
+        if (listEl) listEl.hidden = !hasItems;
+        if (totalsEl) totalsEl.hidden = !hasItems;
+        if (clearBtn) clearBtn.hidden = !hasItems;
+
+        const grandGel = dailyGel * days * discountMultiplier;
+        if (durationOut) {
+          durationOut.textContent = `${days} ${cfg.daysUnit}${days >= 3 ? ' (−10%)' : ''}`;
+        }
+        if (totalOut) {
+          totalOut.textContent = convertFromGel(grandGel, activeCurrency);
+        }
+
+        const msg = buildQuoteText();
+        if (waLink) waLink.href = `${cfg.whatsappUrl}?text=${encodeURIComponent(msg)}`;
+        if (tgLink) tgLink.href = `${cfg.telegramUrl}?text=${encodeURIComponent(msg)}`;
+        if (mailLink) {
+          mailLink.href = `mailto:${cfg.email}?subject=${encodeURIComponent(
+            `[GEAR-RENTAL] ${cfg.brandName} (${days} ${cfg.daysUnit})`
+          )}&body=${encodeURIComponent(msg)}`;
+        }
+      };
+
+      // Category filtering
+      root.querySelectorAll<HTMLButtonElement>('[data-er-cat]').forEach((pill) => {
+        pill.addEventListener('click', () => {
+          const targetCat = pill.dataset.erCat || 'all';
+          root.querySelectorAll<HTMLButtonElement>('[data-er-cat]').forEach((p) => {
+            const active = p === pill;
+            p.classList.toggle('is-active', active);
+            p.setAttribute('aria-pressed', String(active));
+          });
+          root.querySelectorAll<HTMLElement>('[data-er-section]').forEach((sec) => {
+            sec.hidden = targetCat !== 'all' && sec.dataset.erSection !== targetCat;
+          });
+        });
+      });
+
+      // Currency toggle
+      root.querySelectorAll<HTMLButtonElement>('[data-er-currency]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const curr = (btn.dataset.erCurrency as 'GEL' | 'EUR' | 'USD') || 'GEL';
+          activeCurrency = curr;
+          root.querySelectorAll<HTMLButtonElement>('[data-er-currency]').forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-pressed', String(active));
+          });
+          render();
+        });
+      });
+
+      // Stepper +/-
+      root.addEventListener('click', (e) => {
+        const target = e.target as Element | null;
+        if (!target) return;
+        const inc = target.closest<HTMLButtonElement>('[data-er-inc]');
+        if (inc && inc.dataset.erInc) {
+          const id = inc.dataset.erInc;
+          quantities.set(id, (quantities.get(id) || 0) + 1);
+          render();
+          return;
+        }
+        const dec = target.closest<HTMLButtonElement>('[data-er-dec]');
+        if (dec && dec.dataset.erDec) {
+          const id = dec.dataset.erDec;
+          const next = Math.max(0, (quantities.get(id) || 0) - 1);
+          if (next === 0) quantities.delete(id);
+          else quantities.set(id, next);
+          render();
+        }
+      });
+
+      clearBtn?.addEventListener('click', () => {
+        quantities.clear();
+        render();
+      });
+
+      [daysSelect, nameInput, dateInput, pickupSelect, notesInput].forEach((ctrl) => {
+        ctrl?.addEventListener('input', render);
+        ctrl?.addEventListener('change', render);
+      });
+
+      copyBtn?.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(buildQuoteText());
+          copyBtn.textContent = cfg.copiedMsg;
+          window.setTimeout(() => {
+            copyBtn.textContent = cfg.copyBtn;
+          }, 1800);
+        } catch {
+          // Ignore clipboard errors in restricted contexts
+        }
+      });
+
+      render();
+    });
+  }
+
+  initEquipmentRentalHubs();
+</script>
+
+<style>
+  .er-hub {
+    display: grid;
+    gap: 2rem;
+  }
+
+  .er-highlights {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+    gap: 1rem;
+  }
+
+  .er-highlight-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    padding: 1.15rem 1.25rem;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .er-highlight-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 2.35rem;
+    block-size: 2.35rem;
+    border-radius: var(--radius-md);
+    background: var(--forest-100);
+    font-size: 1.15rem;
+    flex-shrink: 0;
+  }
+
+  .er-highlight-card h3 {
+    font-size: 0.98rem;
+    margin-bottom: 0.28rem;
+    color: var(--forest-900);
+  }
+
+  .er-highlight-card p {
+    font-size: 0.87rem;
+    color: var(--ink-600);
+    margin: 0;
+    line-height: 1.48;
+  }
+
+  .er-toolbar {
+    display: grid;
+    gap: 1.25rem;
+    padding: 1.4rem 1.5rem;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+  }
+
+  .er-header-copy h2 {
+    margin-bottom: 0.45rem;
+  }
+
+  .er-header-copy p {
+    margin: 0;
+    max-inline-size: 52rem;
+    color: var(--ink-600);
+  }
+
+  .er-controls-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem;
+  }
+
+  .er-cat-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.48rem;
+  }
+
+  .er-cat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
+    padding: 0.46rem 0.85rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-strong);
+    background: var(--bg-page);
+    color: var(--ink-800);
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .er-cat-pill:hover {
+    border-color: var(--forest-700);
+    background: var(--forest-100);
+  }
+
+  .er-cat-pill.is-active {
+    background: var(--forest-800);
+    border-color: var(--forest-800);
+    color: #ffffff;
+  }
+
+  .er-cat-count {
+    font-size: 0.74rem;
+    padding: 0.08rem 0.42rem;
+    border-radius: var(--radius-pill);
+    background: rgba(27, 67, 50, 0.1);
+  }
+
+  .er-cat-pill.is-active .er-cat-count {
+    background: rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+  }
+
+  .er-currency-group {
+    display: inline-flex;
+    padding: 0.22rem;
+    border-radius: var(--radius-pill);
+    background: var(--bg-page);
+    border: 1px solid var(--border-strong);
+  }
+
+  .er-curr-btn {
+    border: 0;
+    background: transparent;
+    padding: 0.34rem 0.72rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--ink-700);
+    cursor: pointer;
+  }
+
+  .er-curr-btn.is-active {
+    background: var(--forest-800);
+    color: #ffffff;
+  }
+
+  .er-layout {
+    display: grid;
+    gap: 1.75rem;
+    align-items: start;
+  }
+
+  @media (min-width: 64rem) {
+    .er-layout {
+      grid-template-columns: minmax(0, 1fr) 23.5rem;
+    }
+  }
+
+  .er-catalog {
+    display: grid;
+    gap: 2rem;
+  }
+
+  .er-cat-section[hidden] {
+    display: none;
+  }
+
+  .er-cat-heading {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.18rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.55rem;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .er-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(17.5rem, 1fr));
+    gap: 1rem;
+  }
+
+  .er-item-card {
+    display: flex;
+    flex-direction: column;
+    padding: 1.15rem;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    transition: border-color 0.16s ease, box-shadow 0.16s ease;
+  }
+
+  .er-item-card.is-selected {
+    border-color: var(--forest-700);
+    box-shadow: 0 0 0 2px rgba(27, 67, 50, 0.14);
+  }
+
+  .er-item-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .er-item-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+    border-radius: var(--radius-md);
+    background: var(--forest-100);
+    font-size: 1.3rem;
+  }
+
+  .er-item-price-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.25rem;
+  }
+
+  .er-item-badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.16rem 0.52rem;
+    border-radius: var(--radius-pill);
+    background: #fef3c7;
+    color: #92400e;
+  }
+
+  .er-item-price {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.22rem;
+  }
+
+  .er-item-price strong {
+    font-size: 1.18rem;
+    color: var(--forest-900);
+  }
+
+  .er-item-price span {
+    font-size: 0.78rem;
+    color: var(--ink-600);
+  }
+
+  .er-item-title {
+    font-size: 1rem;
+    margin-bottom: 0.3rem;
+    color: var(--ink-900);
+  }
+
+  .er-item-specs {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--forest-800);
+    margin-bottom: 0.45rem;
+  }
+
+  .er-item-desc {
+    font-size: 0.86rem;
+    color: var(--ink-600);
+    line-height: 1.48;
+    margin-bottom: 1rem;
+    flex: 1;
+  }
+
+  .er-item-footer {
+    display: flex;
+    justify-content: flex-end;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .er-qty-stepper {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    background: var(--bg-page);
+    padding: 0.2rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-strong);
+  }
+
+  .er-qty-btn {
+    inline-size: 2rem;
+    block-size: 2rem;
+    border-radius: 50%;
+    border: 0;
+    background: var(--bg-surface);
+    color: var(--ink-900);
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .er-qty-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .er-qty-plus {
+    background: var(--forest-800);
+    color: #ffffff;
+  }
+
+  .er-qty-plus:hover {
+    background: var(--forest-900);
+  }
+
+  .er-qty-output {
+    min-inline-size: 1.75rem;
+    text-align: center;
+    font-weight: 700;
+    font-size: 0.92rem;
+  }
+
+  .er-summary-panel {
+    position: sticky;
+    inset-block-start: 5.5rem;
+  }
+
+  .er-summary-card {
+    padding: 1.35rem;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    display: grid;
+    gap: 1.05rem;
+  }
+
+  .er-summary-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .er-summary-head h3 {
+    font-size: 1.05rem;
+    margin: 0;
+  }
+
+  .er-clear-btn {
+    border: 0;
+    background: transparent;
+    color: var(--coral-700, #c2410c);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: underline;
+  }
+
+  .er-form-fields {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .er-form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.65rem;
+  }
+
+  @media (max-width: 28rem) {
+    .er-form-row {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .er-cart-box {
+    padding: 0.9rem;
+    background: var(--bg-page);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+  }
+
+  .er-cart-empty {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--ink-600);
+  }
+
+  .er-cart-list {
+    list-style: none;
+    margin: 0 0 0.75rem;
+    padding: 0;
+    display: grid;
+    gap: 0.42rem;
+  }
+
+  .er-cart-list[hidden],
+  .er-totals[hidden],
+  .er-cart-empty[hidden],
+  .er-clear-btn[hidden] {
+    display: none;
+  }
+
+  :global(.er-cart-item) {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.6rem;
+    font-size: 0.85rem;
+    color: var(--ink-800);
+  }
+
+  .er-totals {
+    padding-top: 0.7rem;
+    border-top: 1px dashed var(--border-strong);
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .er-total-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    font-size: 0.86rem;
+  }
+
+  .er-total-grand {
+    font-size: 1.05rem;
+    color: var(--forest-900);
+    margin-top: 0.15rem;
+  }
+
+  .er-discount-note {
+    margin: 0.35rem 0 0;
+    font-size: 0.76rem;
+    color: var(--forest-800);
+  }
+
+  .er-actions {
+    display: grid;
+    gap: 0.55rem;
+  }
+
+  .er-action-primary {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .er-actions-secondary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.45rem;
+  }
+
+  .er-actions-secondary .btn {
+    justify-content: center;
+    padding-inline: 0.45rem;
+    font-size: 0.78rem;
+  }
+
+  .er-cat-pill:focus-visible,
+  .er-curr-btn:focus-visible,
+  .er-qty-btn:focus-visible,
+  .er-clear-btn:focus-visible {
+    outline: 2px solid var(--forest-800);
+    outline-offset: 2px;
+  }
+</style>

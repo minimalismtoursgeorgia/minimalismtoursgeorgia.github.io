@@ -1,0 +1,129 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import EquipmentRentalHub from '../../../../components/EquipmentRentalHub.astro';
+import TourCard from '../../../../components/TourCard.astro';
+import { SITE } from '../../../../data/site';
+import { EQUIPMENT_ITEMS } from '../../../../data/equipment-rental';
+import { getToursForLangUk } from '../../../../data/i18n-uk';
+import { withBase, absoluteUrl } from '../../../../lib/urls';
+
+const featuredHikingTours = getToursForLangUk('uk')
+  .filter((t) => t.regionSlug === 'mtirala' || t.slug.includes('green-lake') || t.slug.includes('svaneti'))
+  .slice(0, 3);
+
+const offerCatalogJsonLd = {
+  '@type': 'OfferCatalog',
+  name: 'Прокат туристичного та кемпінгового спорядження в Батумі',
+  inLanguage: 'uk',
+  url: absoluteUrl('/uk/tours/equipment-rental/', Astro.site),
+  itemListElement: EQUIPMENT_ITEMS.map((item, idx) => ({
+    '@type': 'Offer',
+    position: idx + 1,
+    itemOffered: {
+      '@type': 'Product',
+      name: item.names.uk,
+      description: item.descriptions.uk,
+    },
+    price: String(item.priceGelPerDay),
+    priceCurrency: 'GEL',
+  })),
+};
+
+const breadcrumbJsonLd = {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Головна', item: absoluteUrl('/uk/', Astro.site) },
+    { '@type': 'ListItem', position: 2, name: 'Екскурсії', item: absoluteUrl('/uk/tours/', Astro.site) },
+    {
+      '@type': 'ListItem',
+      position: 3,
+      name: 'Прокат спорядження',
+      item: absoluteUrl('/uk/tours/equipment-rental/', Astro.site),
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title={`Прокат туристичного та кемпінгового спорядження в Батумі | ${SITE.brandName}`}
+  description="Оренда водонепроникних наметів, спальних мішків, карематів, трекінгових рюкзаків, палиць і дощовиків у Батумі зі знижкою від 3 днів та бронюванням у WhatsApp."
+  canonicalPath="/uk/tours/equipment-rental/"
+  alternateEnPath="/tours/equipment-rental/"
+  alternateKaPath="/ka/tours/equipment-rental/"
+  alternatePlPath="/pl/tours/equipment-rental/"
+  alternateUkPath="/uk/tours/equipment-rental/"
+  alternateHePath="/he/tours/equipment-rental/"
+  alternateArPath="/ar/tours/equipment-rental/"
+  lang="uk"
+  jsonLd={[offerCatalogJsonLd, breadcrumbJsonLd]}
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href={withBase('/uk/')}>Головна</a>
+        <span aria-hidden="true">/</span>
+        <a href={withBase('/uk/tours/')}>Екскурсії</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Прокат спорядження</span>
+      </nav>
+      <span class="eyebrow">Батумі · Аджарія · Мтірала та стежки Кавказу</span>
+      <h1>Прокат туристичного та кемпінгового спорядження в Батумі</h1>
+      <p>
+        Водонепроникні гірські намети, чисті 3-сезонні спальники, термокаремати, рюкзаки 60 л, трекінгові палиці та дощовики — самовивіз у центрі Батумі або безкоштовна доставка на ваш тур.
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:0.65rem;margin-top:1.1rem;">
+        <a class="btn btn-coral btn-sm" href="#equipment-rental-hub">Спорядження та ціни ↓</a>
+        <a class="btn btn-outline btn-sm" href={withBase('/uk/tours/')}>Переглянути гірські тури →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <EquipmentRentalHub lang="uk" />
+    </div>
+  </section>
+
+  <section class="section section-surface">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">Поєднайте з походом</span>
+          <h2>Популярні трекінгові маршрути з Батумі</h2>
+        </div>
+        <a class="btn btn-outline btn-sm" href={withBase('/uk/tours/')}>Усі екскурсії →</a>
+      </div>
+      <div class="tours-grid">
+        {featuredHikingTours.map((tour) => <TourCard tour={tour} lang="uk" />)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero {
+    background-color: var(--bg-surface);
+    border-bottom: 1px solid var(--border-subtle);
+    padding-block: clamp(2.25rem, 4.5vw, 3.5rem);
+  }
+
+  .breadcrumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    font-size: 0.85rem;
+    color: var(--ink-600);
+    margin-bottom: 0.85rem;
+  }
+
+  .breadcrumbs a {
+    color: var(--ink-700);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .page-hero p {
+    max-width: 48rem;
+    margin-bottom: 0;
+  }
+</style>
