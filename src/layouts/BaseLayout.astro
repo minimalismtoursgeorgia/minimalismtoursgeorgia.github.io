@@ -4,17 +4,19 @@ import SeoHead, { type Props as SeoProps } from '../components/SeoHead.astro';
 import SocialIcon from '../components/SocialIcon.astro';
 import { SITE, SOCIAL_LINKS } from '../data/site';
 import { TOURS } from '../data/tours';
-import { withBase } from '../lib/urls';
+import { withBase, absoluteUrl } from '../lib/urls';
 import { localizePath } from '../lib/i18n';
 
 export interface Props extends SeoProps {
   seasonTheme?: 'summer' | 'autumn' | 'winter' | 'all-season';
   winterShell?: boolean;
+  minimalShell?: boolean;
 }
 
 const props = Astro.props;
 const lang = props.lang || 'en';
 const isWinterPage = Boolean(props.winterShell);
+const isMinimalPage = Boolean(props.minimalShell);
 const seasonAttr =
   props.seasonTheme && props.seasonTheme !== 'all-season' ? props.seasonTheme : undefined;
 const currentPath = Astro.url.pathname;
@@ -168,6 +170,84 @@ const navLinks: NavLinkItem[] = isWinterPage
     ];
 const analyticsPageSeason = isWinterPage ? 'winter' : seasonAttr || 'summer';
 const analyticsPagePath = props.canonicalPath || currentPath;
+const shareablePageUrl = absoluteUrl(analyticsPagePath, Astro.site);
+const parkRegHref = lp('/national-park-registration/');
+const parkRegAbsUrl = absoluteUrl(localizePath('/national-park-registration/', lang), Astro.site);
+const medicalRegHref = lp('/guest-registration/');
+const medicalRegAbsUrl = absoluteUrl(localizePath('/guest-registration/', lang), Astro.site);
+const googleFormShortUrl = 'https://forms.gle/ifLWE7U7fwaMdC7P9';
+
+const footerRegCopy = isKa
+  ? {
+      trigger: 'სარეგისტრაციო ფორმები',
+      copyBtn: 'ლინკის კოპირება',
+      copiedLabel: '✓ დაკოპირდა',
+      parkTitle: 'ეროვნული პარკის ფორმა (45 წმ)',
+      parkSub: 'ახალ ცარიელ გვერდზე · Google Sign-In არ სჭირდება',
+      medTitle: 'სტუმრისა და სამედიცინო ფორმა',
+      medSub: 'ახალ ცარიელ გვერდზე · PDF / WhatsApp / Telegram',
+      directTitle: 'პირდაპირი Google Form ლინკი',
+      directSub: 'forms.gle/ifLWE7U7fwaMdC7P9',
+    }
+  : isPl
+  ? {
+      trigger: 'Formularze rejestracji',
+      copyBtn: 'Kopiuj link',
+      copiedLabel: '✓ Skopiowano',
+      parkTitle: 'Rejestracja do Parku Narodowego (45 sek)',
+      parkSub: 'Czysta nowa karta · Bez logowania Google',
+      medTitle: 'Formularz gościa i medyczny',
+      medSub: 'Czysta nowa karta · PDF / WhatsApp / Telegram',
+      directTitle: 'Bezpośredni link Google Form',
+      directSub: 'forms.gle/ifLWE7U7fwaMdC7P9',
+    }
+  : isUk
+  ? {
+      trigger: 'Форми реєстрації',
+      copyBtn: 'Копіювати',
+      copiedLabel: '✓ Скопійовано',
+      parkTitle: 'Вхід до Національного парку (45 сек)',
+      parkSub: 'Чиста нова вкладка · Без входу в Google',
+      medTitle: 'Реєстрація гостя та медформа',
+      medSub: 'Чиста нова вкладка · PDF / WhatsApp / Telegram',
+      directTitle: 'Пряме посилання Google Form',
+      directSub: 'forms.gle/ifLWE7U7fwaMdC7P9',
+    }
+  : isHe
+  ? {
+      trigger: 'טפסי רישום אורחים',
+      copyBtn: 'העתק קישור',
+      copiedLabel: '✓ הועתק',
+      parkTitle: 'טופס כניסה לפארק הלאומי (45 שנ׳)',
+      parkSub: 'לשונית נקייה חדשה · ללא התחברות ל-Google',
+      medTitle: 'טופס רישום ובריאות לאורח',
+      medSub: 'לשונית נקייה חדשה · PDF / WhatsApp / Telegram',
+      directTitle: 'קישור ישיר ל-Google Form',
+      directSub: 'forms.gle/ifLWE7U7fwaMdC7P9',
+    }
+  : isAr
+  ? {
+      trigger: 'نماذج تسجيل الضيوف',
+      copyBtn: 'نسخ الرابط',
+      copiedLabel: '✓ تم النسخ',
+      parkTitle: 'نموذج دخول المنتزه الوطني (45 ثانية)',
+      parkSub: 'صفحة نظيفة جديدة · بدون تسجيل دخول Google',
+      medTitle: 'نموذج تسجيل الضيوف والطبي',
+      medSub: 'صفحة نظيفة جديدة · PDF / WhatsApp / Telegram',
+      directTitle: 'رابط Google Form المباشر',
+      directSub: 'forms.gle/ifLWE7U7fwaMdC7P9',
+    }
+  : {
+      trigger: 'Guest Registration Forms',
+      copyBtn: 'Copy Link',
+      copiedLabel: '✓ Copied',
+      parkTitle: 'National Park Entry Form (45 sec)',
+      parkSub: 'Opens blank standalone page · No Google Sign-In',
+      medTitle: 'Guest & Emergency Medical Form',
+      medSub: 'Opens blank standalone page · PDF / WhatsApp / Telegram',
+      directTitle: 'Direct Google Form Shortlink',
+      directSub: 'forms.gle/ifLWE7U7fwaMdC7P9',
+    };
 ---
 
 <!doctype html>
@@ -195,7 +275,7 @@ const analyticsPagePath = props.canonicalPath || currentPath;
     </script>
     <SeoHead {...props} />
   </head>
-  <body data-season={seasonAttr} data-winter-shell={isWinterPage ? 'true' : undefined}>
+  <body data-season={seasonAttr} data-winter-shell={isWinterPage ? 'true' : undefined} data-minimal-shell={isMinimalPage ? 'true' : undefined}>
     {SITE.gtmId && (
       <noscript>
         <iframe
@@ -228,6 +308,7 @@ const analyticsPagePath = props.canonicalPath || currentPath;
           </span>
         </a>
 
+        {!isMinimalPage && (
         <nav class="primary-nav" aria-label={isPl ? 'Nawigacja główna' : isUk ? 'Головна навігація' : isHe ? 'ניווט ראשי' : isAr ? 'التنقل الرئيسي' : 'Main navigation'}>
           {
             navLinks.map((item, idx) =>
@@ -336,8 +417,10 @@ const analyticsPagePath = props.canonicalPath || currentPath;
             )
           }
         </nav>
+        )}
 
         <div class="header-actions">
+          {!isMinimalPage && (
           <div class="season-switcher" role="navigation" aria-label={seasonSwitchLabel}>
             <a
               href={summerHref}
@@ -411,6 +494,7 @@ const analyticsPagePath = props.canonicalPath || currentPath;
               🇬🇪 ქარ
             </a>
           </div>
+          )}
 
           <details class="mobile-lang-menu">
             <summary
@@ -434,6 +518,17 @@ const analyticsPagePath = props.canonicalPath || currentPath;
             </div>
           </details>
 
+          {isMinimalPage ? (
+            <button
+              type="button"
+              class="btn btn-outline btn-sm"
+              data-copy-share-url={shareablePageUrl}
+              data-copied-label={isKa ? '✓ ლინკი დაკოპირდა' : isPl ? '✓ Skopiowano' : isUk ? '✓ Скопійовано' : isHe ? '✓ הקישור הועתק' : isAr ? '✓ تم نسخ الرابط' : '✓ Link Copied'}
+            >
+              🔗 {isKa ? 'ლინკის კოპირება' : isPl ? 'Kopiuj link' : isUk ? 'Копіювати лінк' : isHe ? 'העתק קישור' : isAr ? 'نسخ الرابط' : 'Copy Link'}
+            </button>
+          ) : (
+            <>
           <button
             type="button"
             class="btn btn-coral btn-sm header-cta"
@@ -457,6 +552,8 @@ const analyticsPagePath = props.canonicalPath || currentPath;
             </svg>
             <span>{isKa ? 'მენიუ' : isPl ? 'Menu' : isUk ? 'Меню' : isHe ? 'תפריט' : isAr ? 'القائمة' : 'Menu'}</span>
           </button>
+            </>
+          )}
         </div>
       </div>
     </header>
@@ -468,7 +565,14 @@ const analyticsPagePath = props.canonicalPath || currentPath;
     <footer class="site-footer">
       <div class="container">
         {
-          isWinterPage ? (
+          isMinimalPage ? (
+            <div class="footer-bottom" style="margin-top: 0; padding-top: 0; border-top: 0;">
+              <span>© 2026 {SITE.brandName}</span>
+              <div class="footer-bottom-meta">
+                <a href={SITE.whatsappUrl} target="_blank" rel="noopener noreferrer">WhatsApp: {SITE.phoneDisplay}</a>
+              </div>
+            </div>
+          ) : isWinterPage ? (
             <>
               <div class="footer-brand-bar" style="margin-bottom: 1.5rem; padding-bottom: 1.5rem;">
                 <div class="footer-brand-copy">
@@ -506,6 +610,48 @@ const analyticsPagePath = props.canonicalPath || currentPath;
                   <a class="btn btn-outline-light btn-sm" href="#winter-tours">{navLinks[0]?.label}</a>
                   <a class="btn btn-outline-light btn-sm" href="#winter-transfers">{navLinks[1]?.label}</a>
                   <a class="btn btn-coral btn-sm" href={summerHref}>☀️ {summerShort}</a>
+                  <div class="footer-reg-wrap footer-reg-wrap-winter" data-footer-dropdown>
+                    <button
+                      type="button"
+                      class="footer-reg-trigger"
+                      aria-expanded="false"
+                      aria-controls="footer-reg-panel-winter"
+                    >
+                      <span>{footerRegCopy.trigger}</span>
+                      <svg class="footer-reg-caret" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M2.5 4.5L6 8L9.5 4.5" />
+                      </svg>
+                    </button>
+                    <div id="footer-reg-panel-winter" class="footer-reg-panel" hidden>
+                      <div class="footer-reg-entry">
+                        <a href={parkRegHref} target="_blank" rel="noopener noreferrer" class="footer-reg-link">
+                          <span class="footer-reg-title">{footerRegCopy.parkTitle}</span>
+                          <span class="footer-reg-sub">{footerRegCopy.parkSub}</span>
+                        </a>
+                        <button type="button" class="footer-reg-copy" data-copy-share-url={parkRegAbsUrl} data-copied-label={footerRegCopy.copiedLabel}>
+                          {footerRegCopy.copyBtn}
+                        </button>
+                      </div>
+                      <div class="footer-reg-entry">
+                        <a href={medicalRegHref} target="_blank" rel="noopener noreferrer" class="footer-reg-link">
+                          <span class="footer-reg-title">{footerRegCopy.medTitle}</span>
+                          <span class="footer-reg-sub">{footerRegCopy.medSub}</span>
+                        </a>
+                        <button type="button" class="footer-reg-copy" data-copy-share-url={medicalRegAbsUrl} data-copied-label={footerRegCopy.copiedLabel}>
+                          {footerRegCopy.copyBtn}
+                        </button>
+                      </div>
+                      <div class="footer-reg-entry">
+                        <a href={googleFormShortUrl} target="_blank" rel="noopener noreferrer" class="footer-reg-link">
+                          <span class="footer-reg-title">{footerRegCopy.directTitle}</span>
+                          <span class="footer-reg-sub">{footerRegCopy.directSub}</span>
+                        </a>
+                        <button type="button" class="footer-reg-copy" data-copy-share-url={googleFormShortUrl} data-copied-label={footerRegCopy.copiedLabel}>
+                          {footerRegCopy.copyBtn}
+                        </button>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
 
@@ -631,10 +777,47 @@ const analyticsPagePath = props.canonicalPath || currentPath;
                         {isKa ? 'ბათუმის სიახლეები (2026–2027)' : isPl ? 'Batumi News i wydarzenia (2026–2027)' : isUk ? 'Новини та події Батумі (2026–2027)' : isHe ? 'חדשות ואירועים בבטומי (2026–2027)' : isAr ? 'أخبار وفعاليات باتومي (2026–2027)' : 'Batumi News & Events (2026–2027)'}
                       </a>
                     </li>
-                    <li>
-                      <a href={lp('/guest-registration/')}>
-                        {isKa ? 'სტუმრის რეგისტრაცია და სამედიცინო ფორმა' : isPl ? 'Rejestracja gościa i formularz medyczny' : isUk ? 'Реєстрація гостя та медична форма' : isHe ? 'רישום אורחים וטופס רפואי' : isAr ? 'تسجيل الضيوف والنموذج الطبي' : 'Guest Registration & Medical Form'}
-                      </a>
+                    <li class="footer-reg-wrap" data-footer-dropdown>
+                      <button
+                        type="button"
+                        class="footer-reg-trigger"
+                        aria-expanded="false"
+                        aria-controls="footer-reg-panel"
+                      >
+                        <span>{footerRegCopy.trigger}</span>
+                        <svg class="footer-reg-caret" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M2.5 4.5L6 8L9.5 4.5" />
+                        </svg>
+                      </button>
+                      <div id="footer-reg-panel" class="footer-reg-panel" hidden>
+                        <div class="footer-reg-entry">
+                          <a href={parkRegHref} target="_blank" rel="noopener noreferrer" class="footer-reg-link">
+                            <span class="footer-reg-title">{footerRegCopy.parkTitle}</span>
+                            <span class="footer-reg-sub">{footerRegCopy.parkSub}</span>
+                          </a>
+                          <button type="button" class="footer-reg-copy" data-copy-share-url={parkRegAbsUrl} data-copied-label={footerRegCopy.copiedLabel}>
+                            {footerRegCopy.copyBtn}
+                          </button>
+                        </div>
+                        <div class="footer-reg-entry">
+                          <a href={medicalRegHref} target="_blank" rel="noopener noreferrer" class="footer-reg-link">
+                            <span class="footer-reg-title">{footerRegCopy.medTitle}</span>
+                            <span class="footer-reg-sub">{footerRegCopy.medSub}</span>
+                          </a>
+                          <button type="button" class="footer-reg-copy" data-copy-share-url={medicalRegAbsUrl} data-copied-label={footerRegCopy.copiedLabel}>
+                            {footerRegCopy.copyBtn}
+                          </button>
+                        </div>
+                        <div class="footer-reg-entry">
+                          <a href={googleFormShortUrl} target="_blank" rel="noopener noreferrer" class="footer-reg-link">
+                            <span class="footer-reg-title">{footerRegCopy.directTitle}</span>
+                            <span class="footer-reg-sub">{footerRegCopy.directSub}</span>
+                          </a>
+                          <button type="button" class="footer-reg-copy" data-copy-share-url={googleFormShortUrl} data-copied-label={footerRegCopy.copiedLabel}>
+                            {footerRegCopy.copyBtn}
+                          </button>
+                        </div>
+                      </div>
                     </li>
                     <li><a href={lp('/contact/')}>{isPl ? 'Zapytaj o wycieczkę' : isUk ? 'Замовити тур' : isHe ? 'הזמנת סיור' : isAr ? 'اطلب رحلة' : 'Request a Tour'}</a></li>
                     <li><a href={lp('/tours/')}>{isPl ? 'Zobacz wszystkie wycieczki' : isUk ? 'Переглянути всі тури' : isHe ? `כל ${TOURS.length} הסיורים` : isAr ? `عرض كل الـ ${TOURS.length} رحلات` : `View All ${TOURS.length} Tours`}</a></li>
@@ -745,6 +928,8 @@ const analyticsPagePath = props.canonicalPath || currentPath;
       </div>
     </footer>
 
+    {!isMinimalPage && (
+      <>
     <!-- Floating Quick WhatsApp Button -->
     <a
       class="floating-whatsapp"
@@ -989,6 +1174,8 @@ const analyticsPagePath = props.canonicalPath || currentPath;
         </form>
       </div>
     </dialog>
+      </>
+    )}
 
     <script>
       import '../scripts/site.ts';

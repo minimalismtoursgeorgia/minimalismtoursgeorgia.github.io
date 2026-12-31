@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import NationalParkRegistrationPage from '../../../components/NationalParkRegistrationPage.astro';
+import { SITE } from '../../../data/site';
+---
+
+<BaseLayout
+  title={`ეროვნული პარკის სტუმრის რეგისტრაციის ფორმა | ${SITE.brandName}`}
+  description="სწრაფი 45-წამიანი სტუმრის სარეგისტრაციო ფორმა საქართველოს ეროვნულ პარკში შესვლისა და უსაფრთხოებისთვის (Google-ში შესვლა საჭირო არ არის)."
+  canonicalPath="/ka/national-park-registration/"
+  alternateEnPath="/national-park-registration/"
+  alternateKaPath="/ka/national-park-registration/"
+  alternatePlPath="/pl/national-park-registration/"
+  alternateUkPath="/uk/national-park-registration/"
+  alternateHePath="/he/national-park-registration/"
+  alternateArPath="/ar/national-park-registration/"
+  lang="ka"
+  minimalShell={true}
+>
+  <NationalParkRegistrationPage lang="ka" />
+</BaseLayout>

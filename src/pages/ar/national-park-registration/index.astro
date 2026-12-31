@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import NationalParkRegistrationPage from '../../../components/NationalParkRegistrationPage.astro';
+import { SITE } from '../../../data/site';
+---
+
+<BaseLayout
+  title={`نموذج تسجيل الضيوف — المنتزه الوطني | ${SITE.brandName}`}
+  description="نموذج تسجيل سريع (45 ثانية) لدخول المنتزه الوطني في جورجيا (دون الحاجة لتسجيل الدخول إلى Google)."
+  canonicalPath="/ar/national-park-registration/"
+  alternateEnPath="/national-park-registration/"
+  alternateKaPath="/ka/national-park-registration/"
+  alternatePlPath="/pl/national-park-registration/"
+  alternateUkPath="/uk/national-park-registration/"
+  alternateHePath="/he/national-park-registration/"
+  alternateArPath="/ar/national-park-registration/"
+  lang="ar"
+  minimalShell={true}
+>
+  <NationalParkRegistrationPage lang="ar" />
+</BaseLayout>

@@ -59,7 +59,7 @@ export const PL_MTIRALA_OPTIONAL_EXTRAS: Record<OptionalExtra['id'], OptionalExt
     id: 'lunch',
     label: 'Gruziński obiad (ustalany z przewodnikiem)',
     shortLabel: 'Obiad · Z przewodnikiem',
-    detail: 'Opcjonalny domowy obiad adżarski w wiosce lub w nadrzecznej restauracji — zobacz pełne menu (herbata i kawa 5 GEL; +20% VAT wg menu) poniżej.',
+    detail: 'Opcjonalny domowy obiad adżarski w wiosce lub w nadrzecznej restauracji — proponowany i organizowany bezpośrednio z przewodnikiem.',
   },
 };
 

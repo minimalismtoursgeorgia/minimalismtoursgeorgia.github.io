@@ -144,7 +144,7 @@ const MTIRALA_OPTIONAL_EXTRAS: Record<OptionalExtra['id'], OptionalExtra> = {
     id: 'lunch',
     label: 'Georgian Lunch (Suggested with Guide)',
     shortLabel: 'Lunch · With Guide',
-    detail: 'Optional homemade Adjarian village lunch or riverside café stop — browse the full 24-item guest menu (Tea & Coffee 5 GEL; +20% VAT per menu) below and pre-order with your guide.',
+    detail: 'Optional homemade Adjarian village lunch or riverside café stop — suggested and arranged directly with your guide based on your group’s preferences.',
   },
 };
 

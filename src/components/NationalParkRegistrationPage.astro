@@ -1,0 +1,187 @@
+---
+import { SITE } from '../data/site';
+import { absoluteUrl } from '../lib/urls';
+import { localizePath, type Lang } from '../lib/i18n';
+
+export interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'en' } = Astro.props;
+const isKa = lang === 'ka';
+const isPl = lang === 'pl';
+const isUk = lang === 'uk';
+const isHe = lang === 'he';
+const isAr = lang === 'ar';
+
+const googleFormShortUrl = 'https://forms.gle/ifLWE7U7fwaMdC7P9';
+const googleFormEmbedUrl =
+  'https://docs.google.com/forms/d/e/1FAIpQLScFPKD2g47lr9QFX9FRtXPBouYlTsk2WLTPEB_UtB-GPhMOHQ/viewform?embedded=true';
+const fullShareUrl = absoluteUrl(localizePath('/national-park-registration/', lang), Astro.site);
+
+const copy = isKa
+  ? {
+      badge: 'წინასწარი რეგისტრაცია · ~45 წმ',
+      heading: 'სტუმრის რეგისტრაციის ფორმა — ეროვნულ პარკში შესვლა',
+      lead: 'Google-ში შესვლა საჭირო არ არის. თქვენი მონაცემები გამოიყენება მხოლოდ საქართველოს ეროვნულ პარკში რეგისტრაციისა და ბილიკზე უსაფრთხოებისთვის.',
+      copyBtn: '🔗 გასაზიარებელი ლინკის კოპირება',
+      copiedLabel: '✓ ლინკი დაკოპირდა',
+      openFullBtn: '📋 Google Form-ის სრულ ეკრანზე გახსნა ↗',
+      iframeTitle: 'სტუმრის სარეგისტრაციო ფორმა — Minimalism Tours Georgia',
+      loading: 'იტვირთება…',
+    }
+  : isPl
+  ? {
+      badge: 'Rejestracja przed wyjazdem · ~45 sek',
+      heading: 'Formularz rejestracji gościa — Wstęp do Parku Narodowego',
+      lead: 'Logowanie do Google nie jest wymagane. Dane służą wyłącznie do rejestracji w Parku Narodowym Gruzji i bezpieczeństwa na szlaku.',
+      copyBtn: '🔗 Kopiuj link do udostępnienia',
+      copiedLabel: '✓ Skopiowano link',
+      openFullBtn: '📋 Otwórz Google Form na pełnym ekranie ↗',
+      iframeTitle: 'Formularz rejestracji gościa — Minimalism Tours Georgia',
+      loading: 'Ładowanie…',
+    }
+  : isUk
+  ? {
+      badge: 'Передпохідна реєстрація · ~45 сек',
+      heading: 'Форма реєстрації гостя — Вхід до Національного парку',
+      lead: 'Вхід у Google не потрібен. Ваші дані використовуються лише для реєстрації в Національному парку Грузії та безпеки на маршруті.',
+      copyBtn: '🔗 Копіювати лінк для надсилання',
+      copiedLabel: '✓ Лінк скопійовано',
+      openFullBtn: '📋 Відкрити Google Form на весь екран ↗',
+      iframeTitle: 'Форма реєстрації гостя — Minimalism Tours Georgia',
+      loading: 'Завантаження…',
+    }
+  : isHe
+  ? {
+      badge: 'רישום מוקדם · ~45 שנ׳',
+      heading: 'טופס רישום אורחים — כניסה לפארק הלאומי',
+      lead: 'אין צורך בהתחברות ל-Google. הפרטים משמשים אך ורק לרישום בפארק הלאומי בגאורגיה ולבטיחות במסלול.',
+      copyBtn: '🔗 העתקת קישור לשיתוף',
+      copiedLabel: '✓ הקישור הועתק',
+      openFullBtn: '📋 פתיחת Google Form במסך מלא ↗',
+      iframeTitle: 'טופס רישום אורחים — Minimalism Tours Georgia',
+      loading: 'טוען…',
+    }
+  : isAr
+  ? {
+      badge: 'التسجيل قبل الرحلة · ~45 ثانية',
+      heading: 'نموذج تسجيل الضيوف — دخول المنتزه الوطني',
+      lead: 'لا حاجة لتسجيل الدخول إلى Google. تُستخدم بياناتك فقط لتسجيل المنتزه الوطني الجورجي وسلامة المسار.',
+      copyBtn: '🔗 نسخ رابط المشاركة',
+      copiedLabel: '✓ تم نسخ الرابط',
+      openFullBtn: '📋 فتح نموذج Google بملء الشاشة ↗',
+      iframeTitle: 'نموذج تسجيل الضيوف — Minimalism Tours Georgia',
+      loading: 'جارٍ التحميل…',
+    }
+  : {
+      badge: 'Pre-Trip Registration · ~45 sec',
+      heading: 'Guest Registration Form — National Park Entry',
+      lead: 'No Google Sign-In required. Your details are used solely for Georgian National Park registration and trail safety.',
+      copyBtn: '🔗 Copy Shareable Link',
+      copiedLabel: '✓ Link Copied',
+      openFullBtn: '📋 Open Google Form Full Screen ↗',
+      iframeTitle: `Guest Registration Form — ${SITE.brandName}`,
+      loading: 'Loading…',
+    };
+---
+
+<section class="np-reg-wrap">
+  <div class="container np-reg-container">
+    <div class="np-reg-head">
+      <span class="badge badge-forest">{copy.badge}</span>
+      <h1>{copy.heading}</h1>
+      <p>{copy.lead}</p>
+      <div class="np-reg-actions">
+        <button
+          type="button"
+          class="btn btn-outline btn-sm"
+          data-copy-share-url={fullShareUrl}
+          data-copied-label={copy.copiedLabel}
+        >
+          {copy.copyBtn}
+        </button>
+        <a
+          class="btn btn-forest btn-sm"
+          href={googleFormShortUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {copy.openFullBtn}
+        </a>
+      </div>
+    </div>
+
+    <div class="np-reg-frame-card">
+      <iframe
+        src={googleFormEmbedUrl}
+        title={copy.iframeTitle}
+        width="100%"
+        height="820"
+        loading="lazy"
+      >
+        {copy.loading}
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<style>
+  .np-reg-wrap {
+    padding-block: clamp(1.75rem, 3.5vw, 2.75rem);
+  }
+
+  .np-reg-container {
+    max-width: 54rem;
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .np-reg-head {
+    display: grid;
+    gap: 0.65rem;
+    justify-items: start;
+  }
+
+  .np-reg-head h1 {
+    margin: 0;
+    font-size: clamp(1.5rem, 3vw, 2.05rem);
+    line-height: 1.2;
+    color: var(--ink-900);
+  }
+
+  .np-reg-head p {
+    margin: 0;
+    max-width: 44rem;
+    font-size: 0.96rem;
+    color: var(--ink-700);
+  }
+
+  .np-reg-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 0.25rem;
+  }
+
+  .np-reg-frame-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+  }
+
+  .np-reg-frame-card iframe {
+    display: block;
+    width: 100%;
+    height: 820px;
+    border: 0;
+  }
+
+  @media (max-width: 40rem) {
+    .np-reg-frame-card iframe {
+      height: 760px;
+    }
+  }
+</style>

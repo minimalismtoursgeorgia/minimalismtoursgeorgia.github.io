@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import NationalParkRegistrationPage from '../../components/NationalParkRegistrationPage.astro';
+import { SITE } from '../../data/site';
+---
+
+<BaseLayout
+  title={`National Park Guest Registration Form | ${SITE.brandName}`}
+  description="Quick 45-second National Park entry guest registration form (no Google Sign-In required) for Minimalism Tours Georgia departures."
+  canonicalPath="/national-park-registration/"
+  alternateEnPath="/national-park-registration/"
+  alternateKaPath="/ka/national-park-registration/"
+  alternatePlPath="/pl/national-park-registration/"
+  alternateUkPath="/uk/national-park-registration/"
+  alternateHePath="/he/national-park-registration/"
+  alternateArPath="/ar/national-park-registration/"
+  minimalShell={true}
+>
+  <NationalParkRegistrationPage lang="en" />
+</BaseLayout>

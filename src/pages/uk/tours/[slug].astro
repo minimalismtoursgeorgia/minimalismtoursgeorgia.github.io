@@ -6,7 +6,6 @@ import JorunnersRouteTabs from '../../../components/JorunnersRouteTabs.astro';
 import GroupInquiryForm from '../../../components/GroupInquiryForm.astro';
 import TravelDatesTable from '../../../components/TravelDatesTable.astro';
 import TourDocumentsBox from '../../../components/TourDocumentsBox.astro';
-import MtiralaGuestMenu from '../../../components/MtiralaGuestMenu.astro';
 import WinterRouteMap from '../../../components/WinterRouteMap.astro';
 import { SITE, PICKUP_POINTS } from '../../../data/site';
 import { type Tour } from '../../../data/tours';
@@ -394,9 +393,6 @@ const videoJsonLd = (tour.videos || []).map((v) => ({
                         <span class="badge badge-forest">Опціонально</span>
                       </div>
                       <p>{extra.detail}</p>
-                      {extra.id === 'lunch' && (
-                        <a class="extra-menu-link" href="#mtirala-guest-menu" style="display:inline-block;margin-top:0.45rem;font-size:0.84rem;font-weight:700;color:var(--forest-800);text-decoration:none;">Меню та замовлення →</a>
-                      )}
                     </div>
                   ))}
                 </div>
@@ -425,9 +421,6 @@ const videoJsonLd = (tour.videos || []).map((v) => ({
           </div>
         </section>
 
-        {tour.regionSlug === 'mtirala' && (
-          <MtiralaGuestMenu lang="uk" fullWidth={true} />
-        )}
 
         <!-- Pickup Locations -->
         {
@@ -689,8 +682,6 @@ const videoJsonLd = (tour.videos || []).map((v) => ({
 
           <p class="sb-trust-foot">
             ✓ {UK_SITE.cancellationPolicy} · Пряме бронювання в {SITE.brandName}
-            <br />
-            <a href={withBase('/uk/guest-registration/')}>Передпохідна реєстрація гостя та медична форма →</a>
           </p>
         </div>
       </aside>

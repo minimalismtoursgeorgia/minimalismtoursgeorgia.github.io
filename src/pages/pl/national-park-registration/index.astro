@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import NationalParkRegistrationPage from '../../../components/NationalParkRegistrationPage.astro';
+import { SITE } from '../../../data/site';
+---
+
+<BaseLayout
+  title={`Formularz rejestracji gościa — Park Narodowy | ${SITE.brandName}`}
+  description="Szybki 45-sekundowy formularz rejestracji wstępu do Parku Narodowego w Gruzji (bez logowania Google)."
+  canonicalPath="/pl/national-park-registration/"
+  alternateEnPath="/national-park-registration/"
+  alternateKaPath="/ka/national-park-registration/"
+  alternatePlPath="/pl/national-park-registration/"
+  alternateUkPath="/uk/national-park-registration/"
+  alternateHePath="/he/national-park-registration/"
+  alternateArPath="/ar/national-park-registration/"
+  lang="pl"
+  minimalShell={true}
+>
+  <NationalParkRegistrationPage lang="pl" />
+</BaseLayout>

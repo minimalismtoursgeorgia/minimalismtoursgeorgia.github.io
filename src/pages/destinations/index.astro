@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import MtiralaGuestMenu from '../../components/MtiralaGuestMenu.astro';
 import { SITE } from '../../data/site';
 import { DESTINATIONS } from '../../data/destinations';
 import { TOURS } from '../../data/tours';
@@ -109,9 +108,6 @@ const breadcrumbJsonLd = {
                 </div>
               </div>
               </article>
-              {dest.slug === 'mtirala' && (
-                <MtiralaGuestMenu lang="en" fullWidth={true} collapsible={true} instanceId="dest-mtirala" />
-              )}
             </>
           );
         })

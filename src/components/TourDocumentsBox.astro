@@ -13,8 +13,6 @@ const sheetHref = withBase(tour.editableSheetPath || `/itinerary/${tour.slug}/`)
 const editHref = `${sheetHref}?edit=1`;
 const pdfHref = tour.itineraryPdfPath ? withBase(tour.itineraryPdfPath) : '';
 const docUrl = tour.itineraryDocUrl || '';
-const regFormUrl = tour.guestRegistrationFormUrl || '';
-const regEmbedUrl = tour.guestRegistrationEmbedUrl || '';
 
 const copy =
   lang === 'ka'
@@ -27,12 +25,6 @@ const copy =
         openDoc: '📝 გახსენი Google Doc ბროშურა ↗',
         openSheet: '📄 გახსენი დასაბეჭდი ვერსია',
         editSheet: '✏️ პროგრამის ჩასწორება / მორგება',
-        regBadge: 'წინასწარი რეგისტრაცია · ~45 წმ',
-        regHeading: 'სტუმრის სარეგისტრაციო ფორმა (ეროვნული პარკისთვის)',
-        regLead:
-          'გთხოვთ შეავსოთ ეს სწრაფი მობილური ფორმა ლაშქრობამდე (Google-ში შესვლა საჭირო არ არის). მონაცემები გამოიყენება მხოლოდ ეროვნულ პარკში რეგისტრაციისა და უსაფრთხოებისთვის.',
-        regBtn: '📋 გახსენი ფორმა სრულ ეკრანზე ↗',
-        regIframeTitle: 'Guest Registration Form — Minimalism Tours Georgia',
       }
     : lang === 'pl'
     ? {
@@ -44,12 +36,6 @@ const copy =
         openDoc: '📝 Otwórz broszurę Google Doc ↗',
         openSheet: '📄 Otwórz kartę do druku',
         editSheet: '✏️ Edytuj / dopasuj plan',
-        regBadge: 'Rejestracja przed wyjazdem · ~45 sek',
-        regHeading: 'Formularz rejestracji gościa (Wstęp do Parku Narodowego)',
-        regLead:
-          'Wypełnij ten szybki formularz przed wyjściem na szlak (bez logowania Google). Dane służą wyłącznie do rejestracji w Parku Narodowym i bezpieczeństwa na trasie.',
-        regBtn: '📋 Otwórz formularz na pełnym ekranie ↗',
-        regIframeTitle: 'Formularz rejestracji gościa — Minimalism Tours Georgia',
       }
     : lang === 'uk'
     ? {
@@ -61,12 +47,6 @@ const copy =
         openDoc: '📝 Відкрити брошуру Google Doc ↗',
         openSheet: '📄 Відкрити версію для друку',
         editSheet: '✏️ Редагувати / адаптувати план',
-        regBadge: 'Передпохідна реєстрація · ~45 сек',
-        regHeading: 'Форма реєстрації гостя (Вхід до Національного парку)',
-        regLead:
-          'Будь ласка, заповніть цю швидку мобільну форму перед походом (вхід у Google не потрібен). Ваші дані використовуються лише для реєстрації в Національному парку та безпеки на маршруті.',
-        regBtn: '📋 Відкрити форму на весь екран ↗',
-        regIframeTitle: 'Форма реєстрації гостя — Minimalism Tours Georgia',
       }
     : lang === 'he'
     ? {
@@ -78,12 +58,6 @@ const copy =
         openDoc: '📝 פתיחת עלון Google Doc ↗',
         openSheet: '📄 פתיחת גרסת הדפסה',
         editSheet: '✏️ עריכה והתאמת המסלול',
-        regBadge: 'רישום מוקדם · ~45 שנ׳',
-        regHeading: 'טופס רישום אורחים (כניסה לפארק הלאומי)',
-        regLead:
-          'נא למלא טופס מהיר וידידותי לנייד לפני היציאה למסלול (ללא צורך בהתחברות ל-Google). הפרטים משמשים אך ורק לרישום בפארק הלאומי ולבטיחות בטיול.',
-        regBtn: '📋 פתיחת הטופס במסך מלא ↗',
-        regIframeTitle: 'טופס רישום אורחים — Minimalism Tours Georgia',
       }
     : lang === 'ar'
     ? {
@@ -95,12 +69,6 @@ const copy =
         openDoc: '📝 فتح كتيّب Google Doc ↗',
         openSheet: '📄 عرض نسخة الطباعة',
         editSheet: '✏️ تعديل وتخصيص المسار',
-        regBadge: 'التسجيل قبل الرحلة · ~45 ثانية',
-        regHeading: 'نموذج تسجيل الضيوف (دخول المنتزه الوطني)',
-        regLead:
-          'يرجى تعبئة هذا النموذج السريع قبل المشي (لا حاجة لتسجيل الدخول إلى Google). تُستخدم بياناتك فقط لتسجيل المنتزه الوطني الجورجي وسلامة المسار.',
-        regBtn: '📋 فتح النموذج بملء الشاشة ↗',
-        regIframeTitle: 'نموذج تسجيل الضيوف — Minimalism Tours Georgia',
       }
     : {
         badge: 'Tour Documents & Editable Sheet',
@@ -111,12 +79,6 @@ const copy =
         openDoc: '📝 View Google Doc Brochure ↗',
         openSheet: '📄 View Printable Sheet',
         editSheet: '✏️ Customize / Edit Itinerary',
-        regBadge: 'Pre-Trip Registration · ~45 sec',
-        regHeading: 'Guest Registration Form (National Park Entry)',
-        regLead:
-          'Please complete this quick mobile-friendly form before your hike (no Google Sign-In required). Your details are used solely for Georgian National Park registration and trail safety.',
-        regBtn: '📋 Open Form in Full Screen ↗',
-        regIframeTitle: 'Guest Registration Form — Minimalism Tours Georgia',
       };
 ---
 
@@ -159,37 +121,6 @@ const copy =
   </div>
 </section>
 
-{
-  regFormUrl && (
-    <section class="detail-block guest-reg-card" id="guest-registration-form" aria-labelledby="guest-reg-heading">
-      <div class="tour-docs-head">
-        <span class="badge badge-forest">{copy.regBadge}</span>
-        <h2 id="guest-reg-heading">{copy.regHeading}</h2>
-        <p>{copy.regLead}</p>
-      </div>
-
-      <div class="tour-docs-actions">
-        <a class="btn btn-forest btn-sm" href={regFormUrl} target="_blank" rel="noopener noreferrer">
-          {copy.regBtn}
-        </a>
-      </div>
-
-      {regEmbedUrl && (
-        <div class="guest-reg-embed">
-          <iframe
-            src={regEmbedUrl}
-            title={copy.regIframeTitle}
-            width="100%"
-            height="760"
-            loading="lazy"
-          >
-            Loading…
-          </iframe>
-        </div>
-      )}
-    </section>
-  )
-}
 
 <style>
   .tour-docs-card {
@@ -246,36 +177,4 @@ const copy =
     border: 0;
   }
 
-  .guest-reg-card {
-    background: linear-gradient(155deg, #f7f8f5 0%, #eaf2e8 100%);
-    border: 1px solid var(--border-strong, #d5ddd6);
-    border-radius: var(--radius-xl, 1rem);
-    padding: 1.35rem 1.5rem;
-    display: grid;
-    gap: 1rem;
-  }
-
-  .guest-reg-embed {
-    border: 1px solid #d5ddd6;
-    border-radius: 0.75rem;
-    background: #ffffff;
-    overflow: hidden;
-  }
-
-  .guest-reg-embed iframe {
-    display: block;
-    width: 100%;
-    height: 760px;
-    border: 0;
-  }
-
-  @media (max-width: 40rem) {
-    .guest-reg-card {
-      padding: 1.1rem;
-    }
-
-    .guest-reg-embed iframe {
-      height: 680px;
-    }
-  }
 </style>

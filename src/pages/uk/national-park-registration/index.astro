@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import NationalParkRegistrationPage from '../../../components/NationalParkRegistrationPage.astro';
+import { SITE } from '../../../data/site';
+---
+
+<BaseLayout
+  title={`Форма реєстрації гостя — Національний парк | ${SITE.brandName}`}
+  description="Швидка 45-секундна форма реєстрації для входу до Національного парку Грузії (без входу в Google)."
+  canonicalPath="/uk/national-park-registration/"
+  alternateEnPath="/national-park-registration/"
+  alternateKaPath="/ka/national-park-registration/"
+  alternatePlPath="/pl/national-park-registration/"
+  alternateUkPath="/uk/national-park-registration/"
+  alternateHePath="/he/national-park-registration/"
+  alternateArPath="/ar/national-park-registration/"
+  lang="uk"
+  minimalShell={true}
+>
+  <NationalParkRegistrationPage lang="uk" />
+</BaseLayout>

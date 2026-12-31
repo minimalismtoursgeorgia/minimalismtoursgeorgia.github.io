@@ -621,6 +621,110 @@ function initHeaderOverflowGuard() {
   checkFit();
 }
 
+function initFooterDropdownsAndShareCopy() {
+  const wraps = Array.from(document.querySelectorAll<HTMLElement>('[data-footer-dropdown]'));
+  const closeAll = (except?: HTMLElement) => {
+    wraps.forEach((wrap) => {
+      if (wrap === except) return;
+      const trigger = wrap.querySelector<HTMLButtonElement>('.footer-reg-trigger');
+      const panel = wrap.querySelector<HTMLElement>('.footer-reg-panel');
+      if (panel) panel.hidden = true;
+      trigger?.setAttribute('aria-expanded', 'false');
+    });
+  };
+
+  wraps.forEach((wrap) => {
+    const trigger = wrap.querySelector<HTMLButtonElement>('.footer-reg-trigger');
+    const panel = wrap.querySelector<HTMLElement>('.footer-reg-panel');
+    if (!trigger || !panel) return;
+
+    trigger.addEventListener('click', () => {
+      const opening = panel.hidden;
+      closeAll(opening ? wrap : undefined);
+      panel.hidden = !opening;
+      trigger.setAttribute('aria-expanded', String(opening));
+    });
+
+    wrap.addEventListener('focusout', (e) => {
+      const related = e.relatedTarget;
+      if (related instanceof Node && !wrap.contains(related)) {
+        panel.hidden = true;
+        trigger.setAttribute('aria-expanded', 'false');
+      }
+    });
+  });
+
+  if (wraps.length) {
+    document.addEventListener('pointerdown', (e) => {
+      const target = e.target;
+      if (!(target instanceof Node)) return;
+      wraps.forEach((wrap) => {
+        const panel = wrap.querySelector<HTMLElement>('.footer-reg-panel');
+        if (panel && !panel.hidden && !wrap.contains(target)) {
+          panel.hidden = true;
+          wrap.querySelector<HTMLButtonElement>('.footer-reg-trigger')?.setAttribute('aria-expanded', 'false');
+        }
+      });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      wraps.forEach((wrap) => {
+        const panel = wrap.querySelector<HTMLElement>('.footer-reg-panel');
+        const trigger = wrap.querySelector<HTMLButtonElement>('.footer-reg-trigger');
+        if (panel && !panel.hidden) {
+          const hadFocus = document.activeElement && panel.contains(document.activeElement);
+          panel.hidden = true;
+          trigger?.setAttribute('aria-expanded', 'false');
+          if (hadFocus) trigger?.focus();
+        }
+      });
+    });
+  }
+
+  document.addEventListener('click', async (e) => {
+    const btn = (e.target as Element | null)?.closest<HTMLButtonElement>('[data-copy-share-url]');
+    if (!btn) return;
+    const url = btn.getAttribute('data-copy-share-url');
+    if (!url) return;
+
+    let copied = false;
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(url);
+        copied = true;
+      }
+    } catch {
+      copied = false;
+    }
+
+    if (!copied) {
+      const ta = document.createElement('textarea');
+      ta.value = url;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        copied = document.execCommand('copy');
+      } finally {
+        ta.remove();
+      }
+    }
+
+    const original = btn.dataset.origLabel || btn.textContent || '';
+    btn.dataset.origLabel = original;
+    const copiedLabel = btn.getAttribute('data-copied-label') || '✓ Copied';
+    btn.textContent = copiedLabel;
+    btn.setAttribute('data-copied', 'true');
+    window.setTimeout(() => {
+      btn.textContent = original;
+      btn.removeAttribute('data-copied');
+    }, 2000);
+  });
+}
+
 initHeaderShrinkFallback();
 initDialogFallbacks();
 initAccessibleFormValidation();
@@ -628,4 +732,5 @@ initQuickInquiryModal();
 initMobileLangMenu();
 initNavDropdowns();
 initHeaderOverflowGuard();
+initFooterDropdownsAndShareCopy();
 initAnalyticsTracking();
