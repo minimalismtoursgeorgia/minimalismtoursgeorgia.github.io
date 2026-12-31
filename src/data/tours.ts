@@ -779,16 +779,12 @@ export const TOURS: Tour[] = [
       { minPax: 4, maxPax: 4, label: '4 people', adultEur: 108, childEur: 88 },
       { minPax: 5, maxPax: 8, label: '5–8 people', adultEur: 95, childEur: 78 },
     ],
-    heroImage: '/images/mtirala-2day.webp',
-    heroAlt: 'Wooden A-frame mountain shelter surrounded by misty Colchic beech trees in Mtirala National Park',
+    heroImage: '/images/mtirala-shelter-group-ferns-1.webp',
+    heroAlt: 'Small hiking group stepping through bright green ferns into misty rainforest on the Mtirala trail',
     gallery: [
       {
         src: '/images/mtirala-2day.webp',
         alt: 'A-frame mountain shelter glowing softly in misty Colchic rainforest',
-      },
-      {
-        src: '/images/mtirala-hero.webp',
-        alt: 'Lower waterfall canyon inside Mtirala National Park',
       },
       {
         src: '/images/mtirala-shelter-fog-beech-1.webp',
