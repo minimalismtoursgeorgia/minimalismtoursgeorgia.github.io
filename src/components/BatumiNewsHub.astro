@@ -861,8 +861,191 @@ const historyList = isPl
     })
   : BATUMI_EVENT_HISTORY;
 
-const recentHistory = historyList.slice(0, 5);
-const olderHistory = historyList.slice(5);
+const guestFieldGuide = isKa
+  ? {
+      eyebrow: 'პრაქტიკული გზამკვლევი სტუმრებისთვის',
+      heading: 'რა უნდა იცოდეთ ბათუმში ყოფნისას',
+      items: [
+        {
+          kicker: 'ტრანსპორტი',
+          title: 'ქალაქში და მთაში გადაადგილება',
+          detail:
+            'ბათუმის აეროპორტიდან ცენტრამდე ~15–20 წუთია (ტაქსი ან ავტობუსი Batumicard-ით). გოდერძიზე ზამთარში ასვლა მხოლოდ ხულოს მხრიდან 4x4 ავტომობილით და ჯაჭვებითაა შესაძლებელი.',
+        },
+        {
+          kicker: 'ამინდი და ტანსაცმელი',
+          title: 'ზღვაზე რბილი, მთაში მკაცრი ზამთარი',
+          detail:
+            'ბათუმში ზამთარში 5–12°C-ია და ნესტიანია — წაიღეთ წყალგაუმტარი ქურთუკი და კომფორტული ფეხსაცმელი. გოდერძიზე -2°C-დან -9°C-მდეა და ღრმა თოვლია.',
+        },
+        {
+          kicker: 'გადახდა და კავშირი',
+          title: 'ბარათი, ნაღდი ლარი და SIM/eSIM',
+          detail:
+            'ბარათით გადახდა თითქმის ყველგან მუშაობს, თუმცა საახალწლო ჯიხურებსა და მთის სოფლებში მცირე ლარი გამოგადგებათ. მთიან აჭარაში საუკეთესო დაფარვა Magti-სა და Silknet-ს აქვს.',
+        },
+        {
+          kicker: 'უსაფრთხოება',
+          title: 'გადაუდებელი დახმარება და დაზღვევა',
+          detail:
+            'ერთიანი გადაუდებელი ნომერია 112 (ინგლისურენოვანი ოპერატორით). თან იქონიეთ 30,000 ₾ სამოგზაურო დაზღვევის პოლისი (PDF ან ბეჭდური) და მოგვწერეთ WhatsApp-ში გზების სტატუსზე.',
+        },
+      ],
+    }
+  : isPl
+  ? {
+      eyebrow: 'Praktyczny poradnik dla gości',
+      heading: 'Co warto wiedzieć podczas pobytu w Batumi',
+      items: [
+        {
+          kicker: 'Transport',
+          title: 'Miasto i dojazd w góry 4x4',
+          detail:
+            'Z lotniska w Batumi do centrum jedzie się ~15–20 min (taksówka lub autobus z Batumicard). Zimą do Goderdzi wjedziesz wyłącznie od strony Khulo autem 4x4 z łańcuchami.',
+        },
+        {
+          kicker: 'Pogoda i ubiór',
+          title: 'Łagodne wybrzeże, mroźne góry',
+          detail:
+            'Zimą w Batumi jest 5–12°C i wilgotno — zabierz kurtkę przeciwdeszczową i wygodne buty. W Goderdzi panuje od -2°C do -9°C i głęboki śnieg.',
+        },
+        {
+          kicker: 'Płatności i internet',
+          title: 'Karty, gotówka GEL i SIM/eSIM',
+          detail:
+            'Karty działają niemal wszędzie, ale drobna gotówka w GEL przyda się na stoiskach Wioski Noworocznej i w wioskach górskich. W górach Adżarii najlepszy zasięg mają Magti i Silknet.',
+        },
+        {
+          kicker: 'Bezpieczeństwo',
+          title: 'Numer alarmowy 112 i ubezpieczenie',
+          detail:
+            'Jednolity numer ratunkowy w Gruzji to 112 (obsługa po angielsku). Miej przy sobie polisę min. 30 000 GEL (PDF lub druk) — w sprawie dróg i pogody napisz do nas na WhatsApp.',
+        },
+      ],
+    }
+  : isUk
+  ? {
+      eyebrow: 'Практичний гід для гостей',
+      heading: 'Що корисно знати під час перебування в Батумі',
+      items: [
+        {
+          kicker: 'Транспорт',
+          title: 'Місто та гірський доїзд 4x4',
+          detail:
+            'З аеропорту Батумі до центру ~15–20 хв (таксі або автобус із Batumicard). Взимку до Годердзі можна дістатися лише з боку Хуло на 4x4 із ланцюгами.',
+        },
+        {
+          kicker: 'Погода та одяг',
+          title: 'М’яке узбережжя, сніжні гори',
+          detail:
+            'Узимку в Батумі 5–12°C та волого — візьміть водонепроникну куртку й зручне взуття. У Годердзі від -2°C до -9°C і глибокий сніг.',
+        },
+        {
+          kicker: 'Оплата і зв’язок',
+          title: 'Картки, готівка GEL і SIM/eSIM',
+          detail:
+            'Картки приймають майже всюди, але трохи готівки в GEL знадобиться на ятках Новорічного містечка та в гірських селах. Найкраще покриття в горах мають Magti та Silknet.',
+        },
+        {
+          kicker: 'Безпека',
+          title: 'Екстрений номер 112 і страхування',
+          detail:
+            'Єдиний номер екстреної допомоги — 112 (є англомовний оператор). Тримайте при собі поліс від 30 000 GEL і пишіть нам у WhatsApp для перевірки доріг.',
+        },
+      ],
+    }
+  : isHe
+  ? {
+      eyebrow: 'מדריך שימושי לאורחים',
+      heading: 'דברים חשובים לדעת בבטומי',
+      items: [
+        {
+          kicker: 'תחבורה',
+          title: 'התניידות בעיר ובדרך להרים',
+          detail:
+            'משדה התעופה של בטומי למרכז כ-15–20 דקות (מונית או אוטובוס עם Batumicard). בחורף לגודרדזי מגיעים אך ורק דרך חולו ברכב 4x4 עם שרשראות שלג.',
+        },
+        {
+          kicker: 'מזג אוויר וציוד',
+          title: 'חוף מתון מול שלג בהרים',
+          detail:
+            'בחורף בבטומי 5–12°C ולח — כדאי להביא מעיל עמיד לגשם ונעלי הליכה נוחות. בגודרדזי הטמפרטורה היא בין -2°C ל-9°C- עם שלג עמוק.',
+        },
+        {
+          kicker: 'כסף ותקשורת',
+          title: 'אשראי, מזומן (GEL) ו-eSIM',
+          detail:
+            'כרטיסי אשראי מתקבלים כמעט בכל מקום, אך כדאי להחזיק מעט מזומן בלארי לדוכני כפר השנה החדשה וכפרים בהרים. באג׳רה הקליטה הטובה ביותר היא ב-Magti ו-Silknet.',
+        },
+        {
+          kicker: 'בטיחות',
+          title: 'חירום 112 וביטוח חובה',
+          detail:
+            'מספר החירום הארצי הוא 112 (מענה באנגלית). שמרו עותק של ביטוח הנסיעות (מינימום 30,000 GEL) ופנו אלינו ב-WhatsApp למצב דרכים ורכבלים.',
+        },
+      ],
+    }
+  : isAr
+  ? {
+      eyebrow: 'دليل عملي للزوار',
+      heading: 'ما تحتاج معرفته أثناء إقامتك في باتومي',
+      items: [
+        {
+          kicker: 'المواصلات',
+          title: 'التنقل داخل المدينة وإلى الجبال',
+          detail:
+            'يبعد مطار باتومي نحو 15–20 دقيقة عن الوسط (تاكسي أو حافلة ببطاقة Batumicard). في الشتاء لا يمكن الوصول إلى غوديردزي إلا عبر خولو بسيارة 4x4 وسلاسل الثلج.',
+        },
+        {
+          kicker: 'الطقس والملابس',
+          title: 'ساحل معتدل وجبال باردة',
+          detail:
+            'تتراوح الحرارة شتاءً في باتومي بين 5 و12 درجة مع رطوبة — احمل معطفاً مقاوماً للمطر وحذاءً مريحاً. في غوديردزي بين -2 و-9 درجات مع ثلوج كثيفة.',
+        },
+        {
+          kicker: 'الدفع والاتصال',
+          title: 'البطاقات ونقد GEL وشريحة SIM/eSIM',
+          detail:
+            'تُقبل البطاقات في معظم الأماكن، ويُفضّل حمل مبلغ نقدي بسيط بعملة لاري لأكشاك قرية رأس السنة والقرى الجبلية. أفضل تغطية جبلية عبر Magti وSilknet.',
+        },
+        {
+          kicker: 'السلامة',
+          title: 'الطوارئ 112 والتأمين الإلزامي',
+          detail:
+            'رقم الطوارئ الموحّد هو 112 (يتوفر مشغلون باللغة الإنجليزية). احتفظ بنسخة من تأمين السفر (30,000 لاري كحد أدنى) وراسلنا عبر واتساب لحالة الطرق.',
+        },
+      ],
+    }
+  : {
+      eyebrow: 'Practical Guest Field Guide',
+      heading: 'Good to Know While You Are in Batumi',
+      items: [
+        {
+          kicker: 'Getting Around',
+          title: 'City transit & winter 4×4 access',
+          detail:
+            'Batumi Airport to the center takes ~15–20 min by Bolt/taxi or city bus (tap Batumicard). In winter, Goderdzi is reachable ONLY from the Batumi/Khulo side with 4×4, winter tires, and chains.',
+        },
+        {
+          kicker: 'Weather & Packing',
+          title: 'Mild damp coast vs. alpine snow',
+          detail:
+            'Coastal Batumi winter averages 5–12°C and can be breezy or rainy—pack a waterproof shell and comfortable walking shoes. Goderdzi runs -2°C to -9°C with deep powder.',
+        },
+        {
+          kicker: 'Money & Connectivity',
+          title: 'Cards, small GEL cash & eSIM',
+          detail:
+            'Bank cards work almost everywhere in Batumi, but small GEL cash is handy for New Year’s Village stalls, buses, and mountain villages. Magti and Silknet give the strongest Adjara highland signal.',
+        },
+        {
+          kicker: 'Safety & Support',
+          title: 'Emergency 112 & entry insurance',
+          detail:
+            'Georgia’s unified emergency number is 112 (English-speaking dispatch). Keep a PDF or printed copy of your 30,000 GEL travel insurance policy, and message our WhatsApp desk for live road or cable-car status.',
+        },
+      ],
+    };
 ---
 
 <section class="vb-hero">
@@ -1232,6 +1415,24 @@ const olderHistory = historyList.slice(5);
         ))
       }
     </div>
+
+    <div class="vb-field-guide" id="guest-field-guide">
+      <div class="vb-field-guide-head">
+        <span class="vb-plan-kicker">{guestFieldGuide.eyebrow}</span>
+        <h3>{guestFieldGuide.heading}</h3>
+      </div>
+      <div class="vb-field-guide-grid">
+        {
+          guestFieldGuide.items.map((guide) => (
+            <article class="vb-field-guide-item">
+              <span class="vb-plan-kicker">{guide.kicker}</span>
+              <h4>{guide.title}</h4>
+              <p>{guide.detail}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
   </div>
 </section>
 
@@ -1248,7 +1449,7 @@ const olderHistory = historyList.slice(5);
 
     <ol class="history-timeline">
       {
-        recentHistory.map((entry) => {
+        historyList.map((entry) => {
           const kindLabel = l(BATUMI_HISTORY_KIND_LABELS[entry.kind]);
 
           return (
@@ -1274,40 +1475,6 @@ const olderHistory = historyList.slice(5);
         })
       }
     </ol>
-
-    {
-      olderHistory.length > 0 && (
-        <details class="history-archive-toggle">
-          <summary>{copy.historyOlderSummary}</summary>
-          <ol class="history-timeline history-timeline-archive">
-            {olderHistory.map((entry) => {
-              const kindLabel = l(BATUMI_HISTORY_KIND_LABELS[entry.kind]);
-
-              return (
-                <li id={entry.id} class="history-item" data-kind={entry.kind}>
-                  <div class="history-row">
-                    <div class="history-meta">
-                      <time class="history-date" datetime={entry.isoDate}>
-                        {l(entry.dateLabel)}
-                      </time>
-                      <span class="history-kind">{kindLabel}</span>
-                      {entry.nextEdition && <span class="history-next">{l(entry.nextEdition)}</span>}
-                    </div>
-                    <h3>{l(entry.title)}</h3>
-                    <p>{l(entry.summary)}</p>
-                    {entry.relatedSlug && (
-                      <a class="history-related-link" href={`#${entry.relatedSlug}`}>
-                        {copy.historyViewRelated}
-                      </a>
-                    )}
-                  </div>
-                </li>
-              );
-            })}
-          </ol>
-        </details>
-      )
-    }
   </div>
 </section>
 
@@ -2373,6 +2540,64 @@ const olderHistory = historyList.slice(5);
   .vb-read-more:hover {
     color: #b13f2e;
     text-decoration: underline;
+  }
+
+  .vb-field-guide {
+    max-width: 66rem;
+    margin: clamp(2.5rem, 5vw, 3.75rem) auto 0;
+    padding-top: clamp(2rem, 4vw, 2.75rem);
+    border-top: 1px solid rgba(22, 50, 74, 0.16);
+  }
+
+  .vb-field-guide-head {
+    margin-bottom: 1.5rem;
+  }
+
+  .vb-field-guide-head h3 {
+    font-family: var(--font-sans);
+    font-size: clamp(1.25rem, 2.1vw, 1.55rem);
+    font-weight: 700;
+    color: #16324a;
+    margin: 0.25rem 0 0;
+  }
+
+  .vb-field-guide-grid {
+    display: grid;
+    gap: 1.5rem 2rem;
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 40rem) {
+    .vb-field-guide-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .vb-field-guide-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .vb-field-guide-item {
+    display: grid;
+    gap: 0.35rem;
+    align-content: start;
+  }
+
+  .vb-field-guide-item h4 {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 700;
+    color: #16324a;
+    margin: 0;
+  }
+
+  .vb-field-guide-item p {
+    margin: 0;
+    font-size: 0.89rem;
+    line-height: 1.55;
+    color: #25435d;
   }
 
   /* 5) Minimal Editorial Archive & History Timeline */

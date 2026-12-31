@@ -90,13 +90,13 @@ export interface BatumiHistoryEntry {
 }
 
 export const BATUMI_NEWS_META = {
-  lastVerifiedIso: '2026-12-25',
-  lastVerifiedEn: 'December 25, 2026',
-  lastVerifiedKa: '25 დეკემბერი, 2026',
-  lastVerifiedPl: '25 grudnia 2026',
-  lastVerifiedUk: '25 грудня 2026',
-  lastVerifiedHe: '25 בדצמבר 2026',
-  lastVerifiedAr: '25 ديسمبر 2026',
+  lastVerifiedIso: '2026-12-31',
+  lastVerifiedEn: 'December 31, 2026',
+  lastVerifiedKa: '31 დეკემბერი, 2026',
+  lastVerifiedPl: '31 grudnia 2026',
+  lastVerifiedUk: '31 грудня 2026',
+  lastVerifiedHe: '31 בדצמבר 2026',
+  lastVerifiedAr: '31 ديسمبر 2026',
 } as const;
 
 export const BATUMI_CATEGORY_LABELS: Record<
@@ -262,8 +262,8 @@ export const BATUMI_NEWS_ITEMS: BatumiNewsItem[] = [
     status: 'happening-now',
     featuredOnHome: true,
     dateRange: {
-      en: 'Open Now · Through Jan 7, 2027',
-      ka: 'მიმდინარეობს · 7 იანვრის ჩათვლით',
+      en: 'Open Now · Through Jan 7, 2027 (NYE Tonight)',
+      ka: 'მიმდინარეობს · 7 იანვრის ჩათვლით (დღეს NYE გალა)',
     },
     isoStartDate: '2026-12-25',
     isoEndDate: '2027-01-07',
@@ -272,20 +272,20 @@ export const BATUMI_NEWS_ITEMS: BatumiNewsItem[] = [
       ka: 'ბათუმის „საახალწლო სოფელი“ ევროპის მოედანზე და 7 იანვრამდე პროგრამა',
     },
     summary: {
-      en: 'Europe Square and Memed Abashidze Ave are open daily through Orthodox Christmas on Jan 7 with free holiday markets, kids’ shows, the Dec 31 NYE Gala & fireworks, and Jan 2, 4 & 7 concerts.',
-      ka: '25 დეკემბრიდან 7 იანვრის ჩათვლით ევროპის მოედანსა და მ. აბაშიძის გამზირზე ყოველდღე მუშაობს საახალწლო სოფელი: უფასო კონცერტები, ბაზრობა, 31 დეკემბრის გალა-კონცერტი და 2, 4 და 7 იანვრის საღამოები.',
+      en: 'Europe Square and Memed Abashidze Ave host tonight’s free Dec 31 NYE Gala (Abkhazia State Ensemble, DJ Nugo & midnight fireworks) and stay open daily through Orthodox Christmas on Jan 7 with markets, kids’ shows, and Jan 2, 4 & 7 concerts.',
+      ka: 'ევროპის მოედანსა და მ. აბაშიძის გამზირზე დღეს, 31 დეკემბერს, უფასო საახალწლო გალა-კონცერტი და შუაღამის ფოიერვერკია, ხოლო საახალწლო სოფელი 7 იანვრის ჩათვლით ყოველდღე მუშაობს (2, 4 და 7 იანვრის კონცერტები).',
     },
     keyDetails: {
       en: [
+        'Dec 31 Tonight — NYE Gala & Fireworks: Official open-air New Year’s Eve Gala Concert at Europe Square featuring the Abkhazia State Ensemble, DJ Nugo, and midnight Black Sea fireworks; indoor Batumi NYE nights on TKT.ge include Restaurant Atlantis Gala Dinner, New Year at KIBE (MOLEN Batumi, Jan 1 from 01:00), Teatro Batumi (Ilkay Sencan + show-ballet), Rooms Hotel Batumi, Sheraton 360 Sky Bar, Le Méridien, and Lumi.',
         'Open daily Dec 25 – Jan 7: Local food & warm wine huts, handmade craft market, daytime children’s animators & fairy-tale characters, and evening live bands.',
-        'Dec 31 – Jan 1: Official open-air New Year’s Eve Gala Concert at Europe Square with midnight Black Sea fireworks; indoor NYE dinners & shows at Teatro Batumi (Ilkay Sencan live + show-ballet), Rooms Hotel Batumi, Sheraton 360 Sky Bar, Le Méridien, and Lumi.',
         'Jan 2: Europe Square live concert featuring Niuvani.',
         'Jan 4: Europe Square live concert featuring Lazare Adamia.',
         'Jan 7 (Orthodox Christmas Finale): Grand closing concert at Europe Square with Liza Bagrationi, Nato Metonidze, and Kote Kipiani.',
       ],
       ka: [
+        '31 დეკემბერი (დღეს) — გალა-კონცერტი და ფოიერვერკი: მთავარი უფასო საახალწლო გალა-კონცერტი ევროპის მოედანზე (აფხაზეთის სახელმწიფო ანსამბლი, DJ Nugo) და შუაღამის ფოიერვერკი; დახურულ სივრცეებში (TKT.ge) — Restaurant Atlantis გალა-ვახშამი, KIBE (MOLEN Batumi, 1 იან. 01:00-დან), Teatro Batumi (Ilkay Sencan + შოუ-ბალეტი), Rooms Hotel Batumi, Sheraton 360 Sky Bar, Le Méridien და Lumi.',
         'ყოველდღე 25 დეკემბრიდან 7 იანვრის ჩათვლით: გასტრონომიული და ხელნაკეთი ჯიხურები ევროპის მოედანსა და მემედ აბაშიძის გამზირზე, საბავშვო პროგრამები (ანიმატორები, ზღაპრის გმირები) და საღამოს კონცერტები.',
-        '31 დეკემბერი – 1 იანვარი: მთავარი საახალწლო გალა-კონცერტი ევროპის მოედანზე და შუაღამის ფოიერვერკი; დახურულ სივრცეებში საახალწლო პროგრამები — Teatro Batumi (Ilkay Sencan + შოუ-ბალეტი), Rooms Hotel Batumi, Sheraton 360 Sky Bar, Le Méridien და Lumi.',
         '2 იანვარი: კონცერტი ევროპის მოედანზე — Niuvani.',
         '4 იანვარი: კონცერტი ევროპის მოედანზე — ლაზარე ადამია.',
         '7 იანვარი (შობის ფინალი): სეზონის დახურვის დიდი საშობაო კონცერტი ევროპის მოედანზე ლიზა ბაგრატიონის, ნატო მეტონიძის და კოტე ყიფიანის მონაწილეობით.',
@@ -321,42 +321,42 @@ export const BATUMI_NEWS_ITEMS: BatumiNewsItem[] = [
     status: 'happening-now',
     featuredOnHome: true,
     dateRange: {
-      en: 'Dec 25, 2026 – Jan 31, 2027',
-      ka: '25 დეკემბერი, 2026 – 31 იანვარი, 2027',
+      en: 'Dec 31, 2026 – Feb 2027 (TKT.ge & Biletebi.ge)',
+      ka: '31 დეკემბერი, 2026 – თებერვალი, 2027 (TKT.ge / Biletebi.ge)',
     },
-    isoStartDate: '2026-12-25',
-    isoEndDate: '2027-01-31',
+    isoStartDate: '2026-12-31',
+    isoEndDate: '2027-02-25',
     title: {
-      en: 'January 2027 Concerts, STAR Circus, Old New Year & Winter Stage',
-      ka: 'იანვარი 2027: კონცერტები, STAR Circus, ძველით ახალი წელი და თეატრი',
+      en: 'Jan–Feb 2027 Batumi Stage: TKT.ge & Biletebi.ge Lineup, Circus & Drama Theatre',
+      ka: 'იანვარი–თებერვალი 2027 ბათუმში: TKT.ge და Biletebi.ge აფიშა, ცირკი და თეატრი',
     },
     summary: {
-      en: 'Full Batumi stage calendar through late January: STAR Circus (through Jan 17), Tamara Gverdtsiteli (Jan 6), Rooms & Kultura live shows (Jan 1–10), Old New Year / Bedoba (Jan 13–14), Teatro (Jan 23), and winter theatre.',
-      ka: 'ბათუმის საკონცერტო და თეატრალური კალენდარი იანვრის ბოლომდე: STAR Circus (17 იანვრამდე), თამარ გვერდწითელი (6 იანვარი), Rooms და Kultura (1–10 იანვარი), ძველით ახალი წელი (13–14 იანვარი) და Teatro (23 იანვარი).',
+      en: 'Batumi-only listings from TKT.ge and Biletebi.ge: KIBE NYE clubbing, Mamaflex & Salio at Rooms (Jan 1–2), Vertepi Christmas play at Pushka (Jan 4–6), Tamara Gverdtsiteli (Jan 6), Zero People (Jan 10), STAR Circus (through Jan 17), and Batumi Drama Theatre winter premieres (Jan 14 – Feb 25).',
+      ka: 'მხოლოდ ბათუმის აფიშა TKT.ge-დან და Biletebi.ge-დან: KIBE NYE, Mamaflex & Salio Rooms-ში (1–2 იან.), „ვერტეპი“ Pushka-ში (4–6 იან.), თამარ გვერდწითელი (6 იან.), Zero People (10 იან.), STAR Circus (17 იან.-მდე) და დრამატული თეატრის პრემიერები (14 იან. – 25 თებ.).',
     },
     keyDetails: {
       en: [
-        'Through Jan 17 — STAR Circus Georgia (Batumi Circus Arena): Animal-free international New Year show with acrobats, illusionists & clowns from Brazil, Africa, Ukraine, Turkey & Hungary (TKT.ge / Biletebi.ge).',
-        'Jan 1–2 (22:00) — Mamaflex & Salio New Year’s Live at Rooms Hotel Batumi; Jan 2 — Pavel Fakhrtdinov live at Kultura (22 Noe Zhordania St).',
-        'Jan 6 (19:00) — Tamara Gverdtsiteli Solo Concert with live band at Batumi State Music Center; Jan 10 (20:00) — Zero People (“Zerozhdestvo”) at Kultura Batumi.',
-        'Jan 13–14 (Old New Year / Bedoba): Traditional Georgian Old New Year dinners, folk & acoustic nights across Batumi hotels, wine bars, and lounges (Rooms, Le Méridien, Radisson Umami, Teatro).',
-        'Jan 23 & Mid–Late Jan: Teatro Batumi hosts winter show-ballets and guest DJ sets (Lizwi in early Jan; Linda on Jan 23), while Batumi Ilia Chavchavadze Drama Theatre and Puppet & Youth Theatre (Mary Poppins Returns in early Jan) run winter repertory.',
+        'Through Jan 17 — STAR Circus Georgia (Batumi Circus Arena · Biletebi.ge / TKT.ge): Animal-free international New Year show with acrobats, illusionists & clowns from Brazil, Africa, Ukraine, Turkey & Hungary.',
+        'Jan 1–2 (TKT.ge) — KIBE (MOLEN Batumi, starts Jan 1 at 01:00) electronic multi-stage New Year night; MAMAFLEX & SALIO with Luka Baramishvili at Rooms Hotel Batumi (21:00–22:00); Pavel Fakhrtdinov at Kultura (Jan 2).',
+        'Jan 4–6 (TKT.ge) — Christmas play “Vertepi” by Theatre La Pushkin at Pushka Art Space, Batumi; Jan 6 (19:00) — Tamara Gverdtsiteli solo concert at Batumi State Music Center; Jan 10 (20:00) — Zero People (“Zerozhdestvo”) at Kultura.',
+        'Jan 13–14 (Old New Year / Bedoba) & Jan 23 — Festive dinners and live acoustic/DJ nights across Batumi (Rooms, Le Méridien, Radisson Umami, Teatro hosting Linda on Jan 23).',
+        'Jan 14 – Feb 25 — Batumi Drama Theatre (Biletebi.ge): Flight LP 43-20 (16+, Jan 14–Feb 6, from 10 GEL), The Spineless One (Jan 17–Feb 12, 25 GEL), House in the Clouds (Jan 22–Feb 25, 25 GEL), Diaries of “A” (16+, Jan 24–Feb 7, 25 GEL), and Premiere: Queen Margot: Tour de Nesle (18+, Jan 30–Feb 18, from 10 GEL).',
       ],
       ka: [
-        '17 იანვრის ჩათვლით — STAR Circus Georgia (ბათუმის ცირკის არენა): ცხოველების გარეშე საერთაშორისო შოუ ბრაზილიელი, აფრიკელი, უკრაინელი, თურქი და უნგრელი არტისტების მონაწილეობით (ბილეთები TKT.ge / Biletebi.ge).',
-        '1–2 იანვარი (22:00) — Mamaflex & Salio New Year’s Live სასტუმრო Rooms Hotel Batumi-ში; 2 იანვარი — პაველ ფახრტდინოვის კონცერტი სივრცე Kultura-ში (ჟორდანიას ქ. 22).',
-        '6 იანვარი (19:00) — თამარ გვერდწითელის სოლო კონცერტი ბენდთან ერთად ბათუმის სახელმწიფო მუსიკალურ ცენტრში; 10 იანვარი (20:00) — Zero People („Zerozhdestvo“) Kultura Batumi-ში.',
-        '13–14 იანვარი (ძველით ახალი წელი / ბედობა): სადღესასწაულო ვახშმები, ფოლკლორული და ცოცხალი მუსიკის საღამოები ბათუმის რესტორნებსა და სასტუმროებში (Rooms, Le Méridien, Radisson Umami, Teatro).',
-        '23 იანვარი და იანვრის მეორე ნახევარი: Teatro Batumi-ში ზამთრის შოუ-ბალეტები და დიჯეების სეტები (Lizwi იანვრის დასაწყისში, Linda — 23 იანვარს); დრამატულ და თოჯინების თეატრებში („მერი პოპინსი ბრუნდება“ და სხვ.) ზამთრის სპექტაკლები.',
+        '17 იანვრის ჩათვლით — STAR Circus Georgia (ბათუმის ცირკი · Biletebi.ge / TKT.ge): ცხოველების გარეშე საერთაშორისო შოუ ბრაზილიელი, აფრიკელი, უკრაინელი, თურქი და უნგრელი არტისტებით.',
+        '1–2 იანვარი (TKT.ge) — KIBE (MOLEN Batumi, 1 იან. 01:00-დან) ელექტრონული მუსიკის ღამე; MAMAFLEX & SALIO და ლუკა ბარამიშვილი Rooms Hotel Batumi-ში (21:00–22:00); პაველ ფახრტდინოვი Kultura-ში (2 იან.).',
+        '4–6 იანვარი (TKT.ge) — საშობაო სპექტაკლი „ვერტეპი“ (თეატრი ლა პუშკინი, სივრცე Pushka, ბათუმი); 6 იან. (19:00) — თამარ გვერდწითელი მუსიკალურ ცენტრში; 10 იან. (20:00) — Zero People Kultura-ში.',
+        '13–14 იანვარი (ძველით ახალი წელი / ბედობა) და 23 იანვარი — სადღესასწაულო საღამოები ბათუმში (Rooms, Le Méridien, Radisson Umami, Teatro — Linda 23 იანვარს).',
+        '14 იანვარი – 25 თებერვალი — ბათუმის დრამატული თეატრი (Biletebi.ge): „ფრენა LP 43-20“ (16+, 14 იან.–6 თებ., 10 ₾-დან), „უსულგულო“ (17 იან.–12 თებ., 25 ₾), „სახლი ღრუბლებში“ (22 იან.–25 თებ., 25 ₾), „„ა“-ს დღიურები“ (16+, 24 იან.–7 თებ., 25 ₾) და პრემიერა „დედოფალი მარგო: ნელის კოშკი“ (18+, 30 იან.–18 თებ., 10 ₾-დან).',
       ],
     },
     venue: {
-      en: 'Batumi Circus, State Music Center, Rooms, Kultura, Teatro & Drama Theatre',
-      ka: 'ბათუმის ცირკი, მუსიკალური ცენტრი, Rooms, Kultura, Teatro და დრამატული თეატრი',
+      en: 'Batumi Circus, KIBE, Pushka, State Music Center, Rooms, Kultura, Teatro & Drama Theatre',
+      ka: 'ბათუმის ცირკი, KIBE, Pushka, მუსიკალური ცენტრი, Rooms, Kultura, Teatro და დრამატული თეატრი',
     },
     admission: {
-      en: 'Paid tickets via TKT.ge & Biletebi.ge (check exact showtimes daily)',
-      ka: 'ბილეთები იყიდება TKT.ge-სა და Biletebi.ge-ზე (ყოველდღიური აფიშით)',
+      en: 'From 10–25 GEL (Drama Theatre) · TKT.ge & Biletebi.ge',
+      ka: '10–25 ₾-დან (დრამატული თეატრი) · TKT.ge და Biletebi.ge',
     },
     localTip: {
       en: 'Holiday circus matinees (through Jan 17) and Jan 6 / Jan 10 concerts sell out early—ask our WhatsApp desk if you want help finding official tickets or pairing a show with a morning tour.',
@@ -395,14 +395,14 @@ export const BATUMI_NEWS_ITEMS: BatumiNewsItem[] = [
     keyDetails: {
       en: [
         'Lifts & hours: Officially open since Dec 20, operating generally 10:00–17:00 (weather-dependent). The 8-seat Zanka gondola and base magic carpet lead early-season runs while the Chanchakhi chairlift & upper terrain operate as snow depth builds.',
-        'January snow outlook: January and February bring Goderdzi’s deepest, most reliable powder snowpacks thanks to Black Sea moisture.',
+        'January snow & weather outlook: Daytime temps typically run -2°C to -7°C (around -9°C at night), preserving deep, reliable Black Sea powder across ~8+ km of groomed pistes and freeride zones.',
         'Ski passes & live status: Day passes, multi-day tickets, and the MultiSki pass (covering Goderdzi, Gudauri, Bakuriani & Mestia) follow 2026–27 tiered tariffs; verify live lift status every morning on mta.ski.',
         'Critical winter road rule: Goderdzi is ~110–112 km (3–4 hours) from Batumi via Khulo. In winter, the eastern pass toward Akhaltsikhe is closed by snow—approach ONLY from the Batumi/Khulo side with 4x4, winter tires, and snow chains.',
         'Travel insurance reminder: Foreign visitors must hold valid accident/health insurance (min. 30,000 GEL), and winter-sports coverage is advised for off-piste skiing.',
       ],
       ka: [
         'საბაგიროები და გრაფიკი: კურორტი ოფიციალურად გაიხსნა 20 დეკემბერს და მუშაობს ძირითადად 10:00–17:00 (ამინდის მიხედვით). ადრეულ სეზონზე წამყვანია 8-ადგილიანი ზანკას გონდოლა და საბაზისო საბავშვო ხალიჩა, ხოლო ჭანჭახის სავარძელი და ზედა ტრასები თოვლის საფარის მატებასთან ერთად მუშაობს.',
-        'იანვრის თოვლი: იანვარი და თებერვალი გოდერძიზე ტრადიციულად ყველაზე უხვთოვლიანი და ფრაირაიდისთვის საუკეთესო თვეებია.',
+        'იანვრის თოვლი და ამინდი: დღის ტემპერატურა ძირითადად -2°C-დან -7°C-მდეა (ღამით ~-9°C), რაც ~8+ კმ მომზადებულ ტრასებსა და ფრაირაიდის ზონებში ღრმა და ხარისხიან თოვლს ინარჩუნებს.',
         'აბონემენტები და სტატუსი: მოქმედებს დღის, მრავალდღიანი და MultiSki აბონემენტები (გოდერძი, გუდაური, ბაკურიანი, მესტია) 2026–27 დიფერენცირებული ტარიფებით; საბაგიროების ყოველდღიური სტატუსი შეამოწმეთ mta.ski-ზე.',
         'გზის აუცილებელი წესი ზამთარში: გოდერძი ბათუმიდან ~110–112 კმ-შია (3–4 სთ ხულოს გავლით). ზამთარში ახალციხის მხრიდან უღელტეხილი იკეტება — მგზავრობა შესაძლებელია მხოლოდ ბათუმი–ხულოს მხრიდან 4x4 ავტომობილით, ზამთრის საბურავებით და ჯაჭვებით.',
         'უსაფრთხოება: გაითვალისწინეთ სავალდებულო დაზღვევა (მინ. 30,000 ₾); სათხილამუროდ სასურველია ზამთრის სპორტის დაფარვაც.',
@@ -1048,6 +1048,24 @@ export const BATUMI_HISTORY_KIND_LABELS: Record<BatumiHistoryKind, LocalizedText
 };
 
 export const BATUMI_EVENT_HISTORY: BatumiHistoryEntry[] = [
+  {
+    id: 'hist-2026-12-31-nye-update',
+    isoDate: '2026-12-31',
+    dateLabel: {
+      en: 'December 31, 2026',
+      ka: '31 დეკემბერი, 2026',
+    },
+    kind: 'update',
+    title: {
+      en: 'New Year’s Eve Refresh, Full Visible History & Guest Field Guide',
+      ka: '31 დეკემბრის განახლება, სრული ხილული ისტორია და სტუმრის გზამკვლევი',
+    },
+    summary: {
+      en: 'Updated tonight’s Europe Square NYE Gala (Abkhazia State Ensemble, DJ Nugo & midnight fireworks), added verified Batumi-only TKT.ge & Biletebi.ge listings (KIBE, Restaurant Atlantis, Vertepi at Pushka, and Batumi Drama Theatre Jan–Feb 2027 repertory with GEL prices), refreshed Goderdzi winter weather (-2°C to -9°C), made the full 2026 history always visible, and added a practical Guest Field Guide.',
+      ka: 'განახლდა 31 დეკემბრის ევროპის მოედნის გალა-კონცერტი, დაემატა მხოლოდ ბათუმის TKT.ge და Biletebi.ge აფიშა (KIBE, Atlantis, „ვერტეპი“ Pushka-ში და დრამატული თეატრის იან–თებ 2027 რეპერტუარი ფასებით), გოდერძის იანვრის ამინდი (-2°C-დან -9°C-მდე), სრული ხილული ისტორია და სტუმრის გზამკვლევი.',
+    },
+    relatedSlug: 'new-years-village-europe-square',
+  },
   {
     id: 'hist-2026-12-25-jan-update',
     isoDate: '2026-12-25',
