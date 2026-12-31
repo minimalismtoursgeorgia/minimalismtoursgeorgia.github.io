@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-label="Minimalist winter mountain ridges, snow trail, and alpine pines">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e8f1fa" />
+      <stop offset="100%" stop-color="#f7fafd" />
+    </linearGradient>
+    <linearGradient id="ridgeFar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#b9cde2" />
+      <stop offset="100%" stop-color="#d8e5f2" />
+    </linearGradient>
+    <linearGradient id="ridgeMid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6b8eb2" />
+      <stop offset="100%" stop-color="#96b2ce" />
+    </linearGradient>
+    <linearGradient id="ridgeNear" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1b3b63" />
+      <stop offset="100%" stop-color="#29568f" />
+    </linearGradient>
+  </defs>
+
+  <!-- Crisp winter sky -->
+  <rect width="1200" height="360" fill="url(#sky)" />
+
+  <!-- Subtle winter sun -->
+  <circle cx="960" cy="86" r="32" fill="#ffffff" opacity="0.88" />
+
+  <!-- Distant Caucasus ridge -->
+  <path d="M0 245 L140 165 L270 210 L430 125 L590 198 L750 112 L910 185 L1060 135 L1200 195 L1200 360 L0 360 Z" fill="url(#ridgeFar)" />
+
+  <!-- Mid-ground alpine ridge -->
+  <path d="M0 275 L190 195 L340 245 L520 168 L690 238 L860 172 L1035 228 L1200 180 L1200 360 L0 360 Z" fill="url(#ridgeMid)" />
+
+  <!-- Deep navy foreground ridge -->
+  <path d="M0 305 L120 258 L260 288 L420 236 L575 278 L740 245 L915 282 L1080 248 L1200 278 L1200 360 L0 360 Z" fill="url(#ridgeNear)" />
+
+  <!-- Clean snow slope foreground -->
+  <path d="M0 305 Q310 276 620 308 T1200 296 L1200 360 L0 360 Z" fill="#ffffff" />
+
+  <!-- Minimalist snowshoe trail curve -->
+  <path d="M120 348 Q380 318 650 328 T1060 308" fill="none" stroke="#9bb6d3" stroke-width="2.5" stroke-dasharray="6 9" stroke-linecap="round" />
+
+  <!-- Minimalist pine silhouettes (left & right balance) -->
+  <g fill="#1b3b63" opacity="0.92">
+    <polygon points="88,288 102,248 116,288" />
+    <polygon points="118,294 130,262 142,294" />
+    <polygon points="1085,292 1100,248 1115,292" />
+    <polygon points="1120,296 1132,262 1144,296" />
+  </g>
+</svg>

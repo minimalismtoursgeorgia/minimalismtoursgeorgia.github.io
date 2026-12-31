@@ -164,7 +164,6 @@ const copy = isKa
     }
   : isPl
   ? {
-      eyebrow: '❄️ Edycja Zimowa',
       h1: 'Zimowe Wycieczki, Dokumenty i Transfery',
       intro:
         'Odkryj spokojne, ośnieżone góry Gruzji z dala od tłumów — 8-dniowa wyprawa zimowa do Mestii i Swanetii, rakiety śnieżne, gotowe programy PDF do pobrania i edycji oraz transfery 4x4.',
@@ -525,6 +524,138 @@ const copy = isKa
       transferSlot1: 'Winter Transfer #1',
       transferSlot2: 'Winter Transfer #2',
       transferSlotPending: 'Ready for winter transfer routes, snow vehicles & tariffs',
+      askWaTransfers: 'Ask about winter transfers via WhatsApp',
+    };
+
+const transferCopy = isKa
+  ? {
+      transfersEyebrow: 'განყოფილება 02 · ზამთარი',
+      transfersHeading: 'თოვლის ფეხსაცმელების ტურები და ზამთრის 4x4 ტრანსფერები',
+      transfersNote: 'მარტივი და გამჭვირვალე ზამთრის ტარიფები გიდისა და 4x4 ტრანსპორტისთვის.',
+      bannerAlt: 'მინიმალისტური ზამთრის მთებისა და თოვლის ბილიკის ბანერი',
+      guideBadge: '🥾 თოვლის ფეხსაცმელების ტური',
+      guideTitle: 'თოვლის ფეხსაცმელების ტური გიდთან ერთად',
+      guidePrice: '300 ₾',
+      guidePriceSub: 'გიდის მომსახურება',
+      guideDesc:
+        'სერტიფიცირებული ზამთრის გიდი (GMGA/FMGA), თოვლის ფეხსაცმელები, ჯოხები და გამაშები გოდერძიზე, მწვანე ტბასა და კავკასიონზე.',
+      transferBadge: '🚙 4x4 ტრანსფერი',
+      transferTitle: 'ზამთრის 4x4 მგზავრობა და ტრანსფერი',
+      transferPrice: '400 ₾',
+      transferPriceSub: 'ტრანსფერი და მძღოლი',
+      transferDesc:
+        'ზამთრისთვის აღჭურვილი 4x4 ჯიპი/SUV გამოცდილი მძღოლით — ბათუმი, ქუთაისი, თბილისი → გოდერძი, მესტია ან ყაზბეგი.',
+      bookGuideWa: 'გიდის დაჯავშნა (300 ₾)',
+      bookTransferWa: 'ტრანსფერის დაჯავშნა (400 ₾)',
+      askWaTransfers: 'ზამთრის ტრანსფერზე მოწერა WhatsApp-ში',
+    }
+  : isPl
+  ? {
+      transfersEyebrow: 'Sekcja 02 · Zima',
+      transfersHeading: 'Wyprawy na Rakietach Śnieżnych i Transfery 4x4',
+      transfersNote: 'Przejrzyste stawki zimowe za certyfikowanego przewodnika i transport 4x4.',
+      bannerAlt: 'Minimalistyczny zimowy baner górski ze szlakiem śnieżnym',
+      guideBadge: '🥾 Rakiety Śnieżne',
+      guideTitle: 'Wycieczka na Rakietach Śnieżnych z Przewodnikiem',
+      guidePrice: '300 GEL',
+      guidePriceSub: 'Przewodnik',
+      guideDesc:
+        'Certyfikowany przewodnik zimowy (GMGA/FMGA), rakiety śnieżne, kijki i stuptuty na trasach Goderdzi, Zielone Jezioro i Kaukaz.',
+      transferBadge: '🚙 Transfer 4x4',
+      transferTitle: 'Zimowy Przejazd i Transfery 4x4',
+      transferPrice: '400 GEL',
+      transferPriceSub: 'Kierowca i Transfer',
+      transferDesc:
+        'Zimowy samochód 4x4 z doświadczonym kierowcą, oponami zimowymi i łańcuchami — Batumi, Kutaisi, Tbilisi → Goderdzi, Mestia, Kazbegi.',
+      bookGuideWa: 'Zarezerwuj przewodnika (300 GEL)',
+      bookTransferWa: 'Zarezerwuj transfer (400 GEL)',
+      askWaTransfers: 'Zapytaj o transfer zimowy na WhatsApp',
+    }
+  : isUk
+  ? {
+      transfersEyebrow: 'Розділ 02 · Зима',
+      transfersHeading: 'Тури на Снігоступах та Зимові 4x4 Трансфери',
+      transfersNote: 'Прозорі зимові тарифи на послуги гіда та 4x4 трансферу.',
+      bannerAlt: 'Мінімалістичний зимовий гірський банер зі сніговою стежкою',
+      guideBadge: '🥾 Снігоступи',
+      guideTitle: 'Тур на Снігоступах із Гідом',
+      guidePrice: '300 GEL',
+      guidePriceSub: 'Гід',
+      guideDesc:
+        'Сертифікований зимовий гід (GMGA/FMGA), снігоступи, трекінгові палиці та бахіли на маршрутах Годердзі, Зелене озеро й Кавказ.',
+      transferBadge: '🚙 4x4 Трансфер',
+      transferTitle: 'Зимовий Проїзд і 4x4 Трансфери',
+      transferPrice: '400 GEL',
+      transferPriceSub: 'Водій і Трансфер',
+      transferDesc:
+        'Підготовлений до зими 4x4 позашляховик із досвідченим водієм — Батумі, Кутаїсі, Тбілісі → Годердзі, Местія, Казбегі.',
+      bookGuideWa: 'Замовити гіда (300 GEL)',
+      bookTransferWa: 'Замовити трансфер (400 GEL)',
+      askWaTransfers: 'Запитати про зимовий трансфер у WhatsApp',
+    }
+  : isHe
+  ? {
+      transfersEyebrow: 'חלק 02 · חורף',
+      transfersHeading: 'טיולי סנדלי שלג והסעות חורף 4x4',
+      transfersNote: 'תעריפי חורף פשוטים ושקופים למדריך מוסמך ולהסעת 4x4.',
+      bannerAlt: 'באנר הרים חורפי מינימליסטי עם שביל שלג',
+      guideBadge: '🥾 סנדלי שלג',
+      guideTitle: 'סיור סנדלי שלג מודרך',
+      guidePrice: '300 GEL',
+      guidePriceSub: 'מדריך',
+      guideDesc:
+        'מדריך חורף מוסמך (GMGA/FMGA), סנדלי שלג, מקלות הליכה וגייטרס בגודרדזי, האגם הירוק והקווקז.',
+      transferBadge: '🚙 הסעת 4x4',
+      transferTitle: 'נסיעה והסעות חורף 4x4',
+      transferPrice: '400 GEL',
+      transferPriceSub: 'נהג והסעה',
+      transferDesc:
+        'רכב 4x4 מצויד לחורף עם נהג מנוסה — בטומי, כותאיסי, טביליסי ← גודרדזי, מסטיה וקזבגי.',
+      bookGuideWa: 'הזמנת מדריך (300 GEL)',
+      bookTransferWa: 'הזמנת הסעה (400 GEL)',
+      askWaTransfers: 'בירור על הסעות חורף ב-WhatsApp',
+    }
+  : isAr
+  ? {
+      transfersEyebrow: 'القسم 02 · الشتاء',
+      transfersHeading: 'جولات أحذية الثلج وخدمات النقل الشتوي 4x4',
+      transfersNote: 'أسعار شتوية واضحة ومباشرة للمرشد الجبلي والنقل بسيارة 4x4.',
+      bannerAlt: 'شعار جبلي شتوي بسيط مع مسار ثلجي',
+      guideBadge: '🥾 أحذية الثلج',
+      guideTitle: 'جولة مشي بأحذية الثلج مع مرشد',
+      guidePrice: '300 GEL',
+      guidePriceSub: 'المرشد',
+      guideDesc:
+        'مرشد شتوي معتمد (GMGA/FMGA)، أحذية ثلج، عصي مشي، وأغطية ساقين في غوديردزي والبحيرة الخضراء والقوقاز.',
+      transferBadge: '🚙 نقل 4x4',
+      transferTitle: 'القيادة والنقل الشتوي 4x4',
+      transferPrice: '400 GEL',
+      transferPriceSub: 'السائق والنقل',
+      transferDesc:
+        'سيارة دفع رباعي 4x4 مجهزة للثلوج مع سائق خبير — باتومي، كوتايسي، تبليسي ← غوديردزي، ميستيا وكازبيجي.',
+      bookGuideWa: 'حجز المرشد (300 GEL)',
+      bookTransferWa: 'حجز النقل (400 GEL)',
+      askWaTransfers: 'استفسر عن النقل الشتوي عبر واتساب',
+    }
+  : {
+      transfersEyebrow: 'Section 02 · Winter',
+      transfersHeading: 'Snowshoe Tours & Winter 4x4 Transfers',
+      transfersNote: 'Simple, transparent winter rates for a certified snowshoe guide and private 4x4 mountain transfers.',
+      bannerAlt: 'Minimalist winter mountain ridges and snowshoe trail banner',
+      guideBadge: '🥾 Snowshoe Tours',
+      guideTitle: 'Guided Snowshoe Tour',
+      guidePrice: '300 GEL',
+      guidePriceSub: 'Guide',
+      guideDesc:
+        'Certified winter mountain guide (GMGA/FMGA), snowshoes, trekking poles & gaiters across Goderdzi, Frozen Green Lake, and Caucasus trails.',
+      transferBadge: '🚙 Winter 4x4 Transfers',
+      transferTitle: 'Private 4x4 Drive & Transfers',
+      transferPrice: '400 GEL',
+      transferPriceSub: 'Drive & Transfers',
+      transferDesc:
+        'Winter-equipped 4x4 mountain SUV with experienced local driver, snow tires & chains — Batumi, Kutaisi, Tbilisi → Goderdzi, Mestia, or Kazbegi.',
+      bookGuideWa: 'Book Guide (300 GEL)',
+      bookTransferWa: 'Book 4x4 Transfer (400 GEL)',
       askWaTransfers: 'Ask about winter transfers via WhatsApp',
     };
 
@@ -1055,9 +1186,9 @@ const winterAvatars = [
   <div class="container">
     <div class="section-header">
       <div>
-        <span class="eyebrow">{copy.transfersEyebrow}</span>
-        <h2>{copy.transfersHeading}</h2>
-        <p>{copy.transfersNote}</p>
+        <span class="eyebrow">{transferCopy.transfersEyebrow}</span>
+        <h2>{transferCopy.transfersHeading}</h2>
+        <p>{transferCopy.transfersNote}</p>
       </div>
       <a
         class="btn btn-outline btn-sm"
@@ -1065,20 +1196,67 @@ const winterAvatars = [
         target="_blank"
         rel="noopener noreferrer"
       >
-        {copy.askWaTransfers}
+        {transferCopy.askWaTransfers}
       </a>
     </div>
 
+    <div class="winter-transfer-banner">
+      <img
+        src={withBase('/images/winter-snowshoe-banner.svg')}
+        alt={transferCopy.bannerAlt}
+        width="1200"
+        height="360"
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+
     <div class="winter-canvas-grid">
-      <article class="winter-slot-card">
-        <span class="badge badge-forest">🚙 {copy.transfersBtn}</span>
-        <h3>{copy.transferSlot1}</h3>
-        <p>{copy.transferSlotPending}</p>
+      <article class="winter-transfer-card">
+        <div class="winter-transfer-card-head">
+          <span class="badge badge-forest">{transferCopy.guideBadge}</span>
+          <div class="winter-price-tag">
+            <strong>{transferCopy.guidePrice}</strong>
+            <span>{transferCopy.guidePriceSub}</span>
+          </div>
+        </div>
+        <h3>{transferCopy.guideTitle}</h3>
+        <p>{transferCopy.guideDesc}</p>
+        <div class="winter-tour-actions">
+          <a
+            class="btn btn-forest btn-sm"
+            href={snowshoeWaHref}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {transferCopy.bookGuideWa}
+          </a>
+          <a class="btn btn-outline btn-sm" href={snowshoeTourHref}>
+            {copy.viewItinerary}
+          </a>
+        </div>
       </article>
-      <article class="winter-slot-card">
-        <span class="badge badge-forest">🚙 {copy.transfersBtn}</span>
-        <h3>{copy.transferSlot2}</h3>
-        <p>{copy.transferSlotPending}</p>
+
+      <article class="winter-transfer-card">
+        <div class="winter-transfer-card-head">
+          <span class="badge badge-sea">{transferCopy.transferBadge}</span>
+          <div class="winter-price-tag">
+            <strong>{transferCopy.transferPrice}</strong>
+            <span>{transferCopy.transferPriceSub}</span>
+          </div>
+        </div>
+        <h3>{transferCopy.transferTitle}</h3>
+        <p>{transferCopy.transferDesc}</p>
+        <div class="winter-tour-actions">
+          <a
+            class="btn btn-coral btn-sm"
+            href={winterWaHref}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {transferCopy.bookTransferWa}
+          </a>
+        </div>
       </article>
     </div>
   </div>
@@ -1266,30 +1444,76 @@ const winterAvatars = [
     gap: 0.45rem;
   }
 
-  .winter-slot-card {
-    display: grid;
-    gap: 0.7rem;
-    align-content: center;
-    justify-items: start;
-    min-height: 11.5rem;
-    padding: 1.65rem;
+  .winter-transfer-banner {
+    margin-bottom: 1.5rem;
     border-radius: var(--radius-xl);
-    background: linear-gradient(155deg, #ffffff 0%, #f1f7fd 100%);
-    border: 2px dashed var(--border-strong);
+    overflow: hidden;
+    border: 1px solid var(--border-subtle);
     box-shadow: var(--shadow-xs);
+    background: #eef5fc;
+  }
+
+  .winter-transfer-banner img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+    max-height: 15rem;
+  }
+
+  .winter-transfer-card {
+    display: grid;
+    gap: 0.75rem;
+    align-content: space-between;
+    padding: 1.6rem;
+    border-radius: var(--radius-xl);
+    background: #ffffff;
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-sm);
     text-align: start;
   }
 
-  .winter-slot-card h3 {
+  .winter-transfer-card-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .winter-price-tag {
+    display: flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    padding: 0.35rem 0.75rem;
+    border-radius: var(--radius-pill, 999px);
+    background: var(--forest-100);
+    color: var(--forest-900);
+  }
+
+  .winter-price-tag strong {
+    font-size: 1.15rem;
+    font-weight: 800;
+  }
+
+  .winter-price-tag span {
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--ink-600);
+  }
+
+  .winter-transfer-card h3 {
     margin: 0;
     font-size: 1.25rem;
     color: var(--ink-900);
   }
 
-  .winter-slot-card p {
+  .winter-transfer-card p {
     margin: 0;
     font-size: 0.94rem;
-    color: var(--ink-600);
+    color: var(--ink-700);
   }
 
   .sr-only {
