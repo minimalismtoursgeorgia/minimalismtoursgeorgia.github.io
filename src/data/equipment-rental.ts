@@ -13,6 +13,7 @@ export interface EquipmentItem {
   category: EquipmentCategoryId;
   icon: string;
   priceGelPerDay: number;
+  image?: string;
   badge?: Record<Lang, string>;
   names: Record<Lang, string>;
   specs: Record<Lang, string>;
@@ -270,6 +271,7 @@ export const EQUIPMENT_ITEMS: EquipmentItem[] = [
     category: 'packs-trail',
     icon: '🎒',
     priceGelPerDay: 40,
+    image: '/images/columbia-titan-pass-48l.webp',
     badge: {
       en: '4 Available',
       ka: '4 ცალი ხელმისაწვდომია',

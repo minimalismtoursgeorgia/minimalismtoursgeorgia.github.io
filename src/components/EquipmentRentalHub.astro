@@ -6,6 +6,7 @@ import {
   EQUIPMENT_RENTAL_UI,
 } from '../data/equipment-rental';
 import type { Lang } from '../lib/i18n';
+import { withBase } from '../lib/urls';
 
 interface Props {
   lang?: Lang;
@@ -157,6 +158,18 @@ const defaultMailHref = `mailto:${SITE.email}?subject=${encodeURIComponent(
               <div class="er-grid">
                 {catItems.map((item) => (
                   <article class="er-item-card" data-er-item={item.id}>
+                    {item.image && (
+                      <figure class="er-item-photo">
+                        <img
+                          src={withBase(item.image)}
+                          alt={item.names[lang]}
+                          width="400"
+                          height="300"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      </figure>
+                    )}
                     <div class="er-item-top">
                       <div class="er-item-icon" aria-hidden="true">
                         {item.icon}
@@ -762,6 +775,7 @@ const defaultMailHref = `mailto:${SITE.email}?subject=${encodeURIComponent(
   .er-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(17.5rem, 1fr));
+    align-items: start;
     gap: 1rem;
   }
 
@@ -779,6 +793,29 @@ const defaultMailHref = `mailto:${SITE.email}?subject=${encodeURIComponent(
   .er-item-card.is-selected {
     border-color: var(--forest-700);
     box-shadow: 0 0 0 2px rgba(27, 67, 50, 0.14);
+  }
+
+  .er-item-photo {
+    position: relative;
+    margin: -1.15rem -1.15rem 0.9rem;
+    block-size: 13.5rem;
+    background: #ffffff;
+    border-bottom: 1px solid var(--border-subtle);
+    border-radius: calc(var(--radius-lg) - 1px) calc(var(--radius-lg) - 1px) 0 0;
+    overflow: hidden;
+  }
+
+  .er-item-photo img {
+    position: absolute;
+    inset: 0.6rem;
+    inline-size: calc(100% - 1.2rem);
+    block-size: calc(100% - 1.2rem);
+    object-fit: contain;
+    transition: transform 0.25s ease;
+  }
+
+  .er-item-card:hover .er-item-photo img {
+    transform: scale(1.04);
   }
 
   .er-item-top {
