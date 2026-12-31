@@ -790,6 +790,54 @@ export const TOURS: Tour[] = [
         src: '/images/mtirala-hero.webp',
         alt: 'Lower waterfall canyon inside Mtirala National Park',
       },
+      {
+        src: '/images/mtirala-shelter-fog-beech-1.webp',
+        alt: 'Tall beech trunks standing in thick morning fog above dark rhododendron shrubs in Mtirala National Park',
+      },
+      {
+        src: '/images/mtirala-shelter-fog-beech-2.webp',
+        alt: 'Old-growth Colchic beech forest shrouded in dense mist during the 2-day Mtirala hike',
+      },
+      {
+        src: '/images/mtirala-shelter-hikers-pair-1.webp',
+        alt: 'Two hikers with trekking poles walking along a leaf-strewn misty trail in Mtirala National Park',
+      },
+      {
+        src: '/images/mtirala-shelter-hikers-pair-2.webp',
+        alt: 'Two hikers pausing on the fog-filled forest ridge trail surrounded by lush Colchic rhododendrons',
+      },
+      {
+        src: '/images/mtirala-shelter-group-ferns-1.webp',
+        alt: 'Small hiking group stepping through bright green ferns into misty rainforest on the Mtirala trail',
+      },
+      {
+        src: '/images/mtirala-shelter-group-ferns-2.webp',
+        alt: 'Hikers following the fern-lined cloud-forest path deeper into Mtirala National Park',
+      },
+      {
+        src: '/images/mtirala-shelter-group-mist-1.webp',
+        alt: 'Line of hikers disappearing into the foggy beech canopy along the Mtirala ridge trail',
+      },
+      {
+        src: '/images/mtirala-shelter-group-mist-2.webp',
+        alt: 'Hiking group trekking through dense mist beneath towering beech trees in Mtirala National Park',
+      },
+      {
+        src: '/images/mtirala-shelter-group-mist-3.webp',
+        alt: 'Rear view of hikers ascending the foggy singletrack forest trail in Mtirala National Park',
+      },
+      {
+        src: '/images/mtirala-shelter-group-clearing.webp',
+        alt: 'Group of hikers pausing amid towering misty beech trees on the upper Mtirala forest trail',
+      },
+      {
+        src: '/images/mtirala-shelter-rhododendron-fog.webp',
+        alt: 'Misty Colchic beech forest rising above a lush hillside of wild rhododendrons in Mtirala National Park',
+      },
+      {
+        src: '/images/mtirala-shelter-group-rhododendrons.webp',
+        alt: 'Guided hiking group emerging along a narrow trail framed by thick green rhododendrons and misty beech trees',
+      },
     ],
     summary:
       'Go deeper than day-trippers ever reach. Ascend the Colchic ridges of Mtirala National Park across two days with an overnight stay in a scenic wooden forest shelter, waking up to misty beech canopies, silent wildlife trails, and panoramic Black Sea horizon views.',
